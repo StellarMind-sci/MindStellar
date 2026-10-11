@@ -1,31 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import {writeFileSync} from 'node:fs';
+import {startChrome} from './helpers/chrome-browser.mjs';
 
 test('demo file supports card editing, plan isolation, recurrence and timeline controls', { timeout: 45000 }, async () => {
-  const profile = mkdtempSync(join(tmpdir(), 'mindstellar-demo-qa-'));
-  const chrome = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-  const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
-  let socket;
-  let call;
+  const browser=await startChrome();
+  const {call,run,exceptions}=browser;
   try {
-    const portFile = join(profile, 'DevToolsActivePort');
-    for (let n = 0; n < 100 && !existsSync(portFile); n++) await new Promise(r => setTimeout(r, 100));
-    assert.ok(existsSync(portFile), 'Chrome must start');
-    const port = readFileSync(portFile, 'utf8').split('\n')[0];
-    const targets = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
-    socket = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl);
-    await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
-    let seq = 0;
-    const pending = new Map();
-    const exceptions = [];
-    socket.onclose = () => { for (const entry of pending.values()) entry.reject(new Error('Isolated demo Chrome connection closed')); pending.clear(); };
-    socket.onmessage = ({ data }) => { const msg = JSON.parse(data); if (msg.method === 'Runtime.exceptionThrown') exceptions.push(msg.params.exceptionDetails.text); if (msg.id) { const entry = pending.get(msg.id); pending.delete(msg.id); if (entry) msg.error ? entry.reject(msg.error) : entry.resolve(msg.result); } };
-    call = (method, params = {}) => new Promise((resolve, reject) => { if(socket.readyState!==WebSocket.OPEN){reject(new Error('Isolated demo Chrome is not connected'));return;}const id = ++seq; pending.set(id, { resolve, reject }); socket.send(JSON.stringify({ id, method, params })); });
-    const run = async expression => { const result = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails)); return result.result.value; };
     const capture = async name => {
       if (!process.env.DEMO_SCREENSHOTS) return;
       await new Promise(r => setTimeout(r, 260));
@@ -111,8 +92,6 @@ test('demo file supports card editing, plan isolation, recurrence and timeline c
     assert.ok(Math.abs(shortBounds[1].height - 3.4) < .05, 'Two-minute card must be twice as tall');
     assert.ok(shortBounds[0].bottom <= shortBounds[1].top + .02, 'Adjacent short cards must not cover each other');
   } finally {
-    if (call && socket?.readyState === WebSocket.OPEN) { try { await call('Browser.close'); } catch {} }
-    socket?.close();
-    proc.kill();
+    await browser.close();
   }
 });

@@ -12,9 +12,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const script = path.join(root, 'scripts', 'sync-web-source.ps1');
 const windowsOnly = { skip: process.platform !== 'win32' };
 
-function fixture() {
+function fixture(t) {
   // Keep fixtures in the OS temp directory; never sync the changing workspace source.
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'mindstellar-ai-web-sync-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   const source = path.join(directory, 'web', 'index.html');
   const destination = path.join(directory, 'mobile', 'src', 'index.html');
   const vendor = path.join(directory, 'web', 'assets', 'vendor');
@@ -39,8 +40,8 @@ function sync(input, hash = input.hash) {
   ], { encoding: 'utf8', timeout: 30_000, env });
 }
 
-test('web sync copies vendor assets recursively and preserves provenance bytes on repeated sync', windowsOnly, () => {
-  const input = fixture();
+test('web sync copies vendor assets recursively and preserves provenance bytes on repeated sync', windowsOnly, t => {
+  const input = fixture(t);
   const files = {
     'openai.svg': Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>\r\n'),
     'google.png': Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 255]),
@@ -75,8 +76,8 @@ test('web sync copies vendor assets recursively and preserves provenance bytes o
   }
 });
 
-test('web sync rejects a source hash mismatch before writing vendor assets', windowsOnly, () => {
-  const input = fixture();
+test('web sync rejects a source hash mismatch before writing vendor assets', windowsOnly, t => {
+  const input = fixture(t);
   fs.writeFileSync(path.join(input.vendor, 'sources.json'), '{"schemaVersion":1}');
   fs.mkdirSync(input.output, { recursive: true });
   fs.writeFileSync(path.join(input.output, 'sources.json'), 'existing provenance');
@@ -86,8 +87,8 @@ test('web sync rejects a source hash mismatch before writing vendor assets', win
   assert.equal(fs.existsSync(input.destination), false);
 });
 
-test('web sync refreshes the knowledge page with a valid mobile return while preserving opener focus',windowsOnly,()=>{
-  const input=fixture();fs.writeFileSync(path.join(input.directory,'web','knowledge-base.html'),fs.readFileSync(path.join(root,'..','web','knowledge-base.html')));
+test('web sync refreshes the knowledge page with a valid mobile return while preserving opener focus',windowsOnly,t=>{
+  const input=fixture(t);fs.writeFileSync(path.join(input.directory,'web','knowledge-base.html'),fs.readFileSync(path.join(root,'..','web','knowledge-base.html')));
   const result=sync(input);assert.equal(result.status,0,result.stderr);
   const html=fs.readFileSync(path.join(input.directory,'mobile','public','knowledge-base.html'),'utf8');
   const definition=html.match(/function goBackToCockpit\(\)\s*\{[\s\S]*?\n\}/)?.[0];assert.ok(definition,'synced current page exposes its actual return action');

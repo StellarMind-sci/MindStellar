@@ -1,44 +1,132 @@
-import { spawn } from 'node:child_process';
-import { mkdtempSync,existsSync,readFileSync,writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-export async function startChrome() {
-  const profile=mkdtempSync(join(tmpdir(),'mindstellar-formal-qa-'));
-  const executable=process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-  const processHandle=spawn(executable,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
-  const portFile=join(profile,'DevToolsActivePort');
-  let port;
-  for(let i=0;i<150&&!port;i++){
-    try{const candidate=readFileSync(portFile,'utf8').split('\n')[0];if(/^\d+$/.test(candidate)&&Number(candidate)>0)port=candidate;}
-    catch(error){if(!['ENOENT','EBUSY','EACCES'].includes(error.code)){processHandle.kill();throw error;}}
-    if(!port)await new Promise(r=>setTimeout(r,100));
+import {spawn,execFile} from 'node:child_process';
+import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve,dirname,basename} from 'node:path';
+
+function bounded(promise,ms,message){
+  let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})]).finally(()=>clearTimeout(timer));
+}
+
+let windowsShell='pwsh.exe';
+// Keep creation times as well as PIDs so an unrelated process reusing a PID is never stopped.
+async function windowsTree(profile,rootPid,known=[],terminate=false,startedAt,exitedAt){
+  const script=String.raw`
+$ErrorActionPreference='Stop'
+$profile='PROFILE'
+$rootId=ROOTPID
+$rootStarted=[DateTime]::Parse('ROOTSTART').ToUniversalTime().Ticks
+$rootEnded='ROOTEND'
+$known=@(ConvertFrom-Json -InputObject 'KNOWN')
+$items=@(Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,CreationDate,CommandLine,Name)
+$owned=@($items | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($profile) -and ($_.ProcessId -eq $rootId -or $_.Name -in @('chrome.exe','chromium.exe','chrome_crashpad_handler.exe')) })
+# A parent may exit before its first snapshot or before writing DevToolsActivePort.
+# Only use its observed lifetime when the PID no longer identifies a live process.
+if($rootEnded -and @($items | Where-Object { $_.ProcessId -eq $rootId }).Count -eq 0){
+  $end=[DateTime]::Parse($rootEnded).ToUniversalTime().Ticks+[TimeSpan]::TicksPerMillisecond
+  $owned+=@($items | Where-Object { $_.ParentProcessId -eq $rootId -and $_.CreationDate.ToUniversalTime().Ticks -ge $rootStarted -and $_.CreationDate.ToUniversalTime().Ticks -le $end })
+}
+foreach($entry in $known){$owned+=@($items | Where-Object { $_.ProcessId -eq $entry.id -and $_.CreationDate.ToUniversalTime().Ticks.ToString() -eq $entry.born })}
+do {
+  $before=$owned.Count
+  $ids=@($owned | ForEach-Object ProcessId)
+  $owned=@($owned+@($items | Where-Object { $ids -contains $_.ParentProcessId }) | Sort-Object ProcessId -Unique)
+} while($before -ne $owned.Count)
+$identities=@($owned | ForEach-Object { @{id=$_.ProcessId;born=$_.CreationDate.ToUniversalTime().Ticks.ToString()} })
+if(TERMINATE -and $identities.Count -gt 0){
+  foreach($entry in ($identities | Sort-Object born -Descending)){
+    $live=Get-CimInstance Win32_Process -Filter ('ProcessId='+$entry.id)
+    if($live -and $live.CreationDate.ToUniversalTime().Ticks.ToString() -eq $entry.born){try{$null=Invoke-CimMethod -InputObject $live -MethodName Terminate}catch{}}
   }
-  if(!port){processHandle.kill();throw new Error('Isolated Chrome failed to start');}
-  const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
-  const socket=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
-  await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
-  let sequence=0;const pending=new Map(),exceptions=[],downloads=[];
-  socket.onclose=()=>{for(const item of pending.values())item.reject(new Error('Isolated Chrome connection closed'));pending.clear();};
-  socket.onmessage=({data})=>{
-    const message=JSON.parse(data);
-    if(message.method==='Runtime.exceptionThrown')exceptions.push(message.params.exceptionDetails);
-    if(message.method==='Browser.downloadWillBegin')downloads.push(message.params);
-    if(message.id){const item=pending.get(message.id);pending.delete(message.id);if(item)message.error?item.reject(new Error(JSON.stringify(message.error))):item.resolve(message.result);}
+  $deadline=[DateTime]::UtcNow.AddSeconds(1)
+  do {
+    $items=@(Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,CreationDate,CommandLine,Name)
+    $remaining=@($identities | Where-Object { $entry=$_; @($items | Where-Object { $_.ProcessId -eq $entry.id -and $_.CreationDate.ToUniversalTime().Ticks.ToString() -eq $entry.born }).Count -gt 0 })
+    if($remaining.Count -eq 0){break}
+    Start-Sleep -Milliseconds 50
+  } while([DateTime]::UtcNow -lt $deadline)
+  $identities=$remaining
+}
+ConvertTo-Json -Compress -InputObject @($identities)
+`.replace('PROFILE',profile.replaceAll("'","''")).replace('ROOTPID',String(rootPid)).replace('ROOTSTART',startedAt.toISOString()).replace('ROOTEND',exitedAt?.toISOString()??'').replace('KNOWN',JSON.stringify(known).replaceAll("'","''")).replace('TERMINATE',terminate?'$true':'$false');
+  const execute=exe=>new Promise((resolve,reject)=>execFile(exe,['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{windowsHide:true,timeout:terminate?5000:3000},(error,output)=>error?reject(error):resolve(output)));
+  let stdout;try{stdout=await execute(windowsShell);}catch(error){if(windowsShell!=='pwsh.exe'||error.code!=='ENOENT')throw error;windowsShell='powershell.exe';stdout=await execute(windowsShell);}
+  const processes=JSON.parse(stdout.trim());if(terminate&&processes.length)throw new Error('Isolated Chrome process tree did not exit');return processes;
+}
+
+// Optional dependencies exercise startup failures without launching unrelated processes.
+export async function startChrome({spawn:launch=spawn,fetch:request=globalThis.fetch,WebSocket:Socket=globalThis.WebSocket,startupTimeoutMs=15000,closeTimeoutMs=1000}={}){
+  const profileRoot=resolve(tmpdir()),prefix='mindstellar-formal-qa-',profile=mkdtempSync(join(profileRoot,prefix));
+  let processHandle,socket,launchError,exited=false,resolveExit,closePromise,closing=false,sequence=0,rejectOpen,processTree=[],processStartedAt,processExitedAt;
+  const exit=new Promise(resolve=>resolveExit=resolve),pending=new Map(),exceptions=[],downloads=[];
+  const markExited=()=>{exited=true;processExitedAt=new Date();resolveExit(true);};
+  const rejectPending=()=>{for(const item of pending.values())item.reject(new Error('Isolated Chrome connection closed'));pending.clear();};
+  const call=(method,params={})=>new Promise((resolve,reject)=>{
+    if(closing||socket?.readyState!==1){reject(new Error('Isolated Chrome connection closed'));return;}
+    const id=++sequence;pending.set(id,{resolve,reject});try{socket.send(JSON.stringify({id,method,params}));}catch(error){pending.delete(id);reject(error);}
+  });
+  async function waitForExit(ms){
+    if(!processHandle||exited)return true;let timer;try{return await Promise.race([exit,new Promise(resolve=>timer=setTimeout(()=>resolve(false),ms))]);}finally{clearTimeout(timer);}
+  }
+  function close(){return closePromise??=(async()=>{
+    const windows=process.platform==='win32'&&Number.isInteger(processHandle?.pid);let shutdownError;
+    // Snapshot descendants before Browser.close can make their parent disappear.
+    if(windows)try{processTree=await windowsTree(profile,processHandle.pid,processTree,false,processStartedAt,processExitedAt);}catch(error){shutdownError=error;}
+    const graceful=socket?.readyState===1?bounded(call('Browser.close'),closeTimeoutMs,'Chrome close timed out').catch(()=>{}):Promise.resolve();
+    closing=true;await graceful;try{socket?.close();}catch{}rejectPending();
+    try{
+      await waitForExit(200);
+      if(windows&&!shutdownError)await windowsTree(profile,processHandle.pid,processTree,true,processStartedAt,processExitedAt);
+      if(processHandle&&!exited)processHandle.kill();
+      if(!await waitForExit(3000))throw new Error('Isolated Chrome process did not exit');
+    }catch(error){shutdownError??=error;}
+    // Never delete a profile while its owning process might still be running.
+    if(shutdownError)throw shutdownError;
+    if(dirname(profile)!==profileRoot||!basename(profile).startsWith(prefix))throw new Error('Chrome profile cleanup boundary mismatch');
+    await rm(profile,{recursive:true,force:true,maxRetries:10,retryDelay:100});
+  })();}
+  try{
+    const executable=process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe';
+    processStartedAt=new Date();processHandle=launch(executable,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
+    processHandle.once('exit',markExited);processHandle.on('error',error=>{launchError=error;if(!processHandle.pid)markExited();});
+    if(process.platform==='win32'&&Number.isInteger(processHandle.pid))processTree=await windowsTree(profile,processHandle.pid,[],false,processStartedAt,processExitedAt);
+    const portFile=join(profile,'DevToolsActivePort'),deadline=Date.now()+startupTimeoutMs;let port;
+    while(!port&&Date.now()<deadline){
+      if(launchError)throw launchError;if(exited)throw new Error('Isolated Chrome exited before startup');
+      try{const candidate=readFileSync(portFile,'utf8').split('\n')[0];if(/^\d+$/.test(candidate)&&Number(candidate)>0&&Number(candidate)<=65535)port=candidate;}
+      catch(error){if(!['ENOENT','EBUSY','EACCES'].includes(error.code))throw error;}
+      if(!port)await new Promise(resolve=>setTimeout(resolve,Math.min(100,Math.max(1,deadline-Date.now()))));
+    }
+    if(launchError)throw launchError;if(!port)throw new Error('Isolated Chrome failed to start');
+    const tabs=await bounded((async()=>{const response=await request('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(startupTimeoutMs)});if(!response.ok)throw new Error('Chrome DevTools HTTP request failed: '+response.status);return response.json();})(),startupTimeoutMs,'Chrome DevTools HTTP request timed out');
+    const target=tabs.find(t=>t.type==='page');if(!target?.webSocketDebuggerUrl)throw new Error('Chrome DevTools page target missing');
+    socket=new Socket(target.webSocketDebuggerUrl);
+    socket.onclose=()=>{rejectPending();rejectOpen?.(new Error('Isolated Chrome connection closed'));};
+    socket.onmessage=({data})=>{
+      const message=JSON.parse(data);
+      if(message.method==='Runtime.exceptionThrown')exceptions.push(message.params.exceptionDetails);
+      if(message.method==='Browser.downloadWillBegin')downloads.push(message.params);
+      if(message.id){const item=pending.get(message.id);pending.delete(message.id);if(item)message.error?item.reject(new Error(JSON.stringify(message.error))):item.resolve(message.result);}
+    };
+    await bounded(new Promise((resolve,reject)=>{rejectOpen=reject;socket.onopen=resolve;socket.onerror=event=>reject(event instanceof Error?event:event.error||new Error('Chrome WebSocket connection failed'));}),startupTimeoutMs,'Chrome WebSocket connection timed out');rejectOpen=null;
+    const run=async expression=>{const output=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture:true});if(output.exceptionDetails)throw new Error(JSON.stringify(output.exceptionDetails));return output.result.value;};
+    const waitFor=async(expression,description=expression)=>{
+      for(let i=0;i<120;i++){if(await run(expression))return;await new Promise(r=>setTimeout(r,50));}
+      throw new Error('Timed out waiting for '+description);
   };
-  const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}));});
-  const run=async expression=>{const output=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture:true});if(output.exceptionDetails)throw new Error(JSON.stringify(output.exceptionDetails));return output.result.value;};
-  const waitFor=async(expression,description=expression)=>{
-    for(let i=0;i<120;i++){if(await run(expression))return;await new Promise(r=>setTimeout(r,50));}
-    throw new Error('Timed out waiting for '+description);
-  };
-  await call('Runtime.enable');await call('Page.enable');await call('Network.enable');
-  await call('Browser.setDownloadBehavior',{behavior:'deny',eventsEnabled:true});
-  await call('Network.setBlockedURLs',{urls:['https://*','http://*']});
-  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
-  return {call,run,waitFor,exceptions,downloads,profile,
-    async click(selector){await run('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');if(!el)throw new Error("Missing selector: "+'+JSON.stringify(selector)+');el.click()})()');},
-    async fill(selector,value){await run('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.value='+JSON.stringify(value)+';el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));})()');},
-    async screenshot(path){await new Promise(r=>setTimeout(r,230));const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path,Buffer.from(shot.data,'base64'));},
-    async close(){try{await call('Browser.close');}catch{}socket.close();processHandle.kill();}
-  };
+
+    for(const [method,params]of [['Runtime.enable',{}],['Page.enable',{}],['Network.enable',{}],['Browser.setDownloadBehavior',{behavior:'deny',eventsEnabled:true}],['Network.setBlockedURLs',{urls:['https://*','http://*']}],['Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false}]])await bounded(call(method,params),startupTimeoutMs,'Chrome CDP initialization timed out: '+method);
+    return {call,run,waitFor,exceptions,downloads,profile,
+      async click(selector){await run('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');if(!el)throw new Error("Missing selector: "+'+JSON.stringify(selector)+');el.click()})()');},
+      async fill(selector,value){await run('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.value='+JSON.stringify(value)+';el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));})()');},
+      async screenshot(path){await new Promise(r=>setTimeout(r,230));const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path,Buffer.from(shot.data,'base64'));},
+      close
+    };
+  }catch(error){
+    try{await close();}catch(cleanupError){
+      if(error&&typeof error==='object'&&Object.isExtensible(error)&&!Object.hasOwn(error,'cleanupError'))Object.defineProperty(error,'cleanupError',{value:cleanupError});
+      else throw new AggregateError([error,cleanupError],'Chrome startup and cleanup failed',{cause:error});
+    }
+    throw error;
+  }
 }
