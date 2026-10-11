@@ -1,0 +1,32 @@
+{
+  "name": "mindstellar-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "vite build",
+    "cap:sync": "npm run build && npx cap sync",
+    "android:build": "npm run cap:sync && npx cap build android",
+    "android:open": "npx cap open android",
+    "android:debug": "npm run cap:sync && android\\gradlew.bat -p android assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "8.1.0",
+    "@capacitor/android": "8.0.0",
+    "@capacitor/app": "8.0.0",
+    "@capacitor/core": "8.0.0",
+    "@capacitor/filesystem": "8.0.0",
+    "@capacitor/share": "8.0.0",
+    "html2canvas": "1.4.1",
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.0.0",
+    "typescript": "5.8.3",
+    "vite": "7.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

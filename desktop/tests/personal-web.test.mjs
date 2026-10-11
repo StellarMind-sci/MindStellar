@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {createPersonalServer} from '../modules/personal-server.mjs';
+import {secureProviderFetch} from '../modules/network.mjs';
+import {createAdvisorConnection} from '../../web/modules/ai-advisor-connection.mjs';
+import {startChrome} from '../../web/tests/helpers/chrome-browser.mjs';
+
+test('full local webpage discovers backend, switches saved models, restores after reload and embeds apply icon',{timeout:90000},async t=>{
+ const root=fileURLToPath(new URL('../../',import.meta.url)),requests=[];
+ const provider=createServer(async(req,res)=>{let body='';for await(const chunk of req)body+=chunk;requests.push({path:req.url,key:req.headers.authorization??req.headers['x-api-key'],body});res.setHeader('Content-Type','application/json');res.end(JSON.stringify(req.url.endsWith('/models')?{data:[{id:'shared-model'}]}:req.url.endsWith('/messages')?{content:[{type:'text',text:'OK'}],usage:{input_tokens:1,output_tokens:1}}:{choices:[{message:{content:'OK'}}],usage:{prompt_tokens:1,completion_tokens:1,total_tokens:2}}));});
+ await new Promise(resolve=>provider.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>{provider.closeAllConnections();provider.close(resolve);}));
+ let saved=null;const vault={load:async()=>structuredClone(saved),save:async v=>{saved=structuredClone(v);},clear:async()=>{saved=null;}};
+ const connection=createAdvisorConnection({fetch:secureProviderFetch,vault,persistent:true,runtime:'personal-backend'});t.after(()=>connection.close());
+ const backend=await createPersonalServer({connection,webRoot:path.join(root,'web')});t.after(()=>backend.close());
+ const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});await b.call('Page.navigate',{url:backend.entryUrl});
+ await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await b.waitFor('!!window.MindStellarExperience?.advisor','full page advisor');
+ await b.run('window.MindStellarExperience.advisor.setPluginStatus("ai-advisor","installed")');
+ const initial=await b.run('window.MindStellarExperience.advisor.status()');assert.equal(initial.runtime,'personal-backend');assert.equal(initial.supportsSubscription,false);
+ const base='http://127.0.0.1:'+provider.address().port+'/v1';
+ const first=await b.run('window.MindStellarExperience.advisor.configure('+JSON.stringify({providerId:'custom-openai',baseUrl:base,authMode:'apiKey',model:'shared-model'})+',"fixture-web-one")');
+ await b.run('window.MindStellarExperience.advisor.listModels()');
+ const second=await b.run('window.MindStellarExperience.advisor.configure('+JSON.stringify({providerId:'custom-anthropic',baseUrl:base,authMode:'apiKey',model:'shared-model'})+',"fixture-web-two")');await b.run('window.MindStellarExperience.advisor.listModels()');
+ assert.equal((await b.run('window.MindStellarExperience.advisor.connections()')).connections.length,2);
+ await b.run('openSettings();selectSettingsSection("advisor");document.querySelector("[data-as-tab=connection]").click()');
+ await b.waitFor('document.querySelectorAll("[data-as-model-chooser] optgroup").length===2','grouped model catalog');
+ const value=await b.run('Array.from(document.querySelector("[data-as-model-chooser]").options).find(o=>o.dataset.connectionId==='+JSON.stringify(first.config.connectionId)+').value');
+ await b.fill('[data-as-model-chooser]',value);await b.waitFor('!document.querySelector("[data-as-action=apply]").disabled');
+ await b.run('window.MindStellarExperience.advisor.testConnection()');assert.equal(requests.at(-1).key,'Bearer fixture-web-one');
+ assert.equal(await b.run('JSON.stringify(state).includes("fixture-web-one")||JSON.stringify(state).includes("fixture-web-two")'),false);
+ await b.call('Page.reload');await b.waitFor('!!window.MindStellarExperience?.advisor');assert.equal((await b.run('window.MindStellarExperience.advisor.status()')).config.connectionId,first.config.connectionId);
+ await b.run('openSettings();selectSettingsSection("advisor");document.querySelector("[data-as-tab=connection]").click()');await b.waitFor('document.querySelectorAll("[data-as-model-chooser] optgroup").length===2');
+ const directory=path.join(root,'web/demos');await mkdir(directory,{recursive:true});
+ for(const [width,height] of [[907,676],[390,844]]){
+  await b.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
+  await b.run('document.querySelector("[data-as-action=apply]").scrollIntoView({block:"center"})');
+  const layout=await b.run('(()=>{const a=document.querySelector("[data-as-action=apply]"),r=a.getBoundingClientRect(),p=document.querySelector("#settings-advisor-panel").getBoundingClientRect();return {position:getComputedStyle(a).position,inside:r.left>=p.left&&r.right<=p.right&&r.bottom<=p.bottom,hit:a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),label:a.getAttribute("aria-label"),overflow:document.documentElement.scrollWidth>innerWidth};})()');
+  assert.notEqual(layout.position,'fixed');assert.equal(layout.inside,true,JSON.stringify({width,layout,rect:await b.run('({button:document.querySelector("[data-as-action=apply]").getBoundingClientRect(),panel:document.querySelector("#settings-advisor-panel").getBoundingClientRect()})')}));assert.equal(layout.hit,true);assert.equal(layout.label,'应用设置');assert.equal(layout.overflow,false);
+  await b.screenshot(path.join(directory,'ai-personal-web-'+width+'.png'));
+ }
+ await b.call('Emulation.setDeviceMetricsOverride',{width:907,height:676,deviceScaleFactor:1,mobile:false});
+ await b.run('window.MindStellarExperience.advisor.open()');await b.click('#ai-advisor-model');await b.waitFor('document.querySelectorAll("[data-advisor-model-picker] optgroup").length===2');
+ const chatValue=await b.run('Array.from(document.querySelector("[data-advisor-model-picker]").options).find(o=>o.dataset.connectionId==='+JSON.stringify(second.config.connectionId)+').value');
+ await b.fill('[data-advisor-model-picker]',chatValue);await b.waitFor('document.querySelector("#ai-advisor-window").getAttribute("aria-busy")==="false"');
+ await b.run('window.MindStellarExperience.advisor.testConnection()');assert.equal(requests.at(-1).key,'fixture-web-two');assert.equal(requests.at(-1).path,'/v1/messages');
+ await b.click('#ai-advisor-model');await b.waitFor('document.querySelectorAll("[data-advisor-model-picker] optgroup").length===2');await b.screenshot(path.join(directory,'ai-personal-chat-models-907.png'));
+ assert.deepEqual(b.exceptions,[]);
+});

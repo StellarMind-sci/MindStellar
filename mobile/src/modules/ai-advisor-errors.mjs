@@ -1,0 +1,30 @@
+// Deliberately finite: remote error messages can contain credentials or model input.
+export const ADVISOR_ERRORS=Object.freeze({
+  not_configured:'尚未配置模型连接，请先应用连接设置。',
+  provider_credentials_rejected:'凭据无效或已过期，请重新登录或更新 API Key。',
+  provider_permission_denied:'当前账户没有访问权限，请检查模型与账户授权。',
+  provider_model_not_found:'模型不存在或当前账户不可访问，请重新读取模型列表。',
+  provider_rate_limited:'供应商请求限流，请稍后重试并检查用量。',
+  provider_unreachable:'无法连接模型供应商，请检查网络和接口地址。',
+  provider_failed:'供应商服务异常，请稍后重试。',
+  provider_response_invalid:'供应商返回了无法识别的响应。',
+  provider_stream_incomplete:'模型响应未完整结束，本次未视为成功。',
+  provider_unsupported:'供应商不支持此接口，可手动填写模型 ID。',
+  configuration_mismatch:'连接配置已变化，请重新应用设置。',
+  advisor_runtime_closed:'应用连接已关闭，请重新打开知星。',
+  vault_unavailable:'系统安全凭据存储不可用，请检查 Windows 用户环境。',
+  credential_invalid:'凭据格式无效，请重新输入。',
+  chatgpt_runtime_required:'请从 Windows 版知星或其本机网页入口登录订阅；双击 HTML 不具备安全授权后端。',
+  personal_backend_unreachable:'本机连接服务不可用，请保持 Windows 版知星运行并重新打开它提供的网页入口。',
+  chatgpt_login_required:'ChatGPT 授权已失效，请重新登录。',
+  chatgpt_plan_permission_required:'已登录，但未授权使用 ChatGPT 套餐；请重新授权。',
+  chatgpt_authorization_denied:'已取消或拒绝 ChatGPT 授权。',
+  chatgpt_identity_invalid:'ChatGPT 身份校验未通过，请重新登录。',
+  chatgpt_login_expired:'登录等待已超时，请重新登录。',
+  chatgpt_network_failed:'ChatGPT 授权服务不可达，请检查网络后重试。',
+  chatgpt_browser_failed:'无法打开系统浏览器，请检查默认浏览器。',
+  chatgpt_native_unsupported:'Android 暂未接入 ChatGPT 订阅登录，请使用 API Key 或 Windows 版知星。',
+  subscription_sharing_usage_limit_exceeded:'ChatGPT 套餐用量已达限制，请打开管理用量。',
+  subscription_sharing_usage_unavailable:'当前无法使用 ChatGPT 套餐，请打开管理用量检查授权。'
+});
+export function advisorError(code,fallback='模型服务请求失败。'){const error=new Error(ADVISOR_ERRORS[code]??fallback);error.code=Object.hasOwn(ADVISOR_ERRORS,code)?code:'advisor_failed';return error;}

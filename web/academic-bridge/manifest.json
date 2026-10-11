@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "知星教务助手",
+  "version": "1.0.0",
+  "description": "在你打开并登录教务课表后，读取所选课表并回传至知星预览。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_popup": "popup.html", "default_title": "读取课表到知星"},
+  "content_scripts": [{"matches": ["file:///*", "http://localhost/*", "http://127.0.0.1/*"], "js": ["app-bridge.js"], "run_at": "document_idle"}]
+}

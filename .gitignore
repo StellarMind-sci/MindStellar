@@ -1,0 +1,23 @@
+# Dependencies and generated outputs
+node_modules/
+/tmp/
+/desktop/dist/
+/mobile/www/
+/mobile/.toolchain/
+/mobile/android/.gradle/
+/mobile/android/build/
+/mobile/android/app/build/
+/mobile/android/app/src/main/assets/public/
+
+# Local credentials, personal backups and machine settings
+.env
+.env.*
+!.env.example
+*.dpapi
+*.keystore
+*.jks
+*.log
+/*backup*.json
+/.codex/
+/.agents/
+/.aws/

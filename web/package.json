@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "html2canvas": "1.4.1",
+    "jose": "6.2.12",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "name": "web",
+  "version": "1.0.0",
+  "description": "网页端开发副本为 `知星MindStellar-v1.0.html`，原始文件 `../知星MindStellar-v2-streak.html` 保持不变，便于回退。",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
+    "build:imports": "node scripts/build-imports.mjs",
+    "build:workspace": "esbuild modules/learning-workspace-runtime-entry.mjs --bundle --format=iife --platform=browser --target=es2020 --outfile=scripts/learning-workspace-runtime.js",
+    "build": "npm run build:imports && npm run build:workspace",
+    "start": "node server/main.mjs --open",
+    "start:headless": "node server/main.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  }
+}
