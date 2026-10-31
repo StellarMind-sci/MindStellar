@@ -1,0 +1,37 @@
+{
+  "recordDate": "2026-10-31",
+  "checkedAtUtc": "2026-10-31T08:02:59.608Z",
+  "validation": "PASS",
+  "archivedPackages": 2,
+  "archivedFiles": 214,
+  "removedTemporaryDirectories": 2,
+  "removedSourceBytes": 792872808,
+  "retainedArchiveBytes": 329050091,
+  "netLogicalReductionBytes": 463822717,
+  "netReductionMiB": 442.34,
+  "cumulativeNetLogicalReductionBytes": 1750029626,
+  "cumulativeNetReductionGiB": 1.63,
+  "archiveHashesUnchanged": true,
+  "protectedDesktopBinariesVerified": 4,
+  "protectedSourceHashesVerified": 1521,
+  "mainUnchanged": true,
+  "realIndexUnchanged": true,
+  "archivesIgnoredByGit": true,
+  "archives": [
+    {
+      "path": "archives/desktop/desktop-first-build-2026-10-08.zip",
+      "bytes": 164395472,
+      "sha256": "673eeecd37de22e44b047243edae0c9bcfa1ea2c57b9246286bd2f9f795b96fe",
+      "files": 73
+    },
+    {
+      "path": "archives/desktop/desktop-precloseout-2026-10-08.zip",
+      "bytes": 164654619,
+      "sha256": "a1ad548da9b95ea1e6936c648b300dc7ed1aa096a090bdc9b6869695c87ada29",
+      "files": 141
+    }
+  ],
+  "failed": 0,
+  "skipped": 0,
+  "remotePush": false
+}
