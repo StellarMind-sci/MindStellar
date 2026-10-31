@@ -21,3 +21,11 @@ node_modules/
 /.codex/
 /.agents/
 /.aws/
+# Local browser captures and duplicate source snapshots (kept on disk)
+/.playwright-mcp/
+/.superpowers/**/baseline/
+/.superpowers/**/root-baseline/
+
+# Preserve the startup failure/recovery acceptance evidence
+!/.superpowers/blank-skill-tree-2026-10-23/startup-red.log
+!/.superpowers/blank-skill-tree-2026-10-23/startup-green.log

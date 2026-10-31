@@ -1,0 +1,104 @@
+[
+  {
+    "name": "desktop-light",
+    "width": 1280,
+    "scroll": 1280,
+    "detail": {
+      "x": 940,
+      "y": 313.59375,
+      "width": 340,
+      "height": 565
+    },
+    "background": "rgb(246, 243, 236)",
+    "font": "18.2px",
+    "enabled": true,
+    "svg": true,
+    "label": "开始学习",
+    "tooltip": "开始学习"
+  },
+  {
+    "name": "desktop-dark",
+    "width": 1280,
+    "scroll": 1280,
+    "detail": {
+      "x": 940,
+      "y": 313.59375,
+      "width": 340,
+      "height": 565
+    },
+    "background": "rgb(33, 42, 36)",
+    "font": "18.2px",
+    "enabled": true,
+    "svg": true,
+    "label": "开始学习",
+    "tooltip": "开始学习"
+  },
+  {
+    "name": "mobile-light",
+    "width": 390,
+    "scroll": 390,
+    "detail": {
+      "x": 0,
+      "y": 442.53125,
+      "width": 390,
+      "height": 540
+    },
+    "background": "rgb(246, 243, 236)",
+    "font": "18.2px",
+    "enabled": true,
+    "svg": true,
+    "label": "开始学习",
+    "tooltip": "开始学习"
+  },
+  {
+    "name": "mobile-dark",
+    "width": 390,
+    "scroll": 390,
+    "detail": {
+      "x": 0,
+      "y": 442.53125,
+      "width": 390,
+      "height": 540
+    },
+    "background": "rgb(33, 42, 36)",
+    "font": "18.2px",
+    "enabled": true,
+    "svg": true,
+    "label": "开始学习",
+    "tooltip": "开始学习"
+  },
+  {
+    "name": "desktop-large",
+    "width": 1280,
+    "scroll": 1265,
+    "detail": {
+      "x": 925,
+      "y": 343.96875,
+      "width": 340,
+      "height": 670.203125
+    },
+    "background": "rgb(246, 243, 236)",
+    "font": "27.3px",
+    "enabled": true,
+    "svg": true,
+    "label": "开始学习",
+    "tooltip": "开始学习"
+  },
+  {
+    "name": "mobile-large",
+    "width": 390,
+    "scroll": 390,
+    "detail": {
+      "x": 0,
+      "y": 589.375,
+      "width": 390,
+      "height": 540
+    },
+    "background": "rgb(246, 243, 236)",
+    "font": "27.3px",
+    "enabled": true,
+    "svg": true,
+    "label": "开始学习",
+    "tooltip": "开始学习"
+  }
+]

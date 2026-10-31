@@ -11,7 +11,7 @@ test('migrates legacy tabs into visible and hidden page zones', () => {
   });
 
   assert.deepEqual(runtime.getHomepageTabs(settings), ['report', 'learning-clock', 'timetable']);
-  assert.deepEqual(runtime.getHiddenPageOrder(settings), ['health', 'events']);
+  assert.deepEqual(runtime.getHiddenPageOrder(settings), ['health', 'events', 'reminders']);
   assert.equal(settings.defaultPage, 'report');
   assert.equal(settings.plugins['skill-tree'].status, 'not-installed');
 });

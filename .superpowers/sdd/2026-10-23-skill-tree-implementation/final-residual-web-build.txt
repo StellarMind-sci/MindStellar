@@ -1,0 +1,32 @@
+
+> web@1.0.0 build
+> npm run build:imports && npm run build:workspace && npm run build:knowledge-formats
+
+
+> web@1.0.0 build:imports
+> node scripts/build-imports.mjs
+
+
+  scripts\timetable-management-runtime.js  152.3kb
+
+Done in 150ms
+
+  scripts\timetable-import-runtime.js  4.4mb
+
+Done in 503ms
+
+> web@1.0.0 build:workspace
+> esbuild modules/learning-workspace-runtime-entry.mjs --bundle --format=iife --platform=browser --target=es2020 --outfile=scripts/learning-workspace-runtime.js
+
+
+  scripts\learning-workspace-runtime.js  12.0mb
+
+Done in 903ms
+
+> web@1.0.0 build:knowledge-formats
+> node scripts/build-knowledge-formats.mjs
+
+
+  scripts\knowledge-formats-runtime.js  558.5kb
+
+Done in 487ms

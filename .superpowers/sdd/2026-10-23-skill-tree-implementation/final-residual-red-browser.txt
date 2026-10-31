@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: web storage failure reports current-page recovery and retries same retained document
+not ok 1 - web storage failure reports current-page recovery and retries same retained document
+  ---
+  duration_ms: 8311.1147
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-final-fix-placement-browser.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /保持此页面打开/. Input:
+    
+    '资料已保留，关联未完成。请用“选择已有资料”选择该资料恢复关联；新建会创建另一份资料。'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '资料已保留，关联未完成。请用“选择已有资料”选择该资料恢复关联；新建会创建另一份资料。'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-placement-browser.test.mjs:26:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8790.9893

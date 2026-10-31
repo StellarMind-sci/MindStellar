@@ -1,0 +1,11 @@
+{
+  "apk": {
+    "path": "mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+    "size": 42924767,
+    "sha256": "eb3edcf6371934071881f8519d120a72b5e6c2a0e34863ec052cb30f1d8b32e9"
+  },
+  "manifestCount": 431,
+  "allManifestDestinationsVerified": true,
+  "packagedDependenciesVerifiedAcrossAllLayers": 306,
+  "nativeCodecUnchangedSha256": "d0f4ea2d61ee4a87731003e84b29f4060faab65eb8e474a74e117109f4cff313"
+}

@@ -12,12 +12,12 @@ async function advisorTheme(t){
  const b=await startChrome();t.after(()=>b.close());
  const html=await readFile(new URL('../知星MindStellar-v1.0.html',import.meta.url),'utf8');
  const css=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n');
- await b.call('Page.setDocumentContent',{frameId:(await b.call('Page.getFrameTree')).frameTree.frame.id,html:`<html><head><style>${css}\n${advisorWindowStyles}</style></head><body><div data-ai-advisor-root><div id="ai-advisor-window"><div class="ai-advisor-message" data-message-role="assistant"><span class="ai-advisor-role">顾问</span><p>回复正文</p></div><div class="ai-advisor-message" data-message-role="user"><span class="ai-advisor-role">用户</span><p>问题正文</p></div><div id="ai-advisor-status">状态</div></div></div><div id="settings-host"></div></body></html>`});
+ await b.call('Page.setDocumentContent',{frameId:(await b.call('Page.getFrameTree')).frameTree.frame.id,html:`<html data-appearance-scheme="light"><head><style>${css}\n${advisorWindowStyles}</style></head><body><div data-ai-advisor-root><div id="ai-advisor-window"><div class="ai-advisor-message" data-message-role="assistant"><span class="ai-advisor-role">顾问</span><p>回复正文</p></div><div class="ai-advisor-message" data-message-role="user"><span class="ai-advisor-role">用户</span><p>问题正文</p></div><div id="ai-advisor-status">状态</div></div></div><div id="settings-host"></div></body></html>`});
  const result=await build({stdin:{contents:`import {initializeAdvisorSettings} from './ai-advisor-settings.mjs';initializeAdvisorSettings({getData:()=>({config:{provider:'deepseek',model:'deepseek-chat',style:'supportive',voice:{},autonomy:{}},jobs:[{id:'job',title:'任务',status:'paused',schedule:{type:'daily',time:'18:00'},prompt:'任务说明'}]}),getTools:()=>[]}).render(document.querySelector('#settings-host'));`,resolveDir:fileURLToPath(new URL('../modules/',import.meta.url))},bundle:true,write:false,format:'iife',platform:'browser'});
  await b.run(result.outputFiles[0].text);
  await b.run(await readFile(new URL('../scripts/soft-ui-runtime.js',import.meta.url),'utf8'));return b;
 }
-test('formal advisor cream and green surfaces keep readable text in light and dark OS schemes',async t=>{
+test('manual light advisor surfaces keep readable text under either OS scheme',async t=>{
  const b=await advisorTheme(t);
  for(const theme of ['dark','light']){
   await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:theme}]});
@@ -40,12 +40,12 @@ test('formal embedded settings apply button keeps accessible bounds and contrast
     return {width:r.width,height:r.height,label:button.getAttribute('aria-label'),title:button.title,type:button.type,tabIndex:button.tabIndex,icon:!!icon,iconHidden:icon?.getAttribute('aria-hidden'),fg:icon?getComputedStyle(icon).color:s.color,bg:s.backgroundColor,position:s.position,barPosition:getComputedStyle(bar).position,inBar:contains(barRect),inHost:contains(hostRect),inViewport:r.left>=0&&r.right<=document.documentElement.clientWidth&&r.top>=0&&r.bottom<=innerHeight,hit:hit===button||button.contains(hit),radii:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomLeftRadius,s.borderBottomRightRadius]};
    })()`);
    const context=width+'px '+theme+' '+JSON.stringify(shape);
-   assert.ok(shape.width>=96,context);assert.equal(shape.height,44,context);
+   assert.equal(shape.width,96,context);assert.equal(shape.height,44,context);
    assert.equal(shape.label,'应用设置',context);assert.equal(shape.title,'应用设置',context);assert.equal(shape.type,'button',context);assert.equal(shape.tabIndex,0,context);
    assert.equal(shape.icon,true,context);assert.equal(shape.iconHidden,'true',context);
    assert.equal(shape.barPosition,'static',context);assert.ok(!['fixed','sticky'].includes(shape.position),context);
    assert.equal(shape.inBar,true,context);assert.equal(shape.inHost,true,context);assert.equal(shape.inViewport,true,context);assert.equal(shape.hit,true,context);
-   assert.deepEqual(shape.radii,['14px','14px','14px','14px'],context);assert.ok(contrast(shape.fg,shape.bg)>=4.5,context);
+   assert.deepEqual(shape.radii,['12px','12px','12px','12px'],context);assert.ok(contrast(shape.fg,shape.bg)>=4.5,context);
   }
  }
 });
@@ -55,7 +55,7 @@ test('formal theme renders the chosen green and readable primary buttons',async(
   const html=await readFile(new URL('../知星MindStellar-v1.0.html',import.meta.url),'utf8');
   const css=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n');
   const soft=await readFile(new URL('../scripts/soft-ui-runtime.js',import.meta.url),'utf8');
-  await browser.call('Page.setDocumentContent',{frameId:(await browser.call('Page.getFrameTree')).frameTree.frame.id,html:'<html><head><style>'+css+'</style></head><body><button class="btn-primary">开始学习</button><div class="progress-fill">进度</div></body></html>'});
+  await browser.call('Page.setDocumentContent',{frameId:(await browser.call('Page.getFrameTree')).frameTree.frame.id,html:'<html data-appearance-scheme="light"><head><style>'+css+'</style></head><body><button class="btn-primary">开始学习</button><div class="progress-fill">进度</div></body></html>'});
   await browser.run(soft);
   for(const theme of ['light','dark']){
    await browser.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:theme}]});

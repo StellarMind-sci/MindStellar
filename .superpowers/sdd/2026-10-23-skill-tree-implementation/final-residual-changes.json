@@ -1,0 +1,27 @@
+[
+  {
+    "path": "docs/skill-tree-acceptance-2026-10-23.md",
+    "before": "d98ccea4f702d91b6c2be4eb7a91ea2090437a80209b9df4a24e545d8b1417e2",
+    "after": "2f86b96c56413977b17e38e3203013abc7bbae3abd012f76d963c40de1bd37d2"
+  },
+  {
+    "path": "web/modules/skill-tree-knowledge.mjs",
+    "before": "e7b08de0bcbd81167a1b498e999fc1b0fdc201627c0ab984ab711b6ee2ad4c26",
+    "after": "44849b0605c9a3eeef525a7d38f1a91d38c78087f8a1a4d864f20db8038cf3fb"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "before": "45b6a7ae6ef75d5bd2f2d9ffb1b388e2ec2d599ba962b91ce6048855abc1ea01",
+    "after": "d70f80c14a7b8bb1543899a57f64ab723846ba8716c9a84643530c5f857c7ff3"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix-placement-browser.test.mjs",
+    "before": "e735179f9685f0065b53c04dcb9fd548372bec6e87e11e036d18281b8470b61b",
+    "after": "63323e33c9ffe010285f7026f53c25da29bcaabf15ad7922f02e0acebf5dcafa"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix.test.mjs",
+    "before": "819f4a28be15a707ead2b6bb28974a36f543372ae4c03a95ab4e517e43dd5bdf",
+    "after": "e24ef1b3e2be384287000f0b1d2b27eeab1e7b174b3b1c4320ce13ecfb5a2329"
+  }
+]

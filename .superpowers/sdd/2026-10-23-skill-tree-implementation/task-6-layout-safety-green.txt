@@ -1,0 +1,153 @@
+TAP version 13
+# Subtest: normal real Chrome closes and removes its own profile while keeping screenshots
+not ok 1 - normal real Chrome closes and removes its own profile while keeping screenshots
+  ---
+  duration_ms: 60019.8895
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\chrome-browser-lifecycle.test.mjs:23:2'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 60000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: spawn error reclaims only the profile it created
+ok 2 - spawn error reclaims only the profile it created
+  ---
+  duration_ms: 87.9131
+  type: 'test'
+  ...
+# Subtest: synchronous spawn failure reclaims only the profile it created
+ok 3 - synchronous spawn failure reclaims only the profile it created
+  ---
+  duration_ms: 68.8228
+  type: 'test'
+  ...
+# Subtest: missing debugging port reclaims only the profile it created
+ok 4 - missing debugging port reclaims only the profile it created
+  ---
+  duration_ms: 287.0241
+  type: 'test'
+  ...
+# Subtest: DevTools HTTP failure reclaims only the profile it created
+ok 5 - DevTools HTTP failure reclaims only the profile it created
+  ---
+  duration_ms: 227.9139
+  type: 'test'
+  ...
+# Subtest: WebSocket failure reclaims only the profile it created
+ok 6 - WebSocket failure reclaims only the profile it created
+  ---
+  duration_ms: 6.8131
+  type: 'test'
+  ...
+# Subtest: CDP initialization failure reclaims only the profile it created
+ok 7 - CDP initialization failure reclaims only the profile it created
+  ---
+  duration_ms: 6.9642
+  type: 'test'
+  ...
+# Subtest: unresponsive Browser.close is bounded and cleanup is idempotent
+ok 8 - unresponsive Browser.close is bounded and cleanup is idempotent
+  ---
+  duration_ms: 487.3877
+  type: 'test'
+  ...
+# Subtest: three real test failures in a row leave no profiles or owned Chrome processes
+not ok 9 - three real test failures in a row leave no profiles or owned Chrome processes
+  ---
+  duration_ms: 90021.0508
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\chrome-browser-lifecycle.test.mjs:59:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 90000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: real Chrome initialization failure terminates the process tree and removes profile
+ok 10 - real Chrome initialization failure terminates the process tree and removes profile
+  ---
+  duration_ms: 44699.8657
+  type: 'test'
+  ...
+# Subtest: failed shutdown is bounded and keeps the profile until its process can exit
+ok 11 - failed shutdown is bounded and keeps the profile until its process can exit
+  ---
+  duration_ms: 3239.7652
+  type: 'test'
+  ...
+# Subtest: immutable startup errors preserve both the original failure and cleanup failure
+ok 12 - immutable startup errors preserve both the original failure and cleanup failure
+  ---
+  duration_ms: 3260.0747
+  type: 'test'
+  ...
+# Subtest: Windows descendants are reclaimed even when their root exits first
+ok 13 - Windows descendants are reclaimed even when their root exits first
+  ---
+  duration_ms: 15672.351
+  type: 'test'
+  ...
+# Subtest: early startup root exit still reclaims its real Windows descendant
+ok 14 - early startup root exit still reclaims its real Windows descendant
+  ---
+  duration_ms: 16079.8102
+  type: 'test'
+  ...
+# Subtest: Windows process snapshot tolerates slow shell startup while keeping a bounded deadline
+ok 15 - Windows process snapshot tolerates slow shell startup while keeping a bounded deadline
+  ---
+  duration_ms: 3355.0614
+  type: 'test'
+  ...
+# Subtest: Windows verified owned tree exit reclaims profile despite delayed Node exit event
+ok 16 - Windows verified owned tree exit reclaims profile despite delayed Node exit event
+  ---
+  duration_ms: 419.908
+  type: 'test'
+  ...
+# Subtest: Windows snapshot failure preserves profile without an unverified fallback kill
+ok 17 - Windows snapshot failure preserves profile without an unverified fallback kill
+  ---
+  duration_ms: 140.3769
+  type: 'test'
+  ...
+# Subtest: final actual host UI matrix: themes, narrow touch, large font, keyboard and reduced motion
+not ok 18 - final actual host UI matrix: themes, narrow touch, large font, keyboard and reduced motion
+  ---
+  duration_ms: 88261.0211
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-acceptance-browser.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: 'actual font grows'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-acceptance-browser.test.mjs:24:91)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates
+not ok 19 - large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates
+  ---
+  duration_ms: 102248.6492
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-graph-layout-browser.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: 'Timed out waiting for host.getState().skillTree.nodes.find(n=>n.id==="x_minecraft").position.x===20'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.waitFor (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:133:13)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-graph-layout-browser.test.mjs:19:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 15
+# fail 2
+# cancelled 2
+# skipped 0
+# todo 0
+# duration_ms 238659.1514

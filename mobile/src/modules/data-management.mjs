@@ -162,33 +162,35 @@ export function createDataManagementService(api, { storage = () => globalThis.lo
 }
 
 const STYLES = `
-.msdm,.msdm-dialog{--dm-ink:#293e38;--dm-muted:#60736b;--dm-line:#dce3d7;--dm-paper:#faf9f1;color:var(--dm-ink);font:14px/1.6 system-ui,sans-serif;box-sizing:border-box;text-align:left}
+.msdm,.msdm-dialog{--dm-ink:var(--text);--dm-muted:var(--text-muted);--dm-line:var(--border);--dm-paper:var(--bg-card);color:var(--dm-ink);font:calc(14px * var(--appearance-font-scale, 1))/1.6 var(--sans);box-sizing:border-box;text-align:left}
 .msdm *,.msdm-dialog *{box-sizing:border-box}
 .msdm{background:var(--dm-paper);border:1px solid var(--dm-line);border-radius:24px;padding:clamp(16px,3vw,28px);max-width:1040px;margin:0 auto}
 .msdm h2,.msdm h3,.msdm-dialog h2,.msdm-dialog h3{color:var(--dm-ink);margin:0 0 8px;font-weight:650}
-.msdm h2,.msdm-dialog h2{font-size:22px}.msdm h3,.msdm-dialog h3{font-size:17px}
+.msdm h2,.msdm-dialog h2{font-size:calc(22px * var(--appearance-font-scale, 1))}.msdm h3,.msdm-dialog h3{font-size:calc(17px * var(--appearance-font-scale, 1))}
 .msdm p,.msdm-dialog p{margin:6px 0 14px}.msdm-muted{color:var(--dm-muted)}
 .msdm-heading,.msdm-row,.msdm-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .msdm-heading{margin-bottom:22px}.msdm-heading>div{flex:1;min-width:0}
-.msdm-icon{background:#e5ecde;border-radius:17px;display:inline-flex;padding:12px;color:#496852}
-.msdm-icon svg,.msdm-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.msdm-icon{background:var(--accent-soft);border-radius:17px;display:inline-flex;padding:12px;color:var(--accent-ink)}
+.msdm-card h3{display:flex;align-items:center;gap:8px}.msdm-icon{display:inline-flex;flex-shrink:0}.msdm-icon svg,.msdm-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .msdm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.msdm-card{background:#fffef9;border:1px solid var(--dm-line);border-radius:20px;padding:20px;min-width:0}
+.msdm-card{background:var(--bg-card);border:1px solid var(--dm-line);border-radius:20px;padding:20px;min-width:0}
 .msdm-card-wide{grid-column:1/-1}.msdm-row{justify-content:space-between}.msdm-actions{margin-top:14px}
-.msdm .msdm-button,.msdm-dialog .msdm-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#f2f2e9;border:1px solid #d7ded0;border-radius:13px;color:#344b40;font:inherit;padding:10px 15px;min-height:44px;cursor:pointer;white-space:normal}
-.msdm .msdm-primary{background:#dce8d3;border-color:#c4d6b8}.msdm .msdm-blue{background:#eaf0f4;border-color:#d2e0e8;color:#425e72}
-.msdm-dialog .msdm-warm{background:#f8e9d9;border-color:#e7c8a7;color:#784e27}
-.msdm-button:disabled{opacity:.5;cursor:wait}.msdm-button:focus-visible,.msdm-toggle input:focus-visible,.msdm-dialog input:focus-visible{outline:3px solid #7e9c80;outline-offset:3px}
+.msdm .msdm-button,.msdm-dialog .msdm-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--bg-card);border:1px solid var(--border);border-radius:13px;color:var(--accent-ink);font:inherit;padding:10px 15px;min-height:44px;cursor:pointer;white-space:normal}
+.msdm .msdm-primary{background:var(--accent-soft);border-color:var(--border)}.msdm .msdm-blue{background:var(--bg-card);border-color:var(--border);color:var(--text-muted)}
+.msdm-dialog .msdm-warm{background:var(--accent-soft);border-color:var(--border);color:var(--text-muted)}
+.msdm-button:disabled{opacity:.5;cursor:wait}.msdm-button:focus-visible,.msdm-toggle input:focus-visible,.msdm-dialog input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .msdm-toggle{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}.msdm-toggle input{appearance:auto;width:20px;height:20px;accent-color:#638066;flex-shrink:0}
-.msdm-notice{background:#f4eddf;color:#715a37;border-radius:13px;padding:12px 14px}.msdm-status{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;color:#715a37}
+.msdm-notice{background:var(--accent-soft);color:var(--text-muted);border-radius:13px;padding:12px 14px}.msdm-status{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px;color:var(--text-muted)}
 .msdm-list{padding:0;margin:14px 0 0;list-style:none}.msdm-list li{border-top:1px solid var(--dm-line);padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.msdm-list .msdm-actions{margin:0}.msdm-empty{border:1px dashed #d8dece;border-radius:14px;padding:20px;margin-top:14px;color:var(--dm-muted)}
-.msdm-dialog{position:fixed;inset:0;border:1px solid var(--dm-line);border-radius:24px;padding:24px;background:var(--dm-paper);width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;margin:auto;box-shadow:0 20px 90px #25332c26}
-.msdm-dialog::backdrop{background:#24392d66;backdrop-filter:blur(3px)}
-.msdm-file{display:block;width:100%;padding:12px;background:#fffef9;border:1px solid var(--dm-line);border-radius:12px;color:var(--dm-ink);margin:12px 0}
-.msdm-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.msdm-summary div{background:#edf1e7;border-radius:12px;padding:12px}.msdm-summary dt{color:var(--dm-muted);font-size:12px}.msdm-summary dd{margin:0;font-size:22px;font-weight:600}
-.msdm-confirm{margin-top:16px;border:1px solid #e7c8a7;border-radius:14px;background:#fff7eb;padding:16px}.msdm-filename{overflow-wrap:anywhere}
+.msdm-list .msdm-actions{margin:0}.msdm-empty{border:1px dashed var(--border);border-radius:14px;padding:20px;margin-top:14px;color:var(--dm-muted)}
+.msdm-dialog{position:fixed;inset:0;border:1px solid var(--dm-line);border-radius:24px;padding:24px;background:var(--dm-paper);width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;margin:auto;box-shadow:0 20px 90px color-mix(in srgb, var(--accent) 15%, transparent)}
+.msdm-dialog::backdrop{background:color-mix(in srgb, var(--accent) 40%, transparent);backdrop-filter:blur(3px)}
+.msdm-file{display:block;width:100%;padding:12px;background:var(--bg-card);border:1px solid var(--dm-line);border-radius:12px;color:var(--dm-ink);margin:12px 0}
+.msdm-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.msdm-summary div{background:var(--bg-card);border-radius:12px;padding:12px}.msdm-summary dt{color:var(--dm-muted);font-size:calc(12px * var(--appearance-font-scale, 1))}.msdm-summary dd{margin:0;font-size:calc(22px * var(--appearance-font-scale, 1));font-weight:600}
+.msdm-confirm{margin-top:16px;border:1px solid var(--border);border-radius:14px;background:var(--bg-card);padding:16px}.msdm-filename{overflow-wrap:anywhere}
 @media(max-width:560px){.msdm-grid{grid-template-columns:1fr}.msdm-card{padding:16px}.msdm-dialog{padding:18px}.msdm-actions{gap:8px}.msdm-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:700px){.msdm-summary{grid-template-columns:1fr}.msdm-actions{flex-wrap:wrap}}
 `;
 const instances = new WeakMap();
 
@@ -203,7 +205,7 @@ export function initializeDataManagement(api) {
   const doc = globalThis.document;
   const esc = value => api.escape ? api.escape(String(value)) : String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const icon = name => `<span aria-hidden="true" class="msdm-icon">${api.icon?.(name) || '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8 12h8M12 8v8"/></svg>'}</span>`;
-  const button = (action, label, extra = '') => `<button type="button" class="msdm-button ${extra}" data-dm-action="${action}">${label}</button>`;
+  const button = (action, label, extra = '') => `<button type="button" class="msdm-button ${extra}" data-dm-action="${action}">${icon(({export:'download',share:'share',import:'upload',check:'refresh','snapshot-export':'download','snapshot-preview':'file','guard-export':'download','guard-preview':'shield',restore:'restore','confirm-restore':'check','cancel-confirm':'arrowLeft',close:'close'})[action]||'file')}${label}</button>`;
   function ensureStyle() {
     if (doc && !doc.querySelector('style[data-mindstellar-data-management]')) {
       const style = doc.createElement('style');
@@ -230,16 +232,16 @@ export function initializeDataManagement(api) {
     host.innerHTML = `<section class="msdm" aria-label="数据管理">
       <div class="msdm-heading">${icon('database')}<div><h2>数据管理</h2><p class="msdm-muted">留一份安心的副本，让学习记录妥善保存。</p></div></div>
       <div class="msdm-grid">
-        <section class="msdm-card"><h3>完整数据备份</h3><p class="msdm-muted">导出当前任务、学习记录、课表与设置。浏览器本地副本不包含在文件中。</p><div class="msdm-actions">${button('export', '导出备份', 'msdm-primary')}${button('share', '系统分享', 'msdm-blue')}</div></section>
-        <section class="msdm-card"><h3>从文件恢复</h3><p class="msdm-muted">先校验并预览，再确认替换全部数据。单独的课表或计划请到课表页导入。</p><div class="msdm-actions">${button('import', '选择备份文件')}</div></section>
-        <section class="msdm-card msdm-card-wide"><div class="msdm-row"><div><h3>浏览器每日自动副本</h3><p class="msdm-muted">${native ? '原生主存储已启用：此处不可用，请使用已有原生备份功能。' : `保留最近 ${RETENTION} 份每日副本 · 当前 ${status?.snapshots.length ?? '—'} 份`}</p></div>
+        <section class="msdm-card"><h3>${icon('database')}完整数据备份</h3><p class="msdm-muted">导出当前任务、学习记录、课表、提醒、重要日子与设置。浏览器本地副本不包含在文件中。</p><div class="msdm-actions">${button('export', '导出备份', 'msdm-primary')}${button('share', '系统分享', 'msdm-blue')}</div></section>
+        <section class="msdm-card"><h3>${icon('upload')}从文件恢复</h3><p class="msdm-muted">先校验并预览，再确认替换全部数据。单独的课表或计划请到课表页导入。</p><div class="msdm-actions">${button('import', '选择备份文件')}</div></section>
+        <section class="msdm-card msdm-card-wide"><div class="msdm-row"><div><h3>${icon('calendar')}浏览器每日自动副本</h3><p class="msdm-muted">${native ? '原生主存储已启用：此处不可用，请使用已有原生备份功能。' : `保留最近 ${RETENTION} 份每日副本 · 当前 ${status?.snapshots.length ?? '—'} 份`}</p></div>
           <label class="msdm-toggle"><input type="checkbox" data-dm-auto ${status?.enabled ? 'checked' : ''} ${native || storageError ? 'disabled' : ''}>启用每日副本</label></div>
           <p class="msdm-notice">仅在打开页面或返回页面时检查，每个本地日期最多保存一次。页面关闭后不会运行。这是浏览器数据，不是磁盘备份；清理浏览器数据或更换设备会丢失，请另行导出文件。</p>
           ${storageError ? `<p class="msdm-status" role="alert">浏览器存储不可用：${esc(storageError)}；未覆盖已有副本。</p>` : ''}
           ${!native && status ? (status.snapshots.length ? `<ul class="msdm-list">${status.snapshots.map(snapshot => `<li data-dm-snapshot="${esc(snapshot.date)}"><div><strong>${esc(snapshot.date)}</strong><div class="msdm-muted">${esc(snapshot.createdAt)} · ${snapshot.data.tasks.length} 个任务 / ${snapshot.data.sessions.length} 条学习记录</div></div><div class="msdm-actions">${button('snapshot-export', '导出文件')}${button('snapshot-preview', '预览恢复')}</div></li>`).join('')}</ul>` : '<div class="msdm-empty">还没有本地副本。启用后将在页面检查时保存；关闭开关不会删除已有副本。</div>') : ''}
           ${!native ? `<div class="msdm-actions">${button('check', '立即检查')}</div>` : ''}
         </section>
-        <section class="msdm-card msdm-card-wide"><h3>恢复前保护副本</h3><p class="msdm-muted">每次确认恢复前，先保存当时的完整数据；这里只保留最近一次保护副本，不占每日 7 份名额。它也属于浏览器数据。</p>
+        <section class="msdm-card msdm-card-wide"><h3>${icon('shield')}恢复前保护副本</h3><p class="msdm-muted">每次确认恢复前，先保存当时的完整数据；这里只保留最近一次保护副本，不占每日 7 份名额。它也属于浏览器数据。</p>
           ${guard ? `<p>${esc(guard.date)} · ${esc(guard.createdAt)}</p><div class="msdm-actions">${button('guard-export', '导出保护副本')}${button('guard-preview', '预览保护副本')}</div>` : `<p class="msdm-muted">${esc(guardError || '尚未执行数据恢复，没有保护副本。')}</p>`}
         </section>
       </div><p class="msdm-status" role="status" aria-live="polite">${esc(notice)}</p>

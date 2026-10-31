@@ -1,5 +1,5 @@
 const BASE_TABS = ['timetable', 'learning-clock', 'report', 'settings'];
-const OPTIONAL_TABS = ['health', 'events', 'tree'];
+const OPTIONAL_TABS = ['health', 'events', 'reminders', 'tree'];
 const PLUGIN_ID = 'knowledge-base';
 
 function clone(value) {

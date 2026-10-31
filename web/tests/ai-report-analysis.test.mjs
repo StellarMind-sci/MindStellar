@@ -219,6 +219,7 @@ for (const action of ['annotate', 'reference']) {
   test(`deferred ${action} handoff closes report before invocation and leaves the real advisor resizable and cancellable`, { timeout: 60000 }, async () => {
     const b = await harness();
     try {
+      const pickerSource = readFileSync(new URL('../modules/knowledge-picker.mjs', import.meta.url), 'utf8');
       const windowSource = readFileSync(new URL('../modules/ai-advisor-window.mjs', import.meta.url), 'utf8');
       const styleSource = readFileSync(new URL('../modules/ai-advisor-window-styles.mjs', import.meta.url), 'utf8');
       const cardSource=readFileSync(new URL('../modules/ai-advisor-cards.mjs',import.meta.url),'utf8');const attachmentSource=readFileSync(new URL('../modules/ai-advisor-attachments.mjs',import.meta.url),'utf8');
@@ -227,13 +228,14 @@ for (const action of ['annotate', 'reference']) {
       const diagnosticsSource = readFileSync(new URL('../modules/ai-provider-diagnostics.mjs', import.meta.url), 'utf8');
       const errorsSource = readFileSync(new URL('../modules/ai-advisor-errors.mjs', import.meta.url), 'utf8');
       await b.run(`(async()=>{
+        const pickerURL=URL.createObjectURL(new Blob([${JSON.stringify(pickerSource)}],{type:'text/javascript'}));
         const styleURL=URL.createObjectURL(new Blob([${JSON.stringify(styleSource)}],{type:'text/javascript'}));
         const uiURL=URL.createObjectURL(new Blob([${JSON.stringify(uiSource)}],{type:'text/javascript'}));
         const markdownURL=URL.createObjectURL(new Blob([${JSON.stringify(markdownSource)}],{type:'text/javascript'}));
         const diagnosticsURL=URL.createObjectURL(new Blob([${JSON.stringify(diagnosticsSource)}],{type:'text/javascript'}));
         const errorsURL=URL.createObjectURL(new Blob([${JSON.stringify(errorsSource)}.replace("'./ai-provider-diagnostics.mjs'",JSON.stringify(diagnosticsURL))],{type:'text/javascript'}));
-        const cardURL=URL.createObjectURL(new Blob([${JSON.stringify(cardSource)}.replace("'./ai-advisor-ui.mjs'",JSON.stringify(uiURL))],{type:"text/javascript"}));const attachmentURL=URL.createObjectURL(new Blob([${JSON.stringify(attachmentSource)}],{type:"text/javascript"}));
-        const windowCode=${JSON.stringify(windowSource)}.replace("'./ai-advisor-markdown.mjs'",JSON.stringify(markdownURL)).replace("'./ai-advisor-window-styles.mjs'",JSON.stringify(styleURL)).replace("'./ai-advisor-ui.mjs'",JSON.stringify(uiURL)).replace("'./ai-advisor-errors.mjs'",JSON.stringify(errorsURL)).replace("'./ai-advisor-cards.mjs'",JSON.stringify(cardURL)).replace("'./ai-advisor-attachments.mjs'",JSON.stringify(attachmentURL));
+        const cardURL=URL.createObjectURL(new Blob([${JSON.stringify(cardSource)}.replace("'./ai-advisor-markdown.mjs'",JSON.stringify(markdownURL)).replace("'./ai-advisor-ui.mjs'",JSON.stringify(uiURL))],{type:"text/javascript"}));const attachmentURL=URL.createObjectURL(new Blob([${JSON.stringify(attachmentSource)}],{type:"text/javascript"}));
+        const windowCode=${JSON.stringify(windowSource)}.replace("'./knowledge-picker.mjs'",JSON.stringify(pickerURL)).replace("'./ai-advisor-markdown.mjs'",JSON.stringify(markdownURL)).replace("'./ai-advisor-window-styles.mjs'",JSON.stringify(styleURL)).replace("'./ai-advisor-ui.mjs'",JSON.stringify(uiURL)).replace("'./ai-advisor-errors.mjs'",JSON.stringify(errorsURL)).replace("'./ai-advisor-cards.mjs'",JSON.stringify(cardURL)).replace("'./ai-advisor-attachments.mjs'",JSON.stringify(attachmentURL));
         const advisorModule=await import(URL.createObjectURL(new Blob([windowCode],{type:'text/javascript'})));
         window.advisorData={config:{voice:{}},messages:[],proposals:[],window:{x:250,y:80,width:480,height:580,dock:'none'}};
         window.modelPending=false;window.handoffPending=false;window.cancelCount=0;

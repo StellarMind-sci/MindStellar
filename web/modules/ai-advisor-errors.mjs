@@ -1,6 +1,22 @@
 // Deliberately finite: remote error messages can contain credentials or model input.
 import {safeDiagnostic,diagnosticText} from './ai-provider-diagnostics.mjs';
 export const ADVISOR_ERRORS=Object.freeze({
+  knowledge_download_url:"请使用公开网站的 HTTP/HTTPS 文档地址，不支持本机、私网或带登录信息的链接。",
+  knowledge_download_large:"在线文档超过 20 MiB，请下载后通过打开文件导入。",
+  knowledge_download_failed:"资料载入失败，请检查链接是否公开可访问，或下载后手动打开。",
+  knowledge_download_format:"此链接未返回可读取的文档，请选择 PDF、Office、文本文件或公开网页。",
+  max_tokens_invalid:'回复 token 上限请填写正整数，或留空表示不限制。',
+  model_output_limit_required:'此服务要求指定输出上限，但未提供模型上限。请在模型连接中填写每次回复最大 token 后重试。',
+  attachment_open_name_invalid:'附件文件名无效，请下载原文件后打开。',
+  attachment_open_type_unsupported:'此文件类型不能自动调用系统应用，请下载完整原文件后自行打开。',
+  attachment_open_size_invalid:'文件大小超出系统打开限制（最大 500 MB），请下载原文件。',
+  attachment_open_incomplete:'原文件传输未完成，未打开不完整文件；请重试或下载。',
+  attachment_open_unavailable:'当前环境不能调用系统默认应用，请下载原文件后打开。',
+  attachment_open_failed:'系统未能打开文件，请检查默认文件关联，或下载原文件后打开。',
+  web_search_input_invalid:'搜索词须为 1–500 个字符，结果数量须为 1–10。',
+  web_search_unavailable:'联网搜索暂时不可用，请检查网络或稍后重试。',
+  web_search_response_invalid:'搜索未返回可用来源（可能无匹配结果、验证页面或页面结构变化），请换词重试。',
+  web_search_backend_required:'联网搜索需要本机网页版服务，请使用“打开知星网页版.cmd”启动。',
   provider_request_invalid:'请求参数或接口协议不兼容（HTTP 400/422），请核对厂商区域、模型 ID 和输出长度。',
   provider_quota_exhausted:'账户余额或套餐额度不足，请到厂商用量页检查；订阅额度与 API 余额分别计算。',
   request_timeout:'请求超时，已停止等待；请检查网络后重试。',
@@ -52,3 +68,24 @@ export const ADVISOR_ERRORS=Object.freeze({
   subscription_sharing_usage_unavailable:'当前无法使用 ChatGPT 套餐，请打开管理用量检查授权。'
 });
 export function advisorError(code,fallback='模型服务请求失败。',diagnostic){const details=safeDiagnostic(diagnostic),suffix=diagnosticText(details);const error=new Error((ADVISOR_ERRORS[code]??fallback)+(suffix?'\n'+suffix:''));error.code=Object.hasOwn(ADVISOR_ERRORS,code)?code:'advisor_failed';if(Object.keys(details).length)error.diagnostic=details;return error;}
+
+// UI boundary: preserve useful local validation, never print unknown remote exception text.
+export function userFacingError(error,fallback='操作未完成，请重试。') {
+ const code=error?.code;
+ if(Object.hasOwn(ADVISOR_ERRORS,code))return advisorError(code,fallback,error?.diagnostic).message;
+ const message=typeof error==='string'?error:String(error?.message??'');
+ if(Object.hasOwn(ADVISOR_ERRORS,message))return advisorError(message,fallback,error?.diagnostic).message;
+ if(error?.name==='AbortError'||/\bcancelled\b|\baborted\b/i.test(message))return '操作已取消，可以重新尝试。';
+ if(error?.name==='TimeoutError'||/timeout|timed out/i.test(message))return '请求等待超时，请检查连接后重试。';
+ if(/Failed to (?:fetch|load)|NetworkError|network request|ECONN|ENOTFOUND|fetch failed/i.test(message))return '网络连接未成功，请检查网络和本机服务后重试。';
+ if(/Failed to execute.*(?:remove|replace)|no longer a child|NotFoundError/i.test(message))return '界面更新未完成，请重新打开当前编辑后重试。';
+ if(/Data permission denied|Tool not allowed|capability|permission denied/i.test(message))return '当前权限不允许此操作，请在顾问设置中检查对应的数据和工具权限。';
+ if(/changed since preview|conflict|stale proposal/i.test(message))return '相关数据已在预览后变化，请重新生成提案再确认。';
+ if(/Record no longer exists|not found|no longer exists/i.test(message))return '对应记录已不存在或不可用，请刷新后重新选择。';
+ if(/Invalid number|Expected finite|Invalid .*duration/i.test(message))return '填写的数值无效，请检查范围和数字格式。';
+ if(/calendar date|HH:MM|timestamp|report range/i.test(message))return '日期或时间格式无效，请检查日期范围和时间。';
+ if(/Unknown field|Missing arguments|Invalid type|Expected object|Invalid array|Tool arguments|Input nesting|Unsafe input|Unknown tool|Unsupported mutation|Unknown .*identifier/i.test(message))return '操作参数不符合要求，请检查填写内容或让顾问重新生成提案。';
+ if(/QuotaExceededError|quota.*(?:storage|exceeded)|disk full/i.test(message))return '本地存储空间不足，请释放空间后重试。';
+ if(/[\u3400-\u9fff]/.test(message)&&message.length<=700&&!/\b(?:stack|TypeError|ReferenceError|SyntaxError|access_token|refresh_token|authorization|Bearer)\b|sk-[A-Za-z0-9]/i.test(message))return message;
+ return fallback;
+}

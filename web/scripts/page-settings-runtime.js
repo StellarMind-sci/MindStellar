@@ -3,7 +3,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.MindStellarPageSettings = api;
 }(globalThis, function () {
-  const PAGE_IDS = ['timetable', 'learning-clock', 'report', 'health', 'events'];
+  const PAGE_IDS = ['timetable', 'learning-clock', 'report', 'health', 'events', 'reminders'];
   const DEFAULT_HOMEPAGE_TABS = ['timetable', 'learning-clock', 'report'];
   const PLUGIN_IDS = ['knowledge-base', 'skill-tree', 'ai-advisor'];
 

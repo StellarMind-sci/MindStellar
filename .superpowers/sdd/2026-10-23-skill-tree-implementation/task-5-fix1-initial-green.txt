@@ -1,0 +1,242 @@
+TAP version 13
+# Subtest: skill CRUD is strict and atomic with status, permission race and stale refusal
+ok 1 - skill CRUD is strict and atomic with status, permission race and stale refusal
+  ---
+  duration_ms: 71.5822
+  type: 'test'
+  ...
+# Subtest: controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+ok 2 - controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+  ---
+  duration_ms: 331.1393
+  type: 'test'
+  ...
+# Subtest: background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+ok 3 - background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+  ---
+  duration_ms: 66.43
+  type: 'test'
+  ...
+# Subtest: read capability limits information context and growth injection is refused
+ok 4 - read capability limits information context and growth injection is refused
+  ---
+  duration_ms: 3.5151
+  type: 'test'
+  ...
+# Subtest: all four object categories CRUD enforce independent permissions and recover original IDs
+ok 5 - all four object categories CRUD enforce independent permissions and recover original IDs
+  ---
+  duration_ms: 2767.5366
+  type: 'test'
+  ...
+# Subtest: concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+ok 6 - concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+  ---
+  duration_ms: 70.0767
+  type: 'test'
+  ...
+# Subtest: background projection contains only readable static/current information, no migration or evidence history
+ok 7 - background projection contains only readable static/current information, no migration or evidence history
+  ---
+  duration_ms: 38.5065
+  type: 'test'
+  ...
+# Subtest: archive preview lists affected routes and successors without removing constraints
+ok 8 - archive preview lists affected routes and successors without removing constraints
+  ---
+  duration_ms: 6.1375
+  type: 'test'
+  ...
+# Subtest: atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+ok 9 - atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+  ---
+  duration_ms: 7.269
+  type: 'test'
+  ...
+# Subtest: explicit knowledge evidence freezes selected version and never resolves an existing quote again
+ok 10 - explicit knowledge evidence freezes selected version and never resolves an existing quote again
+  ---
+  duration_ms: 6.1661
+  type: 'test'
+  ...
+# Subtest: confirmed advisor calibration works on locked nodes without fabricating learning time
+ok 11 - confirmed advisor calibration works on locked nodes without fabricating learning time
+  ---
+  duration_ms: 41.7683
+  type: 'test'
+  ...
+# Subtest: stable milestone events share existing background trigger dedup
+ok 12 - stable milestone events share existing background trigger dedup
+  ---
+  duration_ms: 33.4519
+  type: 'test'
+  ...
+# Subtest: model archive impact respects independent read capabilities
+ok 13 - model archive impact respects independent read capabilities
+  ---
+  duration_ms: 6.6045
+  type: 'test'
+  ...
+# Subtest: R1 calibration rejects learning or target changes during the actual model request
+ok 14 - R1 calibration rejects learning or target changes during the actual model request
+  ---
+  duration_ms: 21.9883
+  type: 'test'
+  ...
+# Subtest: R1 selected node binding rejects a different target and stale proposal editing
+ok 15 - R1 selected node binding rejects a different target and stale proposal editing
+  ---
+  duration_ms: 69.3326
+  type: 'test'
+  ...
+# Subtest: R2 pending task proposals retain origin through edits and reject later cancellation or pause
+ok 16 - R2 pending task proposals retain origin through edits and reject later cancellation or pause
+  ---
+  duration_ms: 93.4486
+  type: 'test'
+  ...
+# Subtest: R2 origin is rechecked at durable commit while a normally completed once job can confirm once
+ok 17 - R2 origin is rechecked at durable commit while a normally completed once job can confirm once
+  ---
+  duration_ms: 51.2569
+  type: 'test'
+  ...
+# Subtest: R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots
+ok 18 - R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots
+  ---
+  duration_ms: 6.6325
+  type: 'test'
+  ...
+# Subtest: malformed authority and allocations rejected before overwrite in web restore and native codec
+ok 19 - malformed authority and allocations rejected before overwrite in web restore and native codec
+  ---
+  duration_ms: 10.9569
+  type: 'test'
+  ...
+# Subtest: complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once
+ok 20 - complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once
+  ---
+  duration_ms: 90.0928
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after stop
+ok 21 - I1 deferred prepare cannot send after stop
+  ---
+  duration_ms: 23.2408
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after dispose
+ok 22 - I1 deferred prepare cannot send after dispose
+  ---
+  duration_ms: 3.8068
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after configuration
+ok 23 - I1 deferred prepare cannot send after configuration
+  ---
+  duration_ms: 4.8773
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after conversation
+ok 24 - I1 deferred prepare cannot send after conversation
+  ---
+  duration_ms: 13.9179
+  type: 'test'
+  ...
+# Subtest: I2 quote-only send refuses disabled KB without refreshing immutable quote
+ok 25 - I2 quote-only send refuses disabled KB without refreshing immutable quote
+  ---
+  duration_ms: 7.9958
+  type: 'test'
+  ...
+# Subtest: I2 whole read revocation rejects resolver result and actual send
+ok 26 - I2 whole read revocation rejects resolver result and actual send
+  ---
+  duration_ms: 3.4294
+  type: 'test'
+  ...
+# Subtest: I2 original knowledge permission remains checked during actual send durable wait
+ok 27 - I2 original knowledge permission remains checked during actual send durable wait
+  ---
+  duration_ms: 44.6542
+  type: 'test'
+  ...
+# Subtest: I3 native post-create persist retains stable ID for link retry
+ok 28 - I3 native post-create persist retains stable ID for link retry
+  ---
+  duration_ms: 221.3347
+  type: 'test'
+  ...
+# Subtest: I3 native post-create refresh retains stable ID for link retry
+ok 29 - I3 native post-create refresh retains stable ID for link retry
+  ---
+  duration_ms: 10.969
+  type: 'test'
+  ...
+# Subtest: I3 native post-create render retains stable ID for link retry
+ok 30 - I3 native post-create render retains stable ID for link retry
+  ---
+  duration_ms: 9.3112
+  type: 'test'
+  ...
+# Subtest: optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source
+ok 31 - optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source
+  ---
+  duration_ms: 73.206
+  type: 'test'
+  ...
+# Subtest: workspace durability failure returns created ID and retry does not create again
+ok 32 - workspace durability failure returns created ID and retry does not create again
+  ---
+  duration_ms: 15.4814
+  type: 'test'
+  ...
+# Subtest: double activation shares one create and one link
+ok 33 - double activation shares one create and one link
+  ---
+  duration_ms: 5.2484
+  type: 'test'
+  ...
+# Subtest: knowledge revocation at durable commit refuses link and retry retains document
+ok 34 - knowledge revocation at durable commit refuses link and retry retains document
+  ---
+  duration_ms: 3.9646
+  type: 'test'
+  ...
+# Subtest: selection cannot apply after node revision changes during picker
+ok 35 - selection cannot apply after node revision changes during picker
+  ---
+  duration_ms: 45.3533
+  type: 'test'
+  ...
+# Subtest: explicit evidence preserves quote snapshot and captures whole current revision without library scan
+ok 36 - explicit evidence preserves quote snapshot and captures whole current revision without library scan
+  ---
+  duration_ms: 7.742
+  type: 'test'
+  ...
+# Subtest: runtime sender freezes selected references only and never refreshes captured skill revision
+not ok 37 - runtime sender freezes selected references only and never refreshes captured skill revision
+  ---
+  duration_ms: 5.3782
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-knowledge.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'service.captureSendGuard is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/modules/skill-tree-advisor.mjs:89:59
+    TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-knowledge.test.mjs:49:8)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 36
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4725.7313

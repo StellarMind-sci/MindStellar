@@ -40,17 +40,24 @@ export function validateAttachmentBatch(refs) {
   if(total>ATTACHMENT_LIMITS.maxTotalBytes) throw new Error('附件总大小不能超过 5000 MB');
   return true;
 }
-function fileFormat(file) {
+export function getAttachmentFormat(file) {
   const extension=String(file.name||'').split('.').pop().toLowerCase();
-  if(['txt','md','markdown','json','csv'].includes(extension)) return 'text';
+  if(['txt','md','markdown','json','jsonl','csv','tsv','log','xml','html','htm','css','scss','js','mjs','cjs','jsx','ts','tsx','py','java','c','h','cpp','hpp','cs','go','rs','rb','php','swift','kt','kts','sql','sh','bash','ps1','bat','cmd','yaml','yml','toml','ini','cfg','conf','tex','rst','r','vue','svelte','ipynb'].includes(extension)) return 'text';
+  if(['docx','xlsx','pptx','pdf'].includes(extension)) return extension;
+  if(['doc','xls','ppt'].includes(extension)) throw new Error('旧版二进制 Office 文件请先转换为 docx、xlsx 或 pptx');
   if(['jpg','jpeg','png','webp','gif'].includes(extension)) return 'image';
-  throw new Error('不支持此附件格式，请选择 TXT、Markdown、JSON、CSV 或 JPG、PNG、WebP、GIF 图片');
+  throw new Error('不支持此附件格式；支持 Word docx、Excel xlsx、PowerPoint pptx、PDF、文本/代码和常见图片');
 }
 export async function getAttachmentBlob(id) { return (await storeOperation('get',id)) || null; }
-export async function deleteAdvisorAttachment(id) { await storeOperation('delete',id); }
+export async function saveAdvisorFile(blob,{name,mimeType}={}) { const id=globalThis.crypto.randomUUID(); const file=new File([blob],name||'文件',{type:mimeType||blob.type}); validateAttachmentBatch([file]); await storeOperation('put',id,file); return {kind:'file',id,localId:id,name:file.name,mimeType:file.type,size:file.size}; }
+export async function deleteAdvisorAttachment(id) { await storeOperation('delete',id); await storeOperation('delete',id+':parsed'); }
 // Offset and limit are UTF-8 byte positions, allowing bounded reads of large files.
 export async function readAttachmentText(id,{offset=0,limit=80000}={}) {
-  const blob=await getAttachmentBlob(id);
+  let blob=await storeOperation('get',id+':parsed');
+  if(!blob){
+    blob=await getAttachmentBlob(id);
+    if(blob?.name){const format=getAttachmentFormat(blob);if(['docx','xlsx','pptx','pdf'].includes(format)){const {parseAdvisorDocument}=await import('./ai-advisor-document-parser.mjs');blob=new Blob([await parseAdvisorDocument(blob,format)],{type:'text/plain;charset=utf-8'});await storeOperation('put',id+':parsed',blob);}else if(format==='image')throw new Error('图片不支持文本读取，请使用图片预览');}
+  }
   if(!blob) throw new Error('附件原件不存在，请重新添加');
   if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1) throw new Error('附件读取范围无效');
   const end=Math.min(blob.size,offset+Math.min(limit,80004));
@@ -96,7 +103,7 @@ async function imagePreview(file) {
 }
 export async function readAdvisorAttachment(file) {
   validateAttachmentBatch([file]);
-  const mediaType=fileFormat(file);
+  const mediaType=getAttachmentFormat(file);
   const id=globalThis.crypto.randomUUID();
   const ref={kind:'file',id,localId:id,name:String(file.name||'附件'),label:String(file.name||'附件'),size:file.size,mimeType:String(file.type||'application/octet-stream'),mediaType,text:'',truncated:false};
   if(file.size>ATTACHMENT_LIMITS.warningBytes) ref.warning='附件超过 100 MB，体积太大可能降低 AI 性能。';
@@ -109,9 +116,16 @@ export async function readAdvisorAttachment(file) {
     ref.truncated=end<file.size||text.length>ATTACHMENT_LIMITS.maxTextChars;
     const marker='\n[附件内容已截断，仅提供开头片段；未读取全文]';
     ref.text=ref.truncated?text.slice(0,ATTACHMENT_LIMITS.maxTextChars-marker.length)+marker:text;
+  } else if(mediaType!=='image') {
+    const {parseAdvisorDocument}=await import('./ai-advisor-document-parser.mjs');
+    const text=await parseAdvisorDocument(file,mediaType);
+    ref.documentFormat=mediaType;ref.mediaType='text';ref.truncated=text.length>ATTACHMENT_LIMITS.maxTextChars;
+    ref.text=ref.truncated?text.slice(0,ATTACHMENT_LIMITS.maxTextChars-40)+'\n[附件内容已截断；使用读取工具分段读取全文]':text;
+    ref.parsedTextBytes=new TextEncoder().encode(text).length;
+    await storeOperation('put',id+':parsed',new Blob([text],{type:'text/plain;charset=utf-8'}));
   } else { ref.imageDataUrl=await imagePreview(file);ref.thumbnail=ref.imageDataUrl;ref.text='[图片附件：提供压缩预览，原件保存在本地]'; }
   try { await storeOperation('put',id,file); }
-  catch(error) { throw new Error('附件本地保存失败，请检查浏览器可用存储空间后重试。',{cause:error}); }
+  catch(error) { await storeOperation('delete',id+':parsed').catch(()=>{}); throw new Error('附件本地保存失败，请检查浏览器可用存储空间后重试。',{cause:error}); }
   return ref;
 }
 
@@ -121,8 +135,8 @@ export async function getAttachmentPreview(id,{name}={}) {
   const blob=await getAttachmentBlob(id);
   if(!blob) throw new Error('附件原件不存在，请重新添加');
   const filename=String(name||blob.name||'');
-  const mediaType=/^image\/(jpeg|png|webp|gif)$/i.test(blob.type||'')?'image':fileFormat({name:filename});
-  const result={id,localId:id,mediaType,size:blob.size,mimeType:String(blob.type||'application/octet-stream'),truncated:false};
+  const mediaType=/^image\/(jpeg|png|webp|gif)$/i.test(blob.type||'')?'image':getAttachmentFormat({name:filename});
+  const result={id,localId:id,mediaType:mediaType==='image'?'image':'text',size:blob.size,mimeType:String(blob.type||'application/octet-stream'),truncated:false};
   if(mediaType==='image') {
     result.imageDataUrl=await imagePreview(blob);
     result.thumbnail=result.imageDataUrl;

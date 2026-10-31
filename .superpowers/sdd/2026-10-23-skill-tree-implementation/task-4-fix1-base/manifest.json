@@ -1,0 +1,87 @@
+[
+  {
+    "path": "web/modules/ai-advisor-background.mjs",
+    "sha256": "12A566329D3BE02366DBD9087AEF43B76033E2C9C1908A87D1F5F7A3F420C255",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__ai-advisor-background.mjs"
+  },
+  {
+    "path": "web/modules/ai-advisor-cards.mjs",
+    "sha256": "9A1AD205F1D8F8DBB58B984356040EE447CD7922EFC09434D53E45BDA46CB062",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__ai-advisor-cards.mjs"
+  },
+  {
+    "path": "web/modules/ai-advisor-domain.mjs",
+    "sha256": "B4BD4C950D99ABEC7135D7636CAB5D00BC2655E0C39C21F332A947AAD5E7DE77",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__ai-advisor-domain.mjs"
+  },
+  {
+    "path": "web/modules/ai-advisor-service.mjs",
+    "sha256": "05F0C3666B0081CC95CECBC4B3C136B0A2163F0C67DD67626E8B3BE528C70999",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__ai-advisor-service.mjs"
+  },
+  {
+    "path": "web/modules/ai-advisor-settings.mjs",
+    "sha256": "9733A06BB177266A637B3A42CE956357EBAF8F98026170A1D32D99566E1CF7B2",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__ai-advisor-settings.mjs"
+  },
+  {
+    "path": "web/modules/ai-advisor-window.mjs",
+    "sha256": "E9873CF22579A2B4C84DA975D7A88FFEB0B32C240E7403462312E5F0C68B9055",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__ai-advisor-window.mjs"
+  },
+  {
+    "path": "mobile/android/app/src/main/java/com/mindstellar/study/AdvisorPolicy.java",
+    "sha256": "A0F75BAC631E88964456812775DEB602BB6925194692DBD5756EDFD432748E39",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/mobile__android__app__src__main__java__com__mindstellar__study__AdvisorPolicy.java"
+  },
+  {
+    "path": "mobile/android/app/src/main/java/com/mindstellar/study/AdvisorWorker.java",
+    "sha256": "804BBD9B722FBC5B865321AD12F77C5FE50E176D6CD62EF37104C676CE5B0581",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/mobile__android__app__src__main__java__com__mindstellar__study__AdvisorWorker.java"
+  },
+  {
+    "path": "web/tests/ai-advisor-domain.test.mjs",
+    "sha256": "C095A08FC7BADF6C607FEB826B14D8658C4570839C4F9FE29F1E5E03737CFEED",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__tests__ai-advisor-domain.test.mjs"
+  },
+  {
+    "path": "mobile/tests/ai-advisor-native.test.mjs",
+    "sha256": "8321FA52BDAA7EC1DE3827F1A11B56DA5F45255EF6C5E8C4EEB0DA929F657485",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/mobile__tests__ai-advisor-native.test.mjs"
+  },
+  {
+    "path": "web/modules/learning-workspace-runtime-entry.mjs",
+    "sha256": "E77B7B068764F9CF850B630958459BE2638E94D544EB63EAD0FCB744D4766BE7",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__learning-workspace-runtime-entry.mjs"
+  },
+  {
+    "path": "web/modules/skill-tree-service.mjs",
+    "sha256": "28FCD9DDA53375C86576E6C88B6F7666BEA3D219DE4658B10D7AB02AECDCE6B4",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__skill-tree-service.mjs"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "sha256": "BC704EC207BF382138FDDA2BC0F3DE4CD28C4039CC13D25C8864F52110CA4E7F",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__scripts__learning-workspace-runtime.js"
+  },
+  {
+    "path": "mobile/android/app/src/main/java/com/mindstellar/study/AdvisorProtocol.java",
+    "sha256": "6590A05B774EE96B23ECC2E14CDEB0CAFD5CBF769CA864009243B0C085FFC86B",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/mobile__android__app__src__main__java__com__mindstellar__study__AdvisorProtocol.java"
+  },
+  {
+    "path": "web/modules/skill-tree-advisor.mjs",
+    "sha256": "2F7C980D9F8E7280642E0DE78F90F6B75F414D807A1843EA9D27A49AD9466861",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__modules__skill-tree-advisor.mjs"
+  },
+  {
+    "path": "web/tests/skill-tree-advisor.test.mjs",
+    "sha256": "982261F35A44593C7BA7E20BE8FAEABA03B9B974D308B33C5AEACA9C684F0704",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__tests__skill-tree-advisor.test.mjs"
+  },
+  {
+    "path": "web/tests/skill-tree-advisor-browser.test.mjs",
+    "sha256": "B4977CAE200ABDD994B908DBD2CDC25A1BCFC9706A8B1803CEFC149FF02C0C8E",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/web__tests__skill-tree-advisor-browser.test.mjs"
+  }
+]

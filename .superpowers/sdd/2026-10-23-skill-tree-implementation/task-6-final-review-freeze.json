@@ -1,0 +1,110 @@
+[
+  {
+    "path": "docs/skill-tree-acceptance-2026-10-23.md",
+    "sha256": "99983838d702f266735f970dd8de2329f0816a14f6a73a0e6eca74788a1ae50f"
+  },
+  {
+    "path": "mobile/tests/ai-web-sync.test.mjs",
+    "sha256": "38f509014e43da71faef45b3b17ffe3431ada9cabdd90349db4cd2221299ea99"
+  },
+  {
+    "path": "web/knowledge-base.html",
+    "sha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b"
+  },
+  {
+    "path": "web/modules/skill-tree-graph.mjs",
+    "sha256": "a3634772936befb5b764eeee12f6fde9adbae76c29ba682d535293d28e67f6ad"
+  },
+  {
+    "path": "web/modules/skill-tree-styles.mjs",
+    "sha256": "a55c120161a662c84fc881fc7f7a9657badfce09ab3a20ed4c3acfb2274e1ac8"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "sha256": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0"
+  },
+  {
+    "path": "web/tests/ai-advisor-settings-ui.test.mjs",
+    "sha256": "db563dcff985f4ab9971cf84d20cd43b948e0a531d90de0c4a85e522ad9450a7"
+  },
+  {
+    "path": "web/tests/ai-advisor-window.test.mjs",
+    "sha256": "ec6908440fe2e027ac5c3f9afd9f8159e53e00b7265c11343ed4764ccf4a03ed"
+  },
+  {
+    "path": "web/tests/chrome-browser-lifecycle.test.mjs",
+    "sha256": "9d77989f80949bbdcdbec77419ed546783fca4d2c20bb8fa5f0bd5e1d3ecfc52"
+  },
+  {
+    "path": "web/tests/helpers/chrome-browser.mjs",
+    "sha256": "ad0cb5e836fd55c9988e49a518c6f8af993c1d8c5ecd4210aa6efbeb57d0ff62"
+  },
+  {
+    "path": "web/tests/knowledge-backup-browser.test.mjs",
+    "sha256": "1f1684e63725a5c650391f50cf0493418ea74faba4108cfb5ae57ed88fd94fe7"
+  },
+  {
+    "path": "web/tests/knowledge-editing-integration-browser.test.mjs",
+    "sha256": "4861f193d5d176455abc7e9fa125603b3aa6152abab5a41a848b53a3570e8ba2"
+  },
+  {
+    "path": "web/tests/knowledge-embedded-shell.test.mjs",
+    "sha256": "a77a08246347abbcc6a0683a28a55a1aca5668a2b47ef05b86b5ca99f85eadb7"
+  },
+  {
+    "path": "web/tests/knowledge-formal-server.test.mjs",
+    "sha256": "5de2a2d58314eb36f3abed121e758c326de9288fc76e0921ba5ccedb4247881e"
+  },
+  {
+    "path": "web/tests/knowledge-formats-browser.test.mjs",
+    "sha256": "03e4a559782e1f73ce16e2bf4792ab8c646e4e362c222dfd8a5cf4956a2e082f"
+  },
+  {
+    "path": "web/tests/knowledge-integration-ui.test.mjs",
+    "sha256": "01093ce7c350dc50a432419914e4f77a574969c291baa81e2e2d244055c25248"
+  },
+  {
+    "path": "web/tests/knowledge-layout-browser.test.mjs",
+    "sha256": "5132a113cc08e94b8d21566aa30789d91eef8fdcdc3430280dc7e7eb4d0fb7aa"
+  },
+  {
+    "path": "web/tests/knowledge-preview-fidelity-browser.test.mjs",
+    "sha256": "f7a24dc8ba2050df91ccf30158f1fc120c4e3b05ffe59c5ffafbf43983616dcb"
+  },
+  {
+    "path": "web/tests/knowledge-storage-browser.test.mjs",
+    "sha256": "473aa7e4a7e10ef6f4901bb15d3fb50b7a28d91811139bdb5c515d6a7a58a9aa"
+  },
+  {
+    "path": "web/tests/knowledge-workspace-browser.test.mjs",
+    "sha256": "57e97a3dddbdced38aec70764acf3197ca7bd85e6d2dfd2535c9e9949ee28847"
+  },
+  {
+    "path": "web/tests/reminders-actions-browser.test.mjs",
+    "sha256": "a92839415282741b2e0518f855ac69c671e03025455a237a68d81be6e07e385d"
+  },
+  {
+    "path": "web/tests/reminders-browser.test.mjs",
+    "sha256": "5bbe5c690c6a938658e6ddf2d70f2ed74719361cca1f1b683289a835a01d860b"
+  },
+  {
+    "path": "web/tests/reminders-important-inline-browser.test.mjs",
+    "sha256": "21340036ac99f2b4567b2f40108afa4d7175cc46371cf9946be9d8f1cf363eef"
+  },
+  {
+    "path": "web/tests/reminders-none-browser.test.mjs",
+    "sha256": "d45fec1fd9ddf82e45b75b649d64b9e3245ea7963f763118566978fd85ef1211"
+  },
+  {
+    "path": "web/tests/reminders-redesign.test.mjs",
+    "sha256": "dca0c877fe674637f4f5064dfda68b7515790c59043a10ce9f9f0bf195031335"
+  },
+  {
+    "path": "web/tests/skill-tree-acceptance-browser.test.mjs",
+    "sha256": "61063ca05ac9a2434313f15ae4fdfc7759c597e8074b21879e90d17cf7177b76"
+  },
+  {
+    "path": "web/tests/skill-tree-graph-layout-browser.test.mjs",
+    "sha256": "559eaf8d052b235cb8df11a1c099b76d6fc25100eb455f7d9e249749eb4cb836"
+  }
+]

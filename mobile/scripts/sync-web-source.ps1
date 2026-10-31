@@ -45,6 +45,16 @@ $destinationModules = Join-Path $destinationDirectory 'modules'
 New-Item -ItemType Directory -Force -Path $destinationModules | Out-Null
 Get-ChildItem -LiteralPath $sourceModules -Filter '*.mjs' -File | Copy-Item -Destination $destinationModules -Force
 
+# The standalone knowledge page loads ESM and CSS by their original relative paths.
+$publicRoot = Join-Path (Split-Path -Parent $destinationDirectory) 'public'
+$publicModules = Join-Path $publicRoot 'modules'
+New-Item -ItemType Directory -Force -Path $publicModules | Out-Null
+Get-ChildItem -LiteralPath $sourceModules -File | Copy-Item -Destination $publicModules -Force
+$sourceAssets = Join-Path (Split-Path -Parent $sourceResolved) 'assets'
+$publicAssets = Join-Path $publicRoot 'assets'
+New-Item -ItemType Directory -Force -Path $publicAssets | Out-Null
+Get-ChildItem -LiteralPath $sourceAssets -Force -ErrorAction Stop | Copy-Item -Destination $publicAssets -Recurse -Force -ErrorAction Stop
+
 $sourceScripts = Join-Path (Split-Path -Parent $sourceResolved) 'scripts'
 $destinationScripts = Join-Path (Split-Path -Parent $destinationDirectory) 'public\scripts'
 New-Item -ItemType Directory -Force -Path $destinationScripts | Out-Null

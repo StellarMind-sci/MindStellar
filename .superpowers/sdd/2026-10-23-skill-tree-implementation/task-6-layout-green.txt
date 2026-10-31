@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates
+ok 1 - large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates
+  ---
+  duration_ms: 28060.897
+  type: 'test'
+  ...
+# {"position":{"x":20,"y":240},"font":"21px","transform":"translate(482.5px, -112.5px) scale(1.5)","editing":"完成编辑"}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29897.6457

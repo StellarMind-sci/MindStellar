@@ -1,0 +1,538 @@
+[
+  {
+    "sha256": "B30EC7095ACFFC69E8D5454D3D229222E3FCB961F674AE9D39E11D89336AB8BD",
+    "path": "mobile/src/modules/skill-tree-ui.mjs"
+  },
+  {
+    "sha256": "DB45E643DF4396FB42CBA824425B0FFAC385ECD5A4BF499687B39177B9CE95C0",
+    "path": "mobile/src/modules/timetable-file-save.mjs"
+  },
+  {
+    "sha256": "93BCFBCCE6077EC2AF5D401CA683601005B6CE9E645CE53184EFC6B005288008",
+    "path": "mobile/src/modules/ai-advisor-markdown.mjs"
+  },
+  {
+    "sha256": "212326957778ABE02D537A07C377F36F9577D7E41B43D2237C2E02FAB51DAEFF",
+    "path": "mobile/src/modules/plugin-registry.mjs"
+  },
+  {
+    "sha256": "3E5F0242044F3A07AA544288A6FA74D0AE306D9893F568E4754F0ADB329E02DC",
+    "path": "mobile/src/modules/ai-provider-client.mjs"
+  },
+  {
+    "sha256": "03411A0A1C3D31F248AA6F038418DD8BDD7E3D3D8061504DB1094A1BF4B97935",
+    "path": "mobile/src/modules/ai-advisor-errors.mjs"
+  },
+  {
+    "sha256": "22851DB3D98D7634C94C6C2CF6A01E002BA86206E16B0EA31996A0774FD4DE26",
+    "path": "mobile/src/modules/learning-experience.mjs"
+  },
+  {
+    "sha256": "DBABFB3B4890EF594F104DCC1D933FD5B173A49EA8D1AE327AAD756833AAEF9E",
+    "path": "mobile/src/modules/timetable-brand-icons.mjs"
+  },
+  {
+    "sha256": "15EA1BC8D39CFD373EE9774C59C4163DF7F4F0E4028A25E06021906102462D8D",
+    "path": "mobile/public/assets/vendor/zai-dark.png"
+  },
+  {
+    "sha256": "216F8ADAFFEFF6C99B02DE4CD10FAB9874BB714E234032A38EC21EDBED2031E8",
+    "path": "mobile/src/modules/knowledge-search.mjs"
+  },
+  {
+    "sha256": "C1163094F92DF1042512DC097EB6B3A9BF53E3639DBFE6A1FBCB9990B3A81608",
+    "path": "mobile/src/modules/skill-tree-runtime.mjs"
+  },
+  {
+    "sha256": "79F8DC52EA250EB419162F89D0E5BD670C76170FD597375838347F0D33F71489",
+    "path": "mobile/src/modules/timetable-exports.mjs"
+  },
+  {
+    "sha256": "9DF8F450DD49C925D6481D76A682ED409C5EA6D9054187315FFD6B2C4B8516AE",
+    "path": "mobile/src/modules/ai-provider-catalog.mjs"
+  },
+  {
+    "sha256": "9EBD094A58678199BFF5F79F9D23DD76744FA76BC10B1C42AF6359A095AD0A32",
+    "path": "mobile/src/modules/knowledge-backup.mjs"
+  },
+  {
+    "sha256": "28FCD9DDA53375C86576E6C88B6F7666BEA3D219DE4658B10D7AB02AECDCE6B4",
+    "path": "mobile/src/modules/skill-tree-service.mjs"
+  },
+  {
+    "sha256": "6F92ABFBBB15280087783D32B2632A92EE64168C9C3FD0FA5BBCF75EB93DF25C",
+    "path": "mobile/src/modules/timetable-codec.mjs"
+  },
+  {
+    "sha256": "13A02A07499E28F4D1A7BA4EA82A6FD19EBE5210E22FE1537E7CFEE5767DB7B7",
+    "path": "mobile/src/modules/data-management.mjs"
+  },
+  {
+    "sha256": "C3A0A231687F05B4AB4099E4F09F9045455076F55311415880965CA657983E8B",
+    "path": "mobile/src/modules/ai-connection-registry.mjs"
+  },
+  {
+    "sha256": "7BFCE1F3C5FE34A2FF86E23A1A6CA9E1F1FAC7D1E37222D0794A7589DF7AEBC1",
+    "path": "mobile/src/modules/knowledge-proposals.mjs"
+  },
+  {
+    "sha256": "C91922918EDEEF31AF5E969413C0EECF583707D14588DE3FECC1D649B4303BF7",
+    "path": "mobile/public/assets/vendor/anthropic.png"
+  },
+  {
+    "sha256": "1959ED910E51D29A23B8D6CD9148A9ADB5D031F694B44D0E0F3046E66F1CBB34",
+    "path": "mobile/src/modules/ai-advisor-pdf-font.mjs"
+  },
+  {
+    "sha256": "1D8703DCB71A337D0C85C0F1BB23CC21EDB921D03EB3A4F4D522F2C45FAD5361",
+    "path": "mobile/src/modules/knowledge-file-access.mjs"
+  },
+  {
+    "sha256": "9C1775294605F03165D1C1E234A10368D1F805E930133E9F5A964B89E45F4857",
+    "path": "mobile/src/modules/reminders-sources.mjs"
+  },
+  {
+    "sha256": "847D26A16DB05DB7A8831265805BCA6078C495EF46591C65236F3FF7452E5D48",
+    "path": "mobile/src/modules/knowledge-proposals-ui.mjs"
+  },
+  {
+    "sha256": "BA85C88A8F81FFF2A1CA7669956586123355D5C4A1D16A0CCBFF9E3A6F55F938",
+    "path": "mobile/src/modules/knowledge-formats.mjs"
+  },
+  {
+    "sha256": "FB2317C0EF6F646C1F0177FF73466BEF443797A7618FF8C99FBEDC9377730D88",
+    "path": "mobile/src/modules/timetable-card-display.mjs"
+  },
+  {
+    "sha256": "908C265A67F30CC08DA8FB9BBCBA4D47D6CC37145F5573CD893680030AE427E8",
+    "path": "mobile/src/modules/ai-advisor-ui.mjs"
+  },
+  {
+    "sha256": "889AF9044FDBB84FC59FACF3D18B11D33ADD822CDEF5038618CF1A5D24856F13",
+    "path": "mobile/src/modules/ai-advisor-transport.mjs"
+  },
+  {
+    "sha256": "096ED48956D74BA758BEAFE090635CB1DAA59FE41D8721B63E6A7E3197E67E06",
+    "path": "mobile/src/modules/knowledge-picker.mjs"
+  },
+  {
+    "sha256": "FF0B93F0AB53358D431CBDD6E98A5660FBBE2153FE336D91AD0363B84B0BF9DC",
+    "path": "mobile/public/assets/vendor/sources.json"
+  },
+  {
+    "sha256": "90C5A8E11ACE0A0421A855E5F186EC88529B15E1B0C16858A1392055F028892F",
+    "path": "mobile/public/scripts/timetable-management-runtime.js"
+  },
+  {
+    "sha256": "9E09C22D443BF4A96BF50738FFEE91E466FDD7528D461A5A6268CF9E098E52BB",
+    "path": "mobile/src/modules/ai-attachment-opener.mjs"
+  },
+  {
+    "sha256": "0345BCD4C1050BE1FA4380D90312D918778A3E4B91AD44524450914CBD864218",
+    "path": "mobile/public/scripts/knowledge-formats-runtime.js"
+  },
+  {
+    "sha256": "D8C2E7785031571607A107B611E8C88571BB0ED86546CF2DC5DCA770203CFB9D",
+    "path": "mobile/src/modules/knowledge-advisor.mjs"
+  },
+  {
+    "sha256": "0E80B121CFA64060B578FBFCB18A0D4F775BE42FD9D7808C8F153618D0657423",
+    "path": "mobile/src/modules/knowledge-workspace.mjs"
+  },
+  {
+    "sha256": "76192831F46375518C1499860AB940FE704D4E5DCCE68E0609BF537DD3FE391C",
+    "path": "mobile/public/scripts/timetable-import-runtime.js"
+  },
+  {
+    "sha256": "2A20433CB60AD45A1FB73DCE927DBABE369FF60C71DC16479E972E1AD7EDE627",
+    "path": "mobile/src/modules/knowledge-layout.mjs"
+  },
+  {
+    "sha256": "2AB10CC645CA43F71B517B82EB3842A9D91BA18694E950CDA0B0E8C7E150A248",
+    "path": "mobile/src/modules/ai-advisor-connection.mjs"
+  },
+  {
+    "sha256": "35B423D1C1B64710DF51FD0FDE8940A8CCE6A85483B1163773C02269BEAC9067",
+    "path": "mobile/src/modules/reminders-schedule.mjs"
+  },
+  {
+    "sha256": "10B104E0AE77D4DB3B465437ECA3B3A6373977433342BD0E86DA16E14B6CA903",
+    "path": "mobile/src/modules/ai-advisor-interaction-contract.mjs"
+  },
+  {
+    "sha256": "90732B140DF4C62487277E3D8B04DFD9A2A30F333DECCF40CBEDA52B49014623",
+    "path": "mobile/src/modules/timetable-layout.mjs"
+  },
+  {
+    "sha256": "C6BCDF18DC4DD225EF1309B5EDB18B24F7E1278DE4BEC0794ACD97BB727778E2",
+    "path": "mobile/src/modules/knowledge-text.mjs"
+  },
+  {
+    "sha256": "0E61B2A7CC5A3AE76A1D09A7FAA1DE422EC1E993E297CC7A7BFC47395C838DE9",
+    "path": "mobile/src/modules/reminders-ui-model.mjs"
+  },
+  {
+    "sha256": "7D59C79922875D06864F747315D3A3BC048F28DB7AFFEEB491D97F8A7613E092",
+    "path": "mobile/src/modules/timetable-styles.mjs"
+  },
+  {
+    "sha256": "C3CD0D6BEB455D8DF3A319064AFED67C4443C02F8E46F7910C28524CDED2D092",
+    "path": "mobile/src/modules/knowledge-workspace-store.mjs"
+  },
+  {
+    "sha256": "D209F11CB2CF1E514EDE3C6A66691D6AF2C12079B66F628B0114ADB80BF6A666",
+    "path": "mobile/src/modules/session-policy.mjs"
+  },
+  {
+    "sha256": "A23EA2BCE192ECB4DED813E203445D42DAAB397D383F4AE4EF728D48C1B364AF",
+    "path": "mobile/public/scripts/page-settings-runtime.js"
+  },
+  {
+    "sha256": "916FDA5C0C04EC2F6C47A738DEC972ADD12A5415F211932E8A188F73A390C383",
+    "path": "mobile/src/modules/knowledge-native-workspace.mjs"
+  },
+  {
+    "sha256": "1B682675BBA7AEF337F75664EDBB51E9371733F18C29331F0EE5330CA260B220",
+    "path": "mobile/src/modules/reminders-styles.mjs"
+  },
+  {
+    "sha256": "12A566329D3BE02366DBD9087AEF43B76033E2C9C1908A87D1F5F7A3F420C255",
+    "path": "mobile/src/modules/ai-advisor-background.mjs"
+  },
+  {
+    "sha256": "4309771CE20BD99F442282D7C3038A52513D66A040C452E5149065F2F50ADBCE",
+    "path": "mobile/src/modules/knowledge-formats-runtime-entry.mjs"
+  },
+  {
+    "sha256": "AD5C41655597E7ACCBA4D2417B3800B077FA41278A3CAF34172AA21A40B16D62",
+    "path": "mobile/src/modules/ai-provider-diagnostics.mjs"
+  },
+  {
+    "sha256": "1B30B4E635AFAC00F0662E3EAEB551CF86DAB868B0CCEAADADB41D773D1184E1",
+    "path": "mobile/src/modules/timetable-import-runtime-entry.mjs"
+  },
+  {
+    "sha256": "1F4B679D85E7EA38308FF6D0EB67A28DB9E402175E2B6E0A562800E72E739AB4",
+    "path": "mobile/src/modules/timetable-workspace.mjs"
+  },
+  {
+    "sha256": "5ED9FE34360751672220E89795CF34E2514E7B0D58B10C3C1FAF49704A4BA624",
+    "path": "mobile/src/modules/reminders-backup.mjs"
+  },
+  {
+    "sha256": "7F50CEF567AD68E3415F7E42FFAA658DE57A4EFB3154B1A7D86E9DE0989805DF",
+    "path": "mobile/src/modules/knowledge-extract.mjs"
+  },
+  {
+    "sha256": "5E7CFECAA53F4F65A313FE89B0F389548126544A78FAD8489510C70AE641A4A1",
+    "path": "mobile/public/assets/vendor/google.png"
+  },
+  {
+    "sha256": "1162B393A523A4F0B9C8ABC728B0EAB9014C21BCA50EEEAFD56740DE287F54CD",
+    "path": "mobile/public/assets/vendor/openai.svg"
+  },
+  {
+    "sha256": "EBF63C30B562C6487D8DC1B4EBAA46BFA1E12726CE0D1752924D138AED11632B",
+    "path": "mobile/src/modules/ai-advisor-prompts.mjs"
+  },
+  {
+    "sha256": "BE297BE0A55B2C2A72E864116BBDADB71022D3C3429EA23AD915014FDE0694D0",
+    "path": "mobile/src/modules/knowledge-backup-ui.mjs"
+  },
+  {
+    "sha256": "A55C120161A662C84FC881FC7F7A9657BADFCE09AB3A20ED4C3ACFB2274E1AC8",
+    "path": "mobile/src/modules/skill-tree-styles.mjs"
+  },
+  {
+    "sha256": "03F68A676BF4CB64710E2F153FF46AC6EA1EAA37106C7278E9F5A34BD5FBD2E0",
+    "path": "mobile/src/modules/timetable-management-runtime-entry.mjs"
+  },
+  {
+    "sha256": "5E64E61246EE1BCB8AB2A67F831BD016092A9F0AEE5C0B7B09CDEAFFBBB171C0",
+    "path": "mobile/src/modules/skill-tree-advisor.mjs"
+  },
+  {
+    "sha256": "7D4CE29A7813A739FCD026CE58893C77AC43517561FBC89429017CE53208B192",
+    "path": "mobile/src/modules/ai-advisor-file-tools.mjs"
+  },
+  {
+    "sha256": "898977C52005A0186B94AD45E8A3A7368B7627A1F514DB27B782631A833CE2A4",
+    "path": "mobile/src/modules/timetable-export-runtime-entry.mjs"
+  },
+  {
+    "sha256": "7EC9E8DBC5BFCD724984B288E8C8CFEC034EA4E068184742726823AF19B2FEBA",
+    "path": "mobile/src/modules/knowledge-retrieval.mjs"
+  },
+  {
+    "sha256": "6B271279520EEF822AB0A444C8B397E8600F488CB2E5FA9431E8BA60382CE495",
+    "path": "mobile/src/modules/ai-advisor-document-parser.mjs"
+  },
+  {
+    "sha256": "50EA0192700331F5113BD404E6A2B6AB0EAC5C20B648DF26F35664CE9A55577A",
+    "path": "mobile/src/modules/settings-state.mjs"
+  },
+  {
+    "sha256": "1BACA650464894BF16560EE7959495B6BCCB822C9BD3BB206B5AA35C200ACFFE",
+    "path": "mobile/public/assets/vendor/deepseek.svg"
+  },
+  {
+    "sha256": "8E4111953E666AEB03479CA73CE43FADCE32A25379A274EAE2D4B863DF02513C",
+    "path": "mobile/src/modules/timetable-management-ui.mjs"
+  },
+  {
+    "sha256": "15EA1BC8D39CFD373EE9774C59C4163DF7F4F0E4028A25E06021906102462D8D",
+    "path": "mobile/public/assets/vendor/zai.png"
+  },
+  {
+    "sha256": "83EAFD8F61EA42CBC0A42BABB4C3B8E6E6EBCD33E03AFA332F69F6C3E4B3BD15",
+    "path": "mobile/src/modules/import-policy.mjs"
+  },
+  {
+    "sha256": "7722848D8DF6966C7901ACF55385B182A6AC363297ABEE13C78CFD509F0E5147",
+    "path": "mobile/src/modules/ai-desktop-bridge.mjs"
+  },
+  {
+    "sha256": "6A132A645BA5BA95F13C7A7A839D845E4CF407620F7A9D78A319A6F4B41AE55B",
+    "path": "mobile/src/modules/reminders-app-adapter.mjs"
+  },
+  {
+    "sha256": "E8B85A6682D660CFDD5EB54CA2D948FA3704541006873F898D9A7C823D9ED223",
+    "path": "mobile/src/index.html"
+  },
+  {
+    "sha256": "44730AD3FACD1B3811E2397004842F2B46C1467D1109497D8B37FCE9D31E0DA9",
+    "path": "mobile/src/modules/learning-experience-styles.mjs"
+  },
+  {
+    "sha256": "5EC1489E80B13D51FDC5B3360DEC1406A308650AE5FE9E116A08696A2F787760",
+    "path": "mobile/src/modules/ai-advisor-attachments.mjs"
+  },
+  {
+    "sha256": "91BE6B8A91745F089BFE42B89A5CBCD4B666FCA6473610F9A6C11A31BD7523BC",
+    "path": "mobile/public/assets/vendor/openrouter.svg"
+  },
+  {
+    "sha256": "F48D2FB3376A925AA2BF6C81C7B997AED37FC75421AF029B9D9B077BBA8B6AC0",
+    "path": "mobile/src/modules/report-experience.mjs"
+  },
+  {
+    "sha256": "9A55C51942E23436C875F7CC46D4648876EA971D3B4AA23AE37ED3AA872A3FF3",
+    "path": "mobile/src/modules/knowledge-import-ui.mjs"
+  },
+  {
+    "sha256": "DAA51FE8B7386E087990617DA0C7113ED169EB8A38EB3634E99A0B627F8A51A0",
+    "path": "mobile/src/modules/knowledge-source-editor.mjs"
+  },
+  {
+    "sha256": "35C908E68DACD62539E871BAF86856AF48F0DCE1479111BC4B3392F0328F1D6F",
+    "path": "mobile/src/modules/knowledge-file-tree.mjs"
+  },
+  {
+    "sha256": "8C6415C3CDDBF1F45B227E4FFF8ECE2C6B580335BC4745FFD286FC8AA3AA224B",
+    "path": "mobile/public/knowledge-base.html"
+  },
+  {
+    "sha256": "31E054A4967DFC7E174A32D9C0039169C04BAEF0349ACA09D6E3A339301F72E0",
+    "path": "mobile/src/modules/timetable-editor-views.mjs"
+  },
+  {
+    "sha256": "50B6B64B86E24732578353F17228258726491C041C5C8F03B079C4C024E961B5",
+    "path": "mobile/src/modules/knowledge-advisor-ui.mjs"
+  },
+  {
+    "sha256": "357E144B8F2A169A0EDB8EB4EF6472C9A6D4B5B8AA945561A61B09BED133E38D",
+    "path": "mobile/public/assets/vendor/deepseek-dark.svg"
+  },
+  {
+    "sha256": "E3767A629BD8A4DC16F0BA8A3FBA0658A6F1821921A2873A9D7BA66C96174DD4",
+    "path": "mobile/src/modules/knowledge-document-runtime-entry.mjs"
+  },
+  {
+    "sha256": "95FF3906349F12A0193FD329B6BE50B3DED4AE82AC189911E9D49A58857F39D4",
+    "path": "mobile/src/modules/skill-tree-host.mjs"
+  },
+  {
+    "sha256": "AB630E7DA7C011E215B62E1DCAB350BB2F96C803C6897FA2C5EF4E7A06A34C34",
+    "path": "mobile/src/modules/knowledge-media.mjs"
+  },
+  {
+    "sha256": "30194C97629FE7AD03C01566CE72B8BB4BEDA7A7E11F0A517F000BFBAC92E54C",
+    "path": "mobile/src/modules/pdf-timetable-adapter.mjs"
+  },
+  {
+    "sha256": "45D91AF09AEEA60F6C844D09C274133DC895AA2B5CB4ADF1586FF9DCED1A5233",
+    "path": "mobile/src/modules/knowledge-workspace-actions.mjs"
+  },
+  {
+    "sha256": "B4BD4C950D99ABEC7135D7636CAB5D00BC2655E0C39C21F332A947AAD5E7DE77",
+    "path": "mobile/src/modules/ai-advisor-domain.mjs"
+  },
+  {
+    "sha256": "D68A3A7FD1698516D4A3882E80EEC696325FDCBF4F8CDBC00DE79690A6331FAC",
+    "path": "mobile/src/modules/ai-advisor-service.mjs"
+  },
+  {
+    "sha256": "9A1AD205F1D8F8DBB58B984356040EE447CD7922EFC09434D53E45BDA46CB062",
+    "path": "mobile/src/modules/ai-advisor-cards.mjs"
+  },
+  {
+    "sha256": "120DBA49AEB377BC9B5618AAA6ACB48C4AE4370A8D8FEBFBABA8FB536B404415",
+    "path": "mobile/src/modules/reminders-history.mjs"
+  },
+  {
+    "sha256": "385BBF00CD5718AD652FDFC05B4B4E7D0EA3A834CFD807E1133D3BEE2B9A7C81",
+    "path": "mobile/public/assets/vendor/openrouter-dark.svg"
+  },
+  {
+    "sha256": "97AAA541124DE3B8953D972D5714D99DF1575F28372050C482E56E3DC2D6DD47",
+    "path": "mobile/src/modules/knowledge-library-tools.mjs"
+  },
+  {
+    "sha256": "DE045F758F933B1E8AE1447E8A5389560598F16212548E163C9224AA98017B14",
+    "path": "mobile/src/modules/timetable-image.mjs"
+  },
+  {
+    "sha256": "72251CE4547C26F9B9C5815B2053010CBEF874A5BB5506CA62EEB8A6D184B9AA",
+    "path": "mobile/public/scripts/knowledge-pdf-runtime.js"
+  },
+  {
+    "sha256": "A7E71AA991C6DF2EDB9991F2F8D406D0A1936D62443383840C96890DD7413D03",
+    "path": "mobile/src/modules/knowledge-markup.mjs"
+  },
+  {
+    "sha256": "22E47704D5B40077F9A25B5CB43C1FD7A1C54DEF6027D267BDEFE1FA96C0AB5D",
+    "path": "mobile/src/modules/ai-advisor-window-styles.mjs"
+  },
+  {
+    "sha256": "AE54251163316E232526DA3FDA899939DC19F0ED922BFE69419C4500E6E02FC6",
+    "path": "mobile/src/modules/appearance-settings.mjs"
+  },
+  {
+    "sha256": "2840845CCCDFED38F96E40BA72AA76D2905152E264D7D2E7569967BC4E6DE842",
+    "path": "mobile/src/modules/appearance-styles.mjs"
+  },
+  {
+    "sha256": "9733A06BB177266A637B3A42CE956357EBAF8F98026170A1D32D99566E1CF7B2",
+    "path": "mobile/src/modules/ai-advisor-settings.mjs"
+  },
+  {
+    "sha256": "C17994D71988A3FFF72893784E6576F09B91D1B778165AFE1ECF80A4AFABAA29",
+    "path": "mobile/src/modules/timetable-presentation.mjs"
+  },
+  {
+    "sha256": "C018A713982CE932F203273D8A86C22A34BBB680B56DF1A8C7135563C77912EF",
+    "path": "mobile/src/modules/appearance-fonts.mjs"
+  },
+  {
+    "sha256": "3A598CB1658E038E0D967671B259392C46DBD9B00D2783A947E779C4E445305E",
+    "path": "mobile/public/scripts/soft-ui-runtime.js"
+  },
+  {
+    "sha256": "DF719350184A88F2E7A092FB35846A62D46540C6DB26B3F266D95EE5CDCE64F4",
+    "path": "mobile/src/modules/timetable-importers.mjs"
+  },
+  {
+    "sha256": "B6AC027AF4F9C92C067F7ED7465053F48C44482151338867517340438558EE0D",
+    "path": "mobile/public/scripts/knowledge-document-runtime.js"
+  },
+  {
+    "sha256": "F0DC0E2476713A357D2F9F61A5AFAC1373BCF87E46056A5670AF8CC4FC45FC60",
+    "path": "mobile/src/modules/learning-workspace-runtime-entry.mjs"
+  },
+  {
+    "sha256": "097D35FA907274C9F63EF60A6C2E5190335D3C20ACDA7737EB5DFC319C6BF63C",
+    "path": "mobile/src/modules/knowledge-composer.mjs"
+  },
+  {
+    "sha256": "460ED0EB9DC276C35C4760DAC5625BEC9D6E0F88857C3B31D306752DF0C2350D",
+    "path": "mobile/src/modules/reminders-selection.mjs"
+  },
+  {
+    "sha256": "EEE730277278C065E3F47A56D8A674A617C41309EA28E036D1145563BFDAD74B",
+    "path": "mobile/src/modules/knowledge-native.mjs"
+  },
+  {
+    "sha256": "51DA6D31BADCEF52FABCF775E1AA9B11C3392FE8AAC63BD529F79805389FC094",
+    "path": "mobile/src/modules/appearance-model.mjs"
+  },
+  {
+    "sha256": "817371BE925192DCC67A1C433362136132FBE8686677A0ACFF6CE6E41F099DB2",
+    "path": "mobile/src/modules/ai-advisor-usage-view.mjs"
+  },
+  {
+    "sha256": "9F681FDC9993D0ACB2861ED95B2BFB701FFF1ECC84221E219CDEFF3A86F79C64",
+    "path": "mobile/src/modules/reminders-runtime.mjs"
+  },
+  {
+    "sha256": "11CFF8C1E51D2D1BD896B94ECA1FDB7FC9EF79FD4AC3794E42EBD1CB30A92AA0",
+    "path": "mobile/public/scripts/learning-workspace-runtime.js"
+  },
+  {
+    "sha256": "E9873CF22579A2B4C84DA975D7A88FFEB0B32C240E7403462312E5F0C68B9055",
+    "path": "mobile/src/modules/ai-advisor-window.mjs"
+  },
+  {
+    "sha256": "AF7F637FC3DF681442610822CCB184697A7A58B8A137DDF8C9DFC94AA13F0035",
+    "path": "mobile/src/modules/timetable-control-center.mjs"
+  },
+  {
+    "sha256": "A8930D3BC0A34C9C2942B44A4CD95AB4F221409C58DE5D14AAC07E2216F3C8CF",
+    "path": "mobile/src/modules/knowledge-library.mjs"
+  },
+  {
+    "sha256": "266064F05043CFC89381589E71B2856B24D738A8BB1FD56BC07603D55F61EC5F",
+    "path": "mobile/src/modules/health-experience.mjs"
+  },
+  {
+    "sha256": "40AA46D25A8DF8493A0F82C46068BAAAF892BEA6BD54D7A03468C491AE0A0289",
+    "path": "mobile/src/modules/ai-advisor-speech.mjs"
+  },
+  {
+    "sha256": "AA993768E8B75894A85C9ACD3567A0AA38BF9F9607EDB03EDEF8AB0BE0360850",
+    "path": "mobile/public/scripts/timetable-export-runtime.js"
+  },
+  {
+    "sha256": "17EA693FBF9D287CCE7B3E5BB5CEBB8B616A89F912184C5C7CE6A0DCB01ACBE9",
+    "path": "mobile/src/modules/skill-tree-templates.mjs"
+  },
+  {
+    "sha256": "C8B1D9819A6AA2B5B5323C87D1A0CAEB32216DAA4FF32C4F35C96F4CFBE1086D",
+    "path": "mobile/src/modules/reminders-domain.mjs"
+  },
+  {
+    "sha256": "A3634772936BEFB5B764EEEE12F6FDE9ADBAE76C29BA682D535293D28E67F6AD",
+    "path": "mobile/src/modules/skill-tree-graph.mjs"
+  },
+  {
+    "sha256": "4061DC18AA72C304C5790077471760F0DFA6D4DB21C634CEF171C39115A3029F",
+    "path": "mobile/src/modules/skill-tree-domain.mjs"
+  },
+  {
+    "sha256": "30B04F3DE048B802B4BE3E583E2470B09AC6CC15A610C2B127DF569FF11F4FA5",
+    "path": "mobile/src/modules/experience-ui.mjs"
+  },
+  {
+    "sha256": "96BCD39A7E0739FA416C2BB03908852AEFB67B3683E4AC4D9D5090B65FA42BC7",
+    "path": "mobile/src/modules/timetable-import-center.mjs"
+  },
+  {
+    "sha256": "CC30B9FE930D3209EAF607F78F20DF1AD8453FAD76A02B0B71FC5324B3536661",
+    "path": "mobile/src/modules/ai-advisor-runtime.mjs"
+  },
+  {
+    "sha256": "748186FAF48FEAC7474F946E8063B78333B95776DE8A9014760E7837A91894EA",
+    "path": "mobile/src/modules/timetable-share.mjs"
+  },
+  {
+    "sha256": "A5F95F9D27F88066F8843A19F9832740B4587B31A5D07ECC4F71D8178C3DA084",
+    "path": "mobile/src/modules/reminders-ui.mjs"
+  },
+  {
+    "sha256": "2B235D04831CD10DA2797C1CDBFCC5834D771364F281889792641B8AFAC2D3D4",
+    "path": "mobile/src/modules/skill-tree-knowledge.mjs"
+  },
+  {
+    "sha256": "43BC8DC167C1737ABCDF571D3D2888ADFCD6258EFAC400E25C3A2D0F01CB8A93",
+    "path": "mobile/src/modules/skill-tree-backup.mjs"
+  }
+]

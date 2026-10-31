@@ -39,7 +39,7 @@ test('model task calls produce editable previews and only approval commits real 
  const f=fixture();await f.service.send('创建一个数学任务');assert.equal(f.getState().tasks.length,0);assert.equal(f.getState().aiAdvisor.proposals[0].status,'pending');
  const proposal=f.getState().aiAdvisor.proposals[0];await f.service.editProposal(proposal.id,{title:'重新核对图论',subject:'数学'});assert.equal(f.getState().tasks.length,0);
  await f.service.decide(proposal.id,'approve');assert.equal(f.getState().tasks[0].title,'重新核对图论');assert.equal(f.getState().aiAdvisor.proposals[0].status,'approved');
- assert.equal(f.getState().aiAdvisor.usage.totalTokens,13);
+ assert.equal(f.getState().aiAdvisor.usage.totalTokens,16);
 });
 test('cancellation and changed snapshots never apply previewed mutations',async()=>{
  const f=fixture();await f.service.send('创建任务');const id=f.getState().aiAdvisor.proposals[0].id;await f.service.decide(id,'cancel');assert.equal(f.getState().tasks.length,0);assert.equal(f.getState().aiAdvisor.proposals[0].status,'cancelled');
@@ -147,4 +147,20 @@ test('reference picker preserves one plan and report date scope in outgoing cont
  const report=f.service.createReference('report',{start:'2026-10-07',end:'2026-10-07',blocks:['learning']});assert.equal(report.data.learning.sessionCount,1);assert.equal(report.data.learning.daily.length,1);f.calls.length=0;await f.service.send('分析报告',[report]);assert.ok(!JSON.stringify(f.calls).includes('2026-10-01')); 
  f.mutate(s=>s.aiAdvisor.config.permissions.health=false);assert.throws(()=>f.service.createReference('report',{start:'2026-10-07',end:'2026-10-07',blocks:['health']}),/权限/);
  assert.throws(()=>f.service.createReference('timetable',{planId:'missing'}),/不存在/);
+});
+
+ test('report source remains available with only health or events permission',()=>{
+ for(const category of ['health','events']){
+  const f=fixture();f.mutate(s=>{s.aiAdvisor.config.permissions.learning=false;s.aiAdvisor.config.permissions.health=category==='health';s.aiAdvisor.config.permissions.events=category==='events';});
+  const report=f.service.listReferenceSources().find(r=>r.kind==='report');assert.ok(report);assert.deepEqual(report.blocks,[category]);assert.deepEqual(Object.keys(report.data),[category]);
+  assert.throws(()=>f.service.createReference('report',{blocks:['learning']}),/权限/);
+ }
+ const f=fixture();f.mutate(s=>{s.aiAdvisor.config.permissions.learning=false;s.aiAdvisor.config.permissions.health=false;s.aiAdvisor.config.permissions.events=false;});assert.equal(f.service.listReferenceSources().some(r=>r.kind==='report'),false);
+});
+
+test('interactive cards default enabled and explicit disable suppresses tools and fallback cards',async()=>{
+ const f=fixture();f.transport.chat=async payload=>{f.calls.push(payload);return {text:'plain answer',toolCalls:[]};};
+ await f.service.send('hello');assert.ok(f.calls[0].tools.some(t=>t.function.name==='present_card'));
+ f.mutate(s=>{s.aiAdvisor.config.interactiveCards=false;s.aiAdvisor.proposals=[];});f.calls.length=0;
+ await f.service.send('hello again');assert.equal(f.calls[0].tools.some(t=>t.function.name==='present_card'),false);assert.equal(f.service.getData().proposals.length,0);
 });

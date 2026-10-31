@@ -28,7 +28,9 @@ test('exposes the approved settings surfaces and card-type editor hooks', () => 
   for (const section of ['plans', 'cards', 'reminders', 'help', 'share']) {
     assert.match(ui, new RegExp("id:'" + section + "'"));
   }
-  assert.match(ui, /暂未开放/);
+  assert.doesNotMatch(ui, /提醒暂未开放/);
+  assert.match(ui, /reminder-center/);
+  assert.match(ui, /remind-card/);
   assert.match(ui, /时间表设置/);
   const plan = createPlan({cards:[{id:'sample',type:'course'}]});
   const editor = cardEditor(plan.cards[0],plan);

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "web/tests/reminders-actions-browser.test.mjs",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-actions-browser.test.mjs",
+    "sha256": "7a06092204bcbbc1fbb7f7527ca6a571ae8fabf4e4025815e1d49f6eb1e0e7ef"
+  },
+  {
+    "path": "web/tests/reminders-browser.test.mjs",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-browser.test.mjs",
+    "sha256": "b7f8d46bf5f1e303900487ef03f6965a5f8c8fc14bbfe4a4b7d501a7e9db76ce"
+  },
+  {
+    "path": "web/tests/reminders-important-inline-browser.test.mjs",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-important-inline-browser.test.mjs",
+    "sha256": "4210130d7bfdf1255be93dcb29660dd16ecb7ca9dfdcad5b607e3bb194203019"
+  },
+  {
+    "path": "web/tests/reminders-none-browser.test.mjs",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-none-browser.test.mjs",
+    "sha256": "82670a3597a2388e633797416f658ab45617e1bdfe00190674aedc74fca011dc"
+  },
+  {
+    "path": "web/tests/reminders-redesign.test.mjs",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-redesign.test.mjs",
+    "sha256": "bbe8dd46c23e39b7ec22aaf80ff1732e63695762992e3f5d9560b1c4842af53a"
+  }
+]

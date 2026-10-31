@@ -1,0 +1,1726 @@
+[
+  {
+    "path": "mobile/src/modules/skill-tree-ui.mjs",
+    "sha256": "04BAEE625507308F6400597DDB4AB944A8378D9A9CEDC2909B5B35CD1576628A"
+  },
+  {
+    "path": "mobile/src/modules/timetable-file-save.mjs",
+    "sha256": "DB45E643DF4396FB42CBA824425B0FFAC385ECD5A4BF499687B39177B9CE95C0"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-markdown.mjs",
+    "sha256": "93BCFBCCE6077EC2AF5D401CA683601005B6CE9E645CE53184EFC6B005288008"
+  },
+  {
+    "path": "mobile/src/modules/plugin-registry.mjs",
+    "sha256": "212326957778ABE02D537A07C377F36F9577D7E41B43D2237C2E02FAB51DAEFF"
+  },
+  {
+    "path": "mobile/src/modules/ai-provider-client.mjs",
+    "sha256": "3E5F0242044F3A07AA544288A6FA74D0AE306D9893F568E4754F0ADB329E02DC"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-errors.mjs",
+    "sha256": "03411A0A1C3D31F248AA6F038418DD8BDD7E3D3D8061504DB1094A1BF4B97935"
+  },
+  {
+    "path": "mobile/src/modules/learning-experience.mjs",
+    "sha256": "22851DB3D98D7634C94C6C2CF6A01E002BA86206E16B0EA31996A0774FD4DE26"
+  },
+  {
+    "path": "mobile/src/modules/timetable-brand-icons.mjs",
+    "sha256": "DBABFB3B4890EF594F104DCC1D933FD5B173A49EA8D1AE327AAD756833AAEF9E"
+  },
+  {
+    "path": "mobile/public/assets/vendor/zai-dark.png",
+    "sha256": "15EA1BC8D39CFD373EE9774C59C4163DF7F4F0E4028A25E06021906102462D8D"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-search.mjs",
+    "sha256": "216F8ADAFFEFF6C99B02DE4CD10FAB9874BB714E234032A38EC21EDBED2031E8"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-runtime.mjs",
+    "sha256": "C1163094F92DF1042512DC097EB6B3A9BF53E3639DBFE6A1FBCB9990B3A81608"
+  },
+  {
+    "path": "mobile/src/modules/timetable-exports.mjs",
+    "sha256": "79F8DC52EA250EB419162F89D0E5BD670C76170FD597375838347F0D33F71489"
+  },
+  {
+    "path": "mobile/src/modules/ai-provider-catalog.mjs",
+    "sha256": "9DF8F450DD49C925D6481D76A682ED409C5EA6D9054187315FFD6B2C4B8516AE"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-backup.mjs",
+    "sha256": "9EBD094A58678199BFF5F79F9D23DD76744FA76BC10B1C42AF6359A095AD0A32"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-service.mjs",
+    "sha256": "28FCD9DDA53375C86576E6C88B6F7666BEA3D219DE4658B10D7AB02AECDCE6B4"
+  },
+  {
+    "path": "mobile/src/modules/timetable-codec.mjs",
+    "sha256": "6F92ABFBBB15280087783D32B2632A92EE64168C9C3FD0FA5BBCF75EB93DF25C"
+  },
+  {
+    "path": "mobile/src/modules/data-management.mjs",
+    "sha256": "13A02A07499E28F4D1A7BA4EA82A6FD19EBE5210E22FE1537E7CFEE5767DB7B7"
+  },
+  {
+    "path": "mobile/src/modules/ai-connection-registry.mjs",
+    "sha256": "C3A0A231687F05B4AB4099E4F09F9045455076F55311415880965CA657983E8B"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-proposals.mjs",
+    "sha256": "7BFCE1F3C5FE34A2FF86E23A1A6CA9E1F1FAC7D1E37222D0794A7589DF7AEBC1"
+  },
+  {
+    "path": "mobile/public/assets/vendor/anthropic.png",
+    "sha256": "C91922918EDEEF31AF5E969413C0EECF583707D14588DE3FECC1D649B4303BF7"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-pdf-font.mjs",
+    "sha256": "1959ED910E51D29A23B8D6CD9148A9ADB5D031F694B44D0E0F3046E66F1CBB34"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-file-access.mjs",
+    "sha256": "1D8703DCB71A337D0C85C0F1BB23CC21EDB921D03EB3A4F4D522F2C45FAD5361"
+  },
+  {
+    "path": "mobile/src/modules/reminders-sources.mjs",
+    "sha256": "9C1775294605F03165D1C1E234A10368D1F805E930133E9F5A964B89E45F4857"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-proposals-ui.mjs",
+    "sha256": "847D26A16DB05DB7A8831265805BCA6078C495EF46591C65236F3FF7452E5D48"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-formats.mjs",
+    "sha256": "BA85C88A8F81FFF2A1CA7669956586123355D5C4A1D16A0CCBFF9E3A6F55F938"
+  },
+  {
+    "path": "mobile/src/modules/timetable-card-display.mjs",
+    "sha256": "FB2317C0EF6F646C1F0177FF73466BEF443797A7618FF8C99FBEDC9377730D88"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-ui.mjs",
+    "sha256": "908C265A67F30CC08DA8FB9BBCBA4D47D6CC37145F5573CD893680030AE427E8"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-transport.mjs",
+    "sha256": "889AF9044FDBB84FC59FACF3D18B11D33ADD822CDEF5038618CF1A5D24856F13"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-picker.mjs",
+    "sha256": "096ED48956D74BA758BEAFE090635CB1DAA59FE41D8721B63E6A7E3197E67E06"
+  },
+  {
+    "path": "mobile/public/assets/vendor/sources.json",
+    "sha256": "FF0B93F0AB53358D431CBDD6E98A5660FBBE2153FE336D91AD0363B84B0BF9DC"
+  },
+  {
+    "path": "mobile/public/scripts/timetable-management-runtime.js",
+    "sha256": "90C5A8E11ACE0A0421A855E5F186EC88529B15E1B0C16858A1392055F028892F"
+  },
+  {
+    "path": "mobile/src/modules/ai-attachment-opener.mjs",
+    "sha256": "9E09C22D443BF4A96BF50738FFEE91E466FDD7528D461A5A6268CF9E098E52BB"
+  },
+  {
+    "path": "mobile/public/scripts/knowledge-formats-runtime.js",
+    "sha256": "0345BCD4C1050BE1FA4380D90312D918778A3E4B91AD44524450914CBD864218"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-advisor.mjs",
+    "sha256": "D8C2E7785031571607A107B611E8C88571BB0ED86546CF2DC5DCA770203CFB9D"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-workspace.mjs",
+    "sha256": "BC3F3A0B0EB6A6087D44CFC10F70641E3617A23BDB0C5D0CBB36C0BDA8C88482"
+  },
+  {
+    "path": "mobile/public/scripts/timetable-import-runtime.js",
+    "sha256": "76192831F46375518C1499860AB940FE704D4E5DCCE68E0609BF537DD3FE391C"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-layout.mjs",
+    "sha256": "2A20433CB60AD45A1FB73DCE927DBABE369FF60C71DC16479E972E1AD7EDE627"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-connection.mjs",
+    "sha256": "2AB10CC645CA43F71B517B82EB3842A9D91BA18694E950CDA0B0E8C7E150A248"
+  },
+  {
+    "path": "mobile/src/modules/reminders-schedule.mjs",
+    "sha256": "35B423D1C1B64710DF51FD0FDE8940A8CCE6A85483B1163773C02269BEAC9067"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-interaction-contract.mjs",
+    "sha256": "10B104E0AE77D4DB3B465437ECA3B3A6373977433342BD0E86DA16E14B6CA903"
+  },
+  {
+    "path": "mobile/src/modules/timetable-layout.mjs",
+    "sha256": "90732B140DF4C62487277E3D8B04DFD9A2A30F333DECCF40CBEDA52B49014623"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-text.mjs",
+    "sha256": "C6BCDF18DC4DD225EF1309B5EDB18B24F7E1278DE4BEC0794ACD97BB727778E2"
+  },
+  {
+    "path": "mobile/src/modules/reminders-ui-model.mjs",
+    "sha256": "0E61B2A7CC5A3AE76A1D09A7FAA1DE422EC1E993E297CC7A7BFC47395C838DE9"
+  },
+  {
+    "path": "mobile/src/modules/timetable-styles.mjs",
+    "sha256": "7D59C79922875D06864F747315D3A3BC048F28DB7AFFEEB491D97F8A7613E092"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-workspace-store.mjs",
+    "sha256": "C3CD0D6BEB455D8DF3A319064AFED67C4443C02F8E46F7910C28524CDED2D092"
+  },
+  {
+    "path": "mobile/src/modules/session-policy.mjs",
+    "sha256": "D209F11CB2CF1E514EDE3C6A66691D6AF2C12079B66F628B0114ADB80BF6A666"
+  },
+  {
+    "path": "mobile/public/scripts/page-settings-runtime.js",
+    "sha256": "A23EA2BCE192ECB4DED813E203445D42DAAB397D383F4AE4EF728D48C1B364AF"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-native-workspace.mjs",
+    "sha256": "916FDA5C0C04EC2F6C47A738DEC972ADD12A5415F211932E8A188F73A390C383"
+  },
+  {
+    "path": "mobile/src/modules/reminders-styles.mjs",
+    "sha256": "1B682675BBA7AEF337F75664EDBB51E9371733F18C29331F0EE5330CA260B220"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-background.mjs",
+    "sha256": "12A566329D3BE02366DBD9087AEF43B76033E2C9C1908A87D1F5F7A3F420C255"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-formats-runtime-entry.mjs",
+    "sha256": "4309771CE20BD99F442282D7C3038A52513D66A040C452E5149065F2F50ADBCE"
+  },
+  {
+    "path": "mobile/src/modules/ai-provider-diagnostics.mjs",
+    "sha256": "AD5C41655597E7ACCBA4D2417B3800B077FA41278A3CAF34172AA21A40B16D62"
+  },
+  {
+    "path": "mobile/src/modules/timetable-import-runtime-entry.mjs",
+    "sha256": "1B30B4E635AFAC00F0662E3EAEB551CF86DAB868B0CCEAADADB41D773D1184E1"
+  },
+  {
+    "path": "mobile/src/modules/timetable-workspace.mjs",
+    "sha256": "1F4B679D85E7EA38308FF6D0EB67A28DB9E402175E2B6E0A562800E72E739AB4"
+  },
+  {
+    "path": "mobile/src/modules/reminders-backup.mjs",
+    "sha256": "5ED9FE34360751672220E89795CF34E2514E7B0D58B10C3C1FAF49704A4BA624"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-extract.mjs",
+    "sha256": "7F50CEF567AD68E3415F7E42FFAA658DE57A4EFB3154B1A7D86E9DE0989805DF"
+  },
+  {
+    "path": "mobile/public/assets/vendor/google.png",
+    "sha256": "5E7CFECAA53F4F65A313FE89B0F389548126544A78FAD8489510C70AE641A4A1"
+  },
+  {
+    "path": "mobile/public/assets/vendor/openai.svg",
+    "sha256": "1162B393A523A4F0B9C8ABC728B0EAB9014C21BCA50EEEAFD56740DE287F54CD"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-prompts.mjs",
+    "sha256": "EBF63C30B562C6487D8DC1B4EBAA46BFA1E12726CE0D1752924D138AED11632B"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-backup-ui.mjs",
+    "sha256": "BE297BE0A55B2C2A72E864116BBDADB71022D3C3429EA23AD915014FDE0694D0"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-styles.mjs",
+    "sha256": "A55C120161A662C84FC881FC7F7A9657BADFCE09AB3A20ED4C3ACFB2274E1AC8"
+  },
+  {
+    "path": "mobile/src/modules/timetable-management-runtime-entry.mjs",
+    "sha256": "03F68A676BF4CB64710E2F153FF46AC6EA1EAA37106C7278E9F5A34BD5FBD2E0"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-advisor.mjs",
+    "sha256": "5E64E61246EE1BCB8AB2A67F831BD016092A9F0AEE5C0B7B09CDEAFFBBB171C0"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-file-tools.mjs",
+    "sha256": "7D4CE29A7813A739FCD026CE58893C77AC43517561FBC89429017CE53208B192"
+  },
+  {
+    "path": "mobile/src/modules/timetable-export-runtime-entry.mjs",
+    "sha256": "898977C52005A0186B94AD45E8A3A7368B7627A1F514DB27B782631A833CE2A4"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-retrieval.mjs",
+    "sha256": "7EC9E8DBC5BFCD724984B288E8C8CFEC034EA4E068184742726823AF19B2FEBA"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-document-parser.mjs",
+    "sha256": "6B271279520EEF822AB0A444C8B397E8600F488CB2E5FA9431E8BA60382CE495"
+  },
+  {
+    "path": "mobile/src/modules/settings-state.mjs",
+    "sha256": "50EA0192700331F5113BD404E6A2B6AB0EAC5C20B648DF26F35664CE9A55577A"
+  },
+  {
+    "path": "mobile/public/assets/vendor/deepseek.svg",
+    "sha256": "1BACA650464894BF16560EE7959495B6BCCB822C9BD3BB206B5AA35C200ACFFE"
+  },
+  {
+    "path": "mobile/src/modules/timetable-management-ui.mjs",
+    "sha256": "8E4111953E666AEB03479CA73CE43FADCE32A25379A274EAE2D4B863DF02513C"
+  },
+  {
+    "path": "mobile/public/assets/vendor/zai.png",
+    "sha256": "15EA1BC8D39CFD373EE9774C59C4163DF7F4F0E4028A25E06021906102462D8D"
+  },
+  {
+    "path": "mobile/src/modules/import-policy.mjs",
+    "sha256": "83EAFD8F61EA42CBC0A42BABB4C3B8E6E6EBCD33E03AFA332F69F6C3E4B3BD15"
+  },
+  {
+    "path": "mobile/src/modules/ai-desktop-bridge.mjs",
+    "sha256": "7722848D8DF6966C7901ACF55385B182A6AC363297ABEE13C78CFD509F0E5147"
+  },
+  {
+    "path": "mobile/src/modules/reminders-app-adapter.mjs",
+    "sha256": "6A132A645BA5BA95F13C7A7A839D845E4CF407620F7A9D78A319A6F4B41AE55B"
+  },
+  {
+    "path": "mobile/src/index.html",
+    "sha256": "BD453352BB27CB81AD246470550605F13D9BDA5D0E387275C7DD00C22D0B3CF8"
+  },
+  {
+    "path": "mobile/src/modules/learning-experience-styles.mjs",
+    "sha256": "44730AD3FACD1B3811E2397004842F2B46C1467D1109497D8B37FCE9D31E0DA9"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-attachments.mjs",
+    "sha256": "5EC1489E80B13D51FDC5B3360DEC1406A308650AE5FE9E116A08696A2F787760"
+  },
+  {
+    "path": "mobile/public/assets/vendor/openrouter.svg",
+    "sha256": "91BE6B8A91745F089BFE42B89A5CBCD4B666FCA6473610F9A6C11A31BD7523BC"
+  },
+  {
+    "path": "mobile/src/modules/report-experience.mjs",
+    "sha256": "F48D2FB3376A925AA2BF6C81C7B997AED37FC75421AF029B9D9B077BBA8B6AC0"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-import-ui.mjs",
+    "sha256": "9A55C51942E23436C875F7CC46D4648876EA971D3B4AA23AE37ED3AA872A3FF3"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-source-editor.mjs",
+    "sha256": "DAA51FE8B7386E087990617DA0C7113ED169EB8A38EB3634E99A0B627F8A51A0"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-file-tree.mjs",
+    "sha256": "35C908E68DACD62539E871BAF86856AF48F0DCE1479111BC4B3392F0328F1D6F"
+  },
+  {
+    "path": "mobile/public/knowledge-base.html",
+    "sha256": "8C6415C3CDDBF1F45B227E4FFF8ECE2C6B580335BC4745FFD286FC8AA3AA224B"
+  },
+  {
+    "path": "mobile/src/modules/timetable-editor-views.mjs",
+    "sha256": "31E054A4967DFC7E174A32D9C0039169C04BAEF0349ACA09D6E3A339301F72E0"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-advisor-ui.mjs",
+    "sha256": "50B6B64B86E24732578353F17228258726491C041C5C8F03B079C4C024E961B5"
+  },
+  {
+    "path": "mobile/public/assets/vendor/deepseek-dark.svg",
+    "sha256": "357E144B8F2A169A0EDB8EB4EF6472C9A6D4B5B8AA945561A61B09BED133E38D"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-document-runtime-entry.mjs",
+    "sha256": "E3767A629BD8A4DC16F0BA8A3FBA0658A6F1821921A2873A9D7BA66C96174DD4"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-host.mjs",
+    "sha256": "95FF3906349F12A0193FD329B6BE50B3DED4AE82AC189911E9D49A58857F39D4"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-media.mjs",
+    "sha256": "AB630E7DA7C011E215B62E1DCAB350BB2F96C803C6897FA2C5EF4E7A06A34C34"
+  },
+  {
+    "path": "mobile/src/modules/pdf-timetable-adapter.mjs",
+    "sha256": "30194C97629FE7AD03C01566CE72B8BB4BEDA7A7E11F0A517F000BFBAC92E54C"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-workspace-actions.mjs",
+    "sha256": "45D91AF09AEEA60F6C844D09C274133DC895AA2B5CB4ADF1586FF9DCED1A5233"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-domain.mjs",
+    "sha256": "B4BD4C950D99ABEC7135D7636CAB5D00BC2655E0C39C21F332A947AAD5E7DE77"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-service.mjs",
+    "sha256": "A6AAABCD212FEFBD22FFDC3E040AA253F4BDAA57C72069D9756FFC4A0F7F2374"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-cards.mjs",
+    "sha256": "F116339E597513418B8A843ACA74565F8BC45D72A20C5F89D679CB7CCC7137B2"
+  },
+  {
+    "path": "mobile/src/modules/reminders-history.mjs",
+    "sha256": "120DBA49AEB377BC9B5618AAA6ACB48C4AE4370A8D8FEBFBABA8FB536B404415"
+  },
+  {
+    "path": "mobile/public/assets/vendor/openrouter-dark.svg",
+    "sha256": "385BBF00CD5718AD652FDFC05B4B4E7D0EA3A834CFD807E1133D3BEE2B9A7C81"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-library-tools.mjs",
+    "sha256": "97AAA541124DE3B8953D972D5714D99DF1575F28372050C482E56E3DC2D6DD47"
+  },
+  {
+    "path": "mobile/src/modules/timetable-image.mjs",
+    "sha256": "DE045F758F933B1E8AE1447E8A5389560598F16212548E163C9224AA98017B14"
+  },
+  {
+    "path": "mobile/public/scripts/knowledge-pdf-runtime.js",
+    "sha256": "72251CE4547C26F9B9C5815B2053010CBEF874A5BB5506CA62EEB8A6D184B9AA"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-markup.mjs",
+    "sha256": "A7E71AA991C6DF2EDB9991F2F8D406D0A1936D62443383840C96890DD7413D03"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-window-styles.mjs",
+    "sha256": "22E47704D5B40077F9A25B5CB43C1FD7A1C54DEF6027D267BDEFE1FA96C0AB5D"
+  },
+  {
+    "path": "mobile/src/modules/appearance-settings.mjs",
+    "sha256": "AE54251163316E232526DA3FDA899939DC19F0ED922BFE69419C4500E6E02FC6"
+  },
+  {
+    "path": "mobile/src/modules/appearance-styles.mjs",
+    "sha256": "2840845CCCDFED38F96E40BA72AA76D2905152E264D7D2E7569967BC4E6DE842"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-settings.mjs",
+    "sha256": "9733A06BB177266A637B3A42CE956357EBAF8F98026170A1D32D99566E1CF7B2"
+  },
+  {
+    "path": "mobile/src/modules/timetable-presentation.mjs",
+    "sha256": "C17994D71988A3FFF72893784E6576F09B91D1B778165AFE1ECF80A4AFABAA29"
+  },
+  {
+    "path": "mobile/src/modules/appearance-fonts.mjs",
+    "sha256": "C018A713982CE932F203273D8A86C22A34BBB680B56DF1A8C7135563C77912EF"
+  },
+  {
+    "path": "mobile/public/scripts/soft-ui-runtime.js",
+    "sha256": "3A598CB1658E038E0D967671B259392C46DBD9B00D2783A947E779C4E445305E"
+  },
+  {
+    "path": "mobile/src/modules/timetable-importers.mjs",
+    "sha256": "DF719350184A88F2E7A092FB35846A62D46540C6DB26B3F266D95EE5CDCE64F4"
+  },
+  {
+    "path": "mobile/public/scripts/knowledge-document-runtime.js",
+    "sha256": "B6AC027AF4F9C92C067F7ED7465053F48C44482151338867517340438558EE0D"
+  },
+  {
+    "path": "mobile/src/modules/learning-workspace-runtime-entry.mjs",
+    "sha256": "F0DC0E2476713A357D2F9F61A5AFAC1373BCF87E46056A5670AF8CC4FC45FC60"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-composer.mjs",
+    "sha256": "097D35FA907274C9F63EF60A6C2E5190335D3C20ACDA7737EB5DFC319C6BF63C"
+  },
+  {
+    "path": "mobile/src/modules/reminders-selection.mjs",
+    "sha256": "460ED0EB9DC276C35C4760DAC5625BEC9D6E0F88857C3B31D306752DF0C2350D"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-native.mjs",
+    "sha256": "EEE730277278C065E3F47A56D8A674A617C41309EA28E036D1145563BFDAD74B"
+  },
+  {
+    "path": "mobile/src/modules/appearance-model.mjs",
+    "sha256": "51DA6D31BADCEF52FABCF775E1AA9B11C3392FE8AAC63BD529F79805389FC094"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-usage-view.mjs",
+    "sha256": "817371BE925192DCC67A1C433362136132FBE8686677A0ACFF6CE6E41F099DB2"
+  },
+  {
+    "path": "mobile/src/modules/reminders-runtime.mjs",
+    "sha256": "9F681FDC9993D0ACB2861ED95B2BFB701FFF1ECC84221E219CDEFF3A86F79C64"
+  },
+  {
+    "path": "mobile/public/scripts/learning-workspace-runtime.js",
+    "sha256": "D70F80C14A7B8BB1543899A57F64AB723846BA8716C9A84643530C5F857C7FF3"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-window.mjs",
+    "sha256": "E9873CF22579A2B4C84DA975D7A88FFEB0B32C240E7403462312E5F0C68B9055"
+  },
+  {
+    "path": "mobile/src/modules/timetable-control-center.mjs",
+    "sha256": "AF7F637FC3DF681442610822CCB184697A7A58B8A137DDF8C9DFC94AA13F0035"
+  },
+  {
+    "path": "mobile/src/modules/knowledge-library.mjs",
+    "sha256": "A8930D3BC0A34C9C2942B44A4CD95AB4F221409C58DE5D14AAC07E2216F3C8CF"
+  },
+  {
+    "path": "mobile/src/modules/health-experience.mjs",
+    "sha256": "266064F05043CFC89381589E71B2856B24D738A8BB1FD56BC07603D55F61EC5F"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-speech.mjs",
+    "sha256": "40AA46D25A8DF8493A0F82C46068BAAAF892BEA6BD54D7A03468C491AE0A0289"
+  },
+  {
+    "path": "mobile/public/scripts/timetable-export-runtime.js",
+    "sha256": "AA993768E8B75894A85C9ACD3567A0AA38BF9F9607EDB03EDEF8AB0BE0360850"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-templates.mjs",
+    "sha256": "17EA693FBF9D287CCE7B3E5BB5CEBB8B616A89F912184C5C7CE6A0DCB01ACBE9"
+  },
+  {
+    "path": "mobile/src/modules/reminders-domain.mjs",
+    "sha256": "C8B1D9819A6AA2B5B5323C87D1A0CAEB32216DAA4FF32C4F35C96F4CFBE1086D"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-graph.mjs",
+    "sha256": "A3634772936BEFB5B764EEEE12F6FDE9ADBAE76C29BA682D535293D28E67F6AD"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-domain.mjs",
+    "sha256": "4061DC18AA72C304C5790077471760F0DFA6D4DB21C634CEF171C39115A3029F"
+  },
+  {
+    "path": "mobile/src/modules/experience-ui.mjs",
+    "sha256": "30B04F3DE048B802B4BE3E583E2470B09AC6CC15A610C2B127DF569FF11F4FA5"
+  },
+  {
+    "path": "mobile/src/modules/timetable-import-center.mjs",
+    "sha256": "96BCD39A7E0739FA416C2BB03908852AEFB67B3683E4AC4D9D5090B65FA42BC7"
+  },
+  {
+    "path": "mobile/src/modules/ai-advisor-runtime.mjs",
+    "sha256": "CC30B9FE930D3209EAF607F78F20DF1AD8453FAD76A02B0B71FC5324B3536661"
+  },
+  {
+    "path": "mobile/src/modules/timetable-share.mjs",
+    "sha256": "748186FAF48FEAC7474F946E8063B78333B95776DE8A9014760E7837A91894EA"
+  },
+  {
+    "path": "mobile/src/modules/reminders-ui.mjs",
+    "sha256": "A5F95F9D27F88066F8843A19F9832740B4587B31A5D07ECC4F71D8178C3DA084"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-knowledge.mjs",
+    "sha256": "44849B0605C9A3EEEF525A7D38F1A91D38C78087F8A1A4D864F20DB8038CF3FB"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-backup.mjs",
+    "sha256": "43BC8DC167C1737ABCDF571D3D2888ADFCD6258EFAC400E25C3A2D0F01CB8A93"
+  },
+  {
+    "path": "mobile/src/modules/skill-tree-projections.mjs",
+    "sha256": "6AE56FFB7300512BD68438BEDEE77C11BB7927750D6E2DFA1D490B63B68390AF"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-attachments.mjs",
+    "sha256": "5EC1489E80B13D51FDC5B3360DEC1406A308650AE5FE9E116A08696A2F787760"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-background.mjs",
+    "sha256": "12A566329D3BE02366DBD9087AEF43B76033E2C9C1908A87D1F5F7A3F420C255"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-cards.mjs",
+    "sha256": "F116339E597513418B8A843ACA74565F8BC45D72A20C5F89D679CB7CCC7137B2"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-connection.mjs",
+    "sha256": "2AB10CC645CA43F71B517B82EB3842A9D91BA18694E950CDA0B0E8C7E150A248"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-document-parser.mjs",
+    "sha256": "6B271279520EEF822AB0A444C8B397E8600F488CB2E5FA9431E8BA60382CE495"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-domain.mjs",
+    "sha256": "B4BD4C950D99ABEC7135D7636CAB5D00BC2655E0C39C21F332A947AAD5E7DE77"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-errors.mjs",
+    "sha256": "03411A0A1C3D31F248AA6F038418DD8BDD7E3D3D8061504DB1094A1BF4B97935"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-file-tools.mjs",
+    "sha256": "7D4CE29A7813A739FCD026CE58893C77AC43517561FBC89429017CE53208B192"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-interaction-contract.mjs",
+    "sha256": "10B104E0AE77D4DB3B465437ECA3B3A6373977433342BD0E86DA16E14B6CA903"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-markdown.mjs",
+    "sha256": "93BCFBCCE6077EC2AF5D401CA683601005B6CE9E645CE53184EFC6B005288008"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-pdf-font.mjs",
+    "sha256": "1959ED910E51D29A23B8D6CD9148A9ADB5D031F694B44D0E0F3046E66F1CBB34"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-prompts.mjs",
+    "sha256": "EBF63C30B562C6487D8DC1B4EBAA46BFA1E12726CE0D1752924D138AED11632B"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-runtime.mjs",
+    "sha256": "CC30B9FE930D3209EAF607F78F20DF1AD8453FAD76A02B0B71FC5324B3536661"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-service.mjs",
+    "sha256": "A6AAABCD212FEFBD22FFDC3E040AA253F4BDAA57C72069D9756FFC4A0F7F2374"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-settings.mjs",
+    "sha256": "9733A06BB177266A637B3A42CE956357EBAF8F98026170A1D32D99566E1CF7B2"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-speech.mjs",
+    "sha256": "40AA46D25A8DF8493A0F82C46068BAAAF892BEA6BD54D7A03468C491AE0A0289"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-transport.mjs",
+    "sha256": "889AF9044FDBB84FC59FACF3D18B11D33ADD822CDEF5038618CF1A5D24856F13"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-ui.mjs",
+    "sha256": "908C265A67F30CC08DA8FB9BBCBA4D47D6CC37145F5573CD893680030AE427E8"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-usage-view.mjs",
+    "sha256": "817371BE925192DCC67A1C433362136132FBE8686677A0ACFF6CE6E41F099DB2"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-window-styles.mjs",
+    "sha256": "22E47704D5B40077F9A25B5CB43C1FD7A1C54DEF6027D267BDEFE1FA96C0AB5D"
+  },
+  {
+    "path": "mobile/public/modules/ai-advisor-window.mjs",
+    "sha256": "E9873CF22579A2B4C84DA975D7A88FFEB0B32C240E7403462312E5F0C68B9055"
+  },
+  {
+    "path": "mobile/public/modules/ai-attachment-opener.mjs",
+    "sha256": "9E09C22D443BF4A96BF50738FFEE91E466FDD7528D461A5A6268CF9E098E52BB"
+  },
+  {
+    "path": "mobile/public/modules/ai-connection-registry.mjs",
+    "sha256": "C3A0A231687F05B4AB4099E4F09F9045455076F55311415880965CA657983E8B"
+  },
+  {
+    "path": "mobile/public/modules/ai-desktop-bridge.mjs",
+    "sha256": "7722848D8DF6966C7901ACF55385B182A6AC363297ABEE13C78CFD509F0E5147"
+  },
+  {
+    "path": "mobile/public/modules/ai-provider-catalog.mjs",
+    "sha256": "9DF8F450DD49C925D6481D76A682ED409C5EA6D9054187315FFD6B2C4B8516AE"
+  },
+  {
+    "path": "mobile/public/modules/ai-provider-client.mjs",
+    "sha256": "3E5F0242044F3A07AA544288A6FA74D0AE306D9893F568E4754F0ADB329E02DC"
+  },
+  {
+    "path": "mobile/public/modules/ai-provider-diagnostics.mjs",
+    "sha256": "AD5C41655597E7ACCBA4D2417B3800B077FA41278A3CAF34172AA21A40B16D62"
+  },
+  {
+    "path": "mobile/public/modules/appearance-fonts.mjs",
+    "sha256": "C018A713982CE932F203273D8A86C22A34BBB680B56DF1A8C7135563C77912EF"
+  },
+  {
+    "path": "mobile/public/modules/appearance-model.mjs",
+    "sha256": "51DA6D31BADCEF52FABCF775E1AA9B11C3392FE8AAC63BD529F79805389FC094"
+  },
+  {
+    "path": "mobile/public/modules/appearance-settings.mjs",
+    "sha256": "AE54251163316E232526DA3FDA899939DC19F0ED922BFE69419C4500E6E02FC6"
+  },
+  {
+    "path": "mobile/public/modules/appearance-styles.mjs",
+    "sha256": "2840845CCCDFED38F96E40BA72AA76D2905152E264D7D2E7569967BC4E6DE842"
+  },
+  {
+    "path": "mobile/public/modules/data-management.mjs",
+    "sha256": "13A02A07499E28F4D1A7BA4EA82A6FD19EBE5210E22FE1537E7CFEE5767DB7B7"
+  },
+  {
+    "path": "mobile/public/modules/experience-ui.mjs",
+    "sha256": "30B04F3DE048B802B4BE3E583E2470B09AC6CC15A610C2B127DF569FF11F4FA5"
+  },
+  {
+    "path": "mobile/public/modules/health-experience.mjs",
+    "sha256": "266064F05043CFC89381589E71B2856B24D738A8BB1FD56BC07603D55F61EC5F"
+  },
+  {
+    "path": "mobile/public/modules/import-policy.mjs",
+    "sha256": "83EAFD8F61EA42CBC0A42BABB4C3B8E6E6EBCD33E03AFA332F69F6C3E4B3BD15"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-advisor-ui.mjs",
+    "sha256": "50B6B64B86E24732578353F17228258726491C041C5C8F03B079C4C024E961B5"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-advisor.mjs",
+    "sha256": "D8C2E7785031571607A107B611E8C88571BB0ED86546CF2DC5DCA770203CFB9D"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-backup-ui.mjs",
+    "sha256": "BE297BE0A55B2C2A72E864116BBDADB71022D3C3429EA23AD915014FDE0694D0"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-backup.mjs",
+    "sha256": "9EBD094A58678199BFF5F79F9D23DD76744FA76BC10B1C42AF6359A095AD0A32"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-composer.mjs",
+    "sha256": "097D35FA907274C9F63EF60A6C2E5190335D3C20ACDA7737EB5DFC319C6BF63C"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-document-runtime-entry.mjs",
+    "sha256": "E3767A629BD8A4DC16F0BA8A3FBA0658A6F1821921A2873A9D7BA66C96174DD4"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-extract.mjs",
+    "sha256": "7F50CEF567AD68E3415F7E42FFAA658DE57A4EFB3154B1A7D86E9DE0989805DF"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-file-access.mjs",
+    "sha256": "1D8703DCB71A337D0C85C0F1BB23CC21EDB921D03EB3A4F4D522F2C45FAD5361"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-file-tree.mjs",
+    "sha256": "35C908E68DACD62539E871BAF86856AF48F0DCE1479111BC4B3392F0328F1D6F"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-formats-runtime-entry.mjs",
+    "sha256": "4309771CE20BD99F442282D7C3038A52513D66A040C452E5149065F2F50ADBCE"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-formats.mjs",
+    "sha256": "BA85C88A8F81FFF2A1CA7669956586123355D5C4A1D16A0CCBFF9E3A6F55F938"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-import-ui.mjs",
+    "sha256": "9A55C51942E23436C875F7CC46D4648876EA971D3B4AA23AE37ED3AA872A3FF3"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-layout.mjs",
+    "sha256": "2A20433CB60AD45A1FB73DCE927DBABE369FF60C71DC16479E972E1AD7EDE627"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-library-tools.mjs",
+    "sha256": "97AAA541124DE3B8953D972D5714D99DF1575F28372050C482E56E3DC2D6DD47"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-library.mjs",
+    "sha256": "A8930D3BC0A34C9C2942B44A4CD95AB4F221409C58DE5D14AAC07E2216F3C8CF"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-markup.mjs",
+    "sha256": "A7E71AA991C6DF2EDB9991F2F8D406D0A1936D62443383840C96890DD7413D03"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-media.mjs",
+    "sha256": "AB630E7DA7C011E215B62E1DCAB350BB2F96C803C6897FA2C5EF4E7A06A34C34"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-native-workspace.mjs",
+    "sha256": "916FDA5C0C04EC2F6C47A738DEC972ADD12A5415F211932E8A188F73A390C383"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-native.mjs",
+    "sha256": "EEE730277278C065E3F47A56D8A674A617C41309EA28E036D1145563BFDAD74B"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-picker.mjs",
+    "sha256": "096ED48956D74BA758BEAFE090635CB1DAA59FE41D8721B63E6A7E3197E67E06"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-proposals-ui.css",
+    "sha256": "9D745557BCE003B0A063F40FB0A3368A53D71ADAC18520D0F68844FA6ABECEC7"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-proposals-ui.mjs",
+    "sha256": "847D26A16DB05DB7A8831265805BCA6078C495EF46591C65236F3FF7452E5D48"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-proposals.mjs",
+    "sha256": "7BFCE1F3C5FE34A2FF86E23A1A6CA9E1F1FAC7D1E37222D0794A7589DF7AEBC1"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-retrieval.mjs",
+    "sha256": "7EC9E8DBC5BFCD724984B288E8C8CFEC034EA4E068184742726823AF19B2FEBA"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-search.mjs",
+    "sha256": "216F8ADAFFEFF6C99B02DE4CD10FAB9874BB714E234032A38EC21EDBED2031E8"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-source-editor.mjs",
+    "sha256": "DAA51FE8B7386E087990617DA0C7113ED169EB8A38EB3634E99A0B627F8A51A0"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-text.mjs",
+    "sha256": "C6BCDF18DC4DD225EF1309B5EDB18B24F7E1278DE4BEC0794ACD97BB727778E2"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-workspace-actions.mjs",
+    "sha256": "45D91AF09AEEA60F6C844D09C274133DC895AA2B5CB4ADF1586FF9DCED1A5233"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-workspace-store.mjs",
+    "sha256": "C3CD0D6BEB455D8DF3A319064AFED67C4443C02F8E46F7910C28524CDED2D092"
+  },
+  {
+    "path": "mobile/public/modules/knowledge-workspace.mjs",
+    "sha256": "BC3F3A0B0EB6A6087D44CFC10F70641E3617A23BDB0C5D0CBB36C0BDA8C88482"
+  },
+  {
+    "path": "mobile/public/modules/learning-experience-styles.mjs",
+    "sha256": "44730AD3FACD1B3811E2397004842F2B46C1467D1109497D8B37FCE9D31E0DA9"
+  },
+  {
+    "path": "mobile/public/modules/learning-experience.mjs",
+    "sha256": "22851DB3D98D7634C94C6C2CF6A01E002BA86206E16B0EA31996A0774FD4DE26"
+  },
+  {
+    "path": "mobile/public/modules/learning-workspace-runtime-entry.mjs",
+    "sha256": "F0DC0E2476713A357D2F9F61A5AFAC1373BCF87E46056A5670AF8CC4FC45FC60"
+  },
+  {
+    "path": "mobile/public/modules/pdf-timetable-adapter.mjs",
+    "sha256": "30194C97629FE7AD03C01566CE72B8BB4BEDA7A7E11F0A517F000BFBAC92E54C"
+  },
+  {
+    "path": "mobile/public/modules/plugin-registry.mjs",
+    "sha256": "212326957778ABE02D537A07C377F36F9577D7E41B43D2237C2E02FAB51DAEFF"
+  },
+  {
+    "path": "mobile/public/modules/reminders-app-adapter.mjs",
+    "sha256": "6A132A645BA5BA95F13C7A7A839D845E4CF407620F7A9D78A319A6F4B41AE55B"
+  },
+  {
+    "path": "mobile/public/modules/reminders-backup.mjs",
+    "sha256": "5ED9FE34360751672220E89795CF34E2514E7B0D58B10C3C1FAF49704A4BA624"
+  },
+  {
+    "path": "mobile/public/modules/reminders-domain.mjs",
+    "sha256": "C8B1D9819A6AA2B5B5323C87D1A0CAEB32216DAA4FF32C4F35C96F4CFBE1086D"
+  },
+  {
+    "path": "mobile/public/modules/reminders-history.mjs",
+    "sha256": "120DBA49AEB377BC9B5618AAA6ACB48C4AE4370A8D8FEBFBABA8FB536B404415"
+  },
+  {
+    "path": "mobile/public/modules/reminders-runtime.mjs",
+    "sha256": "9F681FDC9993D0ACB2861ED95B2BFB701FFF1ECC84221E219CDEFF3A86F79C64"
+  },
+  {
+    "path": "mobile/public/modules/reminders-schedule.mjs",
+    "sha256": "35B423D1C1B64710DF51FD0FDE8940A8CCE6A85483B1163773C02269BEAC9067"
+  },
+  {
+    "path": "mobile/public/modules/reminders-selection.mjs",
+    "sha256": "460ED0EB9DC276C35C4760DAC5625BEC9D6E0F88857C3B31D306752DF0C2350D"
+  },
+  {
+    "path": "mobile/public/modules/reminders-sources.mjs",
+    "sha256": "9C1775294605F03165D1C1E234A10368D1F805E930133E9F5A964B89E45F4857"
+  },
+  {
+    "path": "mobile/public/modules/reminders-styles.mjs",
+    "sha256": "1B682675BBA7AEF337F75664EDBB51E9371733F18C29331F0EE5330CA260B220"
+  },
+  {
+    "path": "mobile/public/modules/reminders-ui-model.mjs",
+    "sha256": "0E61B2A7CC5A3AE76A1D09A7FAA1DE422EC1E993E297CC7A7BFC47395C838DE9"
+  },
+  {
+    "path": "mobile/public/modules/reminders-ui.mjs",
+    "sha256": "A5F95F9D27F88066F8843A19F9832740B4587B31A5D07ECC4F71D8178C3DA084"
+  },
+  {
+    "path": "mobile/public/modules/report-experience.mjs",
+    "sha256": "F48D2FB3376A925AA2BF6C81C7B997AED37FC75421AF029B9D9B077BBA8B6AC0"
+  },
+  {
+    "path": "mobile/public/modules/session-policy.mjs",
+    "sha256": "D209F11CB2CF1E514EDE3C6A66691D6AF2C12079B66F628B0114ADB80BF6A666"
+  },
+  {
+    "path": "mobile/public/modules/settings-state.mjs",
+    "sha256": "50EA0192700331F5113BD404E6A2B6AB0EAC5C20B648DF26F35664CE9A55577A"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-advisor.mjs",
+    "sha256": "5E64E61246EE1BCB8AB2A67F831BD016092A9F0AEE5C0B7B09CDEAFFBBB171C0"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-backup.mjs",
+    "sha256": "43BC8DC167C1737ABCDF571D3D2888ADFCD6258EFAC400E25C3A2D0F01CB8A93"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-domain.mjs",
+    "sha256": "4061DC18AA72C304C5790077471760F0DFA6D4DB21C634CEF171C39115A3029F"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-graph.mjs",
+    "sha256": "A3634772936BEFB5B764EEEE12F6FDE9ADBAE76C29BA682D535293D28E67F6AD"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-host.mjs",
+    "sha256": "95FF3906349F12A0193FD329B6BE50B3DED4AE82AC189911E9D49A58857F39D4"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-knowledge.mjs",
+    "sha256": "44849B0605C9A3EEEF525A7D38F1A91D38C78087F8A1A4D864F20DB8038CF3FB"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-projections.mjs",
+    "sha256": "6AE56FFB7300512BD68438BEDEE77C11BB7927750D6E2DFA1D490B63B68390AF"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-runtime.mjs",
+    "sha256": "C1163094F92DF1042512DC097EB6B3A9BF53E3639DBFE6A1FBCB9990B3A81608"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-service.mjs",
+    "sha256": "28FCD9DDA53375C86576E6C88B6F7666BEA3D219DE4658B10D7AB02AECDCE6B4"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-styles.mjs",
+    "sha256": "A55C120161A662C84FC881FC7F7A9657BADFCE09AB3A20ED4C3ACFB2274E1AC8"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-templates.mjs",
+    "sha256": "17EA693FBF9D287CCE7B3E5BB5CEBB8B616A89F912184C5C7CE6A0DCB01ACBE9"
+  },
+  {
+    "path": "mobile/public/modules/skill-tree-ui.mjs",
+    "sha256": "04BAEE625507308F6400597DDB4AB944A8378D9A9CEDC2909B5B35CD1576628A"
+  },
+  {
+    "path": "mobile/public/modules/timetable-brand-icons.mjs",
+    "sha256": "DBABFB3B4890EF594F104DCC1D933FD5B173A49EA8D1AE327AAD756833AAEF9E"
+  },
+  {
+    "path": "mobile/public/modules/timetable-card-display.mjs",
+    "sha256": "FB2317C0EF6F646C1F0177FF73466BEF443797A7618FF8C99FBEDC9377730D88"
+  },
+  {
+    "path": "mobile/public/modules/timetable-codec.mjs",
+    "sha256": "6F92ABFBBB15280087783D32B2632A92EE64168C9C3FD0FA5BBCF75EB93DF25C"
+  },
+  {
+    "path": "mobile/public/modules/timetable-control-center.mjs",
+    "sha256": "AF7F637FC3DF681442610822CCB184697A7A58B8A137DDF8C9DFC94AA13F0035"
+  },
+  {
+    "path": "mobile/public/modules/timetable-editor-views.mjs",
+    "sha256": "31E054A4967DFC7E174A32D9C0039169C04BAEF0349ACA09D6E3A339301F72E0"
+  },
+  {
+    "path": "mobile/public/modules/timetable-export-runtime-entry.mjs",
+    "sha256": "898977C52005A0186B94AD45E8A3A7368B7627A1F514DB27B782631A833CE2A4"
+  },
+  {
+    "path": "mobile/public/modules/timetable-exports.mjs",
+    "sha256": "79F8DC52EA250EB419162F89D0E5BD670C76170FD597375838347F0D33F71489"
+  },
+  {
+    "path": "mobile/public/modules/timetable-file-save.mjs",
+    "sha256": "DB45E643DF4396FB42CBA824425B0FFAC385ECD5A4BF499687B39177B9CE95C0"
+  },
+  {
+    "path": "mobile/public/modules/timetable-image.mjs",
+    "sha256": "DE045F758F933B1E8AE1447E8A5389560598F16212548E163C9224AA98017B14"
+  },
+  {
+    "path": "mobile/public/modules/timetable-import-center.mjs",
+    "sha256": "96BCD39A7E0739FA416C2BB03908852AEFB67B3683E4AC4D9D5090B65FA42BC7"
+  },
+  {
+    "path": "mobile/public/modules/timetable-import-runtime-entry.mjs",
+    "sha256": "1B30B4E635AFAC00F0662E3EAEB551CF86DAB868B0CCEAADADB41D773D1184E1"
+  },
+  {
+    "path": "mobile/public/modules/timetable-importers.mjs",
+    "sha256": "DF719350184A88F2E7A092FB35846A62D46540C6DB26B3F266D95EE5CDCE64F4"
+  },
+  {
+    "path": "mobile/public/modules/timetable-layout.mjs",
+    "sha256": "90732B140DF4C62487277E3D8B04DFD9A2A30F333DECCF40CBEDA52B49014623"
+  },
+  {
+    "path": "mobile/public/modules/timetable-management-runtime-entry.mjs",
+    "sha256": "03F68A676BF4CB64710E2F153FF46AC6EA1EAA37106C7278E9F5A34BD5FBD2E0"
+  },
+  {
+    "path": "mobile/public/modules/timetable-management-ui.mjs",
+    "sha256": "8E4111953E666AEB03479CA73CE43FADCE32A25379A274EAE2D4B863DF02513C"
+  },
+  {
+    "path": "mobile/public/modules/timetable-presentation.mjs",
+    "sha256": "C17994D71988A3FFF72893784E6576F09B91D1B778165AFE1ECF80A4AFABAA29"
+  },
+  {
+    "path": "mobile/public/modules/timetable-share.mjs",
+    "sha256": "748186FAF48FEAC7474F946E8063B78333B95776DE8A9014760E7837A91894EA"
+  },
+  {
+    "path": "mobile/public/modules/timetable-styles.mjs",
+    "sha256": "7D59C79922875D06864F747315D3A3BC048F28DB7AFFEEB491D97F8A7613E092"
+  },
+  {
+    "path": "mobile/public/modules/timetable-workspace.mjs",
+    "sha256": "1F4B679D85E7EA38308FF6D0EB67A28DB9E402175E2B6E0A562800E72E739AB4"
+  },
+  {
+    "path": "mobile/public/assets/knowledge-file-tree.css",
+    "sha256": "AB31B9B7067BC96D23E353655E8832789E2EDC715B8259E66FDED5B548DA7496"
+  },
+  {
+    "path": "mobile/public/assets/knowledge-import.css",
+    "sha256": "051BB284BCCA00EC30D8C49757437BEDFE6F78C427589327DF094916CCB4D48F"
+  },
+  {
+    "path": "mobile/public/assets/knowledge-layout.css",
+    "sha256": "CAAEF76EF625FF2E9394F5FF4018A65A68625EE1F209A8CB056D326427B19A1E"
+  },
+  {
+    "path": "mobile/public/assets/knowledge-proposals-ui.css",
+    "sha256": "9D745557BCE003B0A063F40FB0A3368A53D71ADAC18520D0F68844FA6ABECEC7"
+  },
+  {
+    "path": "mobile/public/assets/knowledge-search.css",
+    "sha256": "E6F07A8758DCE407C6950E17473FBBF755655781CCA4B7A0DBB4BE9134122F7C"
+  },
+  {
+    "path": "mobile/public/assets/knowledge-source-editor.css",
+    "sha256": "AD8F4F7851D26B087F309ECAAAED0081B6D3724CF8CFA95425CE4016F374EE70"
+  },
+  {
+    "path": "mobile/public/assets/knowledge-workspace.css",
+    "sha256": "EC505FB79C7C1E49BD75B3B229BDD561F2BFB4FBE8B150E8262EF495635CDC95"
+  },
+  {
+    "path": "mobile/public/assets/brands/SOURCES.md",
+    "sha256": "8F2C8EF664965999B4EEEDE7489FC207324382042877397BC97F10BE2899737F"
+  },
+  {
+    "path": "mobile/public/assets/fonts/OFL-NotoSansSC.txt",
+    "sha256": "18AABF190848725E2576EEFB5C29BA06AAC1029D02132252A7F312EAC2E50CF3"
+  },
+  {
+    "path": "mobile/public/assets/katex/katex.min.css",
+    "sha256": "D4AB5B8EE16989B070CDB0EA24BD6AD48FC8DF1B787F280F29D3AE4F959F2C00"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_AMS-Regular.ttf",
+    "sha256": "68534840BCFDD2BFFB6F0E8DEB48684DD01E7F04EA2813267577AFB906DE1D13"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_AMS-Regular.woff",
+    "sha256": "30DA91E84C893F875E252689FAEBDC590B2871145E8ADC7F9A9D4DBD8CE0B251"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_AMS-Regular.woff2",
+    "sha256": "0CDD387C9590A1A9F9794560022DBB59654A7D86F187AA0C81495AD42D3A7308"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Bold.ttf",
+    "sha256": "07D8E303CE4FC12B4BB54F1004170DD190A1F3DB45D400FE68060DF3E0897268"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff",
+    "sha256": "1AE6BD7475590E97E7F145A89E09CCDE322F7A6BC0B91607B1C8B8EE28290FED"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+    "sha256": "DE7701E42CF1F4CF0B766C03FB27977207EEE2F4FD5D76FA82188406DA43EA4C"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Regular.ttf",
+    "sha256": "ED0B74372FEEFCBB9C0666B2E210DA37B7E49FA7FBBF3EEB11DB5F693DACFBB7"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff",
+    "sha256": "3398DD02302557A793F2863F88E02D96CE10DF2ABFFA07C8E9FA90775116E65C"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+    "sha256": "5D53E70AD607C2352162DEC9E0923FB54ECDAFACCBF604CD8DCF7D00FACB989B"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Bold.ttf",
+    "sha256": "9163DF9C7122432E6495B4229FA9071CF9AE86A758AE5EFC4924EC2E1A6DBCE1"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Bold.woff",
+    "sha256": "9BE7CEB88004AB8AD124082246FBFCCA4091E36385D4EC6ED1DF67375DAD50FB"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+    "sha256": "74444EFD593C005E3F4573B44524704C0AF0A937FE911CCA9E94068D0D140D3F"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Regular.ttf",
+    "sha256": "1E6F9579E90E2CAC37F8F60A597C436E075C114385652B7CBEB0DEC0421291B3"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Regular.woff",
+    "sha256": "5E28753BE717DAC97F559F49BC10BE9CF3C124DDCABDA6659D11CB68FEBC6463"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+    "sha256": "51814D270D06FF0255DBA0799994FA4D8C84D11F09951D47595F4ABB1F3602DC"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Bold.ttf",
+    "sha256": "138AC28D1663B3037E9C5F52371FA5C63D8324F4A38D22CD573E6EA3A3FD0CF8"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Bold.woff",
+    "sha256": "C76C5D696297D51B9CB1639C7DA4334F0E7DEC81B42B11213B5E25EF671BB822"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Bold.woff2",
+    "sha256": "0F60D1B897938EC918C8CE073092411BAF9438F6739465693FF18B0F9D20B021"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-BoldItalic.ttf",
+    "sha256": "70EE1F64A20F2048C21940EF46D0144FD215BAA953CA69AFD1E31E98544F708F"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-BoldItalic.woff",
+    "sha256": "A6F7EC0D846AC7AD975ADB8959C37ED49B94ACBC4AE436DB9CE9E20287E4A64C"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+    "sha256": "99CD42A3C072D918F2F44984A807CF7AA16E13545FD0875FC07C6C65F99E715B"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Italic.ttf",
+    "sha256": "0D85AE7CC30F23790A7F1A58C4A112FDCA8AAE769B6BA11429AF1D98B1B6CB3A"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Italic.woff",
+    "sha256": "F1D6EF86F3B11A528BD5185199BD2443ECB2B0DEAD96D88674B5A2C12BE24BDF"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Italic.woff2",
+    "sha256": "97479CA6CCE906ABC961ECAC96FAA5F9CA2E61B8E7670D475826BCDEE9A7C267"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Regular.ttf",
+    "sha256": "D0332F52868370FD83AE7FA46470F90C8F2EAB2FCF12BC4F88080B340C95A830"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Regular.woff",
+    "sha256": "C6368D87E8A1A3A5D337623D83D8DC4B868F242A9AD476237D6F8D1E0F168CDC"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Regular.woff2",
+    "sha256": "C2342CD8B869E01752A9321DC17213FC40D4D04C79688C1D43F2CF316ABD7866"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-BoldItalic.ttf",
+    "sha256": "F9377AB0271CDA59AF24BCFFBD46A4D0C8A3572FFAFDBB38DE2AD5EA7B0D5EE5"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-BoldItalic.woff",
+    "sha256": "850C0AF5C2238497FEBAF5E461D880BF458C341F42F4F330F1B1AB5698B1998E"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+    "sha256": "DC47344DBB6CB5B655C8460D561F4DF5F501B90C804AD3C6CEC65FE322351AB1"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-Italic.ttf",
+    "sha256": "08CE98E51B04D58945A301E639E02B6998AF29FDFD61A7B8AFDD07BBFC479D4A"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-Italic.woff",
+    "sha256": "8A8D244581371912B8F3F5A23E2437CB2A59CD9BCAEBB0346E722C05737A2571"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-Italic.woff2",
+    "sha256": "7AF58C5EC8F132A2DDDE9027C6D7814DECCE4D3B822A11192A42A20E2E973264"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Bold.ttf",
+    "sha256": "1ECE03F79F95277D57DC7F6B435A74E1379B0D46104A8530286B60FF49369EA0"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Bold.woff",
+    "sha256": "ECE03CFD83E22C212CDEF66FEB8442D25A083BEB988DB3F1883F3F9738D750BA"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+    "sha256": "E99AE51144BF1232EFCC1BFE5ADD36262C6866B0FAAB24FA75740E1B98577A62"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Italic.ttf",
+    "sha256": "3931DD81FAED86BA021BB2BBDC36F5BED9A38D6B4F4077ACA59B265AA1B02083"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Italic.woff",
+    "sha256": "91EE67500CC0129AA0ACE3AC5C61FF1692102F0F31D02B69347FBA35DCB75BF2"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+    "sha256": "00B26AC825E2095056396E0553B8AC26D3F8AD158C3826E28B4C45B385C4714A"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Regular.ttf",
+    "sha256": "F36EA897E19F4A2E571D1E900E4E3710E438DEB05A842486045BA0A3E616A4AD"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Regular.woff",
+    "sha256": "11E4DC8A6471FF6D6EE561D53D10FDE8F7489E798257FF449C5D37C197435605"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+    "sha256": "68E8C73EF42AFD3CCEC58BF0FBA302CCE448938E7FC020A5E31F8A952EEE1342"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Script-Regular.ttf",
+    "sha256": "1C67F068FEA8BB09BF099C088B1CF64BD27516A6E07F4684344873564BB66A67"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Script-Regular.woff",
+    "sha256": "D96CDF2B3BDD4D64A8FD5F74A4C467F123A8A73931CD435889F08FFAF9BF947A"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Script-Regular.woff2",
+    "sha256": "036D4E95149B69FF9BCC0CD55771EFEB25FFA3947293E69ACD78D5AC328C684B"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size1-Regular.ttf",
+    "sha256": "95B6D2F1A50173BFEDB8C63E1D1C99B10427D0A4DF4201CB44513B226951A22B"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size1-Regular.woff",
+    "sha256": "C943CC986384F59E86BEA5FD7DC50A9C4DFE567A7C05EB40D6790720DEAD97C9"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size1-Regular.woff2",
+    "sha256": "6B47C40166B6DBE21A5DFCA7718413F2147FD2399BE1BA605D8AD39CEDF25DFE"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size2-Regular.ttf",
+    "sha256": "A6B2099FB555C60E3A0DB3A08842EBF1D732C6EB4E4BF44913613BED4FC4E39B"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size2-Regular.woff",
+    "sha256": "2014C523C3210BCC166648C4D4CC57F05B747DF07A24277BF71C51E67DC79E3D"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size2-Regular.woff2",
+    "sha256": "D04C54219F9EAEC6D4D4FD42DFB28785975A4794D6B2FC71E566B9CD6DB842DD"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size3-Regular.ttf",
+    "sha256": "500E04D54F0D51666332C9D2089AA803BE22AA878ECA539E59FA53C6E522B082"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size3-Regular.woff",
+    "sha256": "6AB6B62E9B62DAE2C00DD90F791BD10950BE0ECC3490D7D6045F51C2E8FE0949"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size3-Regular.woff2",
+    "sha256": "73D591271B1604960CB10BB90FEE021670AF7297017E0E98480B332D11F51995"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size4-Regular.ttf",
+    "sha256": "C647367D1DD4E162468717D020E1FC0F1DC5C26EBFDFFBE55261713BF88C5877"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size4-Regular.woff",
+    "sha256": "99F9C6750B489C9462BF04900BD3F939DF9B829339DAAAAA99EF5495CDDDEA58"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size4-Regular.woff2",
+    "sha256": "A4AF7D414440A1C1790825CFB700CF9CF43B0F2C4B04F0EBC523011AD9853EC0"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Typewriter-Regular.ttf",
+    "sha256": "F01F3E87D9C6A61C0C081CEB577ABD864EB00A612F7AC1620DD6915FAD2EF5AA"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Typewriter-Regular.woff",
+    "sha256": "E14FED02B1ABA7CE9F5AFD5844B5D0321B22351FEBC720E0DE8B8723527609F7"
+  },
+  {
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+    "sha256": "71D517D67827787CFABDF186914CC3358EDA539E37931941F2B2FD4A21F68C0B"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/font.css",
+    "sha256": "F4D67531D62D9E8DA3A03EB3D9E359A73E5EE3C3DF87C642610AE123F234EF7F"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/LICENSE.txt",
+    "sha256": "18AABF190848725E2576EEFB5C29BA06AAC1029D02132252A7F312EAC2E50CF3"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-100-400-normal.woff2",
+    "sha256": "597B821E126E722B3D0627DBFE2E39BDFDB3C7A8F2B6CED3473775C701551A67"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-101-400-normal.woff2",
+    "sha256": "8EEF1FA6B5557EE00C1451DF31FF4F56833A8460494446D943A8228D4DAF9F72"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-102-400-normal.woff2",
+    "sha256": "357BE17C54C5BEC1DE5B00083811B9121707382705635D1A0EF5C3427451E656"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-103-400-normal.woff2",
+    "sha256": "DE0D9BC6E0E5D3B337CA93B5189A2A235B0F74DCFA58C94F9D9A8E1CCDF2483A"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-104-400-normal.woff2",
+    "sha256": "EF41CE86145108505D0C6F229229791CA8771D088A4D1C5A37840031ADB5F0C7"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-105-400-normal.woff2",
+    "sha256": "0404D02207B7B072A32D9BECAB37DE3420A8F31266978D756D0E1225301F6888"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-106-400-normal.woff2",
+    "sha256": "6F1EFC3F7A993358A56290EA16B4E241D3618F2791733209EF332737D2B1AC5D"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-107-400-normal.woff2",
+    "sha256": "6D4A79AFF3792B5DD83AAD78768E050C9E5CAD336C6DB1A6932B33DB15A06664"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-108-400-normal.woff2",
+    "sha256": "B1A0D456EBFF097F0EF909EA1D0680A993EE018E0C8A319C77576ABACDCCC22C"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-109-400-normal.woff2",
+    "sha256": "7A7980F80559BB36DFFF4EA64E9B03D926C98566FB7326181569AC1E8334B717"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-110-400-normal.woff2",
+    "sha256": "E4D24BA921E93102C2B198187E4E0ED507AAFD07E5CD6DE032D5DF7B76EE044B"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-111-400-normal.woff2",
+    "sha256": "F20CCAEAB7D4244E651E6CAC4296C2A26403108E70E8DB5AC105B474670F1C28"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-112-400-normal.woff2",
+    "sha256": "6624C02437475CAAF043F015208EF74C74E8FE8633D54AE1D5FC3A9ED38E7EA0"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-113-400-normal.woff2",
+    "sha256": "F2FD94429F722DA169FB4B0A3A132EF5BF92D0B0AA3AE3426006446D50994C36"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-114-400-normal.woff2",
+    "sha256": "D58CA6082D43993A894BCEE72181B98527D3EF003099BA61146E3DF4883A7BE2"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-115-400-normal.woff2",
+    "sha256": "D83B8291340E0024C8A573AFE48B60CE22ED00D87619A7F3950B2193D19AF6C9"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-116-400-normal.woff2",
+    "sha256": "5744F8001A3E231990BD1FE87B080BDD4B4D0E658C84A3BCDB5555E57E32661A"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-117-400-normal.woff2",
+    "sha256": "BF7C1B4B8B0D1110C761720B977D237D350130D29DB48AEA0BC5189F572DAD3D"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-118-400-normal.woff2",
+    "sha256": "B6BE37866F0D950777A6CE2AB417ABA11ACC3C52786072B0D760DA2A277CD248"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-119-400-normal.woff2",
+    "sha256": "190237C828B2EA0F076BD1A4A1E6BBD7365E56A5EF837042E35763585250B3AC"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-21-400-normal.woff2",
+    "sha256": "7AF32AFB6E5BC5C002758143CFA3E780F300740CE2101F95995F90C51CA07E01"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-22-400-normal.woff2",
+    "sha256": "FFECBF6EA4B0E598ABAA72DC50F0B1CBBDE6DE4B89F3400853E51CDA18B2B03E"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-23-400-normal.woff2",
+    "sha256": "635735A1FF65F4117480FDD5539A9E82527525ED3415316EE1E4A112F55074E1"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-24-400-normal.woff2",
+    "sha256": "CD55851F977AD169931A3DADB030BAF28B0DDCA4EBED5DB3DC768E36024F39FF"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-25-400-normal.woff2",
+    "sha256": "81FA8CA5BACBDA6E6D78CFCDCB43CB714B16EFA4B5A080614FBF9C8188E23C19"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-26-400-normal.woff2",
+    "sha256": "1FF769BD29425085AADB50467FCEC022EB8B749019AF66765B780E9A0F7CC969"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-27-400-normal.woff2",
+    "sha256": "D3B6A5F1526DDE1ECAB11DBA6A654E0884142E6424326E461B8F4056227338F7"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-28-400-normal.woff2",
+    "sha256": "013A27D2EA2D3330344F82447DF2160C3075FE2CC21D45BD24ADE319FB2CAFDE"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-29-400-normal.woff2",
+    "sha256": "9A15D9CA2B3A0E2D3A3DECBD923AAB1B28C08CBE04D6DDAA0FC486210180B0DB"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-30-400-normal.woff2",
+    "sha256": "564A1AAEA728633FBE7AA09B5BB43D43DD9EE3BDAC8A600F031F2A761EDD5E99"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-31-400-normal.woff2",
+    "sha256": "18A82ABCED21F95DD62E67DAB46C3612F4EFE4ACF4BA49BC699E0EF8A56A8E29"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-32-400-normal.woff2",
+    "sha256": "5CE8D305E655B53DE2B9B59C63C848775150789C8E983DB68CAEAB86740C2E1A"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-33-400-normal.woff2",
+    "sha256": "BB8182F884D9A84289713B2D7C15115C36EE0A9BE4F695596ECD6C9670B22D44"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-34-400-normal.woff2",
+    "sha256": "0B08CFEC4DFE8F751B4B2E7DD30FB52983754840891FA5C0FCF625214184D11F"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-35-400-normal.woff2",
+    "sha256": "65E8C613CBAD5188CF0E9A9BB9EFA8F0A6C1CF6D3C479DD34BF557D3DA28ED7B"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-36-400-normal.woff2",
+    "sha256": "B0B1DAF10780E6C6E4EE7C9C63DDA6E9ABC979310F28FF6C55A97329927BCE95"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-37-400-normal.woff2",
+    "sha256": "9C4E7B148A74989BBD9CCB983CD34D8D37377245D1B091CA246EA9592BADFCD8"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-38-400-normal.woff2",
+    "sha256": "F588EBFD432FB8574D7111C3115170717C3AE0785B88688251E92AA8D6A2CA23"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-39-400-normal.woff2",
+    "sha256": "A678DC9FAF6674688FE4F74866BDDC4155F0091AC4058E112074A619FC08004C"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-4-400-normal.woff2",
+    "sha256": "ED2FE4DAA3DDE221F92E9D6CE967101B850BDFF9D17065689070DC2650040518"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-40-400-normal.woff2",
+    "sha256": "D1F0C930082AF4CAE9A7889DD2DA82B43FBB58A3B5EBFAFF7B8D3E40E8D2CFF0"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-41-400-normal.woff2",
+    "sha256": "22B84CDFC5B47DCBF764478369109F9EC1A8C66D7963CF30DFC57DE3ABD64F42"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-42-400-normal.woff2",
+    "sha256": "525EEF80CF1B1FE2659167DAA83BB853F83B643C5828F4CAFB6D60AEB554EF6D"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-43-400-normal.woff2",
+    "sha256": "4326187B4E1370D12785707338CD16BA06EB7FC3BF866A7B8CB4087F71D666BD"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-44-400-normal.woff2",
+    "sha256": "E0812601CF62C3ED71199189E20378C00DC567A12CBE05377098C2B9DE903BD3"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-45-400-normal.woff2",
+    "sha256": "B7F880A03391F72EA94333E2A4506D3FF6D651DE4668AD8E92CEAEFBBA5264DE"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-46-400-normal.woff2",
+    "sha256": "332FC0DB2F10A3FDCE94EDF5CAF5632D94F95CE6CD3715E1EE8D032A1E4D5669"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-47-400-normal.woff2",
+    "sha256": "31087E9AFDD6B4D9A3B87054E06D9E1A357C5C7622F53D06A873DCBE89CAB1ED"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-48-400-normal.woff2",
+    "sha256": "567C513B94EF3E986099BA0ABB2CE6CD148D1A7725F86E5F1BA941FC45B829CD"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-49-400-normal.woff2",
+    "sha256": "5D33063A54F945D0D985E9DA540F5ABE2B6AD3A968DA3367B872B5CD7EFC2FC4"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-5-400-normal.woff2",
+    "sha256": "C875A169469FAE4DFAB49CB63AE1E5CEAB706EA083B44A27AE89DA93BB021C1D"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-50-400-normal.woff2",
+    "sha256": "28208E128052EDC267E874112FD7DD5F15F4FEAD0E2D93300A7421B8FFEBBA0A"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-51-400-normal.woff2",
+    "sha256": "566E608C80F851B7D830C2C85770790B7D6B3D4C532501A7C7D3EDD99613FC3A"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-52-400-normal.woff2",
+    "sha256": "576DD5ABC648C087D61168A9DF804B6F94E3C8DCCA32A52D3B1596326B8CD70C"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-53-400-normal.woff2",
+    "sha256": "8E8000BC63050F471435F43951BCF049974C9E771BD999C482DDD36FB9B26516"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-54-400-normal.woff2",
+    "sha256": "153BD830DCD1700D3DDBA1BF030CC7886B336FBFC9182E0991263386578AD989"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-55-400-normal.woff2",
+    "sha256": "382D83FC17C0FF8051267BDB25518B8579149186658B4980AE0A591A46DAE8C8"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-56-400-normal.woff2",
+    "sha256": "81709277AB70EC4442552C26EC484AC4FEA9825608E35937D46918853718DE2F"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-57-400-normal.woff2",
+    "sha256": "AD1B3A57AC21ED3F8C95B16A229BC76CCED8E49A7CCB46213CDAF9F5F2456EB2"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-58-400-normal.woff2",
+    "sha256": "0D53976E733BDAC4CB5D82D3C81541C62E81316D5168EF9E32C13D3CB7350E88"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-59-400-normal.woff2",
+    "sha256": "F1201D94E3BC475A5ED2AE50C1D8567612CEB726845671E3B6881DCBF58E7B11"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-6-400-normal.woff2",
+    "sha256": "EB89D4458482416AA7CDC5BF2375BA2DADB558CC47743C248F1A9F59D82768AA"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-60-400-normal.woff2",
+    "sha256": "267B7C3ABF1331EAC941F589248B677B1946ADCB5CE0A393DC5AE4BC50E019E2"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-61-400-normal.woff2",
+    "sha256": "221FDE0EDCB420C15479B4F8A0F9CE44F2C18DAED7E40EDEAC54ADD5DC46DF6D"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-62-400-normal.woff2",
+    "sha256": "EB1ED88C9E62BAA9C53869812906422AD7FF122F2C85F996D7FF60DDFE06D903"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-63-400-normal.woff2",
+    "sha256": "FDF4CB489DA2742F81F03387B786670B060778FAA7CC94E5D31449C7ABEDF32C"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-64-400-normal.woff2",
+    "sha256": "6D7DAB9E4D58643B61723EFA00F66308298307B4F56009207D496FFE1C8F4480"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-65-400-normal.woff2",
+    "sha256": "B44BB9883D57447817AABA196FAFD75F67C1E2D2CBD3EC36D98690E798E94889"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-66-400-normal.woff2",
+    "sha256": "63CCE03A9AD8FADA17258B8BB52B871D53E50BCFFB4610FE371840DA7866680C"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-67-400-normal.woff2",
+    "sha256": "CB12154112692C66DB52F2E4FDFAA4FC113AC0B9570ADAEC4EE4C55CC2FBDB76"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-68-400-normal.woff2",
+    "sha256": "E0044AA161CC01383067BCCE0FA368638D1ED083753FDC5DB0082E96AE3631D2"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-69-400-normal.woff2",
+    "sha256": "FDD9AAE52145FE71B3A2ECDA23F7F2EF8460DC817CCA0419B2B7C97E90E00DD7"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-70-400-normal.woff2",
+    "sha256": "57884EF84983279320E75440B40C8FFC7F94D4AE2AA904F453A594BAEBB4DBF3"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-71-400-normal.woff2",
+    "sha256": "B01EB9C4A36DADD01AAE9FD0679E108144A35C83D8B571B9CA7A5F3DDB8663E3"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-72-400-normal.woff2",
+    "sha256": "B7EAF718308ABDB9CDE6E0796981DF5D66E3B6AC09EF72E0FE7CDD72226AFB3B"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-73-400-normal.woff2",
+    "sha256": "C0E3C0DC21700173D1F63678E8A4E675736242344ABE371A528FC3448173DBB7"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-74-400-normal.woff2",
+    "sha256": "9BD05189A915EECFECA3A047920951EFC34FE4FF9ACF807A953CC82424DA6147"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-75-400-normal.woff2",
+    "sha256": "D4BFA9E6B4ACD3C4840BC74AC8846927F9B360B19523B0DE39D878A1378A534E"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-76-400-normal.woff2",
+    "sha256": "A8D0560FF9E88417D0E079864A47C6039DAE7986CBBE85415BD8A78E4E3820AE"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-77-400-normal.woff2",
+    "sha256": "E7827744951CB54A9FCAE95B0ECD71618F51DD292ADA890C590D5AD78782A890"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-78-400-normal.woff2",
+    "sha256": "5888533210E5B7E327E9187D67D6F87333BF8921BB25D9A1960A445BCF9A767A"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-79-400-normal.woff2",
+    "sha256": "A956682A0067E4F0BC614DFA53CB86EA077906784254708EED56610694A48546"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-80-400-normal.woff2",
+    "sha256": "5EAB3572E5DFC501AB8F17E54F1DF1237F567B8ECA1757DDCABDF74704A85EE8"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-81-400-normal.woff2",
+    "sha256": "E9FD7C679CDA8FD773244481D4390EBEE71D0523E9A723A7FA3C243128349594"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-82-400-normal.woff2",
+    "sha256": "70A3D11131391C5DF15EC99C21D3C206562575E3E4ADFB3E757AA9DC631E9415"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-83-400-normal.woff2",
+    "sha256": "B412B8DC0F9E30E825C35445B725C3D5619F741FC01D757C35FFD258D581EF7B"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-84-400-normal.woff2",
+    "sha256": "D1B5AF0C20B10F416CBCAB989C6A4CE295A25180D324A33763E70E60DD69BEE0"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-85-400-normal.woff2",
+    "sha256": "F6BCAEF8AB8E5F9F780AF09B1820C8327CD1E391F2F837489E868C310E133DD0"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-86-400-normal.woff2",
+    "sha256": "AE918E4D6D8A608F411B816D2098365E0EA33BCFC3586843AAE4AB0E5215F923"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-87-400-normal.woff2",
+    "sha256": "BFEDC5F12E9B48FAB4A9E33DF40F8916EACC58ECC8708353F4202736214AF745"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-88-400-normal.woff2",
+    "sha256": "BCFDF8CF98BD6309F105F8355329DB988AB89C9342BF7011468B7880D4D96CD8"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-89-400-normal.woff2",
+    "sha256": "6FE0B048940F7476C957E5AF8BCAB55110E4B25C50A1EC35339FF1BFE971DD84"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-90-400-normal.woff2",
+    "sha256": "29E5F26E91A5BEF53DEC181DB1BA48B7FBC930A3A447250C480B15F2D8B80AA2"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-91-400-normal.woff2",
+    "sha256": "2B58832AB88EC951C9844B0D5BC0409D087269F4BE2644906810848D87FAABAD"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-97-400-normal.woff2",
+    "sha256": "080D7BB6884BE3CF146348A70FA5CD912EB0B1CE64D12A0D09C541E74722F6CE"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-98-400-normal.woff2",
+    "sha256": "0695F65B38D373D6FE451A8104B9236A63223285438473ADBFB767F36BB11B92"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-99-400-normal.woff2",
+    "sha256": "1DED3D06687B7BA7A315D4A5442431AF6E69718272666ABFD2B78F66FD65F327"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-chinese-simplified-400-normal.woff2",
+    "sha256": "95E3633B6A98F764BA3ADFB54504A0CD4799328C009ADF9081D6C1850F9C4C78"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-cyrillic-400-normal.woff2",
+    "sha256": "8CB87D06499A5084CD4B794E90B319C5526AB1DA25DB009A54F8F8CCD60BA948"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-latin-400-normal.woff2",
+    "sha256": "2A75408E073F2D7E03E14C24F25FB093571B73A030F2F483AE256D6975E930D0"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-latin-ext-400-normal.woff2",
+    "sha256": "E4210347A3D738093686D2D605C45B0DD0C7441ACC3DA8094CEA25943C8FD40F"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-vietnamese-400-normal.woff2",
+    "sha256": "F07EF64BE4C8A5064101C6ECC586A3B487A5EBED8164E21FF7260F4CF5790008"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-serif/font.css",
+    "sha256": "128318B73582123167B2BAC77D539359381B986E3FDA5D35DFF8C9AD52F89EE5"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-serif/LICENSE.txt",
+    "sha256": "18AABF190848725E2576EEFB5C29BA06AAC1029D02132252A7F312EAC2E50CF3"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-chinese-simplified-400-normal.woff2",
+    "sha256": "8253FCD74E0CA536148C1EBB6719F62D1A62A5C69951E92CC9E20E7C73B578A9"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-cyrillic-400-normal.woff2",
+    "sha256": "D285E299D619DE3D1DA105BC7F57C75F346E29268C376435C80BC2DE1BF47188"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-latin-400-normal.woff2",
+    "sha256": "834A1C5591D430A61A2EC1F718CB8DC1A867C8359B457D41476AFC5A3756764D"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-latin-ext-400-normal.woff2",
+    "sha256": "456F28252E7A76C23D86A61A480F194772DA0FC886483D3E3B6389420521AEB6"
+  },
+  {
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-vietnamese-400-normal.woff2",
+    "sha256": "2CADDA387F0BC5B1FF3A3BCD4599EDEDCD1B6224DCB6D34462CE82B2A0EF32BE"
+  }
+]

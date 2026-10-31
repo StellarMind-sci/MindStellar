@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: actual workspace durable create/location, existing selection, immutable evidence and desktop/narrow dialogs
+ok 1 - actual workspace durable create/location, existing selection, immutable evidence and desktop/narrow dialogs
+  ---
+  duration_ms: 7930.2353
+  type: 'test'
+  ...
+# All Task5 browser behavior assertions completed; isolated browser profile, mocked storage/transport only.
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8181.8306

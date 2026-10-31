@@ -1,0 +1,28 @@
+import {fileURLToPath} from 'node:url';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {startChrome} from './helpers/chrome-browser.mjs';
+const bundle=await build({stdin:{contents:`import {initializeReminders} from './web/modules/reminders-runtime.mjs';window.initializeReminders=initializeReminders;`,resolveDir:fileURLToPath(new URL('../../',import.meta.url))},bundle:true,write:false,format:'iife',platform:'browser'});
+test('silent controls, icon actions, tabs, multi selection and actionable note banner',{timeout:90000},async()=>{const b=await startChrome();try{
+ await b.run(bundle.outputFiles[0].text);
+ await b.run(`document.body.innerHTML='<main id="host"></main>';window.now=Date.parse('2026-10-15T09:00:30');window.views=0;window.fail=false;window.state={reminders:{rules:['a','b','c'].map(id=>({id,title:'提醒'+id,note:'带上笔记 <安全文本>',source:{type:'custom'},kind:'time',date:'2026-10-15',time:'09:00',createdAt:now-60000,triggers:[{anchor:'start',offsetMinutes:0}],repeat:{frequency:'once'},presentation:{banner:true,sound:true,speech:true,system:false}}))}};window.reminders=initializeReminders({getState:()=>state,clock:()=>now,autoStart:false,openSource:()=>views++,openReminderCenter:()=>views++,commit:async fn=>{const draft=structuredClone(state);fn(draft);if(fail)throw Error('disk full');state=draft;},locks:{request:async(n,o,fn)=>fn({name:n})}});reminders.render(document.querySelector('#host'));`);
+ await b.click('[data-edit=a]');await b.click('[name=silent]');
+ assert.deepEqual(await b.run('["sound","speech"].map(n=>({checked:document.querySelector("[name="+n+"]").checked,disabled:document.querySelector("[name="+n+"]").disabled}))'),[{checked:false,disabled:true},{checked:false,disabled:true}]);
+ assert.equal(await b.run('document.querySelectorAll("footer [data-close]").length'),0);
+ assert.equal(await b.run('document.querySelector("[data-reminder-save]").textContent.trim()'),'');
+ await b.click('[name=silent]');assert.equal(await b.run('document.querySelector("[name=sound]").disabled'),false);
+ await b.click('[name=silent]');await b.click('[data-reminder-save]');await b.waitFor('!document.querySelector("dialog")');assert.equal(await b.run('state.reminders.rules[0].presentation.sound'),false);
+ await b.run('document.querySelector(".reminder-banner")?.remove()');
+ assert.equal(await b.run('document.querySelectorAll("[role=tab]").length'),3);
+ await b.run('document.querySelector("[data-rule-id=a]").dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true}))');await b.run('document.querySelector("[data-select=b]").focus()');await b.click('[data-select=b]');assert.equal(await b.run('document.activeElement.dataset.select'),'b','selection preserves keyboard focus');
+ assert.equal(await b.run('document.querySelector("[data-selection-count]").textContent'),'已选择 2 项');
+ await b.click('[data-bulk-edit]');await b.click('[name=apply-location]');await b.fill('[name=location]','新地点');await b.run('fail=true');await b.click('[data-bulk-save]');await b.waitFor('document.querySelector("[data-editor-error]").textContent.includes("存储空间")');assert.deepEqual(await b.run('state.reminders.rules.map(r=>r.location||"")'),['','','']);await b.run('fail=false');await b.click('[data-bulk-save]');await b.waitFor('!document.querySelector("dialog")');
+ assert.deepEqual(await b.run('state.reminders.rules.map(r=>r.location||"")'),['新地点','新地点','']);
+ await b.click('[data-bulk-delete]');await b.waitFor('state.reminders.rules.length===1');assert.equal(await b.run('state.reminders.rules[0].id'),'c');
+ await b.run(`now+=60000;state.reminders.rules[0].time="09:01";state.reminders.history=[];state.reminders.lastTick=now-60000;state.reminders.rules[0].presentation={banner:true,sound:false,speech:false,system:false};reminders.tick(now)`);
+ assert.ok(await b.run('document.querySelector(".reminder-banner").textContent.includes("带上笔记 <安全文本>")'));
+ await b.click('[data-banner-snooze]');await b.fill('[name=snoozeMinutes]','17');await b.run('fail=true');await b.click('[data-snooze-submit]');await b.waitFor('document.querySelector("[data-banner-error]").textContent.includes("存储空间")');assert.equal(await b.run('state.reminders.history.at(-1).status'),'delivered');await b.run('fail=false');await b.click('[data-snooze-submit]');await b.waitFor('!document.querySelector(".reminder-banner")');assert.equal(await b.run('state.reminders.history.at(-1).snoozeUntil'),Date.parse('2026-10-15T09:18:30'));
+ await b.run('now+=17*60000;reminders.tick(now)');await b.click('[data-banner-open]');assert.equal(await b.run('views'),1);
+ assert.deepEqual(b.exceptions,[]);
+ }finally{await b.close();}});

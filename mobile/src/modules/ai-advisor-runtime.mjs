@@ -1,3 +1,7 @@
+import {createSkillEvidenceSender} from './skill-tree-advisor.mjs';
+import {openAdvisorAttachment} from './ai-attachment-opener.mjs';
+import {userFacingError} from './ai-advisor-errors.mjs';
+import {createAdvisorSpeech} from './ai-advisor-speech.mjs';
 import {createAdvisorService} from './ai-advisor-service.mjs';
 import {initializeAdvisorWindow} from './ai-advisor-window.mjs';
 import {initializeAdvisorSettings} from './ai-advisor-settings.mjs';
@@ -18,11 +22,12 @@ export function initializeAdvisorRuntime(source){
  initializeDesktopAdvisorBridge();
  let windowUI,settingsUI,previousInstalled;
  function notify(message){source.toast?.(message);const config=service.getData().config;if(config.notifications?.enabled&&globalThis.Notification?.permission==='granted'){try{const notification=new Notification(config.advisorName,{body:message});notification.onclick=()=>{window.focus();windowUI.open();notification.close();};}catch{}}}
- async function speak(text,{force=false,voice}={}){const config=voice||service.getData().config.voice;if(!force&&!config.enabled)return;if(!globalThis.speechSynthesis||!globalThis.SpeechSynthesisUtterance)throw new Error('当前环境不支持系统语音播报');const available=speechSynthesis.getVoices().filter(v=>v.localService);const selected=available.find(v=>v.voiceURI===config.voiceURI)||available.find(v=>v.lang.toLowerCase().startsWith('zh'))||available[0];if(!selected)throw new Error('尚未发现本地系统音色，请稍后重试');speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(String(text||'').slice(0,12000));utterance.voice=selected;utterance.lang=selected.lang;utterance.rate=Number(config.rate)||1;utterance.pitch=Number(config.pitch)||1;speechSynthesis.speak(utterance);}
+ const speech=createAdvisorSpeech({getConfig:()=>service.getData().config.voice});const speak=speech.speak;
  const service=createAdvisorService(source,{confirmUninstall,onNotify:notify,onSpeak:text=>speak(text).catch(()=>{}),onApplied:()=>source.refresh?.()});
  async function requestNotificationPermission(){if(window.__mindstellarAdvisorNative?.request){const result=await window.__mindstellarAdvisorNative.request({action:'requestNotificationPermission',payload:{}});if(result?.granted===false)throw new Error('系统提醒权限未获准');}else if(globalThis.Notification){const permission=await Notification.requestPermission();if(permission!=='granted')throw new Error('系统提醒权限未获准；仍可在顾问面板查看结果');}else source.toast?.('当前页面没有系统通知能力；仍可在顾问面板查看结果');await service.updateConfig({notifications:{enabled:true}});}
  const openAdvisorSettings=tab=>{if(source.openAdvisorSettings)source.openAdvisorSettings(tab);else{window.openSettings?.();window.selectSettingsSection?.('advisor');}if(tab)settingsUI?.selectTab?.(tab);};
- const uiApi={...service,speak,requestNotificationPermission,openSettings:openAdvisorSettings,stop:()=>{service.stop();globalThis.speechSynthesis?.cancel?.();},onError:error=>source.toast?.(error.message||'顾问操作失败')};
+ let skillEvidenceResolver;const send=createSkillEvidenceSender(service,()=>skillEvidenceResolver);
+ const uiApi={...service,send,openAttachment:openAdvisorAttachment,speak,requestNotificationPermission,openSettings:openAdvisorSettings,stop:()=>{service.stop();speech.cancel();},onError:error=>source.toast?.(userFacingError(error,'顾问操作未完成，请重试。'))};
  windowUI=initializeAdvisorWindow(uiApi);settingsUI=initializeAdvisorSettings({...uiApi,open:args=>windowUI.open(args)});
  function hydrate(){const installed=service.isInstalled();windowUI.setInstalled(installed);windowUI.render();if(previousInstalled!==installed){previousInstalled=installed;source.refreshSettings?.();}}
  const unsubscribe=service.subscribe(hydrate);
@@ -33,9 +38,9 @@ export function initializeAdvisorRuntime(source){
  document.addEventListener('visibilitychange',onVisible);window.addEventListener('focus',onVisible);window.addEventListener('mindstellar-native-advisor-ready',onNative);
  const onDataChanged=event=>{if(event.key==='knowledgeBaseData_v1')service.notifyEvent({type:'data.changed',id:'knowledge-base'});};window.addEventListener('storage',onDataChanged);
  hydrate();service.notifyEvent({type:'app.opened',id:'app'});backgroundCheck();
- return {...service,open:args=>windowUI.open(args),reference:reference=>windowUI.open({reference,text:'请帮我分析这份报告，并给出下一步建议。'}),
+ return {...service,send,setSkillEvidenceResolver:resolver=>{skillEvidenceResolver=resolver;},getEmbeddedApi:()=>uiApi,open:args=>windowUI.open(args),reference:reference=>windowUI.open({reference,text:reference.kind?.startsWith('knowledge')?'':'请帮我分析这份报告，并给出下一步建议。'}),
   annotate:reference=>windowUI.submit?windowUI.submit({reference,text:'请使用 report_annotate 为所选报告的各板块写红笔批注，并给出 0–100 的 AI 评分；所有修改先生成预览。'}):(windowUI.open({reference,text:'请批注这份报告。'}),service.annotate(reference)),
   confirmLeaveSettings:()=>settingsUI.confirmLeave(),renderSettings:host=>settingsUI.render(host),renderVoiceSettings:host=>{if(service.isInstalled())settingsUI.renderVoiceSettings(host);},hydrate,
-  dispose:()=>{clearInterval(timer);unsubscribe();service.dispose();windowUI.dispose();document.removeEventListener('visibilitychange',onVisible);window.removeEventListener('focus',onVisible);window.removeEventListener('mindstellar-native-advisor-ready',onNative);window.removeEventListener('storage',onDataChanged);},
+  dispose:()=>{speech.cancel();clearInterval(timer);unsubscribe();service.dispose();windowUI.dispose();document.removeEventListener('visibilitychange',onVisible);window.removeEventListener('focus',onVisible);window.removeEventListener('mindstellar-native-advisor-ready',onNative);window.removeEventListener('storage',onDataChanged);},
  };
 }

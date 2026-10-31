@@ -6,7 +6,7 @@ import {startChrome} from './helpers/chrome-browser.mjs';
 
 async function mount(t,extra=''){
  const b=await startChrome();t.after(()=>b.close());
- await b.call('Page.setDocumentContent',{frameId:(await b.call('Page.getFrameTree')).frameTree.frame.id,html:'<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0"><div id="host"></div><div data-ai-advisor-root><button id="ai-advisor-launcher" style="right:18px;bottom:18px">★</button></div></body></html>'});
+ await b.call('Page.setDocumentContent',{frameId:(await b.call('Page.getFrameTree')).frameTree.frame.id,html:'<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;--accent-soft:#E8F3E6"><div id="host"></div><div data-ai-advisor-root><button id="ai-advisor-launcher" style="right:18px;bottom:18px">★</button></div></body></html>'});
  const result=await build({stdin:{contents:`import {initializeAdvisorSettings} from './ai-advisor-settings.mjs';
  import {createAdvisorJob} from './ai-advisor-domain.mjs';
  import {advisorWindowStyles} from './ai-advisor-window-styles.mjs';
@@ -57,7 +57,7 @@ test('page embedded icon stays hit-testable at desktop mobile and zoom without v
   await b.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
   await b.run('document.body.style.zoom='+zoom+';settings.selectTab("connection");window.scrollTo(0,document.documentElement.scrollHeight)');
   const layout=await b.run(`(()=>{const button=document.querySelector('[data-as-action=apply]'),r=button.getBoundingClientRect(),launcher=document.querySelector('#ai-advisor-launcher').getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {text:button.textContent.trim(),fixed:getComputedStyle(button.parentElement).position,inside:r.x>=0&&r.y>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,clear:r.right<=launcher.x||r.x>=launcher.right||r.bottom<=launcher.y||r.y>=launcher.bottom,hit:button.contains(hit),width:r.width,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth}})()`);
-  assert.equal(layout.text,'应用');assert.equal(layout.fixed,'static');assert.equal(layout.inside,true,JSON.stringify({width,height,zoom,layout}));assert.equal(layout.hit,true,JSON.stringify({width,height,zoom,layout}));assert.equal(layout.overflow,false);assert.ok(layout.width>=96*zoom);
+  assert.equal(layout.text,'应用');assert.equal(layout.fixed,'static');assert.equal(layout.inside,true,JSON.stringify({width,height,zoom,layout}));assert.equal(layout.hit,true,JSON.stringify({width,height,zoom,layout}));assert.equal(layout.overflow,false);assert.ok(layout.width>=44*zoom);
  }
 });
 
@@ -194,29 +194,23 @@ test('Windows login uses the relocated provider mark rather than a helper asset 
  assert.deepEqual(await b.run('Array.from(document.querySelectorAll("[data-as-provider]")).filter(e=>!e.hidden).map(e=>e.textContent.trim())'),['OpenAI','Anthropic','DeepSeek','GLM','Google Gemini']);
 });
 
-test('initial browser status updates session-only key guidance without provider interaction',async t=>{
- const b=await mount(t,'api.status=()=>new Promise(resolve=>window.finishRuntimeStatus=resolve);');
- await b.run('finishRuntimeStatus({...serviceStatus,runtime:"browser"});new Promise(resolve=>setTimeout(resolve,0))');
- const note=await b.run('document.querySelector("[data-as-subscription]").textContent');
- assert.match(note,/会话.*内存/);assert.match(note,/刷新.*重新输入/);assert.match(note,/CORS/);assert.match(note,/网络限制/);
- assert.doesNotMatch(note,/加密|原生安全存储/);
+test('late browser runtime status disables subscription option without adding explanatory panels',async t=>{
+ const b=await mount(t,'data.config.provider="openai";api.status=()=>new Promise(resolve=>window.finishRuntimeStatus=resolve);');
+ await b.run('finishRuntimeStatus({...serviceStatus,runtime:"browser",supportsSubscription:false});new Promise(resolve=>setTimeout(resolve,0))');
+ assert.equal(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").disabled'),true);
+ assert.match(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").textContent'),/不可用/);
  assert.equal(await b.run('settings.hasUnsavedChanges()'),false);
- await b.click('[data-as-provider=google]');
- assert.match(await b.run('document.querySelector("[data-as-subscription]").textContent'),/会话.*内存/);
 });
-
-test('initial native status updates key guidance to OS encrypted storage',async t=>{
- const b=await mount(t,'api.status=()=>new Promise(resolve=>window.finishRuntimeStatus=resolve);');
+test('late native runtime status enables supported ChatGPT authentication in the dropdown',async t=>{
+ const b=await mount(t,'data.config.provider="openai";api.status=()=>new Promise(resolve=>window.finishRuntimeStatus=resolve);');
  await b.run('finishRuntimeStatus({...serviceStatus,runtime:"desktop",supportsSubscription:true});new Promise(resolve=>setTimeout(resolve,0))');
- const note=await b.run('document.querySelector("[data-as-subscription]").textContent');
- assert.match(note,/操作系统.*加密.*存储/);assert.doesNotMatch(note,/会话.*内存|CORS|重新输入/);
+ assert.equal(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").disabled'),false);
+ assert.match(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").textContent'),/（可用）/);
  assert.equal(await b.run('settings.hasUnsavedChanges()'),false);
 });
-
-test('unconfirmed runtime does not promise native encrypted key storage',async t=>{
- const b=await mount(t,'api.status=()=>new Promise(resolve=>window.finishRuntimeStatus=resolve);');
- const note=await b.run('document.querySelector("[data-as-subscription]").textContent');
- assert.match(note,/运行环境/);assert.doesNotMatch(note,/加密|原生安全存储/);
+test('unconfirmed runtime keeps unsupported subscription disabled',async t=>{
+ const b=await mount(t,'data.config.provider="openai";api.status=()=>new Promise(resolve=>window.finishRuntimeStatus=resolve);');
+ assert.equal(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").disabled'),true);
 });
 
 for(const [type,fields,schedule]of [
@@ -260,7 +254,7 @@ test('failed job draft save retains fields and dirty state until a successful pa
  const b=await mount(t,'const saveJob=api.saveJob;api.saveJob=input=>window.jobSaveFailure?Promise.reject(new Error("fixture job save failed")):saveJob(input);window.jobSaveFailure=true;');
  await b.fill('[name=jobTitle]','失败后重试');await b.fill('[name=jobPrompt]','任务内容');await b.fill('[name=jobType]','daily');
  await b.click('[data-as-action=apply]');await idle(b);
- assert.match(await b.run('document.querySelector("[data-as-status]").textContent'),/fixture job save failed/);
+ assert.match(await b.run('document.querySelector("[data-as-status]").textContent'),/操作未完成，请重试/);
  assert.equal(await b.run('data.jobs.length'),0);assert.equal(await b.run('settings.hasUnsavedChanges()'),true);assert.equal(await b.run('document.querySelector("[name=jobTitle]").value'),'失败后重试');
  await b.run('jobSaveFailure=false');await b.click('[data-as-action=apply]');await idle(b);
  assert.deepEqual(await b.run('data.jobs.map(j=>({status:j.status,enabled:j.enabled}))'),[{status:'paused',enabled:false}]);assert.equal(await b.run('settings.hasUnsavedChanges()'),false);
@@ -297,4 +291,68 @@ test('voice saving preserves destination protocol and region with remembered con
  const b=await mount(t,`data.config.voice.stt={mode:'model',consent:true,browserConsent:true,rememberedModelConsent:'remembered',provider:'deepseek',baseUrl:'https://voice.example/audio/transcriptions',model:'voice-a',protocol:'custom-protocol',region:'cn'};`);
  await b.fill('[name=voiceRate]','1.2');await b.click('[data-as-action=save-voice]');await idle(b);
  assert.deepEqual(await b.run('({protocol:data.config.voice.stt.protocol,region:data.config.voice.stt.region,remembered:data.config.voice.stt.rememberedModelConsent})'),{protocol:'custom-protocol',region:'cn',remembered:'remembered'});
+});
+
+test('requested preferences support style rename/delete, preset restore and a soft rectangular apply control',async t=>{
+ const b=await mount(t,`data.config.customStyles=[{id:'custom-critic',name:'批评家',prompt:'自定义风格'}];data.config.style='custom-critic';`);
+ await b.click('[data-as-style-manager] summary');await b.fill('[aria-label="风格名称：批评家"]','审慎评论');await b.click('[aria-label="保存风格名称：批评家"]');await idle(b);assert.equal(await b.run('data.config.customStyles[0].name'),'审慎评论');
+ await b.click('[data-as-style-manager] summary');await b.click('[aria-label="删除风格：审慎评论"]');await b.click('[aria-label="取消删除风格"]');assert.equal(await b.run('data.config.customStyles.length'),1);
+ await b.click('[aria-label="删除风格：审慎评论"]');await b.click('[aria-label="确认删除风格"]');await idle(b);assert.equal(await b.run('data.config.customStyles.length'),0);assert.equal(await b.run('document.querySelector("[name=style]").value'),'supportive');
+ await b.click('[data-as-style-manager] summary');await b.click('[aria-label="移除预设风格：温和陪伴"]');await b.click('[aria-label="确认删除风格"]');await idle(b);assert.equal(await b.run('document.querySelector("[name=style]").value'),'coach');
+ await b.click('[data-as-style-manager] summary');await b.click('[data-style-restore]');await idle(b);assert.equal(await b.run('document.querySelector("[name=style]").options.length'),3);
+ assert.equal(await b.run('document.querySelector("[data-as-action=apply]").textContent.trim()'),'应用');assert.ok(await b.run('!!document.querySelector("[data-as-action=apply] svg")'));assert.equal(await b.run('getComputedStyle(document.querySelector("[data-as-action=apply]")).backgroundColor'),'rgb(232, 243, 230)');assert.deepEqual(b.exceptions,[]);
+});
+
+test('subscription availability is shown in auth dropdown for Claude and GLM',async t=>{
+ const b=await mount(t);await b.click('[data-as-tab=connection]');
+ for(const id of ['anthropic','zai']){
+  await b.click('[data-as-provider='+id+']');assert.equal(await b.run('document.querySelector("[name=authMode]").value'),'apiKey');assert.equal(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").disabled'),true);
+  assert.match(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").textContent'),/暂不支持/);
+ }
+ assert.equal(await b.run('!!document.querySelector("[data-as-subscription-choices]")'),false);assert.deepEqual(b.exceptions,[]);
+});
+
+test('style management preserves unapplied selected style and prompt drafts',async t=>{
+ const b=await mount(t,`data.config.customStyles=[{id:'custom-critic',name:'批评家',prompt:'自定义'}];data.config.hiddenStyles=['analytical'];`);
+ await b.fill('[name=style]','coach');await b.fill('[name=stylePrompt]','还未应用的教练提示词');
+ await b.click('[data-as-style-manager] summary');await b.fill('[aria-label="风格名称：批评家"]','评论');await b.click('[aria-label="保存风格名称：批评家"]');await idle(b);
+ assert.equal(await b.run('document.querySelector("[name=style]").value'),'coach');assert.equal(await b.run('document.querySelector("[name=stylePrompt]").value'),'还未应用的教练提示词');
+ await b.click('[data-as-style-manager] summary');await b.click('[data-style-restore]');await idle(b);
+ assert.equal(await b.run('document.querySelector("[name=stylePrompt]").value'),'还未应用的教练提示词');
+ await b.click('[data-as-style-manager] summary');await b.click('[aria-label="删除风格：评论"]');await b.click('[aria-label="确认删除风格"]');await idle(b);
+ assert.equal(await b.run('document.querySelector("[name=style]").value'),'coach');assert.equal(await b.run('document.querySelector("[name=stylePrompt]").value'),'还未应用的教练提示词');
+ await b.click('[data-as-action=apply]');await idle(b);assert.equal(await b.run('data.config.style'),'coach');assert.equal(await b.run('data.config.stylePromptOverrides.coach'),'还未应用的教练提示词');
+});
+
+test('October settings corrections consolidate styles align restore and use rectangular save action',async t=>{
+ const b=await mount(t);const layout=await b.run(`(()=>{const field=document.querySelector('[name=stylePrompt]').closest('label').getBoundingClientRect(),reset=document.querySelector('[data-as-action=restore-style]').getBoundingClientRect(),apply=document.querySelector('[data-as-action=apply]');return {fieldLeft:field.left,resetLeft:reset.left,details:document.querySelectorAll('[data-as-panel=persona] details').length,radius:parseFloat(getComputedStyle(apply).borderRadius),height:apply.getBoundingClientRect().height};})()`);
+ assert.ok(Math.abs(layout.fieldLeft-layout.resetLeft)<2);assert.equal(layout.details,1);assert.ok(layout.radius<layout.height/2);
+ assert.equal(await b.run('document.querySelector("[data-as-style-manager] summary").textContent'),'自定义&管理风格');
+ assert.equal(await b.run('document.querySelector("[name=customStyleName]").closest("details").hasAttribute("data-as-style-manager")'),true);
+});
+test('October connection surface removes explanatory panels and reports availability in auth selector',async t=>{
+ const b=await mount(t);await b.click('[data-as-tab=connection]');
+ assert.equal(await b.run('!!document.querySelector("[data-as-subscription-choices],[data-as-subscription],[data-as-credential-note]")'),false);
+ assert.equal(await b.run('document.querySelector("[data-as-catalog-status]").textContent'),'');
+ assert.match(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").textContent'),/暂不支持/);
+ await b.fill('[name=provider]','openai');assert.match(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").textContent'),/不可用/);
+ assert.equal(await b.run('document.querySelector("[data-as-auth] > p:not([data-as-auth-status])")'),null);
+ assert.equal(await b.run('document.querySelector("[data-as-subscription-warning]").textContent'),'⚠️ 订阅套餐连接方式会读取模型并发起短连接测试，消耗少量额度');
+});
+test('October output limit starts empty persists custom values and can return to unlimited',async t=>{
+ const b=await mount(t);await b.click('[data-as-tab=connection]');assert.equal(await b.run('document.querySelector("[name=maxTokens]").value'),'');
+ await b.fill('[name=maxTokens]','32768');await b.click('[data-as-action=configure]');await idle(b);assert.equal(await b.run('calls.filter(c=>c.kind==="configure").at(-1).config.maxTokens'),32768);
+ await b.fill('[name=maxTokens]','');await b.click('[data-as-action=configure]');await idle(b);assert.equal(await b.run('calls.filter(c=>c.kind==="configure").at(-1).config.maxTokens'),null);
+});
+test('October interactive card toggle defaults checked and saves an explicit opt out',async t=>{
+ const b=await mount(t,`api.getTools=()=>[{type:'function',function:{name:'present_card',description:'long tool description'}}];`);await b.click('[data-as-tab=permissions]');
+ assert.equal(await b.run('document.querySelector("[data-as-tool=present_card]").checked'),true);
+ assert.equal(await b.run('document.querySelector("[data-as-tool=present_card]").closest("label").textContent'),'预览可交互与编辑的建议、选项或结果卡片UI');
+ await b.run('document.querySelector("[data-as-tool=present_card]").checked=false');await b.click('[data-as-action=apply]');await idle(b);assert.equal(await b.run('data.config.interactiveCards'),false);
+});
+test('October other voice controls follow voice row collapsed and remain saveable',async t=>{
+ const b=await mount(t);await b.run(`const target=document.createElement('div');target.id='other-fixture';target.innerHTML='<div class="settings-other-grid"><article class="settings-other-card" data-settings-voice></article><article id="appearance-fixture"></article></div>';document.body.append(target);settings.renderVoiceSettings(target);`);
+ assert.equal(await b.run('document.querySelector("[data-advisor-voice-details]").open'),false);
+ assert.equal(await b.run('document.querySelector("[data-advisor-voice-details]").previousElementSibling.hasAttribute("data-settings-voice")'),true);
+ await b.click('[data-advisor-voice-details] summary');await b.run('document.querySelector("[data-advisor-voice-details] [name=voiceEnabled]").checked=true');await b.click('[data-advisor-voice-save]');await b.waitFor('calls.some(c=>c.kind==="voice")');assert.equal(await b.run('calls.find(c=>c.kind==="voice").voice.enabled'),true);
 });

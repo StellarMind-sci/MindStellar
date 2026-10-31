@@ -23706,6 +23706,122 @@
     }
   });
 
+  // modules/ai-provider-diagnostics.mjs
+  function safeDiagnostic(input = {}, secrets = []) {
+    const result = {};
+    if (!input || typeof input !== "object") return result;
+    const safe = (value, pattern) => typeof value === "string" && pattern.test(value) && !secrets.some((s) => typeof s === "string" && s.length && value.includes(s));
+    if (Number.isInteger(input.httpStatus) && input.httpStatus >= 100 && input.httpStatus <= 599) result.httpStatus = input.httpStatus;
+    if (safe(input.providerCode, /^[A-Za-z0-9_][A-Za-z0-9_.:-]{0,95}$/)) result.providerCode = input.providerCode;
+    if (safe(input.param, /^(?:model|max_tokens|max_completion_tokens|thinking|reasoning_effort|messages|tools|tool_choice|stream|stream_options|temperature|top_p|response_format|generationConfig)(?:[.[\]A-Za-z0-9_-]{0,90})$/)) result.param = input.param;
+    if (safe(input.requestId, /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/)) result.requestId = input.requestId;
+    return result;
+  }
+  function diagnosticText(input) {
+    const d = safeDiagnostic(input), parts = [];
+    if (d.httpStatus) parts.push("HTTP " + d.httpStatus);
+    if (d.providerCode) parts.push("\u5382\u5546\u9519\u8BEF\u7801 " + d.providerCode);
+    if (d.param) parts.push("\u53C2\u6570 " + d.param);
+    if (d.requestId) parts.push("\u8BF7\u6C42\u7F16\u53F7 " + d.requestId);
+    const recovery = d.param === "model" ? "\u8BF7\u8BFB\u53D6\u53EF\u7528\u6A21\u578B\uFF0C\u9009\u62E9 API ID\uFF08\u4E0D\u662F\u663E\u793A\u540D\u79F0\uFF09\uFF0C\u4FDD\u5B58\u540E\u91CD\u65B0\u6D4B\u8BD5\u3002" : /^(max_tokens|max_completion_tokens|generationConfig)/.test(d.param ?? "") ? "\u8BF7\u6309\u6240\u9009\u6A21\u578B\u7684\u8303\u56F4\u8C03\u6574\u6700\u5927\u8F93\u51FA token\uFF0C\u4FDD\u5B58\u540E\u91CD\u65B0\u6D4B\u8BD5\u3002" : /^(thinking|reasoning_effort)/.test(d.param ?? "") ? "\u8BF7\u68C0\u67E5\u8BE5\u6A21\u578B\u652F\u6301\u7684\u601D\u8003\u6A21\u5F0F\u4E0E\u5F3A\u5EA6\u3002" : /^(tools|tool_choice|messages)/.test(d.param ?? "") ? "\u8BF7\u65B0\u5EFA\u5BF9\u8BDD\u91CD\u8BD5\uFF1B\u82E5\u77ED\u8FDE\u63A5\u6D4B\u8BD5\u6210\u529F\u800C\u5DE5\u5177\u5BF9\u8BDD\u5931\u8D25\uFF0C\u8BF7\u643A\u5E26\u6B64\u8BF7\u6C42\u7F16\u53F7\u6392\u67E5\u5DE5\u5177\u53C2\u6570\u3002" : "";
+    return [recovery, parts.join(" \xB7 ")].filter(Boolean).join("\n");
+  }
+
+  // modules/ai-advisor-errors.mjs
+  var ADVISOR_ERRORS = Object.freeze({
+    knowledge_download_url: "\u8BF7\u4F7F\u7528\u516C\u5F00\u7F51\u7AD9\u7684 HTTP/HTTPS \u6587\u6863\u5730\u5740\uFF0C\u4E0D\u652F\u6301\u672C\u673A\u3001\u79C1\u7F51\u6216\u5E26\u767B\u5F55\u4FE1\u606F\u7684\u94FE\u63A5\u3002",
+    knowledge_download_large: "\u5728\u7EBF\u6587\u6863\u8D85\u8FC7 20 MiB\uFF0C\u8BF7\u4E0B\u8F7D\u540E\u901A\u8FC7\u6253\u5F00\u6587\u4EF6\u5BFC\u5165\u3002",
+    knowledge_download_failed: "\u8D44\u6599\u8F7D\u5165\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u94FE\u63A5\u662F\u5426\u516C\u5F00\u53EF\u8BBF\u95EE\uFF0C\u6216\u4E0B\u8F7D\u540E\u624B\u52A8\u6253\u5F00\u3002",
+    knowledge_download_format: "\u6B64\u94FE\u63A5\u672A\u8FD4\u56DE\u53EF\u8BFB\u53D6\u7684\u6587\u6863\uFF0C\u8BF7\u9009\u62E9 PDF\u3001Office\u3001\u6587\u672C\u6587\u4EF6\u6216\u516C\u5F00\u7F51\u9875\u3002",
+    max_tokens_invalid: "\u56DE\u590D token \u4E0A\u9650\u8BF7\u586B\u5199\u6B63\u6574\u6570\uFF0C\u6216\u7559\u7A7A\u8868\u793A\u4E0D\u9650\u5236\u3002",
+    model_output_limit_required: "\u6B64\u670D\u52A1\u8981\u6C42\u6307\u5B9A\u8F93\u51FA\u4E0A\u9650\uFF0C\u4F46\u672A\u63D0\u4F9B\u6A21\u578B\u4E0A\u9650\u3002\u8BF7\u5728\u6A21\u578B\u8FDE\u63A5\u4E2D\u586B\u5199\u6BCF\u6B21\u56DE\u590D\u6700\u5927 token \u540E\u91CD\u8BD5\u3002",
+    attachment_open_name_invalid: "\u9644\u4EF6\u6587\u4EF6\u540D\u65E0\u6548\uFF0C\u8BF7\u4E0B\u8F7D\u539F\u6587\u4EF6\u540E\u6253\u5F00\u3002",
+    attachment_open_type_unsupported: "\u6B64\u6587\u4EF6\u7C7B\u578B\u4E0D\u80FD\u81EA\u52A8\u8C03\u7528\u7CFB\u7EDF\u5E94\u7528\uFF0C\u8BF7\u4E0B\u8F7D\u5B8C\u6574\u539F\u6587\u4EF6\u540E\u81EA\u884C\u6253\u5F00\u3002",
+    attachment_open_size_invalid: "\u6587\u4EF6\u5927\u5C0F\u8D85\u51FA\u7CFB\u7EDF\u6253\u5F00\u9650\u5236\uFF08\u6700\u5927 500 MB\uFF09\uFF0C\u8BF7\u4E0B\u8F7D\u539F\u6587\u4EF6\u3002",
+    attachment_open_incomplete: "\u539F\u6587\u4EF6\u4F20\u8F93\u672A\u5B8C\u6210\uFF0C\u672A\u6253\u5F00\u4E0D\u5B8C\u6574\u6587\u4EF6\uFF1B\u8BF7\u91CD\u8BD5\u6216\u4E0B\u8F7D\u3002",
+    attachment_open_unavailable: "\u5F53\u524D\u73AF\u5883\u4E0D\u80FD\u8C03\u7528\u7CFB\u7EDF\u9ED8\u8BA4\u5E94\u7528\uFF0C\u8BF7\u4E0B\u8F7D\u539F\u6587\u4EF6\u540E\u6253\u5F00\u3002",
+    attachment_open_failed: "\u7CFB\u7EDF\u672A\u80FD\u6253\u5F00\u6587\u4EF6\uFF0C\u8BF7\u68C0\u67E5\u9ED8\u8BA4\u6587\u4EF6\u5173\u8054\uFF0C\u6216\u4E0B\u8F7D\u539F\u6587\u4EF6\u540E\u6253\u5F00\u3002",
+    web_search_input_invalid: "\u641C\u7D22\u8BCD\u987B\u4E3A 1\u2013500 \u4E2A\u5B57\u7B26\uFF0C\u7ED3\u679C\u6570\u91CF\u987B\u4E3A 1\u201310\u3002",
+    web_search_unavailable: "\u8054\u7F51\u641C\u7D22\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u7A0D\u540E\u91CD\u8BD5\u3002",
+    web_search_response_invalid: "\u641C\u7D22\u672A\u8FD4\u56DE\u53EF\u7528\u6765\u6E90\uFF08\u53EF\u80FD\u65E0\u5339\u914D\u7ED3\u679C\u3001\u9A8C\u8BC1\u9875\u9762\u6216\u9875\u9762\u7ED3\u6784\u53D8\u5316\uFF09\uFF0C\u8BF7\u6362\u8BCD\u91CD\u8BD5\u3002",
+    web_search_backend_required: "\u8054\u7F51\u641C\u7D22\u9700\u8981\u672C\u673A\u7F51\u9875\u7248\u670D\u52A1\uFF0C\u8BF7\u4F7F\u7528\u201C\u6253\u5F00\u77E5\u661F\u7F51\u9875\u7248.cmd\u201D\u542F\u52A8\u3002",
+    provider_request_invalid: "\u8BF7\u6C42\u53C2\u6570\u6216\u63A5\u53E3\u534F\u8BAE\u4E0D\u517C\u5BB9\uFF08HTTP 400/422\uFF09\uFF0C\u8BF7\u6838\u5BF9\u5382\u5546\u533A\u57DF\u3001\u6A21\u578B ID \u548C\u8F93\u51FA\u957F\u5EA6\u3002",
+    provider_quota_exhausted: "\u8D26\u6237\u4F59\u989D\u6216\u5957\u9910\u989D\u5EA6\u4E0D\u8DB3\uFF0C\u8BF7\u5230\u5382\u5546\u7528\u91CF\u9875\u68C0\u67E5\uFF1B\u8BA2\u9605\u989D\u5EA6\u4E0E API \u4F59\u989D\u5206\u522B\u8BA1\u7B97\u3002",
+    request_timeout: "\u8BF7\u6C42\u8D85\u65F6\uFF0C\u5DF2\u505C\u6B62\u7B49\u5F85\uFF1B\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002",
+    cancelled: "\u64CD\u4F5C\u5DF2\u53D6\u6D88\u3002",
+    server_busy: "\u5F53\u524D\u8FDE\u63A5\u670D\u52A1\u6B63\u5FD9\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002",
+    endpoint_invalid: "\u63A5\u53E3\u5730\u5740\u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u8F93\u5165\u5B8C\u6574 HTTP(S) \u57FA\u7840\u5730\u5740\u3002",
+    endpoint_requires_https: "\u8FDC\u7A0B\u63A5\u53E3\u9700\u4F7F\u7528 HTTPS\uFF1B\u672C\u673A\u6A21\u578B\u53EF\u4F7F\u7528\u56DE\u73AF HTTP \u5730\u5740\u3002",
+    official_endpoint_fixed: "\u5B98\u65B9\u5382\u5546\u5730\u5740\u4E0E\u6240\u9009\u533A\u57DF\u4E0D\u4E00\u81F4\uFF1B\u5176\u4ED6\u670D\u52A1\u8BF7\u9009\u62E9\u81EA\u5B9A\u4E49\u63A5\u53E3\u3002",
+    model_required: "\u8BF7\u5148\u8BFB\u53D6\u6A21\u578B\u5217\u8868\u6216\u624B\u52A8\u586B\u5199\u6A21\u578B ID\u3002",
+    model_invalid: "\u6A21\u578B ID \u683C\u5F0F\u4E0D\u6B63\u786E\uFF0C\u8BF7\u6838\u5BF9\u5382\u5546\u8FD4\u56DE\u7684\u540D\u79F0\u3002",
+    model_pagination_incomplete: "\u6A21\u578B\u76EE\u5F55\u672A\u80FD\u5B8C\u6574\u8BFB\u53D6\uFF0C\u8BF7\u91CD\u8BD5\u6216\u624B\u52A8\u586B\u5199\u6A21\u578B ID\u3002",
+    codex_not_found: "\u672A\u627E\u5230 Codex \u53EF\u6267\u884C\u6587\u4EF6\u3002\u8BF7\u5B89\u88C5\u5B98\u65B9 Codex\uFF0C\u6216\u901A\u8FC7 MINDSTELLAR_CODEX_PATH \u6307\u5B9A codex.exe \u540E\u91CD\u542F\u7F51\u9875\u7248\u670D\u52A1\u3002",
+    codex_executable_invalid: "\u8BF7\u914D\u7F6E\u771F\u6B63\u7684 codex.exe \u8DEF\u5F84\uFF0C\u4E0D\u80FD\u4F7F\u7528 CMD\u3001BAT \u6216 PowerShell \u5305\u88C5\u811A\u672C\u3002",
+    codex_keyring_unavailable: "Codex \u65E0\u6CD5\u4F7F\u7528\u7CFB\u7EDF\u51ED\u636E\u5E93\uFF0C\u8BF7\u68C0\u67E5 Windows \u51ED\u636E\u7BA1\u7406\u5668\u540E\u91CD\u65B0\u767B\u5F55\u3002",
+    codex_login_port_busy: "Codex \u767B\u5F55\u56DE\u8C03\u7AEF\u53E3\u88AB\u5360\u7528\uFF0C\u8BF7\u5B8C\u6210\u6216\u53D6\u6D88\u53E6\u4E00\u4E2A\u767B\u5F55\u7A97\u53E3\u540E\u91CD\u8BD5\u3002",
+    codex_process_closed: "Codex App Server \u5DF2\u5173\u95ED\uFF0C\u8BF7\u91CD\u8BD5\u8FDE\u63A5\uFF1B\u4ECD\u5931\u8D25\u65F6\u91CD\u542F\u7F51\u9875\u7248\u670D\u52A1\u3002",
+    codex_request_timeout: "Codex App Server \u54CD\u5E94\u8D85\u65F6\uFF0C\u8BF7\u91CD\u8BD5\u6216\u91CD\u542F\u7F51\u9875\u7248\u670D\u52A1\u3002",
+    codex_request_failed: "Codex App Server \u62D2\u7EDD\u4E86\u8BF7\u6C42\u3002\u8BF7\u68C0\u67E5\u8D26\u6237\u3001\u6A21\u578B\u6743\u9650\u4E0E Codex \u7248\u672C\u540E\u91CD\u8BD5\u3002",
+    codex_response_invalid: "Codex App Server \u8FD4\u56DE\u4E86\u4E0D\u517C\u5BB9\u7684\u54CD\u5E94\uFF0C\u8BF7\u6838\u5BF9 Codex \u7248\u672C\u3002",
+    codex_profile_invalid: "\u77E5\u661F\u7684 Codex \u914D\u7F6E\u76EE\u5F55\u65E0\u6548\uFF0C\u65E0\u6CD5\u5B89\u5168\u542F\u52A8\u3002",
+    codex_account_limit: "\u5DF2\u8FBE\u5230 8 \u4E2A\u8D26\u6237\u4E0A\u9650\uFF0C\u8BF7\u9000\u51FA\u4E0D\u518D\u4F7F\u7528\u7684\u8D26\u6237\u3002",
+    not_configured: "\u5C1A\u672A\u914D\u7F6E\u6A21\u578B\u8FDE\u63A5\uFF0C\u8BF7\u5148\u5E94\u7528\u8FDE\u63A5\u8BBE\u7F6E\u3002",
+    provider_credentials_rejected: "\u51ED\u636E\u65E0\u6548\u6216\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u6216\u66F4\u65B0 API Key\u3002",
+    provider_permission_denied: "\u5F53\u524D\u8D26\u6237\u6CA1\u6709\u8BBF\u95EE\u6743\u9650\uFF0C\u8BF7\u68C0\u67E5\u6A21\u578B\u4E0E\u8D26\u6237\u6388\u6743\u3002",
+    provider_model_not_found: "\u6A21\u578B\u4E0D\u5B58\u5728\u6216\u5F53\u524D\u8D26\u6237\u4E0D\u53EF\u8BBF\u95EE\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\u6A21\u578B\u5217\u8868\u3002",
+    provider_rate_limited: "\u4F9B\u5E94\u5546\u8BF7\u6C42\u9650\u6D41\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u5E76\u68C0\u67E5\u7528\u91CF\u3002",
+    provider_unreachable: "\u65E0\u6CD5\u8FDE\u63A5\u6A21\u578B\u4F9B\u5E94\u5546\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u548C\u63A5\u53E3\u5730\u5740\u3002\u76F4\u63A5\u6253\u5F00 HTML \u65F6\u4E5F\u53EF\u80FD\u53D7\u6D4F\u89C8\u5668\u8DE8\u57DF\u9650\u5236\uFF0C\u8BF7\u4F7F\u7528\u7F51\u9875\u7248\u542F\u52A8\u5165\u53E3\u3002",
+    provider_failed: "\u4F9B\u5E94\u5546\u670D\u52A1\u5F02\u5E38\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002",
+    provider_output_incomplete: "\u6A21\u578B\u8F93\u51FA\u672A\u5B8C\u6574\u7ED3\u675F\uFF0C\u672A\u8BA1\u4E3A\u8FDE\u63A5\u6210\u529F\u3002\u8BF7\u63D0\u9AD8\u8F93\u51FA token \u4E0A\u9650\uFF0C\u6216\u7F29\u77ED\u8F93\u5165\u540E\u91CD\u8BD5\u3002",
+    provider_output_empty: "\u6A21\u578B\u6CA1\u6709\u8FD4\u56DE\u6587\u672C\u6216\u5DE5\u5177\u8C03\u7528\uFF0C\u672A\u8BA1\u4E3A\u8FDE\u63A5\u6210\u529F\u3002\u8BF7\u68C0\u67E5\u6A21\u578B\u80FD\u529B\u548C\u8F93\u51FA token \u4E0A\u9650\u3002",
+    provider_response_invalid: "\u4F9B\u5E94\u5546\u8FD4\u56DE\u4E86\u65E0\u6CD5\u8BC6\u522B\u7684\u54CD\u5E94\u3002",
+    provider_stream_incomplete: "\u6A21\u578B\u54CD\u5E94\u672A\u5B8C\u6574\u7ED3\u675F\uFF0C\u672C\u6B21\u672A\u89C6\u4E3A\u6210\u529F\u3002",
+    provider_unsupported: "\u4F9B\u5E94\u5546\u4E0D\u652F\u6301\u6B64\u63A5\u53E3\uFF0C\u53EF\u624B\u52A8\u586B\u5199\u6A21\u578B ID\u3002",
+    configuration_mismatch: "\u8FDE\u63A5\u914D\u7F6E\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u5E94\u7528\u8BBE\u7F6E\u3002",
+    advisor_runtime_closed: "\u5E94\u7528\u8FDE\u63A5\u5DF2\u5173\u95ED\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u77E5\u661F\u3002",
+    vault_unavailable: "\u7CFB\u7EDF\u5B89\u5168\u51ED\u636E\u5B58\u50A8\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5 Windows \u7528\u6237\u73AF\u5883\u3002",
+    credential_invalid: "\u51ED\u636E\u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u91CD\u65B0\u8F93\u5165\u3002",
+    chatgpt_runtime_required: "\u8BF7\u53CC\u51FB web \u6587\u4EF6\u5939\u4E2D\u7684\u201C\u6253\u5F00\u77E5\u661F\u7F51\u9875\u7248.cmd\u201D\uFF0C\u5728\u672C\u673A\u7F51\u9875\u5165\u53E3\u767B\u5F55\uFF1B\u76F4\u63A5\u53CC\u51FB HTML \u4E0D\u5177\u5907\u6388\u6743\u540E\u7AEF\u3002",
+    personal_backend_unreachable: "\u672C\u673A\u8FDE\u63A5\u670D\u52A1\u4E0D\u53EF\u7528\u6216\u9875\u9762\u4F1A\u8BDD\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u201C\u6253\u5F00\u77E5\u661F\u7F51\u9875\u7248.cmd\u201D\u5E76\u5237\u65B0\u7F51\u9875\u3002",
+    chatgpt_login_required: "ChatGPT \u6388\u6743\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u3002",
+    chatgpt_plan_permission_required: "\u5DF2\u767B\u5F55\uFF0C\u4F46\u672A\u6388\u6743\u4F7F\u7528 ChatGPT \u5957\u9910\uFF1B\u8BF7\u91CD\u65B0\u6388\u6743\u3002",
+    chatgpt_authorization_denied: "\u5DF2\u53D6\u6D88\u6216\u62D2\u7EDD ChatGPT \u6388\u6743\u3002",
+    chatgpt_identity_invalid: "ChatGPT \u8EAB\u4EFD\u6821\u9A8C\u672A\u901A\u8FC7\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u3002",
+    chatgpt_login_expired: "\u767B\u5F55\u7B49\u5F85\u5DF2\u8D85\u65F6\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u3002",
+    chatgpt_network_failed: "ChatGPT \u6388\u6743\u670D\u52A1\u4E0D\u53EF\u8FBE\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002",
+    chatgpt_browser_failed: "\u65E0\u6CD5\u6253\u5F00\u7CFB\u7EDF\u6D4F\u89C8\u5668\uFF0C\u8BF7\u68C0\u67E5\u9ED8\u8BA4\u6D4F\u89C8\u5668\u3002",
+    chatgpt_native_unsupported: "Android \u6682\u672A\u63A5\u5165 ChatGPT \u8BA2\u9605\u767B\u5F55\uFF0C\u8BF7\u4F7F\u7528 API Key \u6216 Windows \u7248\u77E5\u661F\u3002",
+    subscription_sharing_usage_limit_exceeded: "ChatGPT \u5957\u9910\u7528\u91CF\u5DF2\u8FBE\u9650\u5236\uFF0C\u8BF7\u6253\u5F00\u7BA1\u7406\u7528\u91CF\u3002",
+    subscription_sharing_usage_unavailable: "\u5F53\u524D\u65E0\u6CD5\u4F7F\u7528 ChatGPT \u5957\u9910\uFF0C\u8BF7\u6253\u5F00\u7BA1\u7406\u7528\u91CF\u68C0\u67E5\u6388\u6743\u3002"
+  });
+  function advisorError(code, fallback = "\u6A21\u578B\u670D\u52A1\u8BF7\u6C42\u5931\u8D25\u3002", diagnostic) {
+    const details = safeDiagnostic(diagnostic), suffix = diagnosticText(details);
+    const error = new Error((ADVISOR_ERRORS[code] ?? fallback) + (suffix ? "\n" + suffix : ""));
+    error.code = Object.hasOwn(ADVISOR_ERRORS, code) ? code : "advisor_failed";
+    if (Object.keys(details).length) error.diagnostic = details;
+    return error;
+  }
+  function userFacingError(error, fallback = "\u64CD\u4F5C\u672A\u5B8C\u6210\uFF0C\u8BF7\u91CD\u8BD5\u3002") {
+    const code = error?.code;
+    if (Object.hasOwn(ADVISOR_ERRORS, code)) return advisorError(code, fallback, error?.diagnostic).message;
+    const message = typeof error === "string" ? error : String(error?.message ?? "");
+    if (Object.hasOwn(ADVISOR_ERRORS, message)) return advisorError(message, fallback, error?.diagnostic).message;
+    if (error?.name === "AbortError" || /\bcancelled\b|\baborted\b/i.test(message)) return "\u64CD\u4F5C\u5DF2\u53D6\u6D88\uFF0C\u53EF\u4EE5\u91CD\u65B0\u5C1D\u8BD5\u3002";
+    if (error?.name === "TimeoutError" || /timeout|timed out/i.test(message)) return "\u8BF7\u6C42\u7B49\u5F85\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002";
+    if (/Failed to (?:fetch|load)|NetworkError|network request|ECONN|ENOTFOUND|fetch failed/i.test(message)) return "\u7F51\u7EDC\u8FDE\u63A5\u672A\u6210\u529F\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u548C\u672C\u673A\u670D\u52A1\u540E\u91CD\u8BD5\u3002";
+    if (/Failed to execute.*(?:remove|replace)|no longer a child|NotFoundError/i.test(message)) return "\u754C\u9762\u66F4\u65B0\u672A\u5B8C\u6210\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u5F53\u524D\u7F16\u8F91\u540E\u91CD\u8BD5\u3002";
+    if (/Data permission denied|Tool not allowed|capability|permission denied/i.test(message)) return "\u5F53\u524D\u6743\u9650\u4E0D\u5141\u8BB8\u6B64\u64CD\u4F5C\uFF0C\u8BF7\u5728\u987E\u95EE\u8BBE\u7F6E\u4E2D\u68C0\u67E5\u5BF9\u5E94\u7684\u6570\u636E\u548C\u5DE5\u5177\u6743\u9650\u3002";
+    if (/changed since preview|conflict|stale proposal/i.test(message)) return "\u76F8\u5173\u6570\u636E\u5DF2\u5728\u9884\u89C8\u540E\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u751F\u6210\u63D0\u6848\u518D\u786E\u8BA4\u3002";
+    if (/Record no longer exists|not found|no longer exists/i.test(message)) return "\u5BF9\u5E94\u8BB0\u5F55\u5DF2\u4E0D\u5B58\u5728\u6216\u4E0D\u53EF\u7528\uFF0C\u8BF7\u5237\u65B0\u540E\u91CD\u65B0\u9009\u62E9\u3002";
+    if (/Invalid number|Expected finite|Invalid .*duration/i.test(message)) return "\u586B\u5199\u7684\u6570\u503C\u65E0\u6548\uFF0C\u8BF7\u68C0\u67E5\u8303\u56F4\u548C\u6570\u5B57\u683C\u5F0F\u3002";
+    if (/calendar date|HH:MM|timestamp|report range/i.test(message)) return "\u65E5\u671F\u6216\u65F6\u95F4\u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u68C0\u67E5\u65E5\u671F\u8303\u56F4\u548C\u65F6\u95F4\u3002";
+    if (/Unknown field|Missing arguments|Invalid type|Expected object|Invalid array|Tool arguments|Input nesting|Unsafe input|Unknown tool|Unsupported mutation|Unknown .*identifier/i.test(message)) return "\u64CD\u4F5C\u53C2\u6570\u4E0D\u7B26\u5408\u8981\u6C42\uFF0C\u8BF7\u68C0\u67E5\u586B\u5199\u5185\u5BB9\u6216\u8BA9\u987E\u95EE\u91CD\u65B0\u751F\u6210\u63D0\u6848\u3002";
+    if (/QuotaExceededError|quota.*(?:storage|exceeded)|disk full/i.test(message)) return "\u672C\u5730\u5B58\u50A8\u7A7A\u95F4\u4E0D\u8DB3\uFF0C\u8BF7\u91CA\u653E\u7A7A\u95F4\u540E\u91CD\u8BD5\u3002";
+    if (/[\u3400-\u9fff]/.test(message) && message.length <= 700 && !/\b(?:stack|TypeError|ReferenceError|SyntaxError|access_token|refresh_token|authorization|Bearer)\b|sk-[A-Za-z0-9]/i.test(message)) return message;
+    return fallback;
+  }
+
   // modules/timetable-import-center.mjs
   var import_exceljs_min = __toESM(require_exceljs_min(), 1);
 
@@ -25253,13 +25369,13 @@
     async getFromUrl(url) {
       return this.#get(url, url);
     }
-    async getFromBlob(id, blobPromise) {
+    async getFromBlob(id2, blobPromise) {
       const blob = await blobPromise;
-      return this.#get(id, blob);
+      return this.#get(id2, blob);
     }
-    async getFromId(id) {
+    async getFromId(id2) {
       this.#cache ||= /* @__PURE__ */ new Map();
-      const data = this.#cache.get(id);
+      const data = this.#cache.get(id2);
       if (!data) {
         return null;
       }
@@ -25279,9 +25395,9 @@
       }
       return this.getFromUrl(data.url);
     }
-    getFromCanvas(id, canvas) {
+    getFromCanvas(id2, canvas) {
       this.#cache ||= /* @__PURE__ */ new Map();
-      let data = this.#cache.get(id);
+      let data = this.#cache.get(id2);
       if (data?.bitmap) {
         data.refCounter += 1;
         return data;
@@ -25295,20 +25411,20 @@
         refCounter: 1,
         isSvg: false
       };
-      this.#cache.set(id, data);
+      this.#cache.set(id2, data);
       this.#cache.set(data.id, data);
       return data;
     }
-    getSvgUrl(id) {
-      const data = this.#cache.get(id);
+    getSvgUrl(id2) {
+      const data = this.#cache.get(id2);
       if (!data?.isSvg) {
         return null;
       }
       return data.svgUrl;
     }
-    deleteId(id) {
+    deleteId(id2) {
       this.#cache ||= /* @__PURE__ */ new Map();
-      const data = this.#cache.get(id);
+      const data = this.#cache.get(id2);
       if (!data) {
         return;
       }
@@ -25328,8 +25444,8 @@
       bitmap.close?.();
       data.bitmap = null;
     }
-    isValidId(id) {
-      return id.startsWith(`image_${this.#baseId}_`);
+    isValidId(id2) {
+      return id2.startsWith(`image_${this.#baseId}_`);
     }
   };
   var CommandManager = class {
@@ -25446,8 +25562,8 @@
       const {
         isMac
       } = util_FeatureTest.platform;
-      for (const [keys, callback, options = {}] of callbacks) {
-        for (const key of keys) {
+      for (const [keys2, callback, options = {}] of callbacks) {
+        for (const key of keys2) {
           const isMacKey = key.startsWith("mac+");
           if (isMac && isMacKey) {
             this.callbacks.set(key.slice(4), {
@@ -25860,7 +25976,7 @@
         focusNode,
         focusOffset
       } = selection;
-      const text = selection.toString();
+      const text2 = selection.toString();
       const anchorElement = this.#getAnchorElementForSelection(selection);
       const textLayer = anchorElement.closest(".textLayer");
       const boxes = this.getSelectionBoxes(textLayer);
@@ -25881,7 +25997,7 @@
           anchorOffset,
           focusNode,
           focusOffset,
-          text
+          text: text2
         });
         if (isNoneMode) {
           this.showAllEditors("highlight", true, true);
@@ -26447,8 +26563,8 @@
       }
       return editors;
     }
-    getEditor(id) {
-      return this.#allEditors.get(id);
+    getEditor(id2) {
+      return this.#allEditors.get(id2);
     }
     addEditor(editor) {
       this.#allEditors.set(editor.id, editor);
@@ -26900,9 +27016,9 @@
     }
     addChangedExistingAnnotation({
       annotationElementId,
-      id
+      id: id2
     }) {
-      (this.#changedExistingAnnotations ||= /* @__PURE__ */ new Map()).set(annotationElementId, id);
+      (this.#changedExistingAnnotations ||= /* @__PURE__ */ new Map()).set(annotationElementId, id2);
     }
     removeChangedExistingAnnotation({
       annotationElementId
@@ -28041,8 +28157,8 @@
     get guessedAltText() {
       return this.#altText?.guessedText;
     }
-    async setGuessedAltText(text) {
-      await this.#altText?.setGuessedText(text);
+    async setGuessedAltText(text2) {
+      await this.#altText?.setGuessedText(text2);
     }
     serializeAltText(isForCopying) {
       return this.#altText?.serialize(isForCopying);
@@ -29811,7 +29927,7 @@
       }
       return [bufferR.join(","), bufferG.join(","), bufferB.join(",")];
     }
-    #createUrl(id) {
+    #createUrl(id2) {
       if (this.#baseUrl === void 0) {
         this.#baseUrl = "";
         const url = this.#document.URL;
@@ -29823,7 +29939,7 @@
           }
         }
       }
-      return `url(${this.#baseUrl}#${id})`;
+      return `url(${this.#baseUrl}#${id2})`;
     }
     addFilter(maps) {
       if (!maps) {
@@ -29840,11 +29956,11 @@
         this.#cache.set(maps, value);
         return value;
       }
-      const id = `g_${this.#docId}_transfer_map_${this.#id++}`;
-      const url = this.#createUrl(id);
+      const id2 = `g_${this.#docId}_transfer_map_${this.#id++}`;
+      const url = this.#createUrl(id2);
       this.#cache.set(maps, url);
       this.#cache.set(key, url);
-      const filter = this.#createFilter(id);
+      const filter = this.#createFilter(id2);
       this.#addTransferMapConversion(tableR, tableG, tableB, filter);
       return url;
     }
@@ -29885,8 +30001,8 @@
         map[i] = x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
       }
       const table = map.join(",");
-      const id = `g_${this.#docId}_hcm_filter`;
-      const filter = info3.filter = this.#createFilter(id);
+      const id2 = `g_${this.#docId}_hcm_filter`;
+      const filter = info3.filter = this.#createFilter(id2);
       this.#addTransferMapConversion(table, table, table, filter);
       this.#addGrayConversion(filter);
       const getSteps = (c, n) => {
@@ -29899,7 +30015,7 @@
         return arr.join(",");
       };
       this.#addTransferMapConversion(getSteps(0, 5), getSteps(1, 5), getSteps(2, 5), filter);
-      info3.url = this.#createUrl(id);
+      info3.url = this.#createUrl(id2);
       return info3.url;
     }
     addAlphaFilter(map) {
@@ -29914,11 +30030,11 @@
         this.#cache.set(map, value);
         return value;
       }
-      const id = `g_${this.#docId}_alpha_map_${this.#id++}`;
-      const url = this.#createUrl(id);
+      const id2 = `g_${this.#docId}_alpha_map_${this.#id++}`;
+      const url = this.#createUrl(id2);
       this.#cache.set(map, url);
       this.#cache.set(key, url);
-      const filter = this.#createFilter(id);
+      const filter = this.#createFilter(id2);
       this.#addTransferMapAlphaConversion(tableA, filter);
       return url;
     }
@@ -29939,11 +30055,11 @@
         this.#cache.set(map, value);
         return value;
       }
-      const id = `g_${this.#docId}_luminosity_map_${this.#id++}`;
-      const url = this.#createUrl(id);
+      const id2 = `g_${this.#docId}_luminosity_map_${this.#id++}`;
+      const url = this.#createUrl(id2);
       this.#cache.set(map, url);
       this.#cache.set(key, url);
-      const filter = this.#createFilter(id);
+      const filter = this.#createFilter(id2);
       this.#addLuminosityConversion(filter);
       if (map) {
         this.#addTransferMapAlphaConversion(tableA, filter);
@@ -29999,11 +30115,11 @@
         }
         return arr.join(",");
       };
-      const id = `g_${this.#docId}_hcm_${filterName}_filter`;
-      const filter = info3.filter = this.#createFilter(id);
+      const id2 = `g_${this.#docId}_hcm_${filterName}_filter`;
+      const filter = info3.filter = this.#createFilter(id2);
       this.#addGrayConversion(filter);
       this.#addTransferMapConversion(getSteps(newFgRGB[0], newBgRGB[0], 5), getSteps(newFgRGB[1], newBgRGB[1], 5), getSteps(newFgRGB[2], newBgRGB[2], 5), filter);
-      info3.url = this.#createUrl(id);
+      info3.url = this.#createUrl(id2);
       return info3.url;
     }
     destroy(keepHCM = false) {
@@ -30030,10 +30146,10 @@
       feColorMatrix.setAttribute("values", "0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0");
       filter.append(feColorMatrix);
     }
-    #createFilter(id) {
+    #createFilter(id2) {
       const filter = this.#document.createElementNS(SVG_NS, "filter");
       filter.setAttribute("color-interpolation-filters", "sRGB");
-      filter.setAttribute("id", id);
+      filter.setAttribute("id", id2);
       this.#defs.append(filter);
       return filter;
     }
@@ -30726,25 +30842,25 @@
       this.canvasFactory = canvasFactory;
       this.cache = /* @__PURE__ */ Object.create(null);
     }
-    getCanvas(id, width, height) {
+    getCanvas(id2, width, height) {
       let canvasEntry;
-      if (this.cache[id] !== void 0) {
-        canvasEntry = this.cache[id];
+      if (this.cache[id2] !== void 0) {
+        canvasEntry = this.cache[id2];
         this.canvasFactory.reset(canvasEntry, width, height);
       } else {
         canvasEntry = this.canvasFactory.create(width, height);
-        this.cache[id] = canvasEntry;
+        this.cache[id2] = canvasEntry;
       }
       return canvasEntry;
     }
-    delete(id) {
-      delete this.cache[id];
+    delete(id2) {
+      delete this.cache[id2];
     }
     clear() {
-      for (const id in this.cache) {
-        const canvasEntry = this.cache[id];
+      for (const id2 in this.cache) {
+        const canvasEntry = this.cache[id2];
         this.canvasFactory.destroy(canvasEntry);
-        delete this.cache[id];
+        delete this.cache[id2];
       }
     }
   };
@@ -32405,7 +32521,7 @@
         this.compose(dirtyBox);
       }
     }
-    beginAnnotation(id, rect, transform, matrix, hasOwnCanvas) {
+    beginAnnotation(id2, rect, transform, matrix, hasOwnCanvas) {
       this.#restoreInitialState();
       resetCtxToDefault(this.ctx);
       this.ctx.save();
@@ -32435,7 +32551,7 @@
             canvas,
             context
           } = this.annotationCanvas;
-          this.annotationCanvasMap.set(id, canvas);
+          this.annotationCanvasMap.set(id2, canvas);
           this.annotationCanvas.savedCtx = this.ctx;
           this.ctx = context;
           this.ctx.save();
@@ -32994,45 +33110,45 @@
           return this.#evaluateVisibilityExpression(group.expression);
         }
         if (!group.policy || group.policy === "AnyOn") {
-          for (const id of group.ids) {
-            if (!this.#groups.has(id)) {
-              warn(`Optional content group not found: ${id}`);
+          for (const id2 of group.ids) {
+            if (!this.#groups.has(id2)) {
+              warn(`Optional content group not found: ${id2}`);
               return true;
             }
-            if (this.#groups.get(id).visible) {
+            if (this.#groups.get(id2).visible) {
               return true;
             }
           }
           return false;
         } else if (group.policy === "AllOn") {
-          for (const id of group.ids) {
-            if (!this.#groups.has(id)) {
-              warn(`Optional content group not found: ${id}`);
+          for (const id2 of group.ids) {
+            if (!this.#groups.has(id2)) {
+              warn(`Optional content group not found: ${id2}`);
               return true;
             }
-            if (!this.#groups.get(id).visible) {
+            if (!this.#groups.get(id2).visible) {
               return false;
             }
           }
           return true;
         } else if (group.policy === "AnyOff") {
-          for (const id of group.ids) {
-            if (!this.#groups.has(id)) {
-              warn(`Optional content group not found: ${id}`);
+          for (const id2 of group.ids) {
+            if (!this.#groups.has(id2)) {
+              warn(`Optional content group not found: ${id2}`);
               return true;
             }
-            if (!this.#groups.get(id).visible) {
+            if (!this.#groups.get(id2).visible) {
               return true;
             }
           }
           return false;
         } else if (group.policy === "AllOff") {
-          for (const id of group.ids) {
-            if (!this.#groups.has(id)) {
-              warn(`Optional content group not found: ${id}`);
+          for (const id2 of group.ids) {
+            if (!this.#groups.has(id2)) {
+              warn(`Optional content group not found: ${id2}`);
               return true;
             }
-            if (this.#groups.get(id).visible) {
+            if (this.#groups.get(id2).visible) {
               return false;
             }
           }
@@ -33044,16 +33160,16 @@
       warn(`Unknown group type ${group.type}.`);
       return true;
     }
-    setVisibility(id, visible = true, preserveRB = true) {
-      const group = this.#groups.get(id);
+    setVisibility(id2, visible = true, preserveRB = true) {
+      const group = this.#groups.get(id2);
       if (!group) {
-        warn(`Optional content group not found: ${id}`);
+        warn(`Optional content group not found: ${id2}`);
         return;
       }
       if (preserveRB && visible && group.rbGroups.length) {
         for (const rbGroup of group.rbGroups) {
           for (const otherId of rbGroup) {
-            if (otherId !== id) {
+            if (otherId !== id2) {
               this.#groups.get(otherId)?._setVisible(INTERNAL, false, true);
             }
           }
@@ -33108,16 +33224,16 @@
     getGroups() {
       return this.#groups.size > 0 ? objectFromMap(this.#groups) : null;
     }
-    getGroup(id) {
-      return this.#groups.get(id) || null;
+    getGroup(id2) {
+      return this.#groups.get(id2) || null;
     }
     getHash() {
       if (this.#cachedGetHash !== null) {
         return this.#cachedGetHash;
       }
       const hash = new MurmurHash3_64();
-      for (const [id, group] of this.#groups) {
-        hash.update(`${id}:${group.visible}`);
+      for (const [id2, group] of this.#groups) {
+        hash.update(`${id2}:${group.visible}`);
       }
       return this.#cachedGetHash = hash.hexdigest();
     }
@@ -33153,10 +33269,10 @@
           chunk
         });
       });
-      pdfDataRangeTransport.addProgressListener((loaded, total) => {
+      pdfDataRangeTransport.addProgressListener((loaded, total2) => {
         this._onProgress({
           loaded,
-          total
+          total: total2
         });
       });
       pdfDataRangeTransport.addProgressiveReadListener((chunk) => {
@@ -33499,19 +33615,19 @@
       if (!value.startsWith("=?") || /[\x00-\x19\x80-\xff]/.test(value)) {
         return value;
       }
-      return value.replaceAll(/=\?([\w-]*)\?([QqBb])\?((?:[^?]|\?(?!=))*)\?=/g, function(matches, charset, encoding, text) {
+      return value.replaceAll(/=\?([\w-]*)\?([QqBb])\?((?:[^?]|\?(?!=))*)\?=/g, function(matches, charset, encoding, text2) {
         if (encoding === "q" || encoding === "Q") {
-          text = text.replaceAll("_", " ");
-          text = text.replaceAll(/=([0-9a-fA-F]{2})/g, function(match, hex) {
+          text2 = text2.replaceAll("_", " ");
+          text2 = text2.replaceAll(/=([0-9a-fA-F]{2})/g, function(match, hex) {
             return String.fromCharCode(parseInt(hex, 16));
           });
-          return textdecode(charset, text);
+          return textdecode(charset, text2);
         }
         try {
-          text = atob(text);
+          text2 = atob(text2);
         } catch {
         }
-        return textdecode(charset, text);
+        return textdecode(charset, text2);
       });
     }
     return "";
@@ -33614,10 +33730,10 @@
   }
   var PDFFetchStream = class {
     _responseOrigin = null;
-    constructor(source2) {
-      this.source = source2;
-      this.isHttp = /^https?:/i.test(source2.url);
-      this.headers = createHeaders(this.isHttp, source2.httpHeaders);
+    constructor(source3) {
+      this.source = source3;
+      this.isHttp = /^https?:/i.test(source3.url);
+      this.headers = createHeaders(this.isHttp, source3.httpHeaders);
       this._fullRequestReader = null;
       this._rangeRequestReaders = [];
     }
@@ -33650,20 +33766,20 @@
       this._reader = null;
       this._loaded = 0;
       this._filename = null;
-      const source2 = stream.source;
-      this._withCredentials = source2.withCredentials || false;
-      this._contentLength = source2.length;
+      const source3 = stream.source;
+      this._withCredentials = source3.withCredentials || false;
+      this._contentLength = source3.length;
       this._headersCapability = Promise.withResolvers();
-      this._disableRange = source2.disableRange || false;
-      this._rangeChunkSize = source2.rangeChunkSize;
+      this._disableRange = source3.disableRange || false;
+      this._rangeChunkSize = source3.rangeChunkSize;
       if (!this._rangeChunkSize && !this._disableRange) {
         this._disableRange = true;
       }
       this._abortController = new AbortController();
-      this._isStreamingSupported = !source2.disableStream;
-      this._isRangeSupported = !source2.disableRange;
+      this._isStreamingSupported = !source3.disableStream;
+      this._isRangeSupported = !source3.disableRange;
       const headers = new Headers(stream.headers);
-      const url = source2.url;
+      const url = source3.url;
       fetch(url, createFetchOptions(headers, this._withCredentials, this._abortController)).then((response) => {
         stream._responseOrigin = getResponseOrigin(response.url);
         if (!validateResponseStatus(response.status)) {
@@ -33737,14 +33853,14 @@
       this._stream = stream;
       this._reader = null;
       this._loaded = 0;
-      const source2 = stream.source;
-      this._withCredentials = source2.withCredentials || false;
+      const source3 = stream.source;
+      this._withCredentials = source3.withCredentials || false;
       this._readCapability = Promise.withResolvers();
-      this._isStreamingSupported = !source2.disableStream;
+      this._isStreamingSupported = !source3.disableStream;
       this._abortController = new AbortController();
       const headers = new Headers(stream.headers);
       headers.append("Range", `bytes=${begin}-${end - 1}`);
-      const url = source2.url;
+      const url = source3.url;
       fetch(url, createFetchOptions(headers, this._withCredentials, this._abortController)).then((response) => {
         const responseOrigin = getResponseOrigin(response.url);
         if (responseOrigin !== stream._responseOrigin) {
@@ -33910,10 +34026,10 @@
     }
   };
   var PDFNetworkStream = class {
-    constructor(source2) {
-      this._source = source2;
-      this._manager = new NetworkManager(source2);
-      this._rangeChunkSize = source2.rangeChunkSize;
+    constructor(source3) {
+      this._source = source3;
+      this._manager = new NetworkManager(source3);
+      this._rangeChunkSize = source3.rangeChunkSize;
       this._fullRequestReader = null;
       this._rangeRequestReaders = [];
     }
@@ -33942,9 +34058,9 @@
     }
   };
   var PDFNetworkStreamFullRequestReader = class {
-    constructor(manager, source2) {
+    constructor(manager, source3) {
       this._manager = manager;
-      this._url = source2.url;
+      this._url = source3.url;
       this._fullRequestId = manager.request({
         onHeadersReceived: this._onHeadersReceived.bind(this),
         onDone: this._onDone.bind(this),
@@ -33952,9 +34068,9 @@
         onProgress: this._onProgress.bind(this)
       });
       this._headersCapability = Promise.withResolvers();
-      this._disableRange = source2.disableRange || false;
-      this._contentLength = source2.length;
-      this._rangeChunkSize = source2.rangeChunkSize;
+      this._disableRange = source3.disableRange || false;
+      this._contentLength = source3.length;
+      this._rangeChunkSize = source3.rangeChunkSize;
       if (!this._rangeChunkSize && !this._disableRange) {
         this._disableRange = true;
       }
@@ -34201,9 +34317,9 @@
     return new URL(url.pathToFileURL(sourceUrl));
   }
   var PDFNodeStream = class {
-    constructor(source2) {
-      this.source = source2;
-      this.url = parseUrlOrPath(source2.url);
+    constructor(source3) {
+      this.source = source3;
+      this.url = parseUrlOrPath(source3.url);
       assert(this.url.protocol === "file:", "PDFNodeStream only supports file:// URLs.");
       this._fullRequestReader = null;
       this._rangeRequestReaders = [];
@@ -34237,17 +34353,17 @@
       this._done = false;
       this._storedError = null;
       this.onProgress = null;
-      const source2 = stream.source;
-      this._contentLength = source2.length;
+      const source3 = stream.source;
+      this._contentLength = source3.length;
       this._loaded = 0;
       this._filename = null;
-      this._disableRange = source2.disableRange || false;
-      this._rangeChunkSize = source2.rangeChunkSize;
+      this._disableRange = source3.disableRange || false;
+      this._rangeChunkSize = source3.rangeChunkSize;
       if (!this._rangeChunkSize && !this._disableRange) {
         this._disableRange = true;
       }
-      this._isStreamingSupported = !source2.disableStream;
-      this._isRangeSupported = !source2.disableRange;
+      this._isStreamingSupported = !source3.disableStream;
+      this._isRangeSupported = !source3.disableRange;
       this._readableStream = null;
       this._readCapability = Promise.withResolvers();
       this._headersCapability = Promise.withResolvers();
@@ -34347,8 +34463,8 @@
       this._loaded = 0;
       this._readableStream = null;
       this._readCapability = Promise.withResolvers();
-      const source2 = stream.source;
-      this._isStreamingSupported = !source2.disableStream;
+      const source3 = stream.source;
+      this._isStreamingSupported = !source3.disableStream;
       const fs = process.getBuiltinModule("fs");
       this._setReadableStream(fs.createReadStream(this._url, {
         start,
@@ -34754,9 +34870,9 @@
       const ctx = this.#getCtx(lang);
       ctx.canvas.width = ctx.canvas.height = DEFAULT_FONT_SIZE;
       this.#ensureCtxFont(ctx, DEFAULT_FONT_SIZE, fontFamily);
-      const metrics = ctx.measureText("");
-      let ascent = metrics.fontBoundingBoxAscent;
-      let descent = Math.abs(metrics.fontBoundingBoxDescent);
+      const metrics2 = ctx.measureText("");
+      let ascent = metrics2.fontBoundingBoxAscent;
+      let descent = Math.abs(metrics2.fontBoundingBoxDescent);
       if (ascent) {
         const ratio2 = ascent / (ascent + descent);
         this.#ascentCache.set(fontFamily, ratio2);
@@ -35097,10 +35213,10 @@
         listener(begin, chunk);
       }
     }
-    onDataProgress(loaded, total) {
+    onDataProgress(loaded, total2) {
       this._readyCapability.promise.then(() => {
         for (const listener of this._progressListeners) {
-          listener(loaded, total);
+          listener(loaded, total2);
         }
       });
     }
@@ -35162,8 +35278,8 @@
     getDestinations() {
       return this._transport.getDestinations();
     }
-    getDestination(id) {
-      return this._transport.getDestination(id);
+    getDestination(id2) {
+      return this._transport.getDestination(id2);
     }
     getPageLabels() {
       return this._transport.getPageLabels();
@@ -35881,10 +35997,10 @@
         }
         const port = new LoopbackPort();
         this._port = port;
-        const id = `fake${_PDFWorker.#fakeWorkerId++}`;
-        const workerHandler = new MessageHandler(id + "_worker", id, port);
+        const id2 = `fake${_PDFWorker.#fakeWorkerId++}`;
+        const workerHandler = new MessageHandler(id2 + "_worker", id2, port);
         WorkerMessageHandler2.setup(workerHandler, port);
-        this._messageHandler = new MessageHandler(id, id + "_worker", port);
+        this._messageHandler = new MessageHandler(id2, id2 + "_worker", port);
         this.#resolve();
       }).catch((reason) => {
         this._readyCapability.reject(new Error(`Setting up fake worker failed: "${reason.message}".`));
@@ -36202,11 +36318,11 @@
         const page = this.#pageCache.get(data.pageIndex);
         page._startRenderPage(data.transparency, data.cacheKey);
       });
-      messageHandler.on("commonobj", ([id, type, exportedData]) => {
+      messageHandler.on("commonobj", ([id2, type, exportedData]) => {
         if (this.destroyed) {
           return null;
         }
-        if (this.commonObjs.has(id)) {
+        if (this.commonObjs.has(id2)) {
           return null;
         }
         switch (type) {
@@ -36219,7 +36335,7 @@
             if ("error" in exportedData) {
               const exportedError = exportedData.error;
               warn(`Error during font loading: ${exportedError}`);
-              this.commonObjs.resolve(id, exportedError);
+              this.commonObjs.resolve(id2, exportedError);
               break;
             }
             const inspectFont = pdfBug && globalThis.FontInspector?.enabled ? (font2, url) => globalThis.FontInspector.fontAdded(font2, url) : null;
@@ -36229,12 +36345,12 @@
               inspectFont
             });
             this.fontLoader.bind(font).catch(() => messageHandler.sendWithPromise("FontFallback", {
-              id
+              id: id2
             })).finally(() => {
               if (!fontExtraProperties && font.data) {
                 font.data = null;
               }
-              this.commonObjs.resolve(id, font);
+              this.commonObjs.resolve(id2, font);
             });
             break;
           case "CopyLocalImage":
@@ -36250,7 +36366,7 @@
                 if (!data.dataLen) {
                   return null;
                 }
-                this.commonObjs.resolve(id, structuredClone(data));
+                this.commonObjs.resolve(id2, structuredClone(data));
                 return data.dataLen;
               }
             }
@@ -36258,19 +36374,19 @@
           case "FontPath":
           case "Image":
           case "Pattern":
-            this.commonObjs.resolve(id, exportedData);
+            this.commonObjs.resolve(id2, exportedData);
             break;
           default:
             throw new Error(`Got unknown common object type ${type}`);
         }
         return null;
       });
-      messageHandler.on("obj", ([id, pageIndex, type, imageData]) => {
+      messageHandler.on("obj", ([id2, pageIndex, type, imageData]) => {
         if (this.destroyed) {
           return;
         }
         const pageProxy = this.#pageCache.get(pageIndex);
-        if (pageProxy.objs.has(id)) {
+        if (pageProxy.objs.has(id2)) {
           return;
         }
         if (pageProxy._intentStates.size === 0) {
@@ -36279,13 +36395,13 @@
         }
         switch (type) {
           case "Image":
-            pageProxy.objs.resolve(id, imageData);
+            pageProxy.objs.resolve(id2, imageData);
             if (imageData?.dataLen > MAX_IMAGE_SIZE_TO_CACHE) {
               pageProxy._maybeCleanupAfterRender = true;
             }
             break;
           case "Pattern":
-            pageProxy.objs.resolve(id, imageData);
+            pageProxy.objs.resolve(id2, imageData);
             break;
           default:
             throw new Error(`Got unknown object type ${type}`);
@@ -36390,12 +36506,12 @@
     getDestinations() {
       return this.messageHandler.sendWithPromise("GetDestinations", null);
     }
-    getDestination(id) {
-      if (typeof id !== "string") {
+    getDestination(id2) {
+      if (typeof id2 !== "string") {
         return Promise.reject(new Error("Invalid destination request."));
       }
       return this.messageHandler.sendWithPromise("GetDestination", {
-        id
+        id: id2
       });
     }
     getPageLabels() {
@@ -36797,8 +36913,8 @@
     }
   };
   var XfaLayer = class {
-    static setupStorage(html, id, element, storage, intent) {
-      const storedData = storage.getValue(id, {
+    static setupStorage(html, id2, element, storage, intent) {
+      const storedData = storage.getValue(id2, {
         value: null
       });
       switch (element.name) {
@@ -36810,7 +36926,7 @@
             break;
           }
           html.addEventListener("input", (event) => {
-            storage.setValue(id, {
+            storage.setValue(id2, {
               value: event.target.value
             });
           });
@@ -36826,7 +36942,7 @@
               break;
             }
             html.addEventListener("change", (event) => {
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: event.target.checked ? event.target.getAttribute("xfaOn") : event.target.getAttribute("xfaOff")
               });
             });
@@ -36838,7 +36954,7 @@
               break;
             }
             html.addEventListener("input", (event) => {
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: event.target.value
               });
             });
@@ -36858,7 +36974,7 @@
           html.addEventListener("input", (event) => {
             const options = event.target.options;
             const value = options.selectedIndex === -1 ? "" : options[options.selectedIndex].value;
-            storage.setValue(id, {
+            storage.setValue(id2, {
               value
             });
           });
@@ -37441,8 +37557,8 @@
       const defs = svgFactory.createElement("defs");
       svg.append(defs);
       const clipPath = svgFactory.createElement("clipPath");
-      const id = `clippath_${this.data.id}`;
-      clipPath.setAttribute("id", id);
+      const id2 = `clippath_${this.data.id}`;
+      clipPath.setAttribute("id", id2);
       clipPath.setAttribute("clipPathUnits", "objectBoundingBox");
       defs.append(clipPath);
       for (let i = 2, ii = quadPoints.length; i < ii; i += 8) {
@@ -37467,7 +37583,7 @@
         style.backgroundImage = svgBuffer.join("");
       }
       this.container.append(svg);
-      this.container.style.clipPath = `url(#${id})`;
+      this.container.style.clipPath = `url(#${id2})`;
     }
     _createPopup() {
       const {
@@ -37494,54 +37610,54 @@
       unreachable("Abstract method `AnnotationElement.render` called");
     }
     _getElementsByName(name, skipId = null) {
-      const fields = [];
+      const fields2 = [];
       if (this._fieldObjects) {
         const fieldObj = this._fieldObjects[name];
         if (fieldObj) {
           for (const {
             page,
-            id,
+            id: id2,
             exportValues
           } of fieldObj) {
             if (page === -1) {
               continue;
             }
-            if (id === skipId) {
+            if (id2 === skipId) {
               continue;
             }
             const exportValue = typeof exportValues === "string" ? exportValues : null;
-            const domElement = document.querySelector(`[data-element-id="${id}"]`);
+            const domElement = document.querySelector(`[data-element-id="${id2}"]`);
             if (domElement && !GetElementsByNameSet.has(domElement)) {
-              warn(`_getElementsByName - element not allowed: ${id}`);
+              warn(`_getElementsByName - element not allowed: ${id2}`);
               continue;
             }
-            fields.push({
-              id,
+            fields2.push({
+              id: id2,
               exportValue,
               domElement
             });
           }
         }
-        return fields;
+        return fields2;
       }
       for (const domElement of document.getElementsByName(name)) {
         const {
           exportValue
         } = domElement;
-        const id = domElement.getAttribute("data-element-id");
-        if (id === skipId) {
+        const id2 = domElement.getAttribute("data-element-id");
+        if (id2 === skipId) {
           continue;
         }
         if (!GetElementsByNameSet.has(domElement)) {
           continue;
         }
-        fields.push({
-          id,
+        fields2.push({
+          id: id2,
           exportValue,
           domElement
         });
       }
-      return fields;
+      return fields2;
     }
     show() {
       if (this.container) {
@@ -37728,36 +37844,36 @@
         if (resetFormFields.length !== 0 || resetFormRefs.length !== 0) {
           const fieldIds = new Set(resetFormRefs);
           for (const fieldName of resetFormFields) {
-            const fields = this._fieldObjects[fieldName] || [];
+            const fields2 = this._fieldObjects[fieldName] || [];
             for (const {
-              id
-            } of fields) {
-              fieldIds.add(id);
+              id: id2
+            } of fields2) {
+              fieldIds.add(id2);
             }
           }
-          for (const fields of Object.values(this._fieldObjects)) {
-            for (const field of fields) {
+          for (const fields2 of Object.values(this._fieldObjects)) {
+            for (const field of fields2) {
               if (fieldIds.has(field.id) === include) {
                 allFields.push(field);
               }
             }
           }
         } else {
-          for (const fields of Object.values(this._fieldObjects)) {
-            allFields.push(...fields);
+          for (const fields2 of Object.values(this._fieldObjects)) {
+            allFields.push(...fields2);
           }
         }
         const storage = this.annotationStorage;
         const allIds = [];
         for (const field of allFields) {
           const {
-            id
+            id: id2
           } = field;
-          allIds.push(id);
+          allIds.push(id2);
           switch (field.type) {
             case "text": {
               const value = field.defaultValue || "";
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value
               });
               break;
@@ -37765,7 +37881,7 @@
             case "checkbox":
             case "radiobutton": {
               const value = field.defaultValue === field.exportValues;
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value
               });
               break;
@@ -37773,7 +37889,7 @@
             case "combobox":
             case "listbox": {
               const value = field.defaultValue || "";
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value
               });
               break;
@@ -37781,11 +37897,11 @@
             default:
               continue;
           }
-          const domElement = document.querySelector(`[data-element-id="${id}"]`);
+          const domElement = document.querySelector(`[data-element-id="${id2}"]`);
           if (!domElement) {
             continue;
           } else if (!GetElementsByNameSet.has(domElement)) {
-            warn(`_bindResetFormAction - element not allowed: ${id}`);
+            warn(`_bindResetFormAction - element not allowed: ${id2}`);
             continue;
           }
           domElement.dispatchEvent(new Event("resetform"));
@@ -37956,15 +38072,15 @@
     }
     render() {
       const storage = this.annotationStorage;
-      const id = this.data.id;
+      const id2 = this.data.id;
       this.container.classList.add("textWidgetAnnotation");
       let element = null;
       if (this.renderForms) {
-        const storedData = storage.getValue(id, {
+        const storedData = storage.getValue(id2, {
           value: this.data.fieldValue
         });
         let textContent2 = storedData.value || "";
-        const maxLen = storage.getValue(id, {
+        const maxLen = storage.getValue(id2, {
           charLimit: this.data.maxLen
         }).charLimit;
         if (maxLen && textContent2.length > maxLen) {
@@ -37999,7 +38115,7 @@
           element.hidden = true;
         }
         GetElementsByNameSet.add(element);
-        element.setAttribute("data-element-id", id);
+        element.setAttribute("data-element-id", id2);
         element.disabled = this.data.readOnly;
         element.name = this.data.fieldName;
         element.tabIndex = DEFAULT_TAB_INDEX;
@@ -38008,7 +38124,7 @@
           element.maxLength = maxLen;
         }
         element.addEventListener("input", (event) => {
-          storage.setValue(id, {
+          storage.setValue(id2, {
             value: event.target.value
           });
           this.setPropertyOnSiblings(element, "value", event.target.value, "value");
@@ -38050,7 +38166,7 @@
             const actions = {
               value(event) {
                 elementData.userValue = event.detail.value ?? "";
-                storage.setValue(id, {
+                storage.setValue(id2, {
                   value: elementData.userValue.toString()
                 });
                 event.target.value = elementData.userValue;
@@ -38063,7 +38179,7 @@
                 if (formattedValue !== null && formattedValue !== void 0 && event.target !== document.activeElement) {
                   event.target.value = formattedValue;
                 }
-                storage.setValue(id, {
+                storage.setValue(id2, {
                   formattedValue
                 });
               },
@@ -38088,13 +38204,13 @@
                 }
                 value = value.slice(0, charLimit);
                 target.value = elementData.userValue = value;
-                storage.setValue(id, {
+                storage.setValue(id2, {
                   value
                 });
                 this.linkService.eventBus?.dispatch("dispatcheventinsandbox", {
                   source: this,
                   detail: {
-                    id,
+                    id: id2,
                     name: "Keystroke",
                     value,
                     willCommit: true,
@@ -38131,7 +38247,7 @@
             this.linkService.eventBus?.dispatch("dispatcheventinsandbox", {
               source: this,
               detail: {
-                id,
+                id: id2,
                 name: "Keystroke",
                 value,
                 willCommit: true,
@@ -38158,7 +38274,7 @@
               this.linkService.eventBus?.dispatch("dispatcheventinsandbox", {
                 source: this,
                 detail: {
-                  id,
+                  id: id2,
                   name: "Keystroke",
                   value,
                   willCommit: true,
@@ -38213,7 +38329,7 @@
               this.linkService.eventBus?.dispatch("dispatcheventinsandbox", {
                 source: this,
                 detail: {
-                  id,
+                  id: id2,
                   name: "Keystroke",
                   value,
                   change: data || "",
@@ -38267,20 +38383,20 @@
     render() {
       const storage = this.annotationStorage;
       const data = this.data;
-      const id = data.id;
-      let value = storage.getValue(id, {
+      const id2 = data.id;
+      let value = storage.getValue(id2, {
         value: data.exportValue === data.fieldValue
       }).value;
       if (typeof value === "string") {
         value = value !== "Off";
-        storage.setValue(id, {
+        storage.setValue(id2, {
           value
         });
       }
       this.container.classList.add("buttonWidgetAnnotation", "checkBox");
       const element = document.createElement("input");
       GetElementsByNameSet.add(element);
-      element.setAttribute("data-element-id", id);
+      element.setAttribute("data-element-id", id2);
       element.disabled = data.readOnly;
       this._setRequired(element, this.data.required);
       element.type = "checkbox";
@@ -38295,7 +38411,7 @@
           name,
           checked
         } = event.target;
-        for (const checkbox of this._getElementsByName(name, id)) {
+        for (const checkbox of this._getElementsByName(name, id2)) {
           const curChecked = checked && checkbox.exportValue === data.exportValue;
           if (checkbox.domElement) {
             checkbox.domElement.checked = curChecked;
@@ -38304,7 +38420,7 @@
             value: curChecked
           });
         }
-        storage.setValue(id, {
+        storage.setValue(id2, {
           value: checked
         });
       });
@@ -38317,7 +38433,7 @@
           const actions = {
             value(event) {
               event.target.checked = event.detail.value !== "Off";
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: event.target.checked
               });
             }
@@ -38342,18 +38458,18 @@
       this.container.classList.add("buttonWidgetAnnotation", "radioButton");
       const storage = this.annotationStorage;
       const data = this.data;
-      const id = data.id;
-      let value = storage.getValue(id, {
+      const id2 = data.id;
+      let value = storage.getValue(id2, {
         value: data.fieldValue === data.buttonValue
       }).value;
       if (typeof value === "string") {
         value = value !== data.buttonValue;
-        storage.setValue(id, {
+        storage.setValue(id2, {
           value
         });
       }
       if (value) {
-        for (const radio of this._getElementsByName(data.fieldName, id)) {
+        for (const radio of this._getElementsByName(data.fieldName, id2)) {
           storage.setValue(radio.id, {
             value: false
           });
@@ -38361,7 +38477,7 @@
       }
       const element = document.createElement("input");
       GetElementsByNameSet.add(element);
-      element.setAttribute("data-element-id", id);
+      element.setAttribute("data-element-id", id2);
       element.disabled = data.readOnly;
       this._setRequired(element, this.data.required);
       element.type = "radio";
@@ -38375,12 +38491,12 @@
           name,
           checked
         } = event.target;
-        for (const radio of this._getElementsByName(name, id)) {
+        for (const radio of this._getElementsByName(name, id2)) {
           storage.setValue(radio.id, {
             value: false
           });
         }
-        storage.setValue(id, {
+        storage.setValue(id2, {
           value: checked
         });
       });
@@ -38395,7 +38511,7 @@
             value: (event) => {
               const checked = pdfButtonValue === event.detail.value;
               for (const radio of this._getElementsByName(event.target.name)) {
-                const curChecked = checked && radio.id === id;
+                const curChecked = checked && radio.id === id2;
                 if (radio.domElement) {
                   radio.domElement.checked = curChecked;
                 }
@@ -38443,13 +38559,13 @@
     render() {
       this.container.classList.add("choiceWidgetAnnotation");
       const storage = this.annotationStorage;
-      const id = this.data.id;
-      const storedData = storage.getValue(id, {
+      const id2 = this.data.id;
+      const storedData = storage.getValue(id2, {
         value: this.data.fieldValue
       });
       const selectElement = document.createElement("select");
       GetElementsByNameSet.add(selectElement);
-      selectElement.setAttribute("data-element-id", id);
+      selectElement.setAttribute("data-element-id", id2);
       selectElement.disabled = this.data.readOnly;
       this._setRequired(selectElement, this.data.required);
       selectElement.name = this.data.fieldName;
@@ -38520,7 +38636,7 @@
               for (const option of selectElement.options) {
                 option.selected = values.has(option.value);
               }
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: getValue(true)
               });
               selectedValues = getValue(false);
@@ -38539,7 +38655,7 @@
                   options[0].selected = true;
                 }
               }
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: getValue(true),
                 items: getItems(event)
               });
@@ -38549,7 +38665,7 @@
               while (selectElement.length !== 0) {
                 selectElement.remove(0);
               }
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: null,
                 items: []
               });
@@ -38570,7 +38686,7 @@
               } else {
                 selectElement.append(optionElement);
               }
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: getValue(true),
                 items: getItems(event)
               });
@@ -38596,7 +38712,7 @@
               if (selectElement.options.length > 0) {
                 selectElement.options[0].selected = true;
               }
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: getValue(true),
                 items: getItems(event)
               });
@@ -38607,7 +38723,7 @@
               for (const option of event.target.options) {
                 option.selected = indices.has(option.index);
               }
-              storage.setValue(id, {
+              storage.setValue(id2, {
                 value: getValue(true)
               });
               selectedValues = getValue(false);
@@ -38621,14 +38737,14 @@
         selectElement.addEventListener("input", (event) => {
           const exportValue = getValue(true);
           const change = getValue(false);
-          storage.setValue(id, {
+          storage.setValue(id2, {
             value: exportValue
           });
           event.preventDefault();
           this.linkService.eventBus?.dispatch("dispatcheventinsandbox", {
             source: this,
             detail: {
-              id,
+              id: id2,
               name: "Keystroke",
               value: selectedValues,
               change,
@@ -38642,7 +38758,7 @@
         this._setEventListeners(selectElement, null, [["focus", "Focus"], ["blur", "Blur"], ["mousedown", "Mouse Down"], ["mouseenter", "Mouse Enter"], ["mouseleave", "Mouse Exit"], ["mouseup", "Mouse Up"], ["input", "Action"], ["input", "Validate"]], (event) => event.target.value);
       } else {
         selectElement.addEventListener("input", function(event) {
-          storage.setValue(id, {
+          storage.setValue(id2, {
             value: getValue(true)
           });
         });
@@ -38691,7 +38807,7 @@
         elementIds.push(element.data.id);
         element.addHighlightArea();
       }
-      this.container.setAttribute("aria-controls", elementIds.map((id) => `${AnnotationPrefix}${id}`).join(","));
+      this.container.setAttribute("aria-controls", elementIds.map((id2) => `${AnnotationPrefix}${id2}`).join(","));
       return this.container;
     }
   };
@@ -38814,10 +38930,10 @@
     get #fontColor() {
       return this.#html?.attributes?.style?.color || null;
     }
-    #makePopupContent(text) {
+    #makePopupContent(text2) {
       const popupLines = [];
       const popupContent = {
-        str: text,
+        str: text2,
         html: {
           name: "div",
           attributes: {
@@ -38835,7 +38951,7 @@
           fontSize: this.#fontSize ? `calc(${this.#fontSize}px * var(--scale-factor))` : ""
         }
       };
-      for (const line of text.split("\n")) {
+      for (const line of text2.split("\n")) {
         popupLines.push({
           name: "span",
           value: line,
@@ -39496,9 +39612,9 @@
     hasEditableAnnotations() {
       return this.#editableAnnotations.size > 0;
     }
-    async #appendElement(element, id) {
+    async #appendElement(element, id2) {
       const contentElement = element.firstChild || element;
-      const annotationId = contentElement.id = `${AnnotationPrefix}${id}`;
+      const annotationId = contentElement.id = `${AnnotationPrefix}${id2}`;
       const ariaAttributes = await this.#structTreeLayer?.getAriaAttributes(annotationId);
       if (ariaAttributes) {
         for (const [key, value] of ariaAttributes) {
@@ -39591,8 +39707,8 @@
         return;
       }
       const layer = this.div;
-      for (const [id, canvas] of this.#annotationCanvasMap) {
-        const element = layer.querySelector(`[data-annotation-id="${id}"]`);
+      for (const [id2, canvas] of this.#annotationCanvasMap) {
+        const element = layer.querySelector(`[data-annotation-id="${id2}"]`);
         if (!element) {
           continue;
         }
@@ -39615,8 +39731,8 @@
     getEditableAnnotations() {
       return Array.from(this.#editableAnnotations.values());
     }
-    getEditableAnnotation(id) {
-      return this.#editableAnnotations.get(id);
+    getEditableAnnotation(id2) {
+      return this.#editableAnnotations.get(id2);
     }
   };
   var EOL_PATTERN = /\r\n?|\n/g;
@@ -39889,9 +40005,9 @@
       if (savedText === newText) {
         return;
       }
-      const setText = (text) => {
-        this.#content = text;
-        if (!text) {
+      const setText = (text2) => {
+        this.#content = text2;
+        if (!text2) {
           this.remove();
           return;
         }
@@ -40128,7 +40244,7 @@
             },
             rect,
             rotation,
-            id,
+            id: id2,
             popupRef
           },
           textContent: textContent2,
@@ -40151,7 +40267,7 @@
           pageIndex: pageNumber - 1,
           rect: rect.slice(0),
           rotation,
-          id,
+          id: id2,
           deleted: false,
           popupRef
         };
@@ -41769,7 +41885,7 @@
             quadPoints: quadPoints2,
             rect,
             rotation,
-            id,
+            id: id2,
             color: color2,
             opacity: opacity2,
             popupRef
@@ -41789,7 +41905,7 @@
           pageIndex: pageNumber - 1,
           rect: rect.slice(0),
           rotation,
-          id,
+          id: id2,
           deleted: false,
           popupRef
         };
@@ -41799,7 +41915,7 @@
             inkLists: inkLists2,
             rect,
             rotation,
-            id,
+            id: id2,
             color: color2,
             borderStyle: {
               rawWidth: thickness
@@ -41821,7 +41937,7 @@
           pageIndex: pageNumber - 1,
           rect: rect.slice(0),
           rotation,
-          id,
+          id: id2,
           deleted: false,
           popupRef
         };
@@ -41869,7 +41985,7 @@
           outliner.add(point);
         }
         const {
-          id,
+          id: id2,
           clipPathId
         } = parent.drawLayer.draw({
           bbox: [0, 0, 1, 1],
@@ -41888,7 +42004,7 @@
         }, true, true);
         editor.#createFreeOutlines({
           highlightOutlines: outliner.getOutlines(),
-          highlightId: id,
+          highlightId: id2,
           clipPathId
         });
         editor.#addToDrawLayer();
@@ -42011,9 +42127,9 @@
     }
     #createDrawing(drawOutlines, parent) {
       const {
-        id
+        id: id2
       } = parent.drawLayer.draw(_DrawingEditor._mergeSVGProperties(this._drawingOptions.toSVGProperties(), drawOutlines.defaultSVGProperties), false, false);
-      return id;
+      return id2;
     }
     static _mergeSVGProperties(p1, p2) {
       const p1Keys = new Set(Object.keys(p1));
@@ -43277,7 +43393,7 @@
             inkLists,
             rect,
             rotation,
-            id,
+            id: id2,
             color,
             opacity,
             borderStyle: {
@@ -43303,7 +43419,7 @@
           pageIndex: pageNumber - 1,
           rect: rect.slice(0),
           rotation,
-          id,
+          id: id2,
           deleted: false,
           popupRef
         };
@@ -43905,7 +44021,7 @@
           data: {
             rect: rect2,
             rotation,
-            id,
+            id: id2,
             structParent,
             popupRef
           },
@@ -43919,7 +44035,7 @@
         const canvas = container.querySelector("canvas");
         const imageData = uiManager.imageManager.getFromCanvas(container.id, canvas);
         canvas.remove();
-        const altText = (await parent._structTree.getAriaAttributes(`${AnnotationPrefix}${id}`))?.get("aria-label") || "";
+        const altText = (await parent._structTree.getAriaAttributes(`${AnnotationPrefix}${id2}`))?.get("aria-label") || "";
         initialData = data = {
           annotationType: AnnotationEditorType.STAMP,
           bitmapId: imageData.id,
@@ -43927,7 +44043,7 @@
           pageIndex: pageNumber - 1,
           rect: rect2.slice(0),
           rotation,
-          id,
+          id: id2,
           deleted: false,
           accessibilityData: {
             decorative: false,
@@ -44222,19 +44338,19 @@
         const editables = this.#annotationLayer.getEditableAnnotations();
         for (const editable of editables) {
           const {
-            id
+            id: id2
           } = editable.data;
-          if (this.#uiManager.isDeletedAnnotationElement(id)) {
+          if (this.#uiManager.isDeletedAnnotationElement(id2)) {
             continue;
           }
-          let editor = resetAnnotations.get(id);
+          let editor = resetAnnotations.get(id2);
           if (editor) {
             editor.resetAnnotationElement(editable);
             editor.show(false);
             editable.show();
             continue;
           }
-          editor = changedAnnotations.get(id);
+          editor = changedAnnotations.get(id2);
           if (editor) {
             this.#uiManager.addChangedExistingAnnotation(editor);
             if (editor.renderAnnotationElement(editable)) {
@@ -44258,8 +44374,8 @@
       this.toggleAnnotationLayerPointerEvents(true);
       this.#isDisabling = false;
     }
-    getEditableAnnotation(id) {
-      return this.#annotationLayer?.getEditableAnnotation(id) || null;
+    getEditableAnnotation(id2) {
+      return this.#annotationLayer?.getEditableAnnotation(id2) || null;
     }
     setActiveEditor(editor) {
       const currentActive = this.#uiManager.getActive();
@@ -44463,10 +44579,10 @@
         offsetX,
         offsetY
       } = this.#getCenterPoint();
-      const id = this.getNextId();
+      const id2 = this.getNextId();
       const editor = this.#createNewEditor({
         parent: this,
-        id,
+        id: id2,
         x: offsetX,
         y: offsetY,
         uiManager: this.#uiManager,
@@ -44481,10 +44597,10 @@
       return await _AnnotationEditorLayer.#editorTypes.get(data.annotationType ?? data.annotationEditorType)?.deserialize(data, this, this.#uiManager) || null;
     }
     createAndAddNewEditor(event, isCentered, data = {}) {
-      const id = this.getNextId();
+      const id2 = this.getNextId();
       const editor = this.#createNewEditor({
         parent: this,
-        id,
+        id: id2,
         x: event.offsetX,
         y: event.offsetY,
         uiManager: this.#uiManager,
@@ -44779,44 +44895,44 @@
       }
     }
     draw(properties, isPathUpdatable = false, hasClip = false) {
-      const id = this.#id++;
+      const id2 = this.#id++;
       const root = this.#createSVG();
       const defs = _DrawLayer._svgFactory.createElement("defs");
       root.append(defs);
       const path = _DrawLayer._svgFactory.createElement("path");
       defs.append(path);
-      const pathId = `path_p${this.pageIndex}_${id}`;
+      const pathId = `path_p${this.pageIndex}_${id2}`;
       path.setAttribute("id", pathId);
       path.setAttribute("vector-effect", "non-scaling-stroke");
       if (isPathUpdatable) {
-        this.#toUpdate.set(id, path);
+        this.#toUpdate.set(id2, path);
       }
       const clipPathId = hasClip ? this.#createClipPath(defs, pathId) : null;
       const use = _DrawLayer._svgFactory.createElement("use");
       root.append(use);
       use.setAttribute("href", `#${pathId}`);
       this.updateProperties(root, properties);
-      this.#mapping.set(id, root);
+      this.#mapping.set(id2, root);
       return {
-        id,
+        id: id2,
         clipPathId: `url(#${clipPathId})`
       };
     }
     drawOutline(properties, mustRemoveSelfIntersections) {
-      const id = this.#id++;
+      const id2 = this.#id++;
       const root = this.#createSVG();
       const defs = _DrawLayer._svgFactory.createElement("defs");
       root.append(defs);
       const path = _DrawLayer._svgFactory.createElement("path");
       defs.append(path);
-      const pathId = `path_p${this.pageIndex}_${id}`;
+      const pathId = `path_p${this.pageIndex}_${id2}`;
       path.setAttribute("id", pathId);
       path.setAttribute("vector-effect", "non-scaling-stroke");
       let maskId;
       if (mustRemoveSelfIntersections) {
         const mask = _DrawLayer._svgFactory.createElement("mask");
         defs.append(mask);
-        maskId = `mask_p${this.pageIndex}_${id}`;
+        maskId = `mask_p${this.pageIndex}_${id2}`;
         mask.setAttribute("id", maskId);
         mask.setAttribute("maskUnits", "objectBoundingBox");
         const rect = _DrawLayer._svgFactory.createElement("rect");
@@ -44843,12 +44959,12 @@
       use1.classList.add("mainOutline");
       use2.classList.add("secondaryOutline");
       this.updateProperties(root, properties);
-      this.#mapping.set(id, root);
-      return id;
+      this.#mapping.set(id2, root);
+      return id2;
     }
-    finalizeDraw(id, properties) {
-      this.#toUpdate.delete(id);
-      this.updateProperties(id, properties);
+    finalizeDraw(id2, properties) {
+      this.#toUpdate.delete(id2);
+      this.updateProperties(id2, properties);
     }
     updateProperties(elementOrId, properties) {
       if (!properties) {
@@ -44884,25 +45000,25 @@
         this.#updateProperties(pathElement, path);
       }
     }
-    updateParent(id, layer) {
+    updateParent(id2, layer) {
       if (layer === this) {
         return;
       }
-      const root = this.#mapping.get(id);
+      const root = this.#mapping.get(id2);
       if (!root) {
         return;
       }
       layer.#parent.append(root);
-      this.#mapping.delete(id);
-      layer.#mapping.set(id, root);
+      this.#mapping.delete(id2);
+      layer.#mapping.set(id2, root);
     }
-    remove(id) {
-      this.#toUpdate.delete(id);
+    remove(id2) {
+      this.#toUpdate.delete(id2);
       if (this.#parent === null) {
         return;
       }
-      this.#mapping.get(id).remove();
-      this.#mapping.delete(id);
+      this.#mapping.get(id2).remove();
+      this.#mapping.delete(id2);
     }
     destroy() {
       this.#parent = null;
@@ -48345,11 +48461,11 @@
   var blackTable2 = [[8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [8, 13], [11, 23], [11, 23], [12, 50], [12, 51], [12, 44], [12, 45], [12, 46], [12, 47], [12, 57], [12, 58], [12, 61], [12, 256], [10, 16], [10, 16], [10, 16], [10, 16], [10, 17], [10, 17], [10, 17], [10, 17], [12, 48], [12, 49], [12, 62], [12, 63], [12, 30], [12, 31], [12, 32], [12, 33], [12, 40], [12, 41], [11, 22], [11, 22], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 10], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [7, 11], [9, 15], [9, 15], [9, 15], [9, 15], [9, 15], [9, 15], [9, 15], [9, 15], [12, 128], [12, 192], [12, 26], [12, 27], [12, 28], [12, 29], [11, 19], [11, 19], [11, 20], [11, 20], [12, 34], [12, 35], [12, 36], [12, 37], [12, 38], [12, 39], [11, 21], [11, 21], [12, 42], [12, 43], [10, 0], [10, 0], [10, 0], [10, 0], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12], [7, 12]];
   var blackTable3 = [[-1, -1], [-1, -1], [-1, -1], [-1, -1], [6, 9], [6, 8], [5, 7], [5, 7], [4, 6], [4, 6], [4, 6], [4, 6], [4, 5], [4, 5], [4, 5], [4, 5], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 4], [3, 4], [3, 4], [3, 4], [3, 4], [3, 4], [3, 4], [3, 4], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 3], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]];
   var CCITTFaxDecoder = class {
-    constructor(source2, options = {}) {
-      if (typeof source2?.next !== "function") {
+    constructor(source3, options = {}) {
+      if (typeof source3?.next !== "function") {
         throw new Error('CCITTFaxDecoder - invalid "source" parameter.');
       }
-      this.source = source2;
+      this.source = source3;
       this.eof = false;
       this.encoding = options.K || 0;
       this.eoline = options.EndOfLine || false;
@@ -48842,12 +48958,12 @@
       if (!(params instanceof Dict)) {
         params = Dict.empty;
       }
-      const source2 = {
+      const source3 = {
         next() {
           return str.getByte();
         }
       };
-      this.ccittFaxDecoder = new CCITTFaxDecoder(source2, {
+      this.ccittFaxDecoder = new CCITTFaxDecoder(source3, {
         K: params.get("K"),
         EndOfLine: params.get("EndOfLine"),
         EncodedByteAlign: params.get("EncodedByteAlign"),
@@ -49485,11 +49601,11 @@
     }
   };
   var ContextCache = class {
-    getContexts(id) {
-      if (id in this) {
-        return this[id];
+    getContexts(id2) {
+      if (id2 in this) {
+        return this[id2];
       }
-      return this[id] = new Int8Array(1 << 16);
+      return this[id2] = new Int8Array(1 << 16);
     }
   };
   var DecodingContext = class {
@@ -52711,11 +52827,11 @@
       var runDependencies = 0;
       var runDependencyWatcher = null;
       var dependenciesFulfilled = null;
-      function addRunDependency(id) {
+      function addRunDependency(id2) {
         runDependencies++;
         Module["monitorRunDependencies"]?.(runDependencies);
       }
-      function removeRunDependency(id) {
+      function removeRunDependency(id2) {
         runDependencies--;
         Module["monitorRunDependencies"]?.(runDependencies);
         if (runDependencies == 0) {
@@ -52863,12 +52979,12 @@
           delete timers[which];
         }
         if (!timeout_ms) return 0;
-        var id = setTimeout(() => {
+        var id2 = setTimeout(() => {
           delete timers[which];
           callUserCallback(() => __emscripten_timeout(which, _emscripten_get_now()));
         }, timeout_ms);
         timers[which] = {
-          id,
+          id: id2,
           timeout_ms
         };
         return 0;
@@ -53559,8 +53675,8 @@
         buffer = this.ensureBuffer(bufferLength + n + 1);
         buffer[bufferLength++] = repeatHeader[1];
         if (n > 0) {
-          const source2 = this.str.getBytes(n);
-          buffer.set(source2, bufferLength);
+          const source3 = this.str.getBytes(n);
+          buffer.set(source3, bufferLength);
           bufferLength += n;
         }
       } else {
@@ -55770,30 +55886,30 @@
       const start = pos;
       const format = bytes[pos++];
       const charset = [cid ? 0 : ".notdef"];
-      let id, count, i;
+      let id2, count, i;
       length -= 1;
       switch (format) {
         case 0:
           for (i = 0; i < length; i++) {
-            id = bytes[pos++] << 8 | bytes[pos++];
-            charset.push(cid ? id : strings.get(id));
+            id2 = bytes[pos++] << 8 | bytes[pos++];
+            charset.push(cid ? id2 : strings.get(id2));
           }
           break;
         case 1:
           while (charset.length <= length) {
-            id = bytes[pos++] << 8 | bytes[pos++];
+            id2 = bytes[pos++] << 8 | bytes[pos++];
             count = bytes[pos++];
             for (i = 0; i <= count; i++) {
-              charset.push(cid ? id++ : strings.get(id++));
+              charset.push(cid ? id2++ : strings.get(id2++));
             }
           }
           break;
         case 2:
           while (charset.length <= length) {
-            id = bytes[pos++] << 8 | bytes[pos++];
+            id2 = bytes[pos++] << 8 | bytes[pos++];
             count = bytes[pos++] << 8 | bytes[pos++];
             for (i = 0; i <= count; i++) {
-              charset.push(cid ? id++ : strings.get(id++));
+              charset.push(cid ? id2++ : strings.get(id2++));
             }
           }
           break;
@@ -55870,8 +55986,8 @@
       switch (format) {
         case 0:
           for (i = 0; i < length; ++i) {
-            const id = bytes[pos++];
-            fdSelect.push(id);
+            const id2 = bytes[pos++];
+            fdSelect.push(id2);
           }
           break;
         case 3:
@@ -55924,11 +56040,11 @@
         this.fdSelect.fdSelect.push(this.fdSelect.fdSelect[0]);
       }
     }
-    hasGlyphId(id) {
-      if (id < 0 || id >= this.charStrings.count) {
+    hasGlyphId(id2) {
+      if (id2 < 0 || id2 >= this.charStrings.count) {
         return false;
       }
-      const glyph = this.charStrings.get(id);
+      const glyph = this.charStrings.get(id2);
       return glyph.length > 0;
     }
   };
@@ -62276,8 +62392,8 @@
       charCodeToGlyphId = type1FontGlyphMapping(properties, encoding, charsets);
       return charCodeToGlyphId;
     }
-    hasGlyphId(id) {
-      return this.cff.hasGlyphId(id);
+    hasGlyphId(id2) {
+      return this.cff.hasGlyphId(id2);
     }
     _createBuiltInEncoding() {
       const {
@@ -67445,14 +67561,14 @@
       }
       return type1FontGlyphMapping(properties, builtInEncoding, glyphNames);
     }
-    hasGlyphId(id) {
-      if (id < 0 || id >= this.numGlyphs) {
+    hasGlyphId(id2) {
+      if (id2 < 0 || id2 >= this.numGlyphs) {
         return false;
       }
-      if (id === 0) {
+      if (id2 === 0) {
         return true;
       }
-      const glyph = this.charstrings[id - 1];
+      const glyph = this.charstrings[id2 - 1];
       return glyph.charstring.length > 0;
     }
     getSeacs(charstrings) {
@@ -67537,9 +67653,9 @@
       cff.charStrings = charStringsIndex;
       const privateDict = new CFFPrivateDict();
       privateDict.setByName("Subrs", null);
-      const fields = ["BlueValues", "OtherBlues", "FamilyBlues", "FamilyOtherBlues", "StemSnapH", "StemSnapV", "BlueShift", "BlueFuzz", "BlueScale", "LanguageGroup", "ExpansionFactor", "ForceBold", "StdHW", "StdVW"];
-      for (i = 0, ii = fields.length; i < ii; i++) {
-        const field = fields[i];
+      const fields2 = ["BlueValues", "OtherBlues", "FamilyBlues", "FamilyOtherBlues", "StemSnapH", "StemSnapV", "BlueShift", "BlueFuzz", "BlueScale", "LanguageGroup", "ExpansionFactor", "ForceBold", "StdHW", "StdVW"];
+      for (i = 0, ii = fields2.length; i < ii; i++) {
+        const field = fields2[i];
         if (!(field in properties.privateData)) {
           continue;
         }
@@ -68269,16 +68385,16 @@
       const isMappedToStandardFont = !!(nonStdFontMap[fontName] && stdFontMap[nonStdFontMap[fontName]]);
       fontName = stdFontMap[fontName] || nonStdFontMap[fontName] || fontName;
       const fontBasicMetricsMap = getFontBasicMetrics();
-      const metrics = fontBasicMetricsMap[fontName];
-      if (metrics) {
+      const metrics2 = fontBasicMetricsMap[fontName];
+      if (metrics2) {
         if (isNaN(this.ascent)) {
-          this.ascent = metrics.ascent / PDF_GLYPH_SPACE_UNITS;
+          this.ascent = metrics2.ascent / PDF_GLYPH_SPACE_UNITS;
         }
         if (isNaN(this.descent)) {
-          this.descent = metrics.descent / PDF_GLYPH_SPACE_UNITS;
+          this.descent = metrics2.descent / PDF_GLYPH_SPACE_UNITS;
         }
         if (isNaN(this.capHeight)) {
-          this.capHeight = metrics.capHeight / PDF_GLYPH_SPACE_UNITS;
+          this.capHeight = metrics2.capHeight / PDF_GLYPH_SPACE_UNITS;
         }
       }
       this.bold = /bold/gi.test(fontName);
@@ -68719,10 +68835,10 @@
           hasShortCmap
         };
       }
-      function sanitizeMetrics(file2, header2, metrics, headTable, numGlyphs2, dupFirstEntry2) {
+      function sanitizeMetrics(file2, header2, metrics2, headTable, numGlyphs2, dupFirstEntry2) {
         if (!header2) {
-          if (metrics) {
-            metrics.data = null;
+          if (metrics2) {
+            metrics2.data = null;
           }
           return;
         }
@@ -68755,26 +68871,26 @@
           header2.data[35] = numOfMetrics & 255;
         }
         const numOfSidebearings = numGlyphs2 - numOfMetrics;
-        const numMissing = numOfSidebearings - (metrics.length - numOfMetrics * 4 >> 1);
+        const numMissing = numOfSidebearings - (metrics2.length - numOfMetrics * 4 >> 1);
         if (numMissing > 0) {
-          const entries = new Uint8Array(metrics.length + numMissing * 2);
-          entries.set(metrics.data);
+          const entries = new Uint8Array(metrics2.length + numMissing * 2);
+          entries.set(metrics2.data);
           if (dupFirstEntry2) {
-            entries[metrics.length] = metrics.data[2];
-            entries[metrics.length + 1] = metrics.data[3];
+            entries[metrics2.length] = metrics2.data[2];
+            entries[metrics2.length + 1] = metrics2.data[3];
           }
-          metrics.data = entries;
+          metrics2.data = entries;
         }
       }
-      function sanitizeGlyph(source2, sourceStart, sourceEnd, dest, destStart, hintsValid2) {
+      function sanitizeGlyph(source3, sourceStart, sourceEnd, dest, destStart, hintsValid2) {
         const glyphProfile = {
           length: 0,
           sizeOfInstructions: 0
         };
-        if (sourceStart < 0 || sourceStart >= source2.length || sourceEnd > source2.length || sourceEnd - sourceStart <= 12) {
+        if (sourceStart < 0 || sourceStart >= source3.length || sourceEnd > source3.length || sourceEnd - sourceStart <= 12) {
           return glyphProfile;
         }
-        const glyf = source2.subarray(sourceStart, sourceEnd);
+        const glyf = source3.subarray(sourceStart, sourceEnd);
         const xMin = signedInt16(glyf[2], glyf[3]);
         const yMin = signedInt16(glyf[4], glyf[5]);
         const xMax = signedInt16(glyf[6], glyf[7]);
@@ -69421,14 +69537,14 @@
           tables.head.data[50] = 0;
           tables.head.data[51] = isLocationLong ? 1 : 0;
         }
-        const metrics = tables.hmtx.data;
+        const metrics2 = tables.hmtx.data;
         for (let i = 0; i < numGlyphs; i++) {
           const j = 4 * i;
-          const advanceWidth = Math.round(scaleFactors[i] * int16(metrics[j], metrics[j + 1]));
-          metrics[j] = advanceWidth >> 8 & 255;
-          metrics[j + 1] = advanceWidth & 255;
-          const lsb = Math.round(scaleFactors[i] * signedInt16(metrics[j + 2], metrics[j + 3]));
-          writeSignedInt16(metrics, j + 2, lsb);
+          const advanceWidth = Math.round(scaleFactors[i] * int16(metrics2[j], metrics2[j + 1]));
+          metrics2[j] = advanceWidth >> 8 & 255;
+          metrics2[j + 1] = advanceWidth & 255;
+          const lsb = Math.round(scaleFactors[i] * signedInt16(metrics2[j + 2], metrics2[j + 3]));
+          writeSignedInt16(metrics2, j + 2, lsb);
         }
       }
       let numGlyphsOut = numGlyphs + 1;
@@ -75666,9 +75782,9 @@
       localColorSpaceCache,
       localShadingPatternCache
     }) {
-      let id = localShadingPatternCache.get(shading);
-      if (id) {
-        return id;
+      let id2 = localShadingPatternCache.get(shading);
+      if (id2) {
+        return id2;
       }
       let patternIR;
       try {
@@ -75685,17 +75801,17 @@
         }
         throw reason;
       }
-      id = `pattern_${this.idFactory.createObjId()}`;
+      id2 = `pattern_${this.idFactory.createObjId()}`;
       if (this.parsingType3Font) {
-        id = `${this.idFactory.getDocId()}_type3_${id}`;
+        id2 = `${this.idFactory.getDocId()}_type3_${id2}`;
       }
-      localShadingPatternCache.set(shading, id);
+      localShadingPatternCache.set(shading, id2);
       if (this.parsingType3Font) {
-        this.handler.send("commonobj", [id, "Pattern", patternIR]);
+        this.handler.send("commonobj", [id2, "Pattern", patternIR]);
       } else {
-        this.handler.send("obj", [id, this.pageIndex, "Pattern", patternIR]);
+        this.handler.send("obj", [id2, this.pageIndex, "Pattern", patternIR]);
       }
-      return id;
+      return id2;
     }
     handleColorN(operatorList, fn, args, cs, patterns, resources, task, localColorSpaceCache, localTilingPatternCache, localShadingPatternCache) {
       const patternName = args.pop();
@@ -75761,11 +75877,11 @@
       }
       for (let i = 1; i < length; i++) {
         const raw = array[i];
-        const object = this.xref.fetchIfRef(raw);
-        if (Array.isArray(object)) {
+        const object3 = this.xref.fetchIfRef(raw);
+        if (Array.isArray(object3)) {
           const nestedResult = [];
           currentResult.push(nestedResult);
-          this._parseVisibilityExpression(object, nestingCounter, nestedResult);
+          this._parseVisibilityExpression(object3, nestingCounter, nestedResult);
         } else if (raw instanceof Ref) {
           currentResult.push(raw.toString());
         }
@@ -76457,11 +76573,11 @@
         textContentItem.textAdvanceScale = scaleFactor;
       }
       function runBidiTransform(textChunk) {
-        let text = textChunk.str.join("");
+        let text2 = textChunk.str.join("");
         if (!disableNormalization) {
-          text = normalizeUnicode2(text);
+          text2 = normalizeUnicode2(text2);
         }
-        const bidiResult = bidi(text, -1, textChunk.vertical);
+        const bidiResult = bidi(text2, -1, textChunk.vertical);
         return {
           str: bidiResult.str,
           dir: bidiResult.dir,
@@ -77479,9 +77595,9 @@
         } else {
           const baseFontName = dict.get("BaseFont");
           if (baseFontName instanceof Name) {
-            const metrics = this.getBaseFontMetrics(baseFontName.name);
-            glyphsWidths = this.buildCharCodeToWidth(metrics.widths, properties);
-            defaultWidth = metrics.defaultWidth;
+            const metrics2 = this.getBaseFontMetrics(baseFontName.name);
+            glyphsWidths = this.buildCharCodeToWidth(metrics2.widths, properties);
+            defaultWidth = metrics2.defaultWidth;
           }
         }
       }
@@ -77698,16 +77814,16 @@
             throw new FormatError2("Base font is not specified");
           }
           baseFontName = baseFontName.name.replaceAll(/[,_]/g, "-");
-          const metrics = this.getBaseFontMetrics(baseFontName);
+          const metrics2 = this.getBaseFontMetrics(baseFontName);
           const fontNameWoStyle = baseFontName.split("-", 1)[0];
-          const flags2 = (this.isSerifFont(fontNameWoStyle) ? FontFlags.Serif : 0) | (metrics.monospace ? FontFlags.FixedPitch : 0) | (getSymbolsFonts()[fontNameWoStyle] ? FontFlags.Symbolic : FontFlags.Nonsymbolic);
+          const flags2 = (this.isSerifFont(fontNameWoStyle) ? FontFlags.Serif : 0) | (metrics2.monospace ? FontFlags.FixedPitch : 0) | (getSymbolsFonts()[fontNameWoStyle] ? FontFlags.Symbolic : FontFlags.Nonsymbolic);
           const properties2 = {
             type,
             name: baseFontName,
             loadedName: baseDict.loadedName,
             systemFontInfo: null,
-            widths: metrics.widths,
-            defaultWidth: metrics.defaultWidth,
+            widths: metrics2.widths,
+            defaultWidth: metrics2.defaultWidth,
             isSimulatedFlags: true,
             flags: flags2,
             firstChar,
@@ -77741,7 +77857,7 @@
             }
             newProperties2.widths = glyphWidths;
           } else {
-            newProperties2.widths = this.buildCharCodeToWidth(metrics.widths, newProperties2);
+            newProperties2.widths = this.buildCharCodeToWidth(metrics2.widths, newProperties2);
           }
           return new Font(baseFontName, file2, newProperties2);
         }
@@ -78915,16 +79031,16 @@
       this.ctxMeasure.font = `1000px ${this.fontFamily}`;
       return this.ctxMeasure;
     }
-    createFontResources(text) {
+    createFontResources(text2) {
       const ctx = this._createContext();
-      for (const line of text.split(/\r\n?|\n/)) {
+      for (const line of text2.split(/\r\n?|\n/)) {
         for (const char of line.split("")) {
           const code = char.charCodeAt(0);
           if (this.widths.has(code)) {
             continue;
           }
-          const metrics = ctx.measureText(char);
-          const width = Math.ceil(metrics.width);
+          const metrics2 = ctx.measureText(char);
+          const width = Math.ceil(metrics2.width);
           this.widths.set(code, width);
           this.firstChar = Math.min(code, this.firstChar);
           this.lastChar = Math.max(code, this.lastChar);
@@ -78947,11 +79063,11 @@
         matrix: rotation !== 0 ? getRotationMatrix(rotation, h, lineHeight) : void 0
       };
     }
-    createAppearance(text, rect, rotation, fontSize, bgColor, strokeAlpha) {
+    createAppearance(text2, rect, rotation, fontSize, bgColor, strokeAlpha) {
       const ctx = this._createContext();
       const lines = [];
       let maxWidth = -Infinity;
-      for (const line of text.split(/\r\n?|\n/)) {
+      for (const line of text2.split(/\r\n?|\n/)) {
         lines.push(line);
         const lineWidth = ctx.measureText(line).width;
         maxWidth = Math.max(maxWidth, lineWidth);
@@ -78959,8 +79075,8 @@
           const char = String.fromCodePoint(code);
           let width = this.widths.get(code);
           if (width === void 0) {
-            const metrics = ctx.measureText(char);
-            width = Math.ceil(metrics.width);
+            const metrics2 = ctx.measureText(char);
+            width = Math.ceil(metrics2.width);
             this.widths.set(code, width);
             this.firstChar = Math.min(code, this.firstChar);
             this.lastChar = Math.max(code, this.lastChar);
@@ -79435,8 +79551,8 @@
           while (j < s.length && s[j] !== "<") {
             j++;
           }
-          const text = s.substring(i, j);
-          this.onText(this._resolveEntities(text));
+          const text2 = s.substring(i, j);
+          this.onText(this._resolveEntities(text2));
         }
         i = j;
       }
@@ -79446,13 +79562,13 @@
     }
     onPi(name, value) {
     }
-    onComment(text) {
+    onComment(text2) {
     }
-    onCdata(text) {
+    onCdata(text2) {
     }
     onDoctype(doctypeContent) {
     }
-    onText(text) {
+    onText(text2) {
     }
     onBeginElement(name, attributes, isEmpty) {
     }
@@ -79604,15 +79720,15 @@
         documentElement
       };
     }
-    onText(text) {
-      if (isWhitespaceString(text)) {
+    onText(text2) {
+      if (isWhitespaceString(text2)) {
         return;
       }
-      const node = new SimpleDOMNode("#text", text);
+      const node = new SimpleDOMNode("#text", text2);
       this._currentFragment.push(node);
     }
-    onCdata(text) {
-      const node = new SimpleDOMNode("#text", text);
+    onCdata(text2) {
+      const node = new SimpleDOMNode("#text", text2);
       this._currentFragment.push(node);
     }
     onBeginElement(name, attributes, isEmpty) {
@@ -79759,8 +79875,8 @@
     init() {
       this.readRoleMap();
     }
-    #addIdToPage(pageRef, id, type) {
-      if (!(pageRef instanceof Ref) || id < 0) {
+    #addIdToPage(pageRef, id2, type) {
+      if (!(pageRef instanceof Ref) || id2 < 0) {
         return;
       }
       this.structParentIds ||= new RefSetCache();
@@ -79769,10 +79885,10 @@
         ids = [];
         this.structParentIds.put(pageRef, ids);
       }
-      ids.push([id, type]);
+      ids.push([id2, type]);
     }
-    addAnnotationIdToPage(pageRef, id) {
-      this.#addIdToPage(pageRef, id, StructElementType.ANNOTATION);
+    addAnnotationIdToPage(pageRef, id2) {
+      this.#addIdToPage(pageRef, id2, StructElementType.ANNOTATION);
     }
     readRoleMap() {
       const roleMapDict = this.dict.get("RoleMap");
@@ -79895,8 +80011,8 @@
         if (!pageDict.has("StructParents")) {
           continue;
         }
-        const id = pageDict.get("StructParents");
-        if (!Number.isInteger(id) || !Array.isArray(numberTree.get(id))) {
+        const id2 = pageDict.get("StructParents");
+        if (!Number.isInteger(id2) || !Array.isArray(numberTree.get(id2))) {
           warn2(`Cannot save the struct tree: page ${pageIndex} has a wrong id.`);
           return false;
         }
@@ -80096,20 +80212,20 @@
       const idToElements = /* @__PURE__ */ new Map();
       for (const element of elements) {
         if (element.structTreeParentId) {
-          const id2 = parseInt(element.structTreeParentId.split("_mc")[1], 10);
-          let elems = idToElements.get(id2);
+          const id3 = parseInt(element.structTreeParentId.split("_mc")[1], 10);
+          let elems = idToElements.get(id3);
           if (!elems) {
             elems = [];
-            idToElements.set(id2, elems);
+            idToElements.set(id3, elems);
           }
           elems.push(element);
         }
       }
-      const id = pageDict.get("StructParents");
-      if (!Number.isInteger(id)) {
+      const id2 = pageDict.get("StructParents");
+      if (!Number.isInteger(id2)) {
         return;
       }
-      const parentArray = numberTree.get(id);
+      const parentArray = numberTree.get(id2);
       const updateElement = (kid, pageKid, kidRef) => {
         const elems = idToElements.get(kid);
         if (elems) {
@@ -80348,15 +80464,15 @@
       if (!parentTree) {
         return;
       }
-      const id = this.pageDict.get("StructParents");
+      const id2 = this.pageDict.get("StructParents");
       const ids = this.root.structParentIds?.get(pageRef);
-      if (!Number.isInteger(id) && !ids) {
+      if (!Number.isInteger(id2) && !ids) {
         return;
       }
       const map = /* @__PURE__ */ new Map();
       const numberTree = new NumberTree(parentTree, this.rootDict.xref);
-      if (Number.isInteger(id)) {
-        const parentArray = numberTree.get(id);
+      if (Number.isInteger(id2)) {
+        const parentArray = numberTree.get(id2);
         if (Array.isArray(parentArray)) {
           for (const ref of parentArray) {
             if (ref instanceof Ref) {
@@ -81079,20 +81195,20 @@
       }
       return shadow2(this, "destinations", dests);
     }
-    getDestination(id) {
+    getDestination(id2) {
       const obj = this._readDests();
       if (obj instanceof NameTree) {
-        const dest = fetchDest(obj.get(id));
+        const dest = fetchDest(obj.get(id2));
         if (dest) {
           return dest;
         }
-        const allDest = this.destinations[id];
+        const allDest = this.destinations[id2];
         if (allDest) {
-          warn2(`Found "${id}" at an incorrect position in the NameTree.`);
+          warn2(`Found "${id2}" at an incorrect position in the NameTree.`);
           return allDest;
         }
       } else if (obj instanceof Dict) {
-        const dest = fetchDest(obj.get(id));
+        const dest = fetchDest(obj.get(id2));
         if (dest) {
           return dest;
         }
@@ -81232,7 +81348,7 @@
       if (!(obj instanceof Dict)) {
         return shadow2(this, "viewerPreferences", null);
       }
-      let prefs = null;
+      let prefs2 = null;
       for (const key of obj.getKeys()) {
         const value = obj.get(key);
         let prefValue;
@@ -81338,12 +81454,12 @@
           warn2(`Bad value, for key "${key}", in ViewerPreferences: ${value}.`);
           continue;
         }
-        if (!prefs) {
-          prefs = /* @__PURE__ */ Object.create(null);
+        if (!prefs2) {
+          prefs2 = /* @__PURE__ */ Object.create(null);
         }
-        prefs[key] = prefValue;
+        prefs2[key] = prefValue;
       }
-      return shadow2(this, "viewerPreferences", prefs);
+      return shadow2(this, "viewerPreferences", prefs2);
     }
     get openAction() {
       const obj = this._catDict.get("OpenAction");
@@ -81447,10 +81563,10 @@
       }
       return shadow2(this, "jsActions", actions);
     }
-    async fontFallback(id, handler) {
+    async fontFallback(id2, handler) {
       const translatedFonts = await Promise.all(this.fontCache);
       for (const translatedFont of translatedFonts) {
-        if (translatedFont.loadedName === id) {
+        if (translatedFont.loadedName === id2) {
           translatedFont.fallback(handler);
           return;
         }
@@ -81668,7 +81784,7 @@
       }
       const xref = this.xref;
       function pagesBeforeRef(kidRef) {
-        let total2 = 0, parentRef;
+        let total3 = 0, parentRef;
         return xref.fetchAsync(kidRef).then(function(node) {
           if (isRefsEqual(kidRef, pageRef) && !isDict(node, "Page") && !(node instanceof Dict && !node.has("Type") && node.has("Contents"))) {
             throw new FormatError2("The reference does not point to a /Page dictionary.");
@@ -81708,9 +81824,9 @@
                 throw new FormatError2("Kid node must be a dictionary.");
               }
               if (obj.has("Count")) {
-                total2 += obj.get("Count");
+                total3 += obj.get("Count");
               } else {
-                total2++;
+                total3++;
               }
             }));
           }
@@ -81718,18 +81834,18 @@
             throw new FormatError2("Kid reference not found in parent's kids.");
           }
           return Promise.all(kidPromises).then(function() {
-            return [total2, parentRef];
+            return [total3, parentRef];
           });
         });
       }
-      let total = 0;
+      let total2 = 0;
       const next = (ref) => pagesBeforeRef(ref).then((args) => {
         if (!args) {
-          this.pageIndexCache.put(pageRef, total);
-          return total;
+          this.pageIndexCache.put(pageRef, total2);
+          return total2;
         }
         const [count, parentRef] = args;
-        total += count;
+        total2 += count;
         return next(parentRef);
       });
       return next(pageRef);
@@ -81785,17 +81901,17 @@
           case "ResetForm":
             const flags = action.get("Flags");
             const include = ((typeof flags === "number" ? flags : 0) & 1) === 0;
-            const fields = [];
+            const fields2 = [];
             const refs = [];
             for (const obj of action.get("Fields") || []) {
               if (obj instanceof Ref) {
                 refs.push(obj.toString());
               } else if (typeof obj === "string") {
-                fields.push(stringToPDFString(obj));
+                fields2.push(stringToPDFString(obj));
               }
             }
             resultObj.resetForm = {
-              fields,
+              fields: fields2,
               refs,
               include
             };
@@ -81948,9 +82064,9 @@
     }
   }
   var ObjectLoader = class {
-    constructor(dict, keys, xref) {
+    constructor(dict, keys2, xref) {
       this.dict = dict;
-      this.keys = keys;
+      this.keys = keys2;
       this.xref = xref;
       this.refSet = null;
     }
@@ -81959,12 +82075,12 @@
         return void 0;
       }
       const {
-        keys,
+        keys: keys2,
         dict
       } = this;
       this.refSet = new RefSet();
       const nodesToVisit = [];
-      for (const key of keys) {
+      for (const key of keys2) {
         const rawValue = dict.getRaw(key);
         if (rawValue !== void 0) {
           nodesToVisit.push(rawValue);
@@ -83007,13 +83123,13 @@
         this[$appendChild](child);
         return true;
       }
-      let id = "";
+      let id2 = "";
       if (this.id) {
-        id = ` (id: ${this.id})`;
+        id2 = ` (id: ${this.id})`;
       } else if (this.name) {
-        id = ` (name: ${this.name} ${this.h.value})`;
+        id2 = ` (name: ${this.name} ${this.h.value})`;
       }
-      warn2(`XFA - node "${this[$nodeName]}"${id} has already enough "${name}"!`);
+      warn2(`XFA - node "${this[$nodeName]}"${id2} has already enough "${name}"!`);
       return false;
     }
     [$onChildCheck](child) {
@@ -83254,7 +83370,7 @@
       }
       let proto = null;
       let somExpression = null;
-      let id = null;
+      let id2 = null;
       let ref = use;
       if (usehref) {
         ref = usehref;
@@ -83263,18 +83379,18 @@
         } else if (usehref.startsWith(".#som(") && usehref.endsWith(")")) {
           somExpression = usehref.slice(".#som(".length, -1);
         } else if (usehref.startsWith("#")) {
-          id = usehref.slice(1);
+          id2 = usehref.slice(1);
         } else if (usehref.startsWith(".#")) {
-          id = usehref.slice(2);
+          id2 = usehref.slice(2);
         }
       } else if (use.startsWith("#")) {
-        id = use.slice(1);
+        id2 = use.slice(1);
       } else {
         somExpression = use;
       }
       this.use = this.usehref = "";
-      if (id) {
-        proto = ids.get(id);
+      if (id2) {
+        proto = ids.get(id2);
       } else {
         proto = searchNode(ids.get($root), this, somExpression, true, false);
         if (proto) {
@@ -83684,8 +83800,8 @@
       super(nsId, name);
       this[$content] = "";
     }
-    [$onText](text) {
-      this[$content] += text;
+    [$onText](text2) {
+      this[$content] += text2;
     }
     [$finalize]() {
     }
@@ -83883,12 +83999,12 @@
       }
     }
   }
-  function layoutText(text, xfaFont, margin, lineHeight, fontFinder, width) {
+  function layoutText(text2, xfaFont, margin, lineHeight, fontFinder, width) {
     const measure = new TextMeasure(xfaFont, margin, lineHeight, fontFinder);
-    if (typeof text === "string") {
-      measure.addString(text);
+    if (typeof text2 === "string") {
+      measure.addString(text2);
     } else {
-      text[$pushGlyphs](measure);
+      text2[$pushGlyphs](measure);
     }
     return measure.compute(width);
   }
@@ -83933,9 +84049,9 @@
         height = res.height;
         isBroken = res.isBroken;
       } else {
-        const text = node.value[$text]();
-        if (text) {
-          const res = layoutText(text, font, margin, lineHeight, fontFinder, maxWidth);
+        const text2 = node.value[$text]();
+        if (text2) {
+          const res = layoutText(text2, font, margin, lineHeight, fontFinder, maxWidth);
           width = res.width;
           height = res.height;
           isBroken = res.isBroken;
@@ -92187,8 +92303,8 @@
       this._namespacePrefixes = /* @__PURE__ */ new Map();
       this._namespaces = /* @__PURE__ */ new Map();
       this._nextNsId = Math.max(...Object.values(NamespaceIds).map(({
-        id
-      }) => id));
+        id: id2
+      }) => id2));
       this._currentNamespace = rootNameSpace || new UnknownNamespace(++this._nextNsId);
     }
     buildRoot(ids) {
@@ -92335,19 +92451,19 @@
       this._current[$finalize]();
       return this._current.element;
     }
-    onText(text) {
-      text = text.replace(this._nbsps, (match) => match.slice(1) + " ");
+    onText(text2) {
+      text2 = text2.replace(this._nbsps, (match) => match.slice(1) + " ");
       if (this._richText || this._current[$acceptWhitespace]()) {
-        this._current[$onText](text, this._richText);
+        this._current[$onText](text2, this._richText);
         return;
       }
-      if (this._whiteRegex.test(text)) {
+      if (this._whiteRegex.test(text2)) {
         return;
       }
-      this._current[$onText](text.trim());
+      this._current[$onText](text2.trim());
     }
-    onCdata(text) {
-      this._current[$onText](text);
+    onCdata(text2) {
+      this._current[$onText](text2);
     }
     _mkAttributes(attributes, tagName) {
       let namespace = null;
@@ -92598,7 +92714,7 @@
         acroForm,
         pdfManager
       } = annotationGlobals;
-      const id = ref instanceof Ref ? ref.toString() : `annot_${idFactory.createObjId()}`;
+      const id2 = ref instanceof Ref ? ref.toString() : `annot_${idFactory.createObjId()}`;
       let subtype = dict.get("Subtype");
       subtype = subtype instanceof Name ? subtype.name : null;
       const parameters = {
@@ -92606,7 +92722,7 @@
         ref,
         dict,
         subtype,
-        id,
+        id: id2,
         annotationGlobals,
         collectFields,
         orphanFields,
@@ -93215,12 +93331,12 @@
         this.oc = oc;
       }
     }
-    loadResources(keys, appearance) {
+    loadResources(keys2, appearance) {
       return appearance.dict.getAsync("Resources").then((resources) => {
         if (!resources) {
           return void 0;
         }
-        const objectLoader = new ObjectLoader(resources, keys, resources.xref);
+        const objectLoader = new ObjectLoader(resources, keys2, resources.xref);
         return objectLoader.load().then(function() {
           return resources;
         });
@@ -93229,7 +93345,7 @@
     async getOperatorList(evaluator, task, intent, annotationStorage) {
       const {
         hasOwnCanvas,
-        id,
+        id: id2,
         rect
       } = this.data;
       let appearance = this.appearance;
@@ -93266,7 +93382,7 @@
       if (optionalContent !== void 0) {
         opList.addOp(OPS2.beginMarkedContentProps, ["OC", optionalContent]);
       }
-      opList.addOp(OPS2.beginAnnotation, [id, rect, transform, matrix, isUsingOwnCanvas]);
+      opList.addOp(OPS2.beginAnnotation, [id2, rect, transform, matrix, isUsingOwnCanvas]);
       await evaluator.getOperatorList({
         stream: appearance,
         task,
@@ -93296,7 +93412,7 @@
         return;
       }
       const resources = await this.loadResources(["ExtGState", "Font", "Properties", "XObject"], this.appearance);
-      const text = [];
+      const text2 = [];
       const buffer = [];
       let firstPosition = null;
       const sink = {
@@ -93310,7 +93426,7 @@
             firstPosition ||= item.transform.slice(-2);
             buffer.push(item.str);
             if (item.hasEOL) {
-              text.push(buffer.join("").trimEnd());
+              text2.push(buffer.join("").trimEnd());
               buffer.length = 0;
             }
           }
@@ -93327,14 +93443,14 @@
       });
       this.reset();
       if (buffer.length) {
-        text.push(buffer.join("").trimEnd());
+        text2.push(buffer.join("").trimEnd());
       }
-      if (text.length > 1 || text[0]) {
+      if (text2.length > 1 || text2[0]) {
         const appearanceDict = this.appearance.dict;
         const bbox = lookupRect(appearanceDict.getArray("BBox"), null);
         const matrix = lookupMatrix(appearanceDict.getArray("Matrix"), null);
         this.data.textPosition = this._transformPoint(firstPosition, bbox, matrix);
-        this.data.textContent = text;
+        this.data.textContent = text2;
       }
     }
     _transformPoint(coords, bbox, matrix) {
@@ -94095,10 +94211,10 @@
       await evaluator.handleSetFont(resources, [fontName && Name.get(fontName), fontSize], null, operatorList, task, initialState, null);
       return initialState.font;
     }
-    _getTextWidth(text, font) {
-      return font.charsToGlyphs(text).reduce((width, glyph) => width + glyph.width, 0) / 1e3;
+    _getTextWidth(text2, font) {
+      return font.charsToGlyphs(text2).reduce((width, glyph) => width + glyph.width, 0) / 1e3;
     }
-    _computeFontSize(height, width, text, font, lineCount) {
+    _computeFontSize(height, width, text2, font, lineCount) {
       let {
         fontSize
       } = this.data.defaultAppearanceData;
@@ -94106,11 +94222,11 @@
       if (!fontSize) {
         const roundWithTwoDigits = (x) => Math.floor(x * 100) / 100;
         if (lineCount === -1) {
-          const textWidth = this._getTextWidth(text, font);
+          const textWidth = this._getTextWidth(text2, font);
           fontSize = roundWithTwoDigits(Math.min(height / LINE_FACTOR2, width / textWidth));
           numberOfLines = 1;
         } else {
-          const lines = text.split(/\r\n?|\n/);
+          const lines = text2.split(/\r\n?|\n/);
           const cachedLines = [];
           for (const line of lines) {
             const encoded = font.encodeString(line).join("");
@@ -94156,13 +94272,13 @@
       }
       return [this._defaultAppearance, fontSize, height / numberOfLines];
     }
-    _renderText(text, font, fontSize, totalWidth, alignment, prevInfo, hPadding, vPadding) {
+    _renderText(text2, font, fontSize, totalWidth, alignment, prevInfo, hPadding, vPadding) {
       let shift;
       if (alignment === 1) {
-        const width = this._getTextWidth(text, font) * fontSize;
+        const width = this._getTextWidth(text2, font) * fontSize;
         shift = (totalWidth - width) / 2;
       } else if (alignment === 2) {
-        const width = this._getTextWidth(text, font) * fontSize;
+        const width = this._getTextWidth(text2, font) * fontSize;
         shift = totalWidth - width - hPadding;
       } else {
         shift = hPadding;
@@ -94170,7 +94286,7 @@
       const shiftStr = numberToString(shift - prevInfo.shift);
       prevInfo.shift = shift;
       vPadding = numberToString(vPadding);
-      return `${shiftStr} ${vPadding} Td (${escapeString(text)}) Tj`;
+      return `${shiftStr} ${vPadding} Td (${escapeString(text2)}) Tj`;
     }
     _getSaveFieldResources(xref) {
       const {
@@ -94249,13 +94365,13 @@
     get hasTextContent() {
       return !!this.appearance && !this._needAppearances;
     }
-    _getCombAppearance(defaultAppearance, font, text, fontSize, width, height, hPadding, vPadding, descent, lineHeight, annotationStorage) {
+    _getCombAppearance(defaultAppearance, font, text2, fontSize, width, height, hPadding, vPadding, descent, lineHeight, annotationStorage) {
       const combWidth = width / this.data.maxLen;
       const colors = this.getBorderAndBackgroundAppearances(annotationStorage);
       const buf = [];
-      const positions = font.getCharPositions(text);
+      const positions = font.getCharPositions(text2);
       for (const [start, end] of positions) {
-        buf.push(`(${escapeString(text.substring(start, end))}) Tj`);
+        buf.push(`(${escapeString(text2.substring(start, end))}) Tj`);
       }
       const renderedComb = buf.join(` ${numberToString(combWidth)} 0 Td `);
       return `/Tx BMC q ${colors}BT ` + defaultAppearance + ` 1 0 0 1 ${numberToString(hPadding)} ${numberToString(vPadding + descent)} Tm ${renderedComb} ET Q EMC`;
@@ -94329,11 +94445,11 @@
     }
     async extractTextContent(evaluator, task, viewBox) {
       await super.extractTextContent(evaluator, task, viewBox);
-      const text = this.data.textContent;
-      if (!text) {
+      const text2 = this.data.textContent;
+      if (!text2) {
         return;
       }
-      const allText = text.join("\n");
+      const allText = text2.join("\n");
       if (allText === this.data.fieldValue) {
         return;
       }
@@ -94534,15 +94650,15 @@
       const bbox = [0, 0, width, height];
       const FONT_RATIO = 0.8;
       const fontSize = Math.min(width, height) * FONT_RATIO;
-      let metrics, char;
+      let metrics2, char;
       if (type === "check") {
-        metrics = {
+        metrics2 = {
           width: 0.755 * fontSize,
           height: 0.705 * fontSize
         };
         char = "3";
       } else if (type === "disc") {
-        metrics = {
+        metrics2 = {
           width: 0.791 * fontSize,
           height: 0.705 * fontSize
         };
@@ -94550,8 +94666,8 @@
       } else {
         unreachable2(`_getDefaultCheckedAppearance - unsupported type: ${type}`);
       }
-      const xShift = numberToString((width - metrics.width) / 2);
-      const yShift = numberToString((height - metrics.height) / 2);
+      const xShift = numberToString((width - metrics2.width) / 2);
+      const yShift = numberToString((height - metrics2.height) / 2);
       const appearance = `q BT /PdfJsZaDb ${fontSize} Tf 0 g ${xShift} ${yShift} Td (${char}) Tj ET Q`;
       const appearanceStreamDict = new Dict(params.xref);
       appearanceStreamDict.set("FormType", 1);
@@ -98253,10 +98369,10 @@
         return Promise.all(promises);
       });
     }
-    loadResources(keys) {
+    loadResources(keys2) {
       this.resourcesPromise ||= this.pdfManager.ensure(this, "resources");
       return this.resourcesPromise.then(() => {
-        const objectLoader = new ObjectLoader(this.resources, keys, this.xref);
+        const objectLoader = new ObjectLoader(this.resources, keys2, this.xref);
         return objectLoader.load();
       });
     }
@@ -98694,12 +98810,12 @@
       }
       return shadow2(this, "numPages", num);
     }
-    _hasOnlyDocumentSignatures(fields, recursionDepth = 0) {
+    _hasOnlyDocumentSignatures(fields2, recursionDepth = 0) {
       const RECURSION_LIMIT = 10;
-      if (!Array.isArray(fields)) {
+      if (!Array.isArray(fields2)) {
         return false;
       }
-      return fields.every((field) => {
+      return fields2.every((field) => {
         field = this.xref.fetchIfRef(field);
         if (!(field instanceof Dict)) {
           return false;
@@ -98820,11 +98936,11 @@
       if (!xfaImagesDict) {
         return;
       }
-      const keys = xfaImagesDict.getKeys();
-      const objectLoader = new ObjectLoader(xfaImagesDict, keys, this.xref);
+      const keys2 = xfaImagesDict.getKeys();
+      const objectLoader = new ObjectLoader(xfaImagesDict, keys2, this.xref);
       await objectLoader.load();
       const xfaImages = /* @__PURE__ */ new Map();
-      for (const key of keys) {
+      for (const key of keys2) {
         const stream = xfaImagesDict.get(key);
         if (stream instanceof BaseStream) {
           xfaImages.set(key, stream.getBytes());
@@ -98966,14 +99082,14 @@
         return shadow2(this, "formInfo", formInfo);
       }
       try {
-        const fields = acroForm.get("Fields");
-        const hasFields = Array.isArray(fields) && fields.length > 0;
+        const fields2 = acroForm.get("Fields");
+        const hasFields = Array.isArray(fields2) && fields2.length > 0;
         formInfo.hasFields = hasFields;
         const xfa = acroForm.get("XFA");
         formInfo.hasXfa = Array.isArray(xfa) && xfa.length > 0 || xfa instanceof BaseStream && !xfa.isEmpty;
         const sigFlags = acroForm.get("SigFlags");
         const hasSignatures = !!(sigFlags & 1);
-        const hasOnlyDocumentSignatures = hasSignatures && this._hasOnlyDocumentSignatures(fields);
+        const hasOnlyDocumentSignatures = hasSignatures && this._hasOnlyDocumentSignatures(fields2);
         formInfo.hasAcroForm = hasFields && !hasOnlyDocumentSignatures;
         formInfo.hasSignatures = hasSignatures;
       } catch (ex) {
@@ -99065,12 +99181,12 @@
       function validate(data) {
         return typeof data === "string" && data.length === 16 && data !== EMPTY_FINGERPRINT;
       }
-      const id = this.xref.trailer.get("ID");
+      const id2 = this.xref.trailer.get("ID");
       let hashOriginal, hashModified;
-      if (Array.isArray(id) && validate(id[0])) {
-        hashOriginal = stringToBytes2(id[0]);
-        if (id[1] !== id[0] && validate(id[1])) {
-          hashModified = stringToBytes2(id[1]);
+      if (Array.isArray(id2) && validate(id2[0])) {
+        hashOriginal = stringToBytes2(id2[0]);
+        if (id2[1] !== id2[0] && validate(id2[1])) {
+          hashModified = stringToBytes2(id2[1]);
         }
       } else {
         hashOriginal = calculateMD5(this.stream.getByteRange(0, FINGERPRINT_FIRST_BYTES), 0, FINGERPRINT_FIRST_BYTES);
@@ -99226,8 +99342,8 @@
         catalog.setActualNumPages(pagesTree.size);
       }
     }
-    fontFallback(id, handler) {
-      return this.catalog.fontFallback(id, handler);
+    fontFallback(id2, handler) {
+      return this.catalog.fontFallback(id2, handler);
     }
     async cleanup(manuallyTriggered = false) {
       return this.catalog ? this.catalog.cleanup(manuallyTriggered) : clearGlobalCaches();
@@ -99305,10 +99421,10 @@
         }
         const allPromises = [];
         for (const [name, promises] of fieldPromises) {
-          allPromises.push(Promise.all(promises).then((fields) => {
-            fields = fields.filter((field) => !!field);
-            if (fields.length > 0) {
-              allFields[name] = fields;
+          allPromises.push(Promise.all(promises).then((fields2) => {
+            fields2 = fields2.filter((field) => !!field);
+            if (fields2.length > 0) {
+              allFields[name] = fields2;
             }
           }));
         }
@@ -99330,7 +99446,7 @@
         return true;
       }
       if (fieldObjects) {
-        return Object.values(fieldObjects.allFields).some((fieldObject) => fieldObject.some((object) => object.actions !== null));
+        return Object.values(fieldObjects.allFields).some((fieldObject) => fieldObject.some((object3) => object3.actions !== null));
       }
       return false;
     }
@@ -99340,9 +99456,9 @@
         return shadow2(this, "calculationOrderIds", null);
       }
       const ids = [];
-      for (const id of calculationOrder) {
-        if (id instanceof Ref) {
-          ids.push(id.toString());
+      for (const id2 of calculationOrder) {
+        if (id2 instanceof Ref) {
+          ids.push(id2.toString());
         }
       }
       return shadow2(this, "calculationOrderIds", ids.length ? ids : null);
@@ -99395,8 +99511,8 @@
     getPage(pageIndex) {
       return this.pdfDocument.getPage(pageIndex);
     }
-    fontFallback(id, handler) {
-      return this.pdfDocument.fontFallback(id, handler);
+    fontFallback(id2, handler) {
+      return this.pdfDocument.fontFallback(id2, handler);
     }
     loadXfaFonts(handler, task) {
       return this.pdfDocument.loadXfaFonts(handler, task);
@@ -100981,11 +101097,548 @@
   };
   var __webpack_exports__WorkerMessageHandler = __webpack_exports__2.WorkerMessageHandler;
 
+  // modules/timetable-workspace.mjs
+  var DEFAULT_TIMELINE = [
+    ["slot-0800", "08:00"],
+    ["slot-0900", "09:00"],
+    ["slot-1010", "10:10"],
+    ["slot-1400", "14:00"],
+    ["slot-1600", "16:00"],
+    ["slot-1930", "19:30"],
+    ["slot-2115", "21:15"]
+  ];
+  function clone(value) {
+    return value == null ? value : JSON.parse(JSON.stringify(value));
+  }
+  function asText(value, fallback = "") {
+    return typeof value === "string" ? value.trim() : fallback;
+  }
+  function clampSelectedWeek(value, weekCount) {
+    const maximum = Math.max(1, Math.min(52, Number(weekCount) || 1));
+    return Math.max(1, Math.min(maximum, Math.trunc(Number(value) || 1)));
+  }
+  function normalizeTimelineEntry(entry, index) {
+    const source3 = entry && typeof entry === "object" ? entry : {};
+    return {
+      id: asText(source3.id, "slot-" + index),
+      label: asText(source3.label, asText(source3.startTime, "\u65F6\u95F4\u6BB5 " + (index + 1))),
+      startTime: asText(source3.startTime),
+      endTime: asText(source3.endTime),
+      hidden: Boolean(source3.hidden)
+    };
+  }
+  function normalizeWeekRule(value, weekCount = 20) {
+    const count = Math.max(1, Math.min(52, Number(weekCount) || 20));
+    const source3 = value && typeof value === "object" ? value : {};
+    const mode = ["all", "odd", "even", "custom"].includes(source3.mode) ? source3.mode : "all";
+    const validWeeks = Array.from(new Set((Array.isArray(source3.weeks) ? source3.weeks : []).map(Number).filter((week) => Number.isInteger(week) && week >= 1 && week <= count))).sort((a, b) => a - b);
+    const everyWeek = Array.from({ length: count }, (_, index) => index + 1);
+    if (mode === "odd") return { mode, weeks: everyWeek.filter((week) => week % 2 === 1) };
+    if (mode === "even") return { mode, weeks: everyWeek.filter((week) => week % 2 === 0) };
+    if (mode === "all") return { mode, weeks: everyWeek };
+    return { mode, weeks: validWeeks };
+  }
+  function normalizeCard(card, index, weekCount) {
+    const source3 = card && typeof card === "object" ? card : {};
+    const type = source3.type === "course" ? "course" : "general";
+    return {
+      id: asText(source3.id, "card-" + index),
+      type,
+      title: asText(source3.title, type === "course" ? "\u672A\u547D\u540D\u8BFE\u7A0B" : "\u672A\u547D\u540D\u5B89\u6392"),
+      category: asText(source3.category, type === "course" ? "study" : "general"),
+      color: asText(source3.color, type === "course" ? "#4A6FA5" : "#3D5A3C"),
+      startTime: asText(source3.startTime),
+      endTime: asText(source3.endTime),
+      location: asText(source3.location),
+      participants: asText(source3.participants),
+      note: asText(source3.note),
+      teacher: asText(source3.teacher),
+      className: asText(source3.className),
+      weekdays: Array.from(new Set((Array.isArray(source3.weekdays) ? source3.weekdays : [Number(source3.weekday) || 1]).map(Number).filter((day) => Number.isInteger(day) && day >= 1 && day <= 7))).sort((a, b) => a - b),
+      weekRule: normalizeWeekRule(source3.weekRule || { mode: source3.weekType, weeks: source3.weeks }, weekCount),
+      exceptions: Array.isArray(source3.exceptions) ? clone(source3.exceptions) : [],
+      display: {
+        title: source3.display?.title !== false,
+        color: source3.display?.color !== false,
+        category: source3.display?.category === true,
+        note: source3.display?.note === true,
+        weekdays: source3.display?.weekdays === true,
+        location: source3.display?.location !== false,
+        teacher: source3.display?.teacher === true,
+        weeks: source3.display?.weeks === true,
+        time: source3.display?.time === true,
+        startTime: source3.display?.startTime ?? source3.display?.time === true,
+        endTime: source3.display?.endTime ?? source3.display?.time === true,
+        participants: source3.display?.participants === true,
+        className: source3.display?.className === true
+      },
+      createdAt: asText(source3.createdAt),
+      updatedAt: asText(source3.updatedAt)
+    };
+  }
+  function createPlan(input = {}, now = (/* @__PURE__ */ new Date()).toISOString()) {
+    const source3 = input && typeof input === "object" ? input : {};
+    const weekCount = Math.max(1, Math.min(52, Number(source3.weekCount) || 20));
+    const timelineSource = Array.isArray(source3.timeline) && source3.timeline.length ? source3.timeline : DEFAULT_TIMELINE.map(([id2, label]) => ({ id: id2, label, startTime: label }));
+    return {
+      id: asText(source3.id, "plan-" + Date.now().toString(36)),
+      name: asText(source3.name, "\u672A\u547D\u540D\u8BA1\u5212\u8868"),
+      icon: asText(source3.icon, "calendar"),
+      color: asText(source3.color, "#3D5A3C"),
+      template: source3.template === "study" ? "study" : "general",
+      active: source3.active !== false,
+      archived: Boolean(source3.archived),
+      startDate: asText(source3.startDate),
+      endDate: asText(source3.endDate),
+      weekStartsOn: Number(source3.weekStartsOn) === 7 ? 7 : 1,
+      weekCount,
+      timelineMode: source3.timelineMode === "blocks" ? "blocks" : "clock",
+      timeline: timelineSource.map(normalizeTimelineEntry),
+      cards: (Array.isArray(source3.cards) ? source3.cards : []).map((card, index) => normalizeCard(card, index, weekCount)),
+      createdAt: asText(source3.createdAt, now),
+      updatedAt: asText(source3.updatedAt, now)
+    };
+  }
+  function normalizeWorkspace(value = {}, now = (/* @__PURE__ */ new Date()).toISOString()) {
+    const source3 = value && typeof value === "object" ? value : {};
+    const plans = (Array.isArray(source3.plans) ? source3.plans : []).map((plan) => createPlan(plan, now));
+    const selectedPlanId = plans.some((plan) => plan.id === source3.selectedPlanId) ? source3.selectedPlanId : (plans.find((plan) => plan.active && !plan.archived) || plans[0] || {}).id || null;
+    return {
+      ...clone(source3),
+      selectedPlanId,
+      plans,
+      semesters: Array.isArray(source3.semesters) ? clone(source3.semesters) : [],
+      courses: Array.isArray(source3.courses) ? clone(source3.courses) : []
+    };
+  }
+  function copyLegacySemesterToPlan(legacyTimetable, semesterId, now = (/* @__PURE__ */ new Date()).toISOString()) {
+    const source3 = legacyTimetable && typeof legacyTimetable === "object" ? legacyTimetable : {};
+    const semester = (Array.isArray(source3.semesters) ? source3.semesters : []).find((item) => item?.id === semesterId) || (Array.isArray(source3.semesters) ? source3.semesters[0] : null) || { id: "legacy", name: "\u65E7\u8BFE\u8868" };
+    const courses = (Array.isArray(source3.courses) ? source3.courses : []).filter((course) => !course.semesterId || course.semesterId === semester.id);
+    const weekCount = Math.max(20, ...courses.flatMap((course) => Array.isArray(course.weeks) ? course.weeks : []).map(Number).filter(Number.isFinite));
+    return createPlan({
+      id: "plan-copy-" + String(semester.id || "legacy") + "-" + Date.now().toString(36),
+      name: asText(semester.name, "\u65E7\u8BFE\u8868\u526F\u672C"),
+      template: "study",
+      startDate: asText(semester.startDate),
+      endDate: asText(semester.endDate),
+      weekCount,
+      cards: courses.map((course, index) => ({
+        id: "legacy-card-" + String(course.id || index),
+        type: "course",
+        title: asText(course.courseName, "\u672A\u547D\u540D\u8BFE\u7A0B"),
+        category: "study",
+        color: asText(course.color, "#4A6FA5"),
+        startTime: asText(course.startTime),
+        endTime: asText(course.endTime),
+        location: asText(course.location),
+        teacher: asText(course.teacher),
+        className: asText(course.className),
+        note: asText(course.note),
+        weekdays: [Number(course.weekday) || 1],
+        weekRule: { mode: "custom", weeks: Array.isArray(course.weeks) ? course.weeks : [] },
+        createdAt: asText(course.createdAt, now),
+        updatedAt: asText(course.updatedAt, now)
+      }))
+    }, now);
+  }
+
+  // modules/timetable-layout.mjs
+  function normalizeClock(value) {
+    let text2 = String(value ?? "").trim().replace("\uFF1A", ":");
+    if (/^\d{3,4}$/.test(text2)) text2 = text2.slice(0, -2) + ":" + text2.slice(-2);
+    if (!/^\d{1,2}:\d{2}$/.test(text2)) throw new Error("\u8BF7\u8F93\u5165\u65F6\u95F4\uFF0C\u4F8B\u5982 08:30 \u6216 0830");
+    const [hour, minute] = text2.split(":").map(Number);
+    if (hour > 23 || minute > 59) throw new Error("\u65F6\u95F4\u987B\u5728 00:00 \u5230 23:59 \u4E4B\u95F4");
+    return String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
+  }
+  function parseWeekText(value, maximum = 20) {
+    const text2 = String(value ?? "").trim().replace(/[，、]/g, ",");
+    if (!text2) throw new Error("\u8BF7\u81F3\u5C11\u9009\u62E9\u4E00\u5468");
+    const count = clampSelectedWeek(maximum, 52), weeks = /* @__PURE__ */ new Set();
+    for (const item of text2.split(",")) {
+      const match = item.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+      if (!match) throw new Error("\u5468\u6B21\u683C\u5F0F\u793A\u4F8B\uFF1A1-8,10,12-16");
+      const from = Number(match[1]), to = Number(match[2] || match[1]);
+      if (from < 1 || to > count || from > to) throw new Error("\u5468\u6B21\u987B\u5728 1 \u5230 " + count + " \u4E4B\u95F4\uFF0C\u8303\u56F4\u4ECE\u5C0F\u5230\u5927");
+      for (let week = from; week <= to; week++) weeks.add(week);
+    }
+    return [...weeks].sort((a, b) => a - b);
+  }
+  function dateKey(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  }
+  function parseDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return null;
+    const [year, month, day] = value.split("-").map(Number), date = new Date(year, month - 1, day, 12);
+    return dateKey(date) === value ? date : null;
+  }
+
+  // modules/reminders-history.mjs
+  var HISTORY_RETENTION_OPTIONS = [
+    { value: "none", label: "\u4E0D\u4FDD\u5B58" },
+    { value: "3h", label: "3 \u5C0F\u65F6" },
+    { value: "1d", label: "1 \u5929" },
+    { value: "7d", label: "7 \u5929" },
+    { value: "1m", label: "1 \u4E2A\u6708\uFF0830 \u5929\uFF09" },
+    { value: "forever", label: "\u6C38\u4E45" }
+  ];
+
+  // modules/reminders-domain.mjs
+  function validateRule(rule) {
+    if (!rule || !rule.id || !String(rule.title || "").trim()) throw Error("\u8BF7\u586B\u5199\u63D0\u9192\u540D\u79F0");
+    if (!["task", "event", "important-day", "timetable", "custom"].includes(rule.source?.type)) throw Error("\u8BF7\u9009\u62E9\u6765\u6E90");
+    if (rule.source.type !== "custom" && !rule.source.id) throw Error("\u8BF7\u9009\u62E9\u6765\u6E90\u5BF9\u8C61");
+    if (!["time", "condition"].includes(rule.kind)) throw Error("\u8BF7\u9009\u62E9\u63D0\u9192\u7C7B\u578B");
+    if (rule.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(rule.time)) throw Error("\u65F6\u95F4\u683C\u5F0F\u65E0\u6548");
+    if (rule.endTime !== void 0 && rule.endTime !== "" && (typeof rule.endTime !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(rule.endTime))) throw Error("\u7ED3\u675F\u949F\u70B9\u683C\u5F0F\u65E0\u6548");
+    if (rule.endDate && !parseDate(rule.endDate)) throw Error("\u7ED3\u675F\u65E5\u671F\u65E0\u6548\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u65E5\u671F");
+    if (rule.source.type === "custom" && rule.endDate && rule.endDate < rule.date) throw Error("\u7ED3\u675F\u65E5\u671F\u4E0D\u80FD\u65E9\u4E8E\u5F00\u59CB\u65E5\u671F");
+    if (rule.source.type === "custom" && rule.endTime && (!rule.time || (rule.endDate || rule.date) === rule.date && rule.endTime <= rule.time)) throw Error("\u7ED3\u675F\u65F6\u95F4\u987B\u665A\u4E8E\u5F00\u59CB\u65F6\u95F4\uFF0C\u8BF7\u8C03\u6574\u7ED3\u675F\u65E5\u671F\u6216\u949F\u70B9");
+    for (const field of ["location", "note"]) if (rule[field] !== void 0 && typeof rule[field] !== "string") throw Error("\u5730\u70B9\u548C\u5907\u6CE8\u987B\u4E3A\u6587\u5B57");
+    if (rule.date && !parseDate(rule.date)) throw Error("\u65E5\u671F\u65E0\u6548");
+    if (rule.timezone) {
+      try {
+        new Intl.DateTimeFormat("en", { timeZone: rule.timezone });
+      } catch {
+        throw Error("\u65F6\u533A\u65E0\u6548\uFF0C\u8BF7\u9009\u62E9\u6709\u6548\u65F6\u533A\u6216\u6E05\u7A7A\u4EE5\u8DDF\u968F\u8BBE\u5907\u65F6\u533A");
+      }
+    }
+    if (rule.kind === "time" && rule.source.type === "custom" && !parseDate(rule.date)) throw Error("\u8BF7\u9009\u62E9\u5F00\u59CB\u65E5\u671F");
+    const r = rule.repeat || {};
+    if (["weekdays", "every-weeks"].includes(r.frequency) && (!Array.isArray(r.weekdays) || !r.weekdays.length || r.weekdays.some((d) => !Number.isInteger(d) || d < 1 || d > 7))) throw Error("\u8BF7\u81F3\u5C11\u9009\u62E9\u4E00\u4E2A\u6709\u6548\u661F\u671F");
+    if (r.frequency && !["once", "daily", "weekdays", "monthly", "yearly", "every-days", "every-weeks", "odd-weeks", "even-weeks", "month-end"].includes(r.frequency)) throw Error("\u91CD\u590D\u89C4\u5219\u65E0\u6548");
+    if (r.every !== void 0 && (!Number.isInteger(+r.every) || r.every < 1 || r.every > 366)) throw Error("\u91CD\u590D\u95F4\u9694\u987B\u4E3A 1\u2013366");
+    if (r.count !== void 0 && r.count !== "" && (!Number.isInteger(+r.count) || r.count < 1)) throw Error("\u6B21\u6570\u987B\u4E3A\u6B63\u6574\u6570");
+    if (r.until && !parseDate(r.until)) throw Error("\u7ED3\u675F\u65E5\u671F\u65E0\u6548");
+    if (rule.kind === "time" && (!rule.triggers?.length || rule.triggers.length > 20 || rule.triggers.some((t) => !["start", "end"].includes(t.anchor) || !Number.isFinite(+t.offsetMinutes) || Math.abs(t.offsetMinutes) > 525600))) throw Error("\u8BF7\u8BBE\u7F6E\u6709\u6548\u89E6\u53D1\u65F6\u95F4");
+    if (rule.kind === "condition" && (!rule.conditions?.length || rule.conditions.length > 20 || rule.conditions.some((c) => !["overdue", "learningMinutes", "taskCount", "goalRatio", "noLearning", "noHealth", "timer-ended", "task-completed", "timetable-start", "timetable-end"].includes(c.metric)))) throw Error("\u6761\u4EF6\u65E0\u6548");
+    if (rule.conditions?.some((c) => !["timer-ended", "task-completed", "timetable-start", "timetable-end", "overdue"].includes(c.metric) && (!Number.isFinite(+c.value) || +c.value < 0))) throw Error("\u6761\u4EF6\u9608\u503C\u987B\u4E3A\u975E\u8D1F\u6570\u5B57");
+    if (rule.dailyLimit !== void 0 && (!Number.isInteger(+rule.dailyLimit) || rule.dailyLimit < 1 || rule.dailyLimit > 100)) throw Error("\u6BCF\u65E5\u4E0A\u9650\u987B\u4E3A 1\u2013100");
+    if (rule.repeatMinutes !== void 0 && (!Number.isFinite(+rule.repeatMinutes) || rule.repeatMinutes < 0)) throw Error("\u91CD\u590D\u5206\u949F\u6570\u65E0\u6548");
+    return rule;
+  }
+
+  // modules/reminders-backup.mjs
+  var object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  var id = (value) => typeof value === "string" && value.length > 0 && value.length < 300 && !["__proto__", "constructor", "prototype"].includes(value) || typeof value === "number" && Number.isFinite(value);
+  var clock = (value) => typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+  var numeric = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0;
+  var fail = (message) => {
+    throw new Error("\u5907\u4EFD\u63D0\u9192\uFF1A" + message);
+  };
+  function source(ref) {
+    if (!object(ref) || !["task", "event", "important-day", "timetable", "custom"].includes(ref.type)) fail("\u6765\u6E90\u683C\u5F0F\u65E0\u6548");
+    if (ref.type !== "custom" && !id(ref.id)) fail("\u6765\u6E90\u6807\u8BC6\u65E0\u6548");
+    if (ref.type === "timetable" && !id(ref.planId)) fail("\u8BA1\u5212\u6807\u8BC6\u65E0\u6548");
+  }
+  function prefs(value) {
+    if (!object(value)) fail("\u504F\u597D\u987B\u4E3A\u5BF9\u8C61");
+    for (const name of ["defaultTime", "quietStart", "quietEnd"]) if (value[name] !== void 0 && !clock(value[name])) fail(name + " \u949F\u70B9\u65E0\u6548");
+    for (const name of ["banner", "system", "sound", "vibration", "speech", "silent", "quietEnabled"]) if (value[name] !== void 0 && typeof value[name] !== "boolean") fail(name + " \u987B\u4E3A\u5E03\u5C14\u503C");
+  }
+  function validateReminderBackup(data) {
+    if (!object(data)) fail("\u6570\u636E\u987B\u4E3A\u5BF9\u8C61");
+    for (const [key, fields2] of [["tasks", ["deadlineTime"]], ["events", ["startTime", "endTime"]]]) for (const item of data[key] || []) for (const field of fields2) if (item[field] !== void 0 && item[field] !== "" && !clock(item[field])) fail(field + " \u949F\u70B9\u65E0\u6548");
+    for (const day of data.keyDates || []) {
+      if (!object(day) || typeof day.label !== "string" || !parseDate(day.date)) fail("\u91CD\u8981\u65E5\u5B50\u683C\u5F0F\u65E0\u6548");
+      if (day.id !== void 0 && !id(day.id)) fail("\u91CD\u8981\u65E5\u5B50\u6807\u8BC6\u65E0\u6548");
+    }
+    if (data.reminders === void 0) return data;
+    const r = data.reminders;
+    if (!object(r) || r.version !== 1) fail("\u4E0D\u652F\u6301\u7684\u7248\u672C");
+    if (!Array.isArray(r.rules) || !Array.isArray(r.history)) fail("\u89C4\u5219\u548C\u5386\u53F2\u987B\u4E3A\u6570\u7EC4");
+    const ids = /* @__PURE__ */ new Set();
+    for (const rule of r.rules) {
+      if (!object(rule) || !id(rule.id) || ids.has(String(rule.id))) fail("\u89C4\u5219\u6807\u8BC6\u65E0\u6548\u6216\u91CD\u590D");
+      ids.add(String(rule.id));
+      source(rule.source);
+      validateRule(rule);
+      if (rule.createdAt !== void 0 && !numeric(rule.createdAt)) fail("\u521B\u5EFA\u65F6\u95F4\u65E0\u6548");
+      if (rule.paused !== void 0 && typeof rule.paused !== "boolean") fail("\u6682\u505C\u72B6\u6001\u65E0\u6548");
+      if (rule.presentation !== void 0) prefs(rule.presentation);
+      for (const c of rule.conditions || []) {
+        if (c.clock && !clock(c.clock)) fail("\u6761\u4EF6\u949F\u70B9\u65E0\u6548");
+        if (["learningMinutes", "taskCount", "goalRatio"].includes(c.metric) && !["lt", "gte"].includes(c.operator)) fail("\u6761\u4EF6\u6BD4\u8F83\u65B9\u5F0F\u65E0\u6548");
+      }
+    }
+    const historyIds = /* @__PURE__ */ new Set();
+    for (const h of r.history) {
+      if (!object(h) || !id(h.id) || historyIds.has(String(h.id)) || !id(h.ruleId) || !numeric(h.at) || !["delivered", "quiet", "missed", "handled", "skipped", "snoozed", "merged"].includes(h.status)) fail("\u5386\u53F2\u8BB0\u5F55\u65E0\u6548");
+      historyIds.add(String(h.id));
+      source(h.source);
+      if (h.recordedAt !== void 0 && !numeric(h.recordedAt)) fail("\u5386\u53F2\u65F6\u95F4\u65E0\u6548");
+      if (h.status === "snoozed" && !numeric(h.snoozeUntil)) fail("\u7A0D\u540E\u65F6\u95F4\u65E0\u6548");
+    }
+    if (r.settings !== void 0) {
+      prefs(r.settings);
+      if (r.settings.historyRetention !== void 0 && !HISTORY_RETENTION_OPTIONS.some((x) => x.value === r.settings.historyRetention)) fail("\u5386\u53F2\u4FDD\u7559\u65F6\u95F4\u65E0\u6548");
+    }
+    if (r.scheduleState !== void 0) {
+      if (!object(r.scheduleState)) fail("\u8C03\u5EA6\u72B6\u6001\u65E0\u6548");
+      for (const [key, value] of Object.entries(r.scheduleState)) if (!id(key) || !object(value) || !numeric(value.at) || !Array.isArray(value.ids) || value.ids.length > 100 || value.ids.some((x) => !id(x)) || Object.keys(value).some((k) => !["at", "ids"].includes(k))) fail("\u8C03\u5EA6\u72B6\u6001\u65E0\u6548");
+    }
+    if (r.pendingSnoozes !== void 0) {
+      if (!Array.isArray(r.pendingSnoozes)) fail("\u7A0D\u540E\u72B6\u6001\u65E0\u6548");
+      const seen = /* @__PURE__ */ new Set();
+      for (const value of r.pendingSnoozes) {
+        if (!object(value) || !id(value.id) || seen.has(String(value.id)) || !id(value.ruleId) || !numeric(value.until) || Object.keys(value).some((k) => !["id", "ruleId", "until"].includes(k))) fail("\u7A0D\u540E\u72B6\u6001\u65E0\u6548");
+        seen.add(String(value.id));
+      }
+    }
+    if (r.lastTick !== void 0 && !numeric(r.lastTick)) fail("\u68C0\u67E5\u65F6\u95F4\u65E0\u6548");
+    if (r.conditionState !== void 0) {
+      if (!object(r.conditionState)) fail("\u6761\u4EF6\u72B6\u6001\u987B\u4E3A\u5BF9\u8C61");
+      for (const [key, value] of Object.entries(r.conditionState)) {
+        if (!id(key) || !object(value) || typeof value.value !== "boolean" || value.count !== void 0 && (!Number.isInteger(value.count) || value.count < 0) || value.lastAt !== void 0 && !numeric(value.lastAt) || value.date !== void 0 && !parseDate(value.date)) fail("\u6761\u4EF6\u72B6\u6001\u65E0\u6548");
+      }
+    }
+    return data;
+  }
+
+  // modules/skill-tree-domain.mjs
+  var fail2 = (message) => {
+    throw new Error(message);
+  };
+  var total = (rows2, field) => rows2.reduce((sum, row) => sum + row[field], 0);
+  var finite = (value) => typeof value === "number" && Number.isFinite(value);
+  var text = (value) => typeof value === "string" && value.length > 0;
+  var positive = (value) => finite(value) && value > 0;
+  var object2 = (value) => value && typeof value === "object" && !Array.isArray(value);
+  var collections = ["trees", "domains", "nodes", "routes", "phases", "allocations", "learningSources", "spContributions", "calibrations", "milestoneClaims", "accessGrants", "templates"];
+  var fields = {
+    tree: ["id", "title", "name"],
+    domain: ["id", "treeId", "title", "name", "position", "color"],
+    node: ["id", "treeId", "domainId", "title", "name", "goal", "notes", "externalLinks", "position", "prerequisites", "waivePrerequisites"],
+    route: ["id", "treeId", "title", "name", "nodeIds"]
+  };
+  var keys = { tree: "trees", domain: "domains", node: "nodes", route: "routes" };
+  function whitelist(value, allowed) {
+    if (!object2(value) || Object.keys(value).some((key) => !allowed.includes(key))) fail2("\u4E0D\u5141\u8BB8\u7684\u5B57\u6BB5\u6216\u6570\u636E\u683C\u5F0F");
+  }
+  function get(data, key, id2) {
+    return data[key].find((row) => row.id === id2) || fail2("\u5BF9\u8C61\u5DF2\u5931\u6548");
+  }
+  function createSkillTreeData() {
+    return {
+      version: 1,
+      revision: 0,
+      ...Object.fromEntries(collections.map((key) => [key, []])),
+      activeTreeId: null,
+      settings: { minutesPerSP: 18, spCapPercent: 30 },
+      viewState: {},
+      migration: { completed: true }
+    };
+  }
+  function checkGraph(data) {
+    const visiting = /* @__PURE__ */ new Set(), visited = /* @__PURE__ */ new Set();
+    function visit(node) {
+      if (visiting.has(node.id)) fail2("\u524D\u7F6E\u5173\u7CFB\u5F62\u6210\u73AF\u8DEF");
+      if (visited.has(node.id)) return;
+      visiting.add(node.id);
+      for (const rule of node.prerequisites || []) {
+        whitelist(rule, ["nodeId", "threshold"]);
+        if (!text(rule.nodeId) || rule.threshold !== void 0 && (!positive(rule.threshold) || rule.threshold > 100)) fail2("\u524D\u7F6E\u9608\u503C\u65E0\u6548");
+        const parent = get(data, "nodes", rule.nodeId);
+        if (parent.treeId !== node.treeId) fail2("\u524D\u7F6E\u80FD\u529B\u4E0D\u5C5E\u4E8E\u5F53\u524D\u6280\u80FD\u6811");
+        visit(parent);
+      }
+      visiting.delete(node.id);
+      visited.add(node.id);
+    }
+    data.nodes.forEach(visit);
+  }
+  function validateReference(row) {
+    whitelist(row, ["id", "documentId", "title", "label", "kind", "sourceId", "selection", "version", "revision", "snapshot", "status"]);
+    if (!text(row.id) || !text(row.documentId)) fail2("\u8D44\u6599\u5F15\u7528\u65E0\u6548");
+    for (const key of ["title", "status", "label", "kind", "sourceId"]) if (row[key] !== void 0 && typeof row[key] !== "string") fail2("\u8D44\u6599\u5F15\u7528\u683C\u5F0F\u65E0\u6548");
+    if (row.kind !== void 0 && !["knowledge-document", "knowledge-quote"].includes(row.kind)) fail2("\u8D44\u6599\u7C7B\u578B\u65E0\u6548");
+  }
+  function staticFields(row, allowed) {
+    whitelist(row, allowed);
+    if (!text(row.id)) fail2("\u6807\u8BC6\u65E0\u6548");
+    for (const key of ["title", "name", "notes", "goal", "color"]) if (row[key] !== void 0 && typeof row[key] !== "string") fail2("\u5B57\u6BB5\u5FC5\u987B\u4E3A\u6587\u5B57");
+    if (row.archived !== void 0 && typeof row.archived !== "boolean") fail2("\u5F52\u6863\u72B6\u6001\u65E0\u6548");
+    if (row.waivePrerequisites !== void 0 && typeof row.waivePrerequisites !== "boolean") fail2("\u8C41\u514D\u72B6\u6001\u65E0\u6548");
+    if (row.legacy !== void 0 && !object2(row.legacy)) fail2("\u65E7\u80FD\u529B\u5143\u6570\u636E\u65E0\u6548");
+    if (row.position !== void 0) {
+      whitelist(row.position, ["x", "y"]);
+      if (Object.values(row.position).some((value) => !finite(value))) fail2("\u4F4D\u7F6E\u65E0\u6548");
+    }
+    if (row.externalLinks !== void 0 && (!Array.isArray(row.externalLinks) || row.externalLinks.some((link) => !object2(link) || Object.keys(link).some((key) => !["name", "title", "url"].includes(key)) || Object.values(link).some((value) => typeof value !== "string")))) fail2("\u5916\u90E8\u8D44\u6E90\u65E0\u6548");
+  }
+  function unique(rows2, field = "id") {
+    if (rows2.some((row) => !object2(row) || !text(row[field])) || new Set(rows2.map((row) => row[field])).size !== rows2.length) fail2("\u6807\u8BC6\u65E0\u6548\u6216\u91CD\u590D");
+  }
+  function validateTemplate(template) {
+    whitelist(template, ["id", "title", "domains", "nodes", "routes"]);
+    if (!text(template.id) || typeof template.title !== "string" || !["domains", "nodes", "routes"].every((key) => Array.isArray(template[key]))) fail2("\u6A21\u677F\u683C\u5F0F\u65E0\u6548");
+    const data = createSkillTreeData();
+    data.trees.push({ id: "template" });
+    data.activeTreeId = "template";
+    for (const row of template.domains) {
+      staticFields(row, ["id", "title", "name", "color", "position"]);
+      data.domains.push({ ...row, treeId: "template" });
+    }
+    for (const row of template.nodes) {
+      staticFields(row, [...fields.node.filter((key) => !["treeId", "notes", "externalLinks"].includes(key)), "targetMinutes"]);
+      const phaseId = `phase-${row.id}`;
+      const node = { ...row, treeId: "template", activePhaseId: phaseId };
+      delete node.targetMinutes;
+      delete node.goal;
+      data.nodes.push(node);
+      data.phases.push({ id: phaseId, nodeId: row.id, targetMinutes: row.targetMinutes, goal: row.goal || "" });
+    }
+    for (const row of template.routes) {
+      staticFields(row, ["id", "title", "name", "nodeIds"]);
+      data.routes.push({ ...row, treeId: "template" });
+    }
+    validateSkillTreeData(data);
+  }
+  function validateSkillTreeData(data) {
+    whitelist(data, ["version", "revision", ...collections, "activeTreeId", "settings", "viewState", "migration"]);
+    if (data.version !== 1 || !Number.isInteger(data.revision) || data.revision < 0) fail2("\u6280\u80FD\u6570\u636E\u7248\u672C\u65E0\u6548");
+    for (const key of collections) {
+      if (!Array.isArray(data[key])) fail2("\u6280\u80FD\u6570\u636E\u683C\u5F0F\u65E0\u6548");
+      unique(data[key]);
+    }
+    whitelist(data.settings, ["minutesPerSP", "spCapPercent"]);
+    if (!positive(data.settings.minutesPerSP) || !positive(data.settings.spCapPercent) || data.settings.spCapPercent > 100) fail2("\u6280\u80FD\u8BBE\u7F6E\u65E0\u6548");
+    whitelist(data.viewState, ["selectedNodeId", "currentRouteId", "viewport", "positions", "editMode", "lastLearnedNodeId"]);
+    whitelist(data.migration, ["completed", "version", "legacySnapshot", "warnings", "pendingRepairs"]);
+    if (typeof data.migration.completed !== "boolean" || data.migration.version !== void 0 && (!Number.isInteger(data.migration.version) || data.migration.version < 1)) fail2("\u8FC1\u79FB\u72B6\u6001\u65E0\u6548");
+    if (data.migration.legacySnapshot !== void 0 && !object2(data.migration.legacySnapshot) || data.migration.warnings !== void 0 && (!Array.isArray(data.migration.warnings) || data.migration.warnings.some((value) => typeof value !== "string"))) fail2("\u8FC1\u79FB\u4FDD\u62A4\u4FE1\u606F\u65E0\u6548");
+    if (data.migration.pendingRepairs !== void 0) {
+      if (!Array.isArray(data.migration.pendingRepairs)) fail2("\u5F85\u4FEE\u590D\u5173\u7CFB\u683C\u5F0F\u65E0\u6548");
+      unique(data.migration.pendingRepairs, "nodeId");
+      for (const repair of data.migration.pendingRepairs) {
+        whitelist(repair, ["nodeId", "prerequisites", "reason"]);
+        if (!get(data, "nodes", repair.nodeId).archived || !Array.isArray(repair.prerequisites) || !text(repair.reason)) fail2("\u5F85\u4FEE\u590D\u80FD\u529B\u72B6\u6001\u65E0\u6548");
+        for (const rule of repair.prerequisites) {
+          whitelist(rule, ["nodeId", "threshold"]);
+          if (!text(rule.nodeId) || rule.threshold !== void 0 && (!positive(rule.threshold) || rule.threshold > 100)) fail2("\u5F85\u4FEE\u590D\u524D\u7F6E\u683C\u5F0F\u65E0\u6548");
+        }
+      }
+    }
+    for (const key of ["selectedNodeId", "lastLearnedNodeId"]) if (data.viewState[key] != null) get(data, "nodes", data.viewState[key]);
+    if (data.viewState.currentRouteId != null) get(data, "routes", data.viewState.currentRouteId);
+    if (data.viewState.editMode !== void 0 && typeof data.viewState.editMode !== "boolean") fail2("\u89C6\u56FE\u7F16\u8F91\u72B6\u6001\u65E0\u6548");
+    if (data.viewState.viewport !== void 0) {
+      whitelist(data.viewState.viewport, ["x", "y", "zoom"]);
+      if (Object.values(data.viewState.viewport).some((value) => !finite(value)) || data.viewState.viewport.zoom !== void 0 && !positive(data.viewState.viewport.zoom)) fail2("\u89C6\u56FE\u4F4D\u7F6E\u65E0\u6548");
+    }
+    if (data.viewState.positions !== void 0) {
+      if (!object2(data.viewState.positions)) fail2("\u89C6\u56FE\u5E03\u5C40\u65E0\u6548");
+      for (const [nodeId, position] of Object.entries(data.viewState.positions)) {
+        get(data, "nodes", nodeId);
+        whitelist(position, ["x", "y"]);
+        if (Object.values(position).some((value) => !finite(value))) fail2("\u89C6\u56FE\u5E03\u5C40\u65E0\u6548");
+      }
+    }
+    for (const [kind, key] of Object.entries(keys)) {
+      for (const row of data[key]) {
+        staticFields(row, [...fields[kind].filter((field) => field !== "goal"), "archived", ...kind === "node" ? ["activePhaseId", "references", "legacy"] : []]);
+        if (kind !== "tree") get(data, "trees", row.treeId);
+        if (kind === "node") {
+          if (row.domainId && get(data, "domains", row.domainId).treeId !== row.treeId) fail2("\u9886\u57DF\u4E0D\u5C5E\u4E8E\u5F53\u524D\u6280\u80FD\u6811");
+          if (!Array.isArray(row.prerequisites)) fail2("\u524D\u7F6E\u683C\u5F0F\u65E0\u6548");
+          if (new Set(row.prerequisites.map((rule) => rule.nodeId)).size !== row.prerequisites.length) fail2("\u524D\u7F6E\u91CD\u590D");
+          if (get(data, "phases", row.activePhaseId).nodeId !== row.id) fail2("\u6D3B\u52A8\u9636\u6BB5\u5F15\u7528\u65E0\u6548");
+          if (row.references !== void 0) {
+            if (!Array.isArray(row.references)) fail2("\u8D44\u6599\u683C\u5F0F\u65E0\u6548");
+            unique(row.references);
+            row.references.forEach(validateReference);
+          }
+        }
+        if (kind === "route") {
+          if (!Array.isArray(row.nodeIds) || new Set(row.nodeIds).size !== row.nodeIds.length) fail2("\u8DEF\u7EBF\u683C\u5F0F\u65E0\u6548");
+          for (const id2 of row.nodeIds) if (get(data, "nodes", id2).treeId !== row.treeId) fail2("\u8DEF\u7EBF\u80FD\u529B\u4E0D\u5C5E\u4E8E\u5F53\u524D\u6280\u80FD\u6811");
+        }
+      }
+    }
+    const active = data.trees.filter((row) => !row.archived);
+    if (data.activeTreeId !== null) {
+      if (!text(data.activeTreeId) || get(data, "trees", data.activeTreeId).archived) fail2("\u6D3B\u52A8\u6280\u80FD\u6811\u65E0\u6548");
+    }
+    if (active.length > 1 || active.length === 1 && active[0].id !== data.activeTreeId || active.length === 0 && data.activeTreeId !== null) fail2("\u6D3B\u52A8\u6280\u80FD\u6811\u72B6\u6001\u51B2\u7A81");
+    for (const phase of data.phases) {
+      whitelist(phase, ["id", "nodeId", "targetMinutes", "goal", "createdAt", "completed", "completedAt"]);
+      const node = get(data, "nodes", phase.nodeId);
+      if (!finite(phase.targetMinutes) || phase.targetMinutes < 0 || phase.completed && !positive(phase.targetMinutes) || phase.goal !== void 0 && typeof phase.goal !== "string" || phase.completed !== void 0 && typeof phase.completed !== "boolean" || node.activePhaseId === phase.id && phase.completed) fail2("\u9636\u6BB5\u5B57\u6BB5\u65E0\u6548");
+    }
+    for (const source3 of data.learningSources) {
+      whitelist(source3, ["id", "totalMinutes", "createdAt", "revisions"]);
+      if (!finite(source3.totalMinutes) || source3.totalMinutes < 0 || !text(source3.createdAt) || !Array.isArray(source3.revisions) || !source3.revisions.length) fail2("\u5B66\u4E60\u6765\u6E90\u683C\u5F0F\u65E0\u6548");
+      for (const revision2 of source3.revisions) {
+        whitelist(revision2, ["at", "totalMinutes"]);
+        if (!text(revision2.at) || !finite(revision2.totalMinutes) || revision2.totalMinutes < 0) fail2("\u5B66\u4E60\u6765\u6E90\u4FEE\u8BA2\u65E0\u6548");
+      }
+      if (source3.revisions.at(-1).totalMinutes !== source3.totalMinutes) fail2("\u5B66\u4E60\u6765\u6E90\u4FEE\u8BA2\u4E0D\u4E00\u81F4");
+      const minutes = total(data.allocations.filter((row) => row.sourceId === source3.id), "minutes");
+      if (minutes > 0 && Math.abs(minutes - source3.totalMinutes) > 1e-7) fail2("\u5B66\u4E60\u6765\u6E90\u4E0E\u5206\u914D\u65F6\u957F\u4E0D\u4E00\u81F4");
+    }
+    for (const key of ["allocations", "spContributions", "calibrations"]) for (const row of data[key]) {
+      const allowed = { allocations: ["id", "sourceId", "nodeId", "phaseId", "minutes", "manual", "revisions", "migrated"], spContributions: ["id", "operationId", "nodeId", "phaseId", "sp", "minutes", "rate", "at", "migrated"], calibrations: ["id", "proposalId", "nodeId", "phaseId", "percent", "targetMinutes", "expectedRevision", "sourceSnapshot", "minutes", "at"] }[key];
+      whitelist(row, allowed);
+      for (const flag of ["manual", "migrated"]) if (row[flag] !== void 0 && typeof row[flag] !== "boolean") fail2("\u6210\u957F\u8BB0\u5F55\u6807\u8BB0\u65E0\u6548");
+      if (get(data, "phases", row.phaseId).nodeId !== row.nodeId || !finite(row.minutes) || key !== "calibrations" && row.minutes < 0) fail2("\u6210\u957F\u8BB0\u5F55\u65E0\u6548");
+      if (key === "allocations") {
+        get(data, "learningSources", row.sourceId);
+        if (!text(row.sourceId) || !Array.isArray(row.revisions) || !row.revisions.length) fail2("\u5B66\u4E60\u6765\u6E90\u6216\u4FEE\u8BA2\u8BB0\u5F55\u65E0\u6548");
+        for (const revision2 of row.revisions) {
+          whitelist(revision2, ["at", "minutes"]);
+          if (!text(revision2.at) || !finite(revision2.minutes) || revision2.minutes < 0) fail2("\u5B66\u4E60\u4FEE\u8BA2\u65E0\u6548");
+        }
+        if (row.revisions.at(-1).minutes !== row.minutes) fail2("\u5B66\u4E60\u4FEE\u8BA2\u4E0E\u5F53\u524D\u5206\u914D\u4E0D\u4E00\u81F4");
+      }
+      if (key === "spContributions" && (!text(row.operationId) || !Number.isInteger(row.sp) || row.sp <= 0 || !positive(row.rate) || Math.abs(row.sp * row.rate - row.minutes) > 1e-7)) fail2("SP\u8BB0\u5F55\u65E0\u6548");
+      if (key === "calibrations" && (!text(row.proposalId) || !finite(row.percent) || row.percent < 0 || row.percent > 100 || !positive(row.targetMinutes) || !Number.isInteger(row.expectedRevision) || !object2(row.sourceSnapshot))) fail2("\u6821\u51C6\u8BB0\u5F55\u65E0\u6548");
+    }
+    for (const [key, field] of [["spContributions", "operationId"], ["calibrations", "proposalId"]]) unique(data[key], field);
+    if (new Set(data.allocations.map((row) => JSON.stringify([row.sourceId, row.nodeId]))).size !== data.allocations.length) fail2("\u5B66\u4E60\u6765\u6E90\u91CD\u590D");
+    const claims = /* @__PURE__ */ new Set();
+    for (const row of data.milestoneClaims) {
+      whitelist(row, ["id", "phaseId", "threshold", "reward", "operationId", "at", "migrated"]);
+      get(data, "phases", row.phaseId);
+      const token = `${row.phaseId}:${row.threshold}`;
+      if (![50, 100].includes(row.threshold) || claims.has(token) || row.reward !== (row.threshold === 50 ? 5 : 15) || !text(row.operationId)) fail2("\u9886\u5956\u8BB0\u5F55\u65E0\u6548");
+      claims.add(token);
+    }
+    const grants = /* @__PURE__ */ new Set();
+    for (const row of data.accessGrants) {
+      whitelist(row, ["id", "nodeId", "reason", "at", "migrated"]);
+      get(data, "nodes", row.nodeId);
+      if (grants.has(row.nodeId) || !text(row.reason)) fail2("\u5B66\u4E60\u8D44\u683C\u8BB0\u5F55\u65E0\u6548");
+      grants.add(row.nodeId);
+    }
+    checkGraph(data);
+    data.templates.forEach(validateTemplate);
+    return true;
+  }
+
+  // modules/skill-tree-backup.mjs
+  function validateSkillTreeBackup(state) {
+    if (state.skillTree !== void 0) validateSkillTreeData(state.skillTree);
+    const object3 = (v) => v && typeof v === "object" && !Array.isArray(v);
+    const allocations = (rows2) => {
+      if (!Array.isArray(rows2) || rows2.some((r) => !object3(r) || typeof r.nodeId !== "string" || !r.nodeId || typeof r.phaseId !== "string" || !r.phaseId || !Number.isFinite(r.minutes) || r.minutes < 0)) throw Error("\u5B66\u4E60\u5206\u914D\u6570\u636E\u635F\u574F\uFF0C\u8BF7\u9009\u62E9\u6709\u6548\u5907\u4EFD\u3002");
+    };
+    for (const s of state.sessions || []) {
+      if (s.skillAllocations !== void 0) allocations(s.skillAllocations);
+      if (s.pendingSkillAllocation !== void 0) {
+        const p = s.pendingSkillAllocation;
+        if (!object3(p) || typeof p.sourceId !== "string" || !p.sourceId || !Number.isFinite(p.totalMinutes) || p.totalMinutes < 0 || typeof p.reason !== "string") throw Error("\u5F85\u5904\u7406\u5B66\u4E60\u5206\u914D\u6570\u636E\u635F\u574F\uFF0C\u8BF7\u9009\u62E9\u6709\u6548\u5907\u4EFD\u3002");
+        allocations(p.allocations);
+        if (p.allocations.reduce((sum, r) => sum + r.minutes, 0) > p.totalMinutes + 1e-8) throw Error("\u5B66\u4E60\u5206\u914D\u8D85\u8FC7\u5B9E\u9645\u65F6\u957F\uFF0C\u8BF7\u9009\u62E9\u6709\u6548\u5907\u4EFD\u3002");
+      }
+    }
+  }
+
   // modules/timetable-codec.mjs
   var SCHEMA = "mindstellar.timetable.v1";
   var MAX_PERIOD = 20;
   var MAX_WEEK = 52;
-  function clone(value) {
+  function clone2(value) {
     return value == null ? value : JSON.parse(JSON.stringify(value));
   }
   function isObject(value) {
@@ -101011,10 +101664,10 @@
   }
   function normalizeSemester(input, now) {
     const semester = isObject(input) ? input : {};
-    const id = typeof semester.id === "string" && semester.id.trim() ? semester.id.trim() : stableId("semester", [semester.name, semester.startDate, semester.endDate]);
+    const id2 = typeof semester.id === "string" && semester.id.trim() ? semester.id.trim() : stableId("semester", [semester.name, semester.startDate, semester.endDate]);
     const createdAt = semester.createdAt || now;
     return {
-      id,
+      id: id2,
       name: String(semester.name || "").trim(),
       startDate: String(semester.startDate || ""),
       endDate: String(semester.endDate || ""),
@@ -101029,7 +101682,7 @@
     const weekday = Number(course.weekday);
     const startPeriod = Number(course.startPeriod);
     const endPeriod = Number(course.endPeriod);
-    const id = typeof course.id === "string" && course.id.trim() ? course.id.trim() : stableId("course", [
+    const id2 = typeof course.id === "string" && course.id.trim() ? course.id.trim() : stableId("course", [
       semesterId,
       courseName,
       weekday,
@@ -101040,7 +101693,7 @@
     ]);
     const createdAt = course.createdAt || now;
     return {
-      id,
+      id: id2,
       semesterId,
       courseName,
       teacher: String(course.teacher || "").trim(),
@@ -101113,7 +101766,7 @@
     const result = { schema: SCHEMA, semester, courses };
     const validation = validateNormalized(result);
     if (!validation.valid) throw new Error(validation.reason);
-    return clone(result);
+    return clone2(result);
   }
   function validateTimetable(value) {
     if (!isObject(value)) return validationFailure("\u8BFE\u8868\u6570\u636E\u5FC5\u987B\u662F\u5BF9\u8C61");
@@ -101124,13 +101777,13 @@
       return validationFailure(error instanceof Error ? error.message : String(error));
     }
   }
-  function parseAIJson(text, now = (/* @__PURE__ */ new Date()).toISOString()) {
-    if (typeof text !== "string" || !text.trim()) {
+  function parseAIJson(text2, now = (/* @__PURE__ */ new Date()).toISOString()) {
+    if (typeof text2 !== "string" || !text2.trim()) {
       throw new Error("AI \u6587\u4EF6\u4E3A\u7A7A\uFF0C\u8BF7\u5BFC\u51FA\u4E25\u683C JSON");
     }
-    const source2 = text.trim();
-    const fenced = source2.match(/^(`{3}|~{3})[ \t]*(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n\1$/i);
-    const json = fenced ? fenced[2].trim() : source2;
+    const source3 = text2.trim();
+    const fenced = source3.match(/^(`{3}|~{3})[ \t]*(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n\1$/i);
+    const json = fenced ? fenced[2].trim() : source3;
     let value;
     try {
       value = JSON.parse(json);
@@ -101140,183 +101793,6 @@
     const validation = validateTimetable(value);
     if (!validation.valid) throw new Error("AI \u8BFE\u8868\u6821\u9A8C\u5931\u8D25\uFF1A" + validation.reason);
     return normalizeTimetable(validation.timetable, now);
-  }
-
-  // modules/timetable-workspace.mjs
-  var DEFAULT_TIMELINE = [
-    ["slot-0800", "08:00"],
-    ["slot-0900", "09:00"],
-    ["slot-1010", "10:10"],
-    ["slot-1400", "14:00"],
-    ["slot-1600", "16:00"],
-    ["slot-1930", "19:30"],
-    ["slot-2115", "21:15"]
-  ];
-  function clone2(value) {
-    return value == null ? value : JSON.parse(JSON.stringify(value));
-  }
-  function asText(value, fallback = "") {
-    return typeof value === "string" ? value.trim() : fallback;
-  }
-  function clampSelectedWeek(value, weekCount) {
-    const maximum = Math.max(1, Math.min(52, Number(weekCount) || 1));
-    return Math.max(1, Math.min(maximum, Math.trunc(Number(value) || 1)));
-  }
-  function normalizeTimelineEntry(entry, index) {
-    const source2 = entry && typeof entry === "object" ? entry : {};
-    return {
-      id: asText(source2.id, "slot-" + index),
-      label: asText(source2.label, asText(source2.startTime, "\u65F6\u95F4\u6BB5 " + (index + 1))),
-      startTime: asText(source2.startTime),
-      endTime: asText(source2.endTime),
-      hidden: Boolean(source2.hidden)
-    };
-  }
-  function normalizeWeekRule(value, weekCount = 20) {
-    const count = Math.max(1, Math.min(52, Number(weekCount) || 20));
-    const source2 = value && typeof value === "object" ? value : {};
-    const mode = ["all", "odd", "even", "custom"].includes(source2.mode) ? source2.mode : "all";
-    const validWeeks = Array.from(new Set((Array.isArray(source2.weeks) ? source2.weeks : []).map(Number).filter((week) => Number.isInteger(week) && week >= 1 && week <= count))).sort((a, b) => a - b);
-    const everyWeek = Array.from({ length: count }, (_, index) => index + 1);
-    if (mode === "odd") return { mode, weeks: everyWeek.filter((week) => week % 2 === 1) };
-    if (mode === "even") return { mode, weeks: everyWeek.filter((week) => week % 2 === 0) };
-    if (mode === "all") return { mode, weeks: everyWeek };
-    return { mode, weeks: validWeeks };
-  }
-  function normalizeCard(card, index, weekCount) {
-    const source2 = card && typeof card === "object" ? card : {};
-    const type = source2.type === "course" ? "course" : "general";
-    return {
-      id: asText(source2.id, "card-" + index),
-      type,
-      title: asText(source2.title, type === "course" ? "\u672A\u547D\u540D\u8BFE\u7A0B" : "\u672A\u547D\u540D\u5B89\u6392"),
-      category: asText(source2.category, type === "course" ? "study" : "general"),
-      color: asText(source2.color, type === "course" ? "#4A6FA5" : "#3D5A3C"),
-      startTime: asText(source2.startTime),
-      endTime: asText(source2.endTime),
-      location: asText(source2.location),
-      participants: asText(source2.participants),
-      note: asText(source2.note),
-      teacher: asText(source2.teacher),
-      className: asText(source2.className),
-      weekdays: Array.from(new Set((Array.isArray(source2.weekdays) ? source2.weekdays : [Number(source2.weekday) || 1]).map(Number).filter((day) => Number.isInteger(day) && day >= 1 && day <= 7))).sort((a, b) => a - b),
-      weekRule: normalizeWeekRule(source2.weekRule || { mode: source2.weekType, weeks: source2.weeks }, weekCount),
-      exceptions: Array.isArray(source2.exceptions) ? clone2(source2.exceptions) : [],
-      display: {
-        title: source2.display?.title !== false,
-        color: source2.display?.color !== false,
-        category: source2.display?.category === true,
-        note: source2.display?.note === true,
-        weekdays: source2.display?.weekdays === true,
-        location: source2.display?.location !== false,
-        teacher: source2.display?.teacher === true,
-        weeks: source2.display?.weeks === true,
-        time: source2.display?.time === true,
-        startTime: source2.display?.startTime ?? source2.display?.time === true,
-        endTime: source2.display?.endTime ?? source2.display?.time === true,
-        participants: source2.display?.participants === true,
-        className: source2.display?.className === true
-      },
-      createdAt: asText(source2.createdAt),
-      updatedAt: asText(source2.updatedAt)
-    };
-  }
-  function createPlan(input = {}, now = (/* @__PURE__ */ new Date()).toISOString()) {
-    const source2 = input && typeof input === "object" ? input : {};
-    const weekCount = Math.max(1, Math.min(52, Number(source2.weekCount) || 20));
-    const timelineSource = Array.isArray(source2.timeline) && source2.timeline.length ? source2.timeline : DEFAULT_TIMELINE.map(([id, label]) => ({ id, label, startTime: label }));
-    return {
-      id: asText(source2.id, "plan-" + Date.now().toString(36)),
-      name: asText(source2.name, "\u672A\u547D\u540D\u8BA1\u5212\u8868"),
-      icon: asText(source2.icon, "calendar"),
-      color: asText(source2.color, "#3D5A3C"),
-      template: source2.template === "study" ? "study" : "general",
-      active: source2.active !== false,
-      archived: Boolean(source2.archived),
-      startDate: asText(source2.startDate),
-      endDate: asText(source2.endDate),
-      weekStartsOn: Number(source2.weekStartsOn) === 7 ? 7 : 1,
-      weekCount,
-      timelineMode: source2.timelineMode === "blocks" ? "blocks" : "clock",
-      timeline: timelineSource.map(normalizeTimelineEntry),
-      cards: (Array.isArray(source2.cards) ? source2.cards : []).map((card, index) => normalizeCard(card, index, weekCount)),
-      createdAt: asText(source2.createdAt, now),
-      updatedAt: asText(source2.updatedAt, now)
-    };
-  }
-  function normalizeWorkspace(value = {}, now = (/* @__PURE__ */ new Date()).toISOString()) {
-    const source2 = value && typeof value === "object" ? value : {};
-    const plans = (Array.isArray(source2.plans) ? source2.plans : []).map((plan) => createPlan(plan, now));
-    const selectedPlanId = plans.some((plan) => plan.id === source2.selectedPlanId) ? source2.selectedPlanId : (plans.find((plan) => plan.active && !plan.archived) || plans[0] || {}).id || null;
-    return {
-      ...clone2(source2),
-      selectedPlanId,
-      plans,
-      semesters: Array.isArray(source2.semesters) ? clone2(source2.semesters) : [],
-      courses: Array.isArray(source2.courses) ? clone2(source2.courses) : []
-    };
-  }
-  function copyLegacySemesterToPlan(legacyTimetable, semesterId, now = (/* @__PURE__ */ new Date()).toISOString()) {
-    const source2 = legacyTimetable && typeof legacyTimetable === "object" ? legacyTimetable : {};
-    const semester = (Array.isArray(source2.semesters) ? source2.semesters : []).find((item) => item?.id === semesterId) || (Array.isArray(source2.semesters) ? source2.semesters[0] : null) || { id: "legacy", name: "\u65E7\u8BFE\u8868" };
-    const courses = (Array.isArray(source2.courses) ? source2.courses : []).filter((course) => !course.semesterId || course.semesterId === semester.id);
-    const weekCount = Math.max(20, ...courses.flatMap((course) => Array.isArray(course.weeks) ? course.weeks : []).map(Number).filter(Number.isFinite));
-    return createPlan({
-      id: "plan-copy-" + String(semester.id || "legacy") + "-" + Date.now().toString(36),
-      name: asText(semester.name, "\u65E7\u8BFE\u8868\u526F\u672C"),
-      template: "study",
-      startDate: asText(semester.startDate),
-      endDate: asText(semester.endDate),
-      weekCount,
-      cards: courses.map((course, index) => ({
-        id: "legacy-card-" + String(course.id || index),
-        type: "course",
-        title: asText(course.courseName, "\u672A\u547D\u540D\u8BFE\u7A0B"),
-        category: "study",
-        color: asText(course.color, "#4A6FA5"),
-        startTime: asText(course.startTime),
-        endTime: asText(course.endTime),
-        location: asText(course.location),
-        teacher: asText(course.teacher),
-        className: asText(course.className),
-        note: asText(course.note),
-        weekdays: [Number(course.weekday) || 1],
-        weekRule: { mode: "custom", weeks: Array.isArray(course.weeks) ? course.weeks : [] },
-        createdAt: asText(course.createdAt, now),
-        updatedAt: asText(course.updatedAt, now)
-      }))
-    }, now);
-  }
-
-  // modules/timetable-layout.mjs
-  function normalizeClock(value) {
-    let text = String(value ?? "").trim().replace("\uFF1A", ":");
-    if (/^\d{3,4}$/.test(text)) text = text.slice(0, -2) + ":" + text.slice(-2);
-    if (!/^\d{1,2}:\d{2}$/.test(text)) throw new Error("\u8BF7\u8F93\u5165\u65F6\u95F4\uFF0C\u4F8B\u5982 08:30 \u6216 0830");
-    const [hour, minute] = text.split(":").map(Number);
-    if (hour > 23 || minute > 59) throw new Error("\u65F6\u95F4\u987B\u5728 00:00 \u5230 23:59 \u4E4B\u95F4");
-    return String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
-  }
-  function parseWeekText(value, maximum = 20) {
-    const text = String(value ?? "").trim().replace(/[，、]/g, ",");
-    if (!text) throw new Error("\u8BF7\u81F3\u5C11\u9009\u62E9\u4E00\u5468");
-    const count = clampSelectedWeek(maximum, 52), weeks = /* @__PURE__ */ new Set();
-    for (const item of text.split(",")) {
-      const match = item.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-      if (!match) throw new Error("\u5468\u6B21\u683C\u5F0F\u793A\u4F8B\uFF1A1-8,10,12-16");
-      const from = Number(match[1]), to = Number(match[2] || match[1]);
-      if (from < 1 || to > count || from > to) throw new Error("\u5468\u6B21\u987B\u5728 1 \u5230 " + count + " \u4E4B\u95F4\uFF0C\u8303\u56F4\u4ECE\u5C0F\u5230\u5927");
-      for (let week = from; week <= to; week++) weeks.add(week);
-    }
-    return [...weeks].sort((a, b) => a - b);
-  }
-  function dateKey(date) {
-    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
-  }
-  function parseDate(value) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return null;
-    const [year, month, day] = value.split("-").map(Number), date = new Date(year, month - 1, day, 12);
-    return dateKey(date) === value ? date : null;
   }
 
   // modules/pdf-timetable-adapter.mjs
@@ -101330,15 +101806,15 @@
     const match = line.match(/周([一二三四五六日天1-7])\s*第?\s*(\d{1,2})(?:\s*[-—~至到]\s*(\d{1,2}))?\s*节\s+(.+)/i);
     if (!match) return null;
     const weekday = /^[1-7]$/.test(match[1]) ? Number(match[1]) : DAY_WORDS[match[1]];
-    const fields = match[4].split("|").map((part) => part.trim());
-    const weeks = parseWeeks(fields[3] || "");
-    if (!fields[0] || !weeks.length) {
+    const fields2 = match[4].split("|").map((part) => part.trim());
+    const weeks = parseWeeks(fields2[3] || "");
+    if (!fields2[0] || !weeks.length) {
       throw new Error("PDF \u8BFE\u7A0B\u884C\u7F3A\u5C11\u8BFE\u7A0B\u540D\u79F0\u6216\u5468\u6B21\uFF1A" + line);
     }
     return {
-      courseName: fields[0],
-      teacher: fields[1] || "",
-      location: fields[2] || "",
+      courseName: fields2[0],
+      teacher: fields2[1] || "",
+      location: fields2[2] || "",
       weekday,
       startPeriod: Number(match[2]),
       endPeriod: Number(match[3] || match[2]),
@@ -101350,13 +101826,13 @@
       note: ""
     };
   }
-  function parsePdfTimetableText(text, now = (/* @__PURE__ */ new Date()).toISOString()) {
-    if (typeof text !== "string" || !text.trim()) {
+  function parsePdfTimetableText(text2, now = (/* @__PURE__ */ new Date()).toISOString()) {
+    if (typeof text2 !== "string" || !text2.trim()) {
       throw new Error("PDF \u6CA1\u6709\u53EF\u8BFB\u53D6\u7684\u6587\u5B57\uFF0C\u8BF7\u786E\u8BA4\u6587\u4EF6\u4E0D\u662F\u7A7A\u767D\u626B\u63CF\u4EF6");
     }
-    const semesterName = (text.match(/学期\s*[:：]\s*([^\s|]+)/i) || [])[1]?.trim() || "\u5BFC\u5165\u5B66\u671F";
+    const semesterName = (text2.match(/学期\s*[:：]\s*([^\s|]+)/i) || [])[1]?.trim() || "\u5BFC\u5165\u5B66\u671F";
     const courses = [];
-    const courseLines = text.replace(/\r?\n/g, " ").split(/(?=周[一二三四五六日天1-7]\s*第?\s*\d{1,2}(?:\s*[-—~至到]\s*\d{1,2})?\s*节)/i).map((item) => item.trim()).filter((item) => /周[一二三四五六日天1-7]\s*第?\s*\d{1,2}(?:\s*[-—~至到]\s*\d{1,2})?\s*节/i.test(item));
+    const courseLines = text2.replace(/\r?\n/g, " ").split(/(?=周[一二三四五六日天1-7]\s*第?\s*\d{1,2}(?:\s*[-—~至到]\s*\d{1,2})?\s*节)/i).map((item) => item.trim()).filter((item) => /周[一二三四五六日天1-7]\s*第?\s*\d{1,2}(?:\s*[-—~至到]\s*\d{1,2})?\s*节/i.test(item));
     for (const line of courseLines) {
       const course = parsePdfCourseLine(line);
       if (course) courses.push(course);
@@ -101387,8 +101863,8 @@
         const content = await page.getTextContent();
         itemsByPage.push(content.items);
         pages.push(content.items.map((item) => {
-          const text = item.str || "";
-          return text + (item.hasEOL ? "\n" : " ");
+          const text2 = item.str || "";
+          return text2 + (item.hasEOL ? "\n" : " ");
         }).join("").trim());
       }
       return { text: pages.join("\n"), itemsByPage };
@@ -101436,10 +101912,10 @@
     return result;
   }
   async function parsePdfFile(file2, now = (/* @__PURE__ */ new Date()).toISOString(), pdfjs = globalThis.pdfjsLib) {
-    const { text, itemsByPage } = await extractPdfData(file2, pdfjs);
+    const { text: text2, itemsByPage } = await extractPdfData(file2, pdfjs);
     const rows2 = tableRows(itemsByPage);
     if (rows2.length > 1) return parseImportRows(rows2, { name: "PDF \u5BFC\u5165\u5B66\u671F" });
-    return parsePdfTimetableText(text, now);
+    return parsePdfTimetableText(text2, now);
   }
 
   // modules/timetable-importers.mjs
@@ -101463,12 +101939,12 @@
     \u5730\u70B9: "location",
     \u73ED\u7EA7: "className"
   });
-  function attr(source2, name) {
-    const match = source2.match(new RegExp("\\s" + name + `\\s*=\\s*["']([^"']*)["']`, "i"));
+  function attr(source3, name) {
+    const match = source3.match(new RegExp("\\s" + name + `\\s*=\\s*["']([^"']*)["']`, "i"));
     return match ? match[1].trim() : "";
   }
-  function textContent(source2) {
-    return source2.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;/gi, "'").replace(/\s+/g, " ").trim();
+  function textContent(source3) {
+    return source3.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;/gi, "'").replace(/\s+/g, " ").trim();
   }
   function parseDay(value) {
     const raw = String(value || "").trim();
@@ -101482,9 +101958,9 @@
     return [Number(match[1]), Number(match[2] || match[1])];
   }
   function parseWeeks2(value) {
-    const source2 = String(value || "").replace(/第|周|星期/g, "").replace(/至|到|—|~/g, "-");
+    const source3 = String(value || "").replace(/第|周|星期/g, "").replace(/至|到|—|~/g, "-");
     const weeks = [];
-    for (const part of source2.split(/[,，、\s]+/).filter(Boolean)) {
+    for (const part of source3.split(/[,，、\s]+/).filter(Boolean)) {
       const range = part.match(/^(\d+)-(\d+)$/);
       if (range) {
         const start = Number(range[1]);
@@ -101500,22 +101976,22 @@
     return [...row.matchAll(/<(?:td|th)\b[^>]*>([\s\S]*?)<\/(?:td|th)>/gi)].map((match) => textContent(match[1]));
   }
   function dataFields(row, headers = []) {
-    const fields = {};
+    const fields2 = {};
     for (const match of row.matchAll(/<([a-z0-9]+)\b([^>]*)>([\s\S]*?)<\/\1>/gi)) {
       const field = attr(match[2], "data-field");
-      if (field) fields[field] = textContent(match[3]);
+      if (field) fields2[field] = textContent(match[3]);
     }
     cellTexts(row).forEach((cell, index) => {
       const field = headers[index];
-      if (field && cell) fields[field] = cell;
+      if (field && cell) fields2[field] = cell;
     });
-    return fields;
+    return fields2;
   }
-  function createCourse(rowAttrs, fields, rowText) {
-    const weekday = parseDay(attr(rowAttrs, "data-weekday") || fields.weekday || (rowText.match(/周([一二三四五六日天1-7])/i) || [])[1]);
-    const periodRange = parsePeriodRange(attr(rowAttrs, "data-period") || (attr(rowAttrs, "data-start-period") && attr(rowAttrs, "data-end-period") ? attr(rowAttrs, "data-start-period") + "-" + attr(rowAttrs, "data-end-period") : fields.period) || (rowText.match(/(?:第)?\s*(\d{1,2})\s*[-—~至到]\s*(\d{1,2})\s*节/i) || []).slice(1).join("-"));
-    const weeks = parseWeeks2(attr(rowAttrs, "data-weeks") || fields.weeks || ((rowText.match(/(?:第)?\s*([\d,\-—~至到，、\s]+)\s*周/i) || [])[1] || ""));
-    const courseName = fields.courseName || fields.name || textContent(rowText.replace(/周[一二三四五六日天1-7]/i, ""));
+  function createCourse(rowAttrs, fields2, rowText) {
+    const weekday = parseDay(attr(rowAttrs, "data-weekday") || fields2.weekday || (rowText.match(/周([一二三四五六日天1-7])/i) || [])[1]);
+    const periodRange = parsePeriodRange(attr(rowAttrs, "data-period") || (attr(rowAttrs, "data-start-period") && attr(rowAttrs, "data-end-period") ? attr(rowAttrs, "data-start-period") + "-" + attr(rowAttrs, "data-end-period") : fields2.period) || (rowText.match(/(?:第)?\s*(\d{1,2})\s*[-—~至到]\s*(\d{1,2})\s*节/i) || []).slice(1).join("-"));
+    const weeks = parseWeeks2(attr(rowAttrs, "data-weeks") || fields2.weeks || ((rowText.match(/(?:第)?\s*([\d,\-—~至到，、\s]+)\s*周/i) || [])[1] || ""));
+    const courseName = fields2.courseName || fields2.name || textContent(rowText.replace(/周[一二三四五六日天1-7]/i, ""));
     const periodStart = periodRange ? periodRange[0] : NaN;
     const periodEnd = periodRange ? periodRange[1] : NaN;
     if (!courseName || !Number.isInteger(weekday) || !periodRange || weeks.length === 0) {
@@ -101523,17 +101999,17 @@
     }
     return {
       courseName,
-      teacher: fields.teacher || "",
-      location: fields.location || "",
+      teacher: fields2.teacher || "",
+      location: fields2.location || "",
       weekday,
       startPeriod: periodStart,
       endPeriod: periodEnd,
-      startTime: fields.startTime || "",
-      endTime: fields.endTime || "",
+      startTime: fields2.startTime || "",
+      endTime: fields2.endTime || "",
       weeks,
-      weekType: fields.weekType || "all",
-      className: fields.className || "",
-      note: fields.note || ""
+      weekType: fields2.weekType || "all",
+      className: fields2.className || "",
+      note: fields2.note || ""
     };
   }
   function parseHtmlTimetable(html, now = (/* @__PURE__ */ new Date()).toISOString()) {
@@ -101560,11 +102036,11 @@
         copiedHeaders = headers;
         continue;
       }
-      const fields = dataFields(row, copiedHeaders);
+      const fields2 = dataFields(row, copiedHeaders);
       const rowText = textContent(row);
-      const hasCourseMarker = attr(rowAttrs, "data-weekday") || fields.courseName || /周[一二三四五六日天1-7]/.test(rowText);
+      const hasCourseMarker = attr(rowAttrs, "data-weekday") || fields2.courseName || /周[一二三四五六日天1-7]/.test(rowText);
       if (!hasCourseMarker) continue;
-      courses.push(createCourse(rowAttrs, fields, rowText));
+      courses.push(createCourse(rowAttrs, fields2, rowText));
     }
     if (!courses.length) throw new Error("\u6CA1\u6709\u8BC6\u522B\u5230\u7F51\u9875\u8BFE\u8868\u884C\uFF0C\u8BF7\u590D\u5236\u5305\u542B\u8868\u683C\u5185\u5BB9\u7684\u9875\u9762");
     return normalizeTimetable({
@@ -101579,8 +102055,8 @@
     return Object.fromEntries(Object.entries(IMPORT_FIELDS).map(([key]) => [key, row.findIndex((value) => aliases[String(value).trim()] === key)]));
   }
   function importWeeks(value) {
-    const text = String(value).trim(), odd = /单/.test(text), even = /双/.test(text);
-    const clean = text.replace(/第|周|星期|单|双|\(|\)|（|）/g, "").replace(/[~～—–]|至|到/g, "-").trim();
+    const text2 = String(value).trim(), odd = /单/.test(text2), even = /双/.test(text2);
+    const clean = text2.replace(/第|周|星期|单|双|\(|\)|（|）/g, "").replace(/[~～—–]|至|到/g, "-").trim();
     return parseWeekText(clean, 52).filter((week) => !odd && !even || odd && week % 2 === 1 || even && week % 2 === 0);
   }
   function importTime(value) {
@@ -101633,29 +102109,31 @@
     }
     return createPlan(value);
   }
-  function readImportBackup(text) {
-    const data = JSON.parse(text);
+  function readImportBackup(text2) {
+    const data = JSON.parse(text2);
     if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("\u65E0\u6548\u5907\u4EFD\u6587\u4EF6");
     if (data.schema === "mindstellar.timetable.v1") return { timetable: normalizeTimetable(data), plans: [] };
     if (Array.isArray(data.cards)) return { plans: [validateImportPlan(data)] };
     if (![1, 2].includes(data.version) || !data.goals || !Array.isArray(data.events) || !Array.isArray(data.tasks) || !Array.isArray(data.sessions)) throw new Error("\u4E0D\u662F\u5B8C\u6574\u7684 MindStellar \u6570\u636E\u5907\u4EFD");
     for (const key of ["events", "sessions", "tasks"]) if (data[key] !== void 0 && !Array.isArray(data[key])) throw new Error("\u5907\u4EFD\u5B57\u6BB5 " + key + " \u5FC5\u987B\u4E3A\u6570\u7EC4");
     if (data.timetable && (!Array.isArray(data.timetable.plans ?? []) || !Array.isArray(data.timetable.courses ?? []) || !Array.isArray(data.timetable.semesters ?? []))) throw new Error("\u5907\u4EFD\u8BFE\u8868\u7ED3\u6784\u65E0\u6548");
-    const object = (value) => value && typeof value === "object" && !Array.isArray(value);
+    const object3 = (value) => value && typeof value === "object" && !Array.isArray(value);
     for (const key of ["tasks", "sessions", "events", "spHistory", "sleepRecords", "exerciseRecords", "keyDates", "promptTemplates"]) {
       if (data[key] === void 0) continue;
-      if (!Array.isArray(data[key]) || data[key].some((v) => !object(v))) throw new Error("\u5907\u4EFD " + key + " \u8BB0\u5F55\u683C\u5F0F\u65E0\u6548");
+      if (!Array.isArray(data[key]) || data[key].some((v) => !object3(v))) throw new Error("\u5907\u4EFD " + key + " \u8BB0\u5F55\u683C\u5F0F\u65E0\u6548");
     }
-    for (const key of ["goals", "streak", "skillProgress", "dayRecords", "weeklyExtensionCount", "settings"]) if (data[key] !== void 0 && !object(data[key])) throw new Error("\u5907\u4EFD " + key + " \u5FC5\u987B\u4E3A\u5BF9\u8C61");
+    for (const key of ["goals", "streak", "skillProgress", "dayRecords", "weeklyExtensionCount", "settings"]) if (data[key] !== void 0 && !object3(data[key])) throw new Error("\u5907\u4EFD " + key + " \u5FC5\u987B\u4E3A\u5BF9\u8C61");
     for (const task of data.tasks) if (typeof task.title !== "string" || !task.title.trim() || task.deadline != null && typeof task.deadline !== "string") throw new Error("\u5907\u4EFD\u4EFB\u52A1\u540D\u79F0\u6216\u65E5\u671F\u65E0\u6548");
     for (const session of data.sessions) if (typeof session.startAt !== "string" || !Number.isFinite(Date.parse(session.startAt)) || !Number.isFinite(session.durationSec) || session.durationSec < 0 || !Number.isFinite(session.focus) || session.focus < 0 || session.focus > 5 || session.skillNodes !== void 0 && !Array.isArray(session.skillNodes)) throw new Error("\u5907\u4EFD\u5B66\u4E60\u8BB0\u5F55\u65F6\u95F4\u6216\u4E13\u6CE8\u5EA6\u65E0\u6548");
-    for (const session of data.sessions) if (session.mode !== void 0 && typeof session.mode !== "string" || session.log !== void 0 && typeof session.log !== "string" || session.skillNodes?.some((id) => typeof id !== "string")) throw new Error("\u5907\u4EFD\u5B66\u4E60\u8BB0\u5F55\u6A21\u5F0F\u3001\u65E5\u5FD7\u6216\u6280\u80FD\u6807\u8BC6\u65E0\u6548");
-    for (const event of data.events) if (typeof event.title !== "string" || typeof event.date !== "string" || !Number.isFinite(Date.parse(event.date)) || event.records !== void 0 && (!Array.isArray(event.records) || event.records.some((record) => !object(record) || typeof record.text !== "string"))) throw new Error("\u5907\u4EFD\u4E8B\u52A1\u540D\u79F0\u3001\u65E5\u671F\u6216\u8BB0\u5F55\u65E0\u6548");
+    for (const session of data.sessions) if (session.mode !== void 0 && typeof session.mode !== "string" || session.log !== void 0 && typeof session.log !== "string" || session.skillNodes?.some((id2) => typeof id2 !== "string")) throw new Error("\u5907\u4EFD\u5B66\u4E60\u8BB0\u5F55\u6A21\u5F0F\u3001\u65E5\u5FD7\u6216\u6280\u80FD\u6807\u8BC6\u65E0\u6548");
+    for (const event of data.events) if (typeof event.title !== "string" || typeof event.date !== "string" || !Number.isFinite(Date.parse(event.date)) || event.records !== void 0 && (!Array.isArray(event.records) || event.records.some((record) => !object3(record) || typeof record.text !== "string"))) throw new Error("\u5907\u4EFD\u4E8B\u52A1\u540D\u79F0\u3001\u65E5\u671F\u6216\u8BB0\u5F55\u65E0\u6548");
     for (const key of ["dailyHours", "dailyTasks"]) if (!Number.isFinite(data.goals[key]) || data.goals[key] < 0) throw new Error("\u5907\u4EFD\u5B66\u4E60\u76EE\u6807\u65E0\u6548");
     if (data.streak) {
       for (const key of ["protectedDates", "repairedDates"]) if (data.streak[key] !== void 0 && !Array.isArray(data.streak[key])) throw new Error("\u5907\u4EFD\u8FDE\u7EED\u5B66\u4E60\u8BB0\u5F55\u65E0\u6548");
     }
-    for (const key of ["skillProgress", "dayRecords"]) if (data[key] && Object.values(data[key]).some((v) => !object(v))) throw new Error("\u5907\u4EFD " + key + " \u5185\u5BB9\u65E0\u6548");
+    for (const key of ["skillProgress", "dayRecords"]) if (data[key] && Object.values(data[key]).some((v) => !object3(v))) throw new Error("\u5907\u4EFD " + key + " \u5185\u5BB9\u65E0\u6548");
+    validateReminderBackup(data);
+    validateSkillTreeBackup(data);
     const plans = (data.timetable?.plans || []).map(validateImportPlan);
     for (const semester of data.timetable?.semesters || []) {
       const courses = (data.timetable.courses || []).filter((c) => c.semesterId === semester.id);
@@ -101699,9 +102177,9 @@
     const courses = [];
     for (let i = header + 1; i < rows2.length; i++) for (let j = 0; j < rows2[header].length; j++) {
       if (!/^(?:星期|周)[一二三四五六日天]$/.test(String(rows2[header][j]).trim())) continue;
-      const text = String(rows2[i][j] || "").trim();
-      if (!text || /^[-—\s]+$/.test(text)) continue;
-      const chunks = text.split(/\n\s*\n/).filter(Boolean);
+      const text2 = String(rows2[i][j] || "").trim();
+      if (!text2 || /^[-—\s]+$/.test(text2)) continue;
+      const chunks = text2.split(/\n\s*\n/).filter(Boolean);
       for (const chunk of chunks) {
         const weeks = [...chunk.matchAll(/(?:第)?([\d,，、\s\-—~至到]+)周\s*(?:[（(]?([单双])(?:周)?[)）]?)?/g)];
         if (weeks.length !== 1) throw new Error("\u7B2C " + (i + 1) + " \u884C\u8BFE\u7A0B\u5468\u6B21\u4E0D\u660E\u786E\uFF0C\u8BF7\u4F7F\u7528\u8BFE\u7A0B\u660E\u7EC6\u8868\u6216 AI \u5BFC\u5165");
@@ -101723,19 +102201,19 @@
   // modules/timetable-import-center.mjs
   var e = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   var sources = { academic: "\u6559\u52A1\u5BFC\u5165", excel: "Excel \u5BFC\u5165", html: "HTML \u5BFC\u5165", pdf: "PDF \u5BFC\u5165", backup: "\u6570\u636E\u5907\u4EFD\u5BFC\u5165", ai: "AI\uFF08\u63D0\u793A\u8BCD\uFF09\u5BFC\u5165" };
-  var $ = (id) => document.getElementById(id);
+  var $ = (id2) => document.getElementById(id2);
   var bridge = () => window.__mindstellarPageBridge;
   var pending = null;
   var revision = 0;
   var workbook = null;
-  var source = "html";
+  var source2 = "html";
   var targetId = null;
   var bridgeReady = false;
   var prompt = `\u8BF7\u5C06\u6211\u63D0\u4F9B\u7684\u8BFE\u8868\u56FE\u7247\u3001PDF \u6216\u7F51\u9875\u8F6C\u6362\u4E3A\u4E25\u683C JSON\uFF0C\u4E0D\u8981\u731C\u6D4B\u770B\u4E0D\u6E05\u7684\u5185\u5BB9\u3002\u683C\u5F0F\uFF1A{"schema":"mindstellar.timetable.v1","semester":{"name":"\u5B66\u671F\u540D\u79F0","startDate":"YYYY-MM-DD"},"courses":[{"courseName":"\u8BFE\u7A0B\u540D","weekday":1,"startPeriod":1,"endPeriod":2,"weeks":[1,2,3],"weekType":"all","teacher":"","location":"","startTime":"08:00","endTime":"09:40","className":"","note":""}]}\u3002weekday \u4E3A\u5468\u4E00\u81F3\u5468\u65E5\u7684 1-7\u3002\u5B8C\u6574\u5217\u51FA\u5B9E\u9645\u6559\u5B66\u5468\u6B21\uFF0C\u5355\u5468\u53EA\u5217\u5947\u6570\uFF0C\u53CC\u5468\u53EA\u5217\u5076\u6570\uFF1B\u4E0D\u540C\u661F\u671F/\u65F6\u95F4\u62C6\u6210\u4E0D\u540C\u8BFE\u7A0B\u3002\u65F6\u95F4\u4E0D\u660E\u786E\u65F6 startTime/endTime \u7559\u7A7A\uFF1B\u5B66\u671F\u5F00\u59CB\u65E5\u671F\u4E0D\u660E\u786E\u65F6\u7559\u7A7A\u3002\u4EC5\u8FD4\u56DE\u4E00\u4E2A JSON \u5BF9\u8C61\u3002`;
-  function status(text, bad = false) {
+  function status(text2, bad = false) {
     const node = $("timetable-import-status");
     if (node) {
-      node.textContent = text;
+      node.textContent = text2;
       node.className = bad ? "import-error" : "import-help";
     }
   }
@@ -101747,9 +102225,9 @@
   function panel(key, body) {
     return '<section id="timetable-source-' + key + '" class="import-source-panel" hidden>' + body + "</section>";
   }
-  var button = (action, text) => '<button type="button" class="btn" data-import-action="' + action + '">' + text + "</button>";
-  function file(id, accept) {
-    return '<input id="' + id + '" type="file" accept="' + accept + '">';
+  var button = (action, text2) => '<button type="button" class="btn" data-import-action="' + action + '">' + text2 + "</button>";
+  function file(id2, accept) {
+    return '<input id="' + id2 + '" type="file" accept="' + accept + '">';
   }
   function open() {
     window.closeTimetableSettings?.();
@@ -101798,7 +102276,7 @@
   function select(key) {
     if (!sources[key]) return;
     invalidate();
-    source = key;
+    source2 = key;
     document.querySelectorAll("#timetable-import-modal .import-source-panel").forEach((node) => node.hidden = node.id !== "timetable-source-" + key);
     document.querySelectorAll("[data-import-tab]").forEach((node) => node.classList.toggle("active", node.dataset.importTab === key));
     status("");
@@ -101822,13 +102300,13 @@
     } catch (error) {
       if (token === revision) {
         pending = null;
-        status(error.message, true);
+        status(userFacingError(error), true);
       }
     }
   }
-  function parseHTML(text) {
-    if (!/<table[\s>]/i.test(text)) return parseImportRows(text.trim().split(/\r?\n/).map((line) => line.split("	")));
-    const doc = new DOMParser().parseFromString(text, "text/html");
+  function parseHTML(text2) {
+    if (!/<table[\s>]/i.test(text2)) return parseImportRows(text2.trim().split(/\r?\n/).map((line) => line.split("	")));
+    const doc = new DOMParser().parseFromString(text2, "text/html");
     const tables = [...doc.querySelectorAll("table")].filter((t) => !t.querySelector("table"));
     const results = [], failures = [];
     for (const table of tables) {
@@ -101842,11 +102320,11 @@
             const clone3 = cell.cloneNode(true);
             clone3.querySelectorAll("br").forEach((n) => n.replaceWith("\n"));
             clone3.querySelectorAll("p,div").forEach((n) => n.append("\n"));
-            const text2 = clone3.textContent.trim();
+            const text3 = clone3.textContent.trim();
             const rs = Math.min(cell.rowSpan || 1, 100), cs = Math.min(cell.colSpan || 1, 20);
             for (let r = 0; r < rs; r++) {
               grid[i + r] ??= [];
-              for (let c = 0; c < cs; c++) grid[i + r][col + c] = r === 0 ? text2 : "";
+              for (let c = 0; c < cs; c++) grid[i + r][col + c] = r === 0 ? text3 : "";
             }
             col += cs;
           });
@@ -101855,7 +102333,7 @@
         else if (grid.some((row) => row.filter((v) => /^(?:星期|周)[一二三四五六日天]$/.test(v)).length >= 2)) results.push(parseImportGrid(grid));
         else results.push(parseHtmlTimetable(table.outerHTML));
       } catch (error) {
-        failures.push(error.message);
+        failures.push(userFacingError(error));
       }
     }
     if (results.length !== 1) throw new Error(results.length ? "\u8BC6\u522B\u5230\u591A\u4EFD\u8BFE\u8868\uFF0C\u8BF7\u53EA\u7C98\u8D34\u9700\u8981\u5BFC\u5165\u7684\u4E00\u4EFD\u8868\u683C" : failures[0] || "\u6CA1\u6709\u627E\u5230\u8BFE\u8868\u8868\u683C");
@@ -101867,9 +102345,9 @@
       if (node.id === "timetable-html-file" || node.id === "timetable-ai-file") {
         invalidate();
         const token = revision;
-        const text = await limitedFile(node.files[0]).text();
+        const text2 = await limitedFile(node.files[0]).text();
         if (token !== revision) return;
-        $(node.id === "timetable-html-file" ? "timetable-html-input" : "timetable-ai-input").value = text;
+        $(node.id === "timetable-html-file" ? "timetable-html-input" : "timetable-ai-input").value = text2;
         status("\u6587\u4EF6\u5DF2\u8F7D\u5165\uFF0C\u8BF7\u89E3\u6790\u5E76\u9884\u89C8\u3002");
       }
       if (node.id === "timetable-excel-file") await parse(async () => {
@@ -101891,7 +102369,7 @@
       if (node.id === "academic-file") await parse(async () => ({ timetable: parseAcademic(JSON.parse(await limitedFile(node.files[0]).text())) }));
     } catch (error) {
       invalidate();
-      status(error.message, true);
+      status(userFacingError(error), true);
     }
   }
   function limitedFile(file2) {
@@ -101960,7 +102438,7 @@
       }
       $("import-conflicts").textContent = n ? "\u53D1\u73B0 " + n + " \u7EC4\u65F6\u95F4\u51B2\u7A81\uFF0C\u786E\u8BA4\u540E\u4ECD\u53EF\u5BFC\u5165\u3002" : "\u672A\u53D1\u73B0\u65F6\u95F4\u51B2\u7A81\u3002";
     } catch (error) {
-      $("import-conflicts").textContent = error.message;
+      $("import-conflicts").textContent = userFacingError(error);
     }
   }
   function commit(next) {
@@ -101974,7 +102452,7 @@
       bridge().replaceState(old);
       window.v1EnsureState?.();
       window.renderAll();
-      throw new Error("\u5BFC\u5165\u672A\u4FDD\u5B58\uFF0C\u539F\u6570\u636E\u5DF2\u4FDD\u7559\uFF1A" + error.message);
+      throw new Error("\u5BFC\u5165\u672A\u4FDD\u5B58\uFF0C\u539F\u6570\u636E\u5DF2\u4FDD\u7559\uFF1A" + userFacingError(error));
     }
     close();
     window.v1RenderNavigation?.();
@@ -101994,7 +102472,7 @@
       if (mode === "replace-semester" && !window.confirm("\u66FF\u6362\u5F53\u524D\u8BA1\u5212\u7684\u5168\u90E8\u8BFE\u7A0B\u65F6\u95F4\u5361\uFF1F\u901A\u7528\u5B89\u6392\u548C\u5176\u4ED6\u8BA1\u5212\u5C06\u4FDD\u7559\u3002")) return;
       commit(next);
     } catch (error) {
-      status(error.message, true);
+      status(userFacingError(error), true);
     }
   }
   function download(blob, name) {
@@ -102079,7 +102557,7 @@
         status("\u8BF7\u5728\u6559\u52A1\u7F51\u7AD9\u767B\u5F55\u5E76\u6253\u5F00\u8BFE\u8868\uFF0C\u518D\u70B9\u51FB\u6D4F\u89C8\u5668\u4E2D\u7684\u77E5\u661F\u6559\u52A1\u52A9\u624B\u8BFB\u53D6\u8BFE\u8868\u3002");
       }
     } catch (error) {
-      status(error.message, true);
+      status(userFacingError(error), true);
     }
   }
   function parseAcademic(payload) {
@@ -102111,7 +102589,7 @@
       bridgeReady = true;
     });
     document.addEventListener("mindstellar-academic-result", (event) => {
-      if (!$("timetable-import-modal")?.classList.contains("open") || source !== "academic") return;
+      if (!$("timetable-import-modal")?.classList.contains("open") || source2 !== "academic") return;
       parse(async () => ({ timetable: parseAcademic(event.detail) }));
     });
     const style = document.createElement("style");

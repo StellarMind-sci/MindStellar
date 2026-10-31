@@ -1,3 +1,4 @@
+import {safeDiagnostic} from './ai-provider-diagnostics.mjs';
 import {normalizeProviderConfig} from './ai-provider-catalog.mjs';
 import {createProviderClient,AdvisorError} from './ai-provider-client.mjs';
 import {createBackgroundWorker} from './ai-advisor-background.mjs';
@@ -23,7 +24,7 @@ const sameProvider=(a,b)=>a&&['providerId','protocol','region','baseUrl','authMo
 function createSingleConnection({fetch:fetcher,provider=createProviderClient({fetch:fetcher}),vault,auth=null,persistent=false,runtime='browser',tickMs=1000,backgroundEnabled=true,notify=async()=>({status:'unsupported'})}={}){
  let memory=null;vault??={load:async()=>copy(memory),save:async value=>{memory=copy(value);},clear:async()=>{memory=null;}};
  const worker=createBackgroundWorker(),controllers=new Set(),backgroundControllers=new Set();
- let epoch=0,backgroundEpoch=0,mutation=Promise.resolve(),background=null,queue=[],marks={},timer=null,pumping=null,closed=false,installed=true,connectionStatus='disconnected',lastError=null;
+ let epoch=0,backgroundEpoch=0,mutation=Promise.resolve(),background=null,queue=[],marks={},timer=null,pumping=null,closed=false,installed=true,connectionStatus='disconnected',lastError=null,lastDiagnostic=null;
  const serial=fn=>{const work=mutation.then(fn);mutation=work.catch(()=>{});return work;};
  const ready=serial(async()=>{const saved=await vault.load();if(closed||!saved?.config)return;background=saved.background?worker.snapshot({...saved.background,jobs:saved.background.state?.aiAdvisor?.jobs??[]}):null;queue=Array.isArray(saved.queue)?saved.queue.slice(0,100):[];marks=saved.marks??{};if(background)await vault.save({...saved,background,queue,marks});schedule();});
  function pause(){if(timer)clearInterval(timer);timer=null;}
@@ -66,14 +67,14 @@ function createSingleConnection({fetch:fetcher,provider=createProviderClient({fe
  const noActionNotification=result=>!result.error&&!result.toolCalls.length&&result.text.trim()==='NO_ACTION';
  function schedule(){if(backgroundEnabled&&background?.enabled&&!timer){timer=setInterval(()=>{if(!pumping)pumping=pump().catch(()=>{}).finally(()=>{pumping=null;});},Math.max(25,tickMs));timer.unref?.();}}
  async function credentials(record){return record.config.authMode==='chatgpt'?{...record.credential,...await auth.credential(record.config.accountId)}:record.credential;}
- async function clear(){cancel();await vault.clear();background=null;queue=[];marks={};connectionStatus='disconnected';lastError=null;}
+ async function clear(){cancel();await vault.clear();background=null;queue=[];marks={};connectionStatus='disconnected';lastError=null;lastDiagnostic=null;}
  async function request({action,payload={}}={}){
   await ready;
   if(closed)throw new AdvisorError('advisor_runtime_closed');
   if(typeof action!=='string'||!payload||typeof payload!=='object'||Array.isArray(payload))throw new AdvisorError('request_invalid');
   if(action.startsWith('auth')){
    if(!auth)throw new AdvisorError('chatgpt_runtime_required');
-   if(action==='authBegin')return auth.begin(payload);if(action==='authStatus')return auth.status();if(action==='authCancel')return auth.cancel();
+   if(action==='authBegin')return auth.begin(payload);if(action==='authStatus')return auth.status(payload);if(action==='authCancel')return auth.cancel(payload);
    if(action==='authSelect'||action==='authSignOut'){cancel();return serial(async()=>{const result=await(action==='authSelect'?auth.select(payload):auth.signOut(payload));await clear();return result;});}
    throw new AdvisorError('action_unsupported');
   }
@@ -88,7 +89,7 @@ function createSingleConnection({fetch:fetcher,provider=createProviderClient({fe
     const sttOnly=sameProvider(previous?.config,config)&&previous.config.model===config.model&&previous.config.maxTokens===config.maxTokens&&!supplied.apiKey&&(JSON.stringify(previous.config.stt)!==JSON.stringify(config.stt)||Boolean(supplied.sttApiKey));
     if(sttOnly)await vault.save({...previous,config,credential,background,queue,marks},{activate:true});
     else{await vault.save({config,credential},{create:!previous?.config,activate:true});background=null;queue=[];marks={};}
-    installed=true;connectionStatus='configured';lastError=null;schedule();
+    installed=true;connectionStatus='configured';lastError=null;lastDiagnostic=null;schedule();
     return {configured:true,connected:false,config,credentialStored:persistent&&Boolean(credential.apiKey||config.authMode==='chatgpt'),capabilities:{background:true,subscription:Boolean(auth),runtime}};
    }).finally(schedule);
   }
@@ -96,7 +97,7 @@ function createSingleConnection({fetch:fetcher,provider=createProviderClient({fe
    cancel();const ticket=epoch;return serial(async()=>{
     checkTicket(ticket,payload.signal);const record=await vault.load();checkTicket(ticket,payload.signal);if(!record?.config)throw new AdvisorError('not_configured');
     const config=normalizeProviderConfig({...record.config,model:payload.model});
-    await vault.save({...record,config},{activate:true});connectionStatus='configured';lastError=null;return {configured:true,config};
+    await vault.save({...record,config},{activate:true});connectionStatus='configured';lastError=null;lastDiagnostic=null;return {configured:true,config};
    }).finally(schedule);
   }
   if(action==='disconnect'||action==='uninstall'){cancel();return serial(async()=>{
@@ -122,7 +123,7 @@ function createSingleConnection({fetch:fetcher,provider=createProviderClient({fe
    });
   }
   const ticket=epoch,record=await vault.load();
-  if(action==='status')return {runtimeAvailable:true,runtime,installed,configured:Boolean(record?.config),connected:Boolean(record?.config)&&connectionStatus==='verified',connectionStatus:record?.config?connectionStatus==='disconnected'?'configured':connectionStatus:'disconnected',error:lastError,config:record?.config??null,backgroundRunning:Boolean(backgroundEnabled&&background?.enabled&&!closed),supportsSubscription:Boolean(auth)};
+  if(action==='status')return {runtimeAvailable:true,runtime,installed,configured:Boolean(record?.config),connected:Boolean(record?.config)&&connectionStatus==='verified',connectionStatus:record?.config?connectionStatus==='disconnected'?'configured':connectionStatus:'disconnected',error:lastError,diagnostic:lastDiagnostic,config:record?.config??null,backgroundRunning:Boolean(backgroundEnabled&&background?.enabled&&!closed),supportsSubscription:Boolean(auth)};
   if(!installed||!record?.config)throw new AdvisorError('not_configured');
   let config=record.config;
   if(payload.config){const supplied=normalizeProviderConfig(payload.config);if(!sameProvider(config,supplied)||JSON.stringify(supplied.stt)!==JSON.stringify(config.stt))throw new AdvisorError('configuration_mismatch');config={...config,model:supplied.model||config.model};}
@@ -142,9 +143,9 @@ function createSingleConnection({fetch:fetcher,provider=createProviderClient({fe
    else if(action==='transcribe'){let audio=payload.audio;if(audio instanceof Blob){if(audio.size>650000)throw new AdvisorError('audio_too_large');const bytes=new Uint8Array(await audio.arrayBuffer());let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);audio={data:globalThis.btoa(binary),mimeType:audio.type||'audio/webm'};}result=await provider.transcribe(config,credential,{audioBase64:audio?.data??audio?.base64??payload.audioBase64,mimeType:audio?.mimeType??payload.mimeType,signal:controller.signal});}
    else throw new AdvisorError('action_unsupported');
    if(controller.signal.aborted||ticket!==epoch)throw new DOMException('Cancelled','AbortError');
-   if(['testConnection','chat'].includes(action)){connectionStatus=result?.ok===false?'failed':'verified';lastError=result?.ok===false?'provider_failed':null;}
+   if(['testConnection','chat'].includes(action)){connectionStatus=result?.ok===false?'failed':'verified';lastError=result?.ok===false?'provider_failed':null;lastDiagnostic=null;}
    return redact(result,Object.values(credential));
-  }catch(error){if(controller.signal.aborted||ticket!==epoch)throw new DOMException('Cancelled','AbortError');if(['testConnection','chat'].includes(action)||['provider_credentials_rejected','provider_permission_denied','chatgpt_login_required','chatgpt_plan_permission_required'].includes(error.code)){connectionStatus='failed';lastError=Object.hasOwn(ADVISOR_ERRORS,error.code)?error.code:'provider_failed';}throw error;}
+  }catch(error){if(controller.signal.aborted||ticket!==epoch)throw new DOMException('Cancelled','AbortError');if(['testConnection','chat'].includes(action)||['provider_credentials_rejected','provider_permission_denied','chatgpt_login_required','chatgpt_plan_permission_required'].includes(error.code)){connectionStatus='failed';lastError=Object.hasOwn(ADVISOR_ERRORS,error.code)?error.code:'provider_failed';lastDiagnostic=safeDiagnostic(error.diagnostic);}throw error;}
   finally{clearTimeout(timeout);controllers.delete(controller);payload.signal?.removeEventListener('abort',onAbort);}
  }
  return Object.freeze({request,setActive(value){if(backgroundEnabled===value)return;backgroundEnabled=value;if(!value)cancelBackground();else schedule();},async close(){closed=true;cancel();await mutation;await pumping;await auth?.close();}});

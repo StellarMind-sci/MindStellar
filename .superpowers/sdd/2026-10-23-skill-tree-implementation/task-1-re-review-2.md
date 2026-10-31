@@ -1,0 +1,1 @@
+Task1 scoped re-review Fix2: last Important ADDRESSED, no new Critical/Important. Original8 and Fix1 new regression all resolved. Requirement and quality gate PASS. Reviewer did not rerun suite; implementer fresh36/36 evidence retained.

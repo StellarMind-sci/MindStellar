@@ -1,0 +1,391 @@
+TAP version 13
+# Subtest: defaults contain complete separate non-secret config and safe autonomy
+ok 1 - defaults contain complete separate non-secret config and safe autonomy
+  ---
+  duration_ms: 6.4669
+  type: 'test'
+  ...
+# Subtest: normalization strips nested secrets, preserves approved and cancelled history, is detached
+ok 2 - normalization strips nested secrets, preserves approved and cancelled history, is detached
+  ---
+  duration_ms: 3.3095
+  type: 'test'
+  ...
+# Subtest: information read respects categories and never exposes full state or credentials
+ok 3 - information read respects categories and never exposes full state or credentials
+  ---
+  duration_ms: 5.5292
+  type: 'test'
+  ...
+# Subtest: tools expose function-style JSON schemas with actual business fields, not generic paths
+ok 4 - tools expose function-style JSON schemas with actual business fields, not generic paths
+  ---
+  duration_ms: 4.4676
+  type: 'test'
+  ...
+# Subtest: task preview leaves state byte-identical; approval writes task and retains history
+ok 5 - task preview leaves state byte-identical; approval writes task and retains history
+  ---
+  duration_ms: 12.9723
+  type: 'test'
+  ...
+# Subtest: cancel retains cancellation history without changing business state, even after uninstall
+ok 6 - cancel retains cancellation history without changing business state, even after uninstall
+  ---
+  duration_ms: 3.1596
+  type: 'test'
+  ...
+# Subtest: editable preview is recalculated; tampered after snapshot cannot inject data
+ok 7 - editable preview is recalculated; tampered after snapshot cannot inject data
+  ---
+  duration_ms: 4.5896
+  type: 'test'
+  ...
+# Subtest: approve rechecks installation, capabilities and category permission, atomically rejects
+ok 8 - approve rechecks installation, capabilities and category permission, atomically rejects
+  ---
+  duration_ms: 28.5448
+  type: 'test'
+  ...
+# Subtest: snapshot conflicts reject stale business changes but unrelated changes survive
+ok 9 - snapshot conflicts reject stale business changes but unrelated changes survive
+  ---
+  duration_ms: 6.2081
+  type: 'test'
+  ...
+# Subtest: fixed arguments reject path, eval, prototype pollution and invalid tasks
+ok 10 - fixed arguments reject path, eval, prototype pollution and invalid tasks
+  ---
+  duration_ms: 1.9508
+  type: 'test'
+  ...
+# Subtest: course update uses real timetable course format and codec validation
+ok 11 - course update uses real timetable course format and codec validation
+  ---
+  duration_ms: 8.9627
+  type: 'test'
+  ...
+# Subtest: plan block update uses plans.cards and validates time, weekdays and weekRule
+ok 12 - plan block update uses plans.cards and validates time, weekdays and weekRule
+  ---
+  duration_ms: 8.5927
+  type: 'test'
+  ...
+# Subtest: sleep CRUD derives real duration, rejects duplicate wake day and invalid health input
+ok 13 - sleep CRUD derives real duration, rejects duplicate wake day and invalid health input
+  ---
+  duration_ms: 32.8394
+  type: 'test'
+  ...
+# Subtest: exercise CRUD preserves existing SP policy and does not award on preview/edit/delete
+ok 14 - exercise CRUD preserves existing SP policy and does not award on preview/edit/delete
+  ---
+  duration_ms: 7.4618
+  type: 'test'
+  ...
+# Subtest: keydate CRUD supports legacy index identifiers and never replaces old dates
+ok 15 - keydate CRUD supports legacy index identifiers and never replaces old dates
+  ---
+  duration_ms: 5.0692
+  type: 'test'
+  ...
+# Subtest: event CRUD writes existing title/date/priority/completed/records schema
+ok 16 - event CRUD writes existing title/date/priority/completed/records schema
+  ---
+  duration_ms: 6.0011
+  type: 'test'
+  ...
+# Subtest: plugin install enables only known actual IDs and preserves other settings
+ok 17 - plugin install enables only known actual IDs and preserves other settings
+  ---
+  duration_ms: 2.091
+  type: 'test'
+  ...
+# Subtest: report annotation snapshots immutable range and batch blockId/comment/score; history keeps latest
+ok 18 - report annotation snapshots immutable range and batch blockId/comment/score; history keeps latest
+  ---
+  duration_ms: 32.8824
+  type: 'test'
+  ...
+# Subtest: reminder preview is a real confirmed activity, never an unapproved notification
+ok 19 - reminder preview is a real confirmed activity, never an unapproved notification
+  ---
+  duration_ms: 1.6407
+  type: 'test'
+  ...
+# Subtest: job create/update/cancel require preview and keep cancelled job history
+ok 20 - job create/update/cancel require preview and keep cancelled job history
+  ---
+  duration_ms: 6.4361
+  type: 'test'
+  ...
+# Subtest: trigger config is previewed and validates whitelist, interval, window and conditions
+ok 21 - trigger config is previewed and validates whitelist, interval, window and conditions
+  ---
+  duration_ms: 4.974
+  type: 'test'
+  ...
+# Subtest: createAdvisorJob validates once/daily/weekly schedule rather than accepting malformed work
+ok 22 - createAdvisorJob validates once/daily/weekly schedule rather than accepting malformed work
+  ---
+  duration_ms: 1.5245
+  type: 'test'
+  ...
+# Subtest: triggers are pure, deterministic and off by default
+ok 23 - triggers are pure, deterministic and off by default
+  ---
+  duration_ms: 1.8171
+  type: 'test'
+  ...
+# Subtest: interval trigger respects window, last activity, seen keys and installation
+ok 24 - interval trigger respects window, last activity, seen keys and installation
+  ---
+  duration_ms: 3.9157
+  type: 'test'
+  ...
+# Subtest: configured watched events at maximum frequency are deduplicated, with no daily four-run cap
+ok 25 - configured watched events at maximum frequency are deduplicated, with no daily four-run cap
+  ---
+  duration_ms: 2.6242
+  type: 'test'
+  ...
+# Subtest: daily goal 40 percent condition observes today focus data and the 16:30 boundary
+ok 26 - daily goal 40 percent condition observes today focus data and the 16:30 boundary
+  ---
+  duration_ms: 1.8379
+  type: 'test'
+  ...
+# Subtest: once, daily and weekly jobs run with autonomy off and outside autonomy hours; never mutate run state
+ok 27 - once, daily and weekly jobs run with autonomy off and outside autonomy hours; never mutate run state
+  ---
+  duration_ms: 14.7472
+  type: 'test'
+  ...
+# Subtest: tool read is immediate read-only data; disallowed state cannot propose mutations
+ok 28 - tool read is immediate read-only data; disallowed state cannot propose mutations
+  ---
+  duration_ms: 1.5005
+  type: 'test'
+  ...
+# Subtest: knowledge context reads only installed pluginData and skillProgress, never unrelated storage
+ok 29 - knowledge context reads only installed pluginData and skillProgress, never unrelated storage
+  ---
+  duration_ms: 1.6091
+  type: 'test'
+  ...
+# Subtest: knowledge card interactions require installed plugin, use real cards schema and preserve review history
+ok 30 - knowledge card interactions require installed plugin, use real cards schema and preserve review history
+  ---
+  duration_ms: 6.3711
+  type: 'test'
+  ...
+# Subtest: knowledge apply rejects refreshed external snapshot conflicts without overwriting data
+ok 31 - knowledge apply rejects refreshed external snapshot conflicts without overwriting data
+  ---
+  duration_ms: 2.159
+  type: 'test'
+  ...
+# Subtest: skill note interaction writes only manualNotes and preserves hours, points and history
+not ok 32 - skill note interaction writes only manualNotes and preserves hours, points and history
+  ---
+  duration_ms: 5.441
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\ai-advisor-domain.test.mjs:413:1'
+  failureType: 'testCodeFailure'
+  error: '对象已失效'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    fail (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/modules/skill-tree-domain.mjs:4:33)
+    get (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/modules/skill-tree-domain.mjs:24:50)
+    find (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/modules/skill-tree-domain.mjs:109:32)
+    apply (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/modules/skill-tree-domain.mjs:137:13)
+    mutateSkillTreeState (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/modules/skill-tree-domain.mjs:94:18)
+    TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/ai-advisor-domain.test.mjs:416:41)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: knowledge resource context allowlists metadata and never sends file bytes or opaque arbitrary fields
+ok 33 - knowledge resource context allowlists metadata and never sends file bytes or opaque arbitrary fields
+  ---
+  duration_ms: 1.1097
+  type: 'test'
+  ...
+# Subtest: editable style, connection metadata and launcher survive normalization without credentials
+ok 34 - editable style, connection metadata and launcher survive normalization without credentials
+  ---
+  duration_ms: 0.839
+  type: 'test'
+  ...
+# Subtest: timer.ended and job.executed are independent subscribed event triggers
+ok 35 - timer.ended and job.executed are independent subscribed event triggers
+  ---
+  duration_ms: 3.8998
+  type: 'test'
+  ...
+# Subtest: task skill node identifiers cannot carry prototype keys into the legacy skill progress map
+ok 36 - task skill node identifiers cannot carry prototype keys into the legacy skill progress map
+  ---
+  duration_ms: 0.7446
+  type: 'test'
+  ...
+# Subtest: new knowledge card keeps caller calendar date across the UTC midnight boundary
+ok 37 - new knowledge card keeps caller calendar date across the UTC midnight boundary
+  ---
+  duration_ms: 2.0632
+  type: 'test'
+  ...
+# Subtest: denied report health block cannot bypass permission through a mixed annotation batch
+ok 38 - denied report health block cannot bypass permission through a mixed annotation batch
+  ---
+  duration_ms: 0.7588
+  type: 'test'
+  ...
+# Subtest: persisted report proposals reject a changed range and stale source aggregates on approval
+ok 39 - persisted report proposals reject a changed range and stale source aggregates on approval
+  ---
+  duration_ms: 5.1508
+  type: 'test'
+  ...
+# Subtest: configured autonomy budgets and capability denial never suppress explicit jobs
+ok 40 - configured autonomy budgets and capability denial never suppress explicit jobs
+  ---
+  duration_ms: 2.6133
+  type: 'test'
+  ...
+# Subtest: overnight autonomy window and recurring job day use the explicit now offset
+ok 41 - overnight autonomy window and recurring job day use the explicit now offset
+  ---
+  duration_ms: 1.4255
+  type: 'test'
+  ...
+# Subtest: OAI JSON argument strings and dotted aliases run real tools without changing the input
+ok 42 - OAI JSON argument strings and dotted aliases run real tools without changing the input
+  ---
+  duration_ms: 1.9842
+  type: 'test'
+  ...
+# Subtest: knowledge previews and history contain no resource file bytes while draft preserves them
+ok 43 - knowledge previews and history contain no resource file bytes while draft preserves them
+  ---
+  duration_ms: 2.0746
+  type: 'test'
+  ...
+# Subtest: category context rejects opaque nested source fields instead of blindly sending full timetable and health objects
+ok 44 - category context rejects opaque nested source fields instead of blindly sending full timetable and health objects
+  ---
+  duration_ms: 1.109
+  type: 'test'
+  ...
+# Subtest: event trigger metadata never forwards arbitrary event payload or file bytes
+ok 45 - event trigger metadata never forwards arbitrary event payload or file bytes
+  ---
+  duration_ms: 0.8084
+  type: 'test'
+  ...
+# Subtest: secret field variants are removed from histories and custom styles while connection flags remain
+ok 46 - secret field variants are removed from histories and custom styles while connection flags remain
+  ---
+  duration_ms: 0.8345
+  type: 'test'
+  ...
+# Subtest: notifications are opt-in non-secret config and preserve the user enabled switch
+ok 47 - notifications are opt-in non-secret config and preserve the user enabled switch
+  ---
+  duration_ms: 0.5357
+  type: 'test'
+  ...
+# Subtest: learning context includes real SP, streak and known SP history fields under learning permission
+ok 48 - learning context includes real SP, streak and known SP history fields under learning permission
+  ---
+  duration_ms: 1.2745
+  type: 'test'
+  ...
+# Subtest: privacy exercise preview projects both snapshots but keeps complete local SP conflict history
+ok 49 - privacy exercise preview projects both snapshots but keeps complete local SP conflict history
+  ---
+  duration_ms: 8.2979
+  type: 'test'
+  ...
+# Subtest: privacy exercise preview exposes learning SP only with permission and edit/delete delta stays zero
+ok 50 - privacy exercise preview exposes learning SP only with permission and edit/delete delta stays zero
+  ---
+  duration_ms: 10.3654
+  type: 'test'
+  ...
+# Subtest: privacy report preview filters each historical block in before and after without deleting local annotations
+ok 51 - privacy report preview filters each historical block in before and after without deleting local annotations
+  ---
+  duration_ms: 13.6613
+  type: 'test'
+  ...
+# Subtest: privacy report preview supports health alone and revoked learning hides comments in nested report data
+ok 52 - privacy report preview supports health alone and revoked learning hides comments in nested report data
+  ---
+  duration_ms: 4.0699
+  type: 'test'
+  ...
+# Subtest: privacy context keeps actual day-record fields but excludes nested historical proposals and annotations
+ok 53 - privacy context keeps actual day-record fields but excludes nested historical proposals and annotations
+  ---
+  duration_ms: 1.0075
+  type: 'test'
+  ...
+# Subtest: privacy knowledge preview projects binary-free before and after with typed review history
+ok 54 - privacy knowledge preview projects binary-free before and after with typed review history
+  ---
+  duration_ms: 4.0324
+  type: 'test'
+  ...
+# Subtest: privacy preview fails closed without current config or revoked capability and never echoes raw args
+ok 55 - privacy preview fails closed without current config or revoked capability and never echoes raw args
+  ---
+  duration_ms: 2.4341
+  type: 'test'
+  ...
+# Subtest: privacy neutral controls never forward unrelated activity or unclassified job text when any category is denied
+ok 56 - privacy neutral controls never forward unrelated activity or unclassified job text when any category is denied
+  ---
+  duration_ms: 3.982
+  type: 'test'
+  ...
+# Subtest: privacy preview covers every registered mutation with whitelisted snapshots and no secret or opaque references
+ok 57 - privacy preview covers every registered mutation with whitelisted snapshots and no secret or opaque references
+  ---
+  duration_ms: 111.6404
+  type: 'test'
+  ...
+# Subtest: skill CRUD is strict and atomic with status, permission race and stale refusal
+ok 58 - skill CRUD is strict and atomic with status, permission race and stale refusal
+  ---
+  duration_ms: 36.6563
+  type: 'test'
+  ...
+# Subtest: controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+ok 59 - controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+  ---
+  duration_ms: 150.9032
+  type: 'test'
+  ...
+# Subtest: background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+ok 60 - background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+  ---
+  duration_ms: 68.0387
+  type: 'test'
+  ...
+# Subtest: read capability limits information context and growth injection is refused
+ok 61 - read capability limits information context and growth injection is refused
+  ---
+  duration_ms: 2.8272
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 60
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1296.3647

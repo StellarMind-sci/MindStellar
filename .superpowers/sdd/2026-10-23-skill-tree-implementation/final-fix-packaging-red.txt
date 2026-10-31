@@ -1,0 +1,43 @@
+TAP version 13
+# Subtest: packaged knowledge HTML CSS and transitive ESM dependencies exist without bare imports
+not ok 1 - packaged knowledge HTML CSS and transitive ESM dependencies exist without bare imports
+  ---
+  duration_ms: 21.4041
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-final-fix-packaging-browser.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'E:\\Projects\\知星MindStellar\\mobile\\www\\assets\\knowledge-workspace.css'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async visit (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:12:57)
+    async visit (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:14:312)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:16:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: offline packaged knowledge boots, saves, reloads and opens the same document
+not ok 2 - offline packaged knowledge boots, saves, reloads and opens the same document
+  ---
+  duration_ms: 11777.3814
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-final-fix-packaging-browser.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: 'Timed out waiting for !!window.knowledgeWorkspace'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.waitFor (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:134:13)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:20:213)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11961.3375

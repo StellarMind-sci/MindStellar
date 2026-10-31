@@ -1,0 +1,24 @@
+{
+  "checkedAtUtc": "2026-10-23T14:40:38.6200162Z",
+  "testsPassed": 11,
+  "testsFailed": 0,
+  "entry": "http://127.0.0.1:18765/",
+  "files": [
+    {
+      "path": "web/知星MindStellar-v1.0.html",
+      "sha256": "6A79FE2CF99D2AFCC440B696FCA7DCC4FD58B25AAA02DA408162A2A3A7E7D19C"
+    },
+    {
+      "path": "web/modules/skill-tree-runtime.mjs",
+      "sha256": "5A85484FB936D3C2013E026B436AAA36970CFFCED8E14ECF3EC2D1C2095B2D24"
+    },
+    {
+      "path": "web/scripts/learning-workspace-runtime.js",
+      "sha256": "75190519646A38583FE718400684F1D18106AB903C9245726E3C9669A7716900"
+    },
+    {
+      "path": "web/tests/skill-tree-startup-browser.test.mjs",
+      "sha256": "CB86A524E7AEC0DAB11F9A820AB582BB2459EA2028E0682A0910B090CAE52DE0"
+    }
+  ]
+}

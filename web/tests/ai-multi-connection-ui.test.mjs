@@ -62,7 +62,7 @@ test('targeted disconnect preserves other records and new connection omits previ
 test('supported backend enables subscription and precise conditional browser link',async t=>{
  const b=await mount(t);await b.click('[data-as-provider=openai]');assert.equal(await b.run('document.querySelector("option[value=chatgpt]").disabled'),false);
  assert.deepEqual(await b.run('(()=>{const a=document.querySelector("[data-as-web-entry]");return {url:a?.href,target:a?.target,rel:a?.rel}})()'),{url:'http://127.0.0.1:8765/',target:'_blank',rel:'noopener'});
- assert.doesNotMatch(await b.run('document.querySelector("[data-as-subscription]").textContent'),/Android 暂用|纯网页.*暂用/);
+ assert.equal(await b.run('!!document.querySelector("[data-as-subscription]")'),false);
  await b.fill('[name=authMode]','chatgpt');await b.click('[data-as-action=auth-begin]');await idle(b);await b.click('[data-as-action=auth-cancel]');await idle(b);assert.equal(await b.run('calls.filter(c=>c.kind==="authBegin").length'),1);
 });
 

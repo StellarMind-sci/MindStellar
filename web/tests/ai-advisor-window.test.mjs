@@ -20,7 +20,7 @@ before(async () => {
       return;
     }
     const name = req.url?.slice(1);
-    const modules = ['ai-advisor-cards.mjs','ai-advisor-attachments.mjs','ai-advisor-interaction-contract.mjs','ai-advisor-markdown.mjs', 'ai-provider-diagnostics.mjs', 'report-experience.mjs', 'ai-advisor-errors.mjs', 'ai-advisor-ui.mjs', 'ai-advisor-window.mjs', 'ai-advisor-window-styles.mjs', 'ai-advisor-service.mjs', 'ai-advisor-domain.mjs', 'ai-advisor-transport.mjs', 'ai-advisor-connection.mjs', 'ai-connection-registry.mjs', 'ai-provider-client.mjs', 'ai-advisor-background.mjs', 'ai-advisor-settings.mjs', 'ai-provider-catalog.mjs', 'health-experience.mjs', 'timetable-codec.mjs', 'timetable-workspace.mjs'];
+    const modules = ['skill-tree-advisor.mjs','skill-tree-domain.mjs','skill-tree-templates.mjs','knowledge-native.mjs','knowledge-proposals.mjs','knowledge-formats.mjs','knowledge-picker.mjs','knowledge-library.mjs','knowledge-library-tools.mjs','knowledge-retrieval.mjs','knowledge-workspace-store.mjs','knowledge-extract.mjs','knowledge-text.mjs','ai-advisor-usage-view.mjs','settings-state.mjs','ai-advisor-prompts.mjs','ai-advisor-file-tools.mjs','ai-advisor-cards.mjs','ai-advisor-attachments.mjs','ai-advisor-interaction-contract.mjs','ai-advisor-markdown.mjs', 'ai-provider-diagnostics.mjs', 'report-experience.mjs', 'ai-advisor-errors.mjs', 'ai-advisor-ui.mjs', 'ai-advisor-window.mjs', 'ai-advisor-window-styles.mjs', 'ai-advisor-service.mjs', 'ai-advisor-domain.mjs', 'ai-advisor-transport.mjs', 'ai-advisor-connection.mjs', 'ai-connection-registry.mjs', 'ai-provider-client.mjs', 'ai-advisor-background.mjs', 'ai-advisor-settings.mjs', 'ai-provider-catalog.mjs', 'health-experience.mjs', 'timetable-codec.mjs', 'timetable-workspace.mjs'];
     if (!modules.includes(name)) { res.writeHead(404).end(); return; }
     try { res.setHeader('Content-Type', 'text/javascript; charset=utf-8'); res.end(await readFile(new URL('../modules/' + name, import.meta.url))); }
     catch { res.writeHead(404).end(); }
@@ -34,6 +34,7 @@ before(async () => {
 after(async () => { await browser?.close(); await new Promise(resolve => server?.close(resolve)); });
 
 async function mount(extra = '', { width = 1280, height = 900, formal = false } = {}) {
+  await browser.call('Emulation.setFocusEmulationEnabled',{enabled:true});
   await browser.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await browser.call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
   await browser.call('Page.navigate', { url: origin + (formal ? '/formal-layout' : '') });
@@ -915,9 +916,9 @@ test('new interaction header title is editable and microphone choices immediatel
  await click('#ai-advisor-voice');await click('[data-voice-choice=browser]');assert.ok(await run('document.querySelector("#ai-advisor-voice-consent")'));assert.ok(await run('document.querySelector("[data-voice-remember]")'));
 });
 
-test('new interaction attachment cards preview text and enforce cumulative ten-file limit',async()=>{
+test('new interaction attachment cards offer original download and enforce cumulative ten-file limit',async()=>{
  await mount();await run('ui.open();window.originalInputClick=HTMLInputElement.prototype.click;HTMLInputElement.prototype.click=function(){if(this.type!=="file")return originalInputClick.call(this);const transfer=new DataTransfer();for(let i=0;i<6;i++)transfer.items.add(new File(["附件正文 "+i],"资料"+i+".txt",{type:"text/plain"}));this.files=transfer.files;this.dispatchEvent(new Event("change"));};');
- await click('#ai-advisor-attach');await click('[aria-label="选择外部文件"]');await browser.waitFor('document.querySelectorAll("[data-reference-card]").length===6');await click('[data-reference-preview-open]');await browser.waitFor('document.querySelector(".ai-advisor-preview").textContent.includes("附件正文")');await click('[aria-label="关闭预览"]');
+ await click('#ai-advisor-attach');await click('[aria-label="选择外部文件"]');await browser.waitFor('document.querySelectorAll("[data-reference-card]").length===6');await click('[data-reference-preview-open]');await browser.waitFor('document.querySelector(".ai-advisor-preview")?.textContent.includes("下载完整原文件")');await click('[aria-label="关闭预览"]');
  await click('#ai-advisor-attach');await click('[aria-label="选择外部文件"]');await browser.waitFor('document.querySelector("#ai-advisor-status").textContent.includes("10")');assert.equal(await run('document.querySelectorAll("[data-reference-card]").length'),6);
  assert.equal(await run('document.querySelector("#ai-advisor-references").scrollWidth>document.querySelector("#ai-advisor-references").clientWidth'),true);
 });
@@ -932,4 +933,88 @@ test('new interaction delayed remembered consent cannot approve a changed destin
 });
 test('new interaction formal desktop and mobile card layout has no overflow',async()=>{
  for(const width of [882,390]){await mount('data.activeConversationId="c";data.conversations=[{id:"c",title:"本周复习安排"}];data.messages=[{id:"u",conversationId:"c",role:"user",text:"帮我整理今天的复习重点。"},{id:"a",conversationId:"c",role:"assistant",text:"建议先复习数学，再留出半小时巩固英语。你可以在下面的卡片中调整。"}];data.proposals=[{id:"p",conversationId:"c",tool:"present_card",status:"pending",args:{title:"今天的复习建议",summary:"保持两个专注时段，中间休息十分钟。",items:[{label:"建议顺序",value:"数学 → 英语"}],fields:[]}}];',{width,height:844,formal:true});await run('ui.open()');await browser.screenshot(fileURLToPath(new URL('../../tmp/advisor-interaction-'+width+'.png',import.meta.url)));assert.equal(await run('document.documentElement.scrollWidth>innerWidth'),false);await click('#ai-advisor-voice');const r=await rect('.ai-advisor-popover');assert.ok(r.x>=0&&r.right<=width&&r.y>=0&&r.bottom<=844);}
+});
+
+test('completion cards stay in their assistant reply and public thinking precedes the bubble',async()=>{
+ await mount(`data.messages=[{id:'u1',role:'user',text:'一'},{id:'a1',role:'assistant',replyToMessageId:'u1',text:'答复一',workSummary:[{label:'已读取报告'}]},{id:'u2',role:'user',text:'二'},{id:'a2',role:'assistant',replyToMessageId:'u2',text:'答复二'}];data.proposals=[{id:'p1',originMessageId:'u1',tool:'present_card',status:'pending',args:{title:'卡一',summary:'**内容**'}},{id:'p2',originMessageId:'u2',tool:'present_card',status:'approved',args:{title:'卡二'}}];`);
+ await run('ui.open()');assert.equal(await run('document.querySelector("[data-proposal-id=p1]").closest("[data-message-id]").dataset.messageId'),'a1');assert.equal(await run('document.querySelector("[data-proposal-id=p2]").closest("[data-message-id]").dataset.messageId'),'a2');
+ assert.equal(await run('document.querySelector("[data-message-id=a1]").previousElementSibling.querySelector("summary").textContent'),'思考过程');
+ await run('ui.render();ui.render()');assert.equal(await run('document.querySelectorAll("[data-proposal-id]").length'),2);
+});
+
+test('sent references preview and message edits save removed references',async()=>{
+ await mount(`data.messages=[{id:'u',role:'user',text:'附件消息',references:[{kind:'file',name:'notes.txt',text:'附件内容',size:12}]}];api.editMessage=async(id,text,references)=>{calls.messageEdit={id,text,references};Object.assign(data.messages[0],{text,references});};`);
+ await run('ui.open()');await click('[data-message-id=u] [data-reference-preview-open]');await browser.waitFor('document.querySelector("#ai-advisor-status").textContent.includes("原件不存在")');assert.equal(await run('!!document.querySelector(".ai-advisor-preview")'),false);
+ await run('document.querySelector("[data-message-action=edit]").click()');await click('.ai-advisor-message-edit [data-reference-remove]');await browser.fill('[data-message-editor]','更新消息');await click('[aria-label="保存消息编辑"]');await browser.waitFor('!!calls.messageEdit');assert.deepEqual(await run('calls.messageEdit'),{id:'u',text:'更新消息',references:[]});
+});
+
+test('assistant rethink, context multiselect and compact delete confirmation work in formal layout',async()=>{
+ await mount(`data.messages=[{id:'u',role:'user',text:'问题'},{id:'a',role:'assistant',text:'回答',replyToMessageId:'u'}];api.retryAssistantMessage=async id=>{calls.rethink=id;};api.deleteMessages=async ids=>{calls.deleted=ids;data.messages=data.messages.filter(m=>!ids.includes(m.id));};`,{formal:true,width:500,height:720});
+ await run('ui.open();document.querySelector("[data-message-action=rethink]").click()');await browser.waitFor('calls.rethink==="a"');
+ await run('document.querySelector("[data-message-id=a]").dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true}))');await click('[aria-label="多选消息"]');assert.equal(await run('document.querySelectorAll("[data-message-select]").length'),2);await click('[data-message-select=u]');await click('[aria-label="删除所选消息"]');
+ const modal=await rect('.ai-advisor-confirm');assert.ok(modal.height<260);assert.ok(modal.width<=340);await click('[data-confirm-delete]');await browser.waitFor('!!calls.deleted');assert.deepEqual(await run('calls.deleted'),['u','a']);
+});
+
+test('pasted files become composer attachments while normal text paste is untouched',async()=>{
+ await mount();await run('ui.open()');
+ await run(`(()=>{const dt=new DataTransfer();dt.items.add(new File(['粘贴内容'],'paste.txt',{type:'text/plain'}));document.querySelector('#ai-advisor-input').dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}));})()`);
+ await browser.waitFor('document.querySelectorAll("#ai-advisor-references [data-reference-card]").length===1');assert.match(await run('document.querySelector("#ai-advisor-references").textContent'),/paste.txt/);
+ assert.equal(await run(`(()=>{const dt=new DataTransfer();dt.setData('text/plain','文字');const event=new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true});document.querySelector('#ai-advisor-input').dispatchEvent(event);return event.defaultPrevented;})()`),false);
+});
+
+test('message repairs paste files into edits and save only the edited message',async()=>{
+ await mount(`data.messages=[{id:'u',role:'user',text:'原消息',references:[]}];api.editMessage=async(id,text,references)=>{calls.messageEdit={id,text,references};Object.assign(data.messages[0],{text,references});};`);
+ await run('ui.open();document.querySelector("[data-message-action=edit]").click()');
+ const prevented=await run(`(()=>{const dt=new DataTransfer();dt.items.add(new File(['完整粘贴文件'],'粘贴.txt',{type:'text/plain'}));const event=new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true});document.querySelector('[data-message-editor]').dispatchEvent(event);return event.defaultPrevented;})()`);
+ assert.equal(prevented,true);await browser.waitFor('document.querySelector(".ai-advisor-message-edit").textContent.includes("粘贴.txt")');
+ await click('[aria-label="保存消息编辑"]');await browser.waitFor('!!calls.messageEdit');assert.equal(await run('calls.messageEdit.references[0].name'),'粘贴.txt');assert.equal(await run('document.querySelectorAll("#ai-advisor-references [data-reference-card]").length'),0);
+});
+
+test('message repairs rename commits on blur once and Escape cancels',async()=>{
+ await mount(`data.activeConversationId='c';data.conversations=[{id:'c',title:'原标题'}];calls.rename=[];api.renameConversation=async(id,title)=>{calls.rename.push(title);await new Promise(r=>setTimeout(r,30));data.conversations[0].title=title;ui.render();};`);
+ await run('ui.open();document.querySelector("[data-advisor-drag]").dispatchEvent(new MouseEvent("dblclick"))');await browser.fill('[data-conversation-title-input]','失焦保存');await run('document.querySelector("#ai-advisor-input").focus()');
+ await browser.waitFor('!document.querySelector("[data-conversation-title-input]")');assert.deepEqual(await run('calls.rename'),['失焦保存']);
+ await run('document.querySelector("[data-advisor-drag]").dispatchEvent(new MouseEvent("dblclick"))');await browser.fill('[data-conversation-title-input]','取消标题');await key('[data-conversation-title-input]','Escape');assert.deepEqual(await run('calls.rename'),['失焦保存']);
+});
+
+test('message repairs open original attachment with host application without text preview',async()=>{
+ await mount(`api.openAttachment=async(reference,blob)=>{calls.opened={name:reference.name,text:await blob.text()};return {opened:true};};`);
+ await run(`(async()=>{const {readAdvisorAttachment}=await import('/ai-advisor-attachments.mjs');const ref=await readAdvisorAttachment(new File(['全部原件内容'],'原件.txt',{type:'text/plain'}));ref.text='截断片段';ui.open({reference:ref});})()`);await click('[data-reference-preview-open]');await browser.waitFor('!!calls.opened');assert.deepEqual(await run('calls.opened'),{name:'原件.txt',text:'全部原件内容'});assert.equal(await run('!!document.querySelector(".ai-advisor-preview")'),false);
+});
+
+test('message repairs rename Enter is single shot and failed drafts remain editable',async()=>{
+ await mount(`data.activeConversationId='c';data.conversations=[{id:'c',title:'原标题'}];calls.rename=[];api.renameConversation=async(id,title)=>{calls.rename.push(title);await new Promise(r=>setTimeout(r,50));throw new Error('Network failure');};`);
+ await run('ui.open();document.querySelector("[data-advisor-drag]").dispatchEvent(new MouseEvent("dblclick"))');await browser.fill('[data-conversation-title-input]','保留草稿');await key('[data-conversation-title-input]','Enter');await key('[data-conversation-title-input]','Enter');await run('document.querySelector("#ai-advisor-input").focus()');await browser.waitFor('document.querySelector("#ai-advisor-status").dataset.error==="true"');assert.equal(await run('calls.rename.length'),1);assert.equal(await run('document.querySelector("[data-conversation-title-input]").value'),'保留草稿');assert.doesNotMatch(await run('document.querySelector("#ai-advisor-status").textContent'),/Network failure/);
+ await run(`api.renameConversation=async(id,title)=>{calls.rename.push(title);data.conversations[0].title=title;ui.render();};`);await key('[data-conversation-title-input]','Enter');await browser.waitFor('!document.querySelector("[data-conversation-title-input]")');assert.equal(await run('document.querySelector("[data-advisor-drag]").textContent'),'保留草稿');assert.equal(await run('calls.rename.length'),2);
+});
+
+test('message repairs cancelled edit cleans new files while preserving original attachments',async()=>{
+ await mount(`data.messages=[{id:'u',role:'user',text:'原消息',references:[]}];`);
+ await run(`(async()=>{const a=await import('/ai-advisor-attachments.mjs');window.stored=new Map();a.configureAttachmentStore({put:async(id,b)=>stored.set(id,b),get:async id=>stored.get(id),delete:async id=>stored.delete(id)});data.messages[0].references=[await a.readAdvisorAttachment(new File(['原文件'],'原.txt',{type:'text/plain'}))];ui.open();document.querySelector('[data-message-action=edit]').click();const dt=new DataTransfer();dt.items.add(new File(['新增'],'新.txt',{type:'text/plain'}));document.querySelector('[data-message-editor]').dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}));})()`);
+ await browser.waitFor('document.querySelector(".ai-advisor-message-edit").textContent.includes("新.txt")');await click('[aria-label="取消消息编辑"]');await browser.waitFor('stored.size===1');assert.equal(await run('data.messages[0].references.length'),1);assert.equal(await run('[...stored.values()][0].name'),'原.txt');
+});
+
+test('message repairs edit rejects invalid paste atomically and keeps existing references',async()=>{
+ await mount(`data.messages=[{id:'u',role:'user',text:'原消息',references:[]}];`);
+ await run(`(async()=>{const a=await import('/ai-advisor-attachments.mjs');window.stored=new Map();a.configureAttachmentStore({put:async(id,b)=>stored.set(id,b),get:async id=>stored.get(id),delete:async id=>stored.delete(id)});ui.open();document.querySelector('[data-message-action=edit]').click();const dt=new DataTransfer();dt.items.add(new File(['有效'],'有效.txt',{type:'text/plain'}));dt.items.add(new File(['无效'],'无效.exe'));document.querySelector('[data-message-editor]').dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}));})()`);
+ await browser.waitFor('document.querySelector("#ai-advisor-status").dataset.error==="true"');assert.equal(await run('stored.size'),0);assert.equal(await run('document.querySelectorAll(".ai-advisor-message-edit [data-reference-remove]").length'),0);
+});
+
+test('message repairs browser fallback downloads full original bytes',async()=>{
+ await mount();await run(`(async()=>{const a=await import('/ai-advisor-attachments.mjs');const ref=await a.readAdvisorAttachment(new File(['原件完整内容'.repeat(5000)],'完整.txt',{type:'text/plain'}));ui.open({reference:ref});})()`);await click('[data-reference-preview-open]');await browser.waitFor('!!document.querySelector(".ai-advisor-preview a[download]")');assert.equal(await run(`(async()=>{const a=document.querySelector('.ai-advisor-preview a[download]');return (await (await fetch(a.href)).text()).length})()`),30000);assert.equal(await run('document.querySelectorAll(".ai-advisor-preview pre,.ai-advisor-preview img").length'),0);
+});
+
+test('browser recognition end preserves final segments and discards unfinished interim text',async()=>{
+ await mount(recognitionFixture);await useRealVoiceService();await run('ui.open();document.querySelector("#ai-advisor-input").value="原有草稿"');
+ await toggleVoice();await click('[data-voice-consent=agree]');
+ await run('recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:"已确定文字"}],{isFinal:true}),Object.assign([{transcript:"未确定文字"}],{isFinal:false})]});recognition.onend()');
+ await browser.waitFor('!document.querySelector("#ai-advisor-send").disabled');
+ assert.equal(await run('document.querySelector("#ai-advisor-input").value'),'原有草稿\n已确定文字');
+ assert.equal(await run('calls.remoteSTT.length'),0);assert.equal(await run('calls.send.length'),0);
+});
+test('health-only report picker defaults to an authorized selectable block',async()=>{
+ await mount(`data.config.permissions={health:true,learning:false};api.listReferenceSources=()=>[{kind:'report',label:'报告',range:{start:'2026-10-07',end:'2026-10-07'},blocks:['health']}];api.createReference=(kind,options)=>{if(!options.blocks.length)throw new Error('请选择报告内容');return {kind,range:{start:options.start,end:options.end},blocks:options.blocks,data:{health:{}}};};`);
+ await run('ui.open()');await click('#ai-advisor-attach');await run('[...document.querySelectorAll(".ai-advisor-popover button")].find(b=>b.textContent.includes("报告")).click()');
+ assert.equal(await run('document.querySelector("[data-reference-add]").disabled'),false);
+ assert.deepEqual(await run('[...document.querySelectorAll(".ai-advisor-reference-check input:checked")].map(c=>c.value)'),['health']);
 });

@@ -1,0 +1,53 @@
+
+> mindstellar-mobile@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Java harness runs real snippets without loading shared user preferences
+ok 1 - Java harness runs real snippets without loading shared user preferences
+  ---
+  duration_ms: 26791.0258
+  type: 'test'
+  ...
+# Subtest: Java harness concurrent invocations keep retained settings invocation-local
+ok 2 - Java harness concurrent invocations keep retained settings invocation-local
+  ---
+  duration_ms: 22246.2943
+  type: 'test'
+  ...
+# Subtest: native model test normalizes connected into the canonical verified ok result
+ok 3 - native model test normalizes connected into the canonical verified ok result
+  ---
+  duration_ms: 3.4091
+  type: 'test'
+  ...
+# Subtest: all transport actions keep their serializable payload and request identity
+ok 4 - all transport actions keep their serializable payload and request identity
+  ---
+  duration_ms: 9.6414
+  type: 'test'
+  ...
+# Subtest: unknown actions and embedded credentials never reach the native transport
+ok 5 - unknown actions and embedded credentials never reach the native transport
+  ---
+  duration_ms: 2.6959
+  type: 'test'
+  ...
+# Subtest: configure sends a transient credential, not a secret inside persistent config
+ok 6 - configure sends a transient credential, not a secret inside persistent config
+  ---
+  duration_ms: 0.4282
+  type: 'test'
+  ...
+# Subtest: audioBlob is converted into base64 bytes with audio metadata only
+ok 7 - audioBlob is converted into base64 bytes with audio metadata only
+  ---
+  duration_ms: 0.7201
+  type: 'test'
+  ...
+# Subtest: malformed, oversized or header-injecting audio is rejected before transport
+ok 8 - malformed, oversized or header-injecting audio is rejected before transport
+  ---
+  duration_ms: 9.842
+  type: 'test'
+  ...

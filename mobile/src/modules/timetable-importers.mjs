@@ -1,3 +1,5 @@
+import {validateReminderBackup} from './reminders-backup.mjs';
+import {validateSkillTreeBackup} from './skill-tree-backup.mjs';
 import {
   normalizeTimetable,
   validateTimetable,
@@ -277,6 +279,8 @@ export function readImportBackup(text){
  for(const key of ['dailyHours','dailyTasks'])if(!Number.isFinite(data.goals[key])||data.goals[key]<0)throw new Error('备份学习目标无效');
  if(data.streak)for(const key of ['protectedDates','repairedDates'])if(data.streak[key]!==undefined&&!Array.isArray(data.streak[key]))throw new Error('备份连续学习记录无效');
  for(const key of ['skillProgress','dayRecords'])if(data[key]&&Object.values(data[key]).some(v=>!object(v)))throw new Error('备份 '+key+' 内容无效');
+ validateReminderBackup(data);
+ validateSkillTreeBackup(data);
  const plans=(data.timetable?.plans||[]).map(validateImportPlan);
  for(const semester of data.timetable?.semesters||[]){const courses=(data.timetable.courses||[]).filter(c=>c.semesterId===semester.id);if(courses.length){const timetable=normalizeTimetable({schema:'mindstellar.timetable.v1',semester,courses});plans.push(copyLegacySemesterToPlan({semesters:[timetable.semester],courses:timetable.courses},semester.id));}}
  return {data,plans};

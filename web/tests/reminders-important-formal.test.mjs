@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {startChrome} from './helpers/chrome-browser.mjs';
+test('formal important events synchronize instantly and retention is saved',{timeout:90000},async()=>{const b=await startChrome();const dir=new URL('../../docs/qa/reminder-events-history-2026-10-15/',import.meta.url);await mkdir(dir,{recursive:true});try{
+ await b.call('Page.navigate',{url:new URL('../知星MindStellar-v1.0.html',import.meta.url).href});await b.waitFor('!!window.MindStellarExperience?.reminders');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:1015,height:676,deviceScaleFactor:1,mobile:false});
+ await b.run(`window.__mindstellarExperienceApi.commit(s=>{s.keyDates=[{id:'exam',label:'期末考试',date:'2026-12-20'}];s.reminders={rules:[{id:'r',title:'完成实验报告',paused:true,kind:'time',source:{type:'custom'},date:'2026-12-20',time:'09:00',triggers:[{anchor:'start',offsetMinutes:0}],repeat:{frequency:'once'}}],history:[{id:'old',ruleId:'r',title:'十天前',at:Date.now()-10*86400000,status:'delivered',source:{type:'custom'}},{id:'recent',ruleId:'r',title:'两小时前',at:Date.now()-2*3600000,status:'delivered',source:{type:'custom'}}]};}).then(()=>switchPage('reminders'))`);
+ await b.run(`window.__mindstellarExperienceApi.commit(s=>s.keyDates.push({id:'meeting',label:'学术会议',date:'2026-11-20'}))`);
+ assert.equal(await b.run('document.querySelectorAll("[data-important-row]").length'),2,'external commit refreshes reminder view immediately');
+ await b.click('[data-important-new]');await b.fill('[data-important-form] [name=label]','生日');await b.fill('[data-important-form] [name=date]','2026-11-10');await b.click('[data-important-save]');await b.waitFor('document.querySelectorAll("[data-important-row]").length===3&&!document.querySelector("[data-important-form]")');
+ assert.equal(await b.run('window.__mindstellarExperienceApi.getState().keyDates.length'),3);
+ assert.ok(await b.run('document.querySelector("#countdown-bar").textContent.includes("生日")'));
+ await b.screenshot(fileURLToPath(new URL('events-desktop.png',dir)));
+ await b.run('openKeyDatesModal()');await b.fill('#key-dates-list [data-field=label]','考试更新');await b.run('saveKeyDates()');assert.ok(await b.run('document.querySelector("[data-important-row=exam]").textContent.includes("考试更新")'));
+ await b.click('[data-reminder-tab=history]');assert.ok(await b.run('!document.querySelector("#reminder-tab-panel").textContent.includes("十天前")'));assert.ok(await b.run('document.querySelector("#reminder-tab-panel").textContent.includes("两小时前")'));
+ await b.click('[data-reminder-tab=settings]');await b.screenshot(fileURLToPath(new URL('advanced-desktop.png',dir)));await b.fill('[name=historyRetention]','none');await b.click('[data-settings-save]');await b.waitFor('window.__mindstellarExperienceApi.getState().reminders.settings.historyRetention==="none"');assert.equal(await b.run('window.__mindstellarExperienceApi.getState().reminders.history.length'),0);
+ await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});await b.run('document.documentElement.style.setProperty("--appearance-font-scale",30/14)');assert.ok(await b.run('document.documentElement.scrollWidth<=innerWidth'),'advanced settings fit 390px/30px');
+ await b.click('[data-reminder-tab=list]');await b.click('[data-important-new]');assert.ok(await b.run('document.documentElement.scrollWidth<=innerWidth'),'inline event form fits 390px/30px');await b.run('document.querySelector("[data-important-form]").scrollIntoView({block:"center"})');await b.screenshot(fileURLToPath(new URL('inline-mobile-30.png',dir)));
+ assert.deepEqual(b.exceptions,[]);
+ }finally{await b.close();}});

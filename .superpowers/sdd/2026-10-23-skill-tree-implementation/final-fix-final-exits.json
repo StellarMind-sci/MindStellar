@@ -1,0 +1,14 @@
+{
+  "final-fix-focused-final.txt": 0,
+  "final-fix-browser-regression.txt": 0,
+  "final-fix-browser-final.txt": 1,
+  "final-fix-packaging-verified.txt": 0,
+  "final-fix-final-screens.txt": 0,
+  "final-fix-web-build-final.txt": 0,
+  "final-fix-packaging-sync-final.txt": 0,
+  "final-fix-cap-sync-final.txt": 0,
+  "final-fix-android-build-final.txt": 0,
+  "final-fix-verify-hashes.py": 0,
+  "fullWebHistorical": 1,
+  "allFourPathTestSyntaxChecks": 0
+}

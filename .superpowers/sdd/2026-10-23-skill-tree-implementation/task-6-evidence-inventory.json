@@ -1,0 +1,542 @@
+[
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-additional-attribution.json",
+    "bytes": 6765,
+    "sha256": "6ff0fc3e2d3a5ece6b49918ad9d43724299fa64bcaa7eddab365fc68091aa295"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-android-build.txt",
+    "bytes": 16990,
+    "sha256": "247cea38a34168c99f1cb002330e466a4c4b059fde5e3ad5f2da7aabd985a4d9"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-artifact-hashes.json",
+    "bytes": 1085,
+    "sha256": "73f997254f14235d6296830a532bf3d8a6ec09aaa43ca711ad4fabd4da14621a"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic-first-failure.txt",
+    "bytes": 564,
+    "sha256": "7861f4c2c9dc0bfdfc93ab80b0e3859213092db8b8c0cfce773cc1901e6e1fc4"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic.json",
+    "bytes": 17429,
+    "sha256": "3e83f59eb51a5605f6381e34728140a3b04ee146af6d5d70519833761188d1b5"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic.mjs",
+    "bytes": 5765,
+    "sha256": "064caba87b8e9f515c98de3f7a977416f276cb55e84b6e4817384c1dc65bec12"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic.txt",
+    "bytes": 17720,
+    "sha256": "f2451c201ba5ff2457a97282095b3b1f73a6917feb2e4e1110ce05a2ac7db03a"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-brief.md",
+    "bytes": 6795,
+    "sha256": "b102ba810c5eb7f9d3d83490b5b49889fb37e77571178197d69297185d9d1c4d"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-cap-sync.txt",
+    "bytes": 2221,
+    "sha256": "b9198b77eda644ff595587f174a4bd8248686da17074ae229f32070d4828c83f"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-changed-existing.json",
+    "bytes": 9469,
+    "sha256": "b786d042305b298d9ee59c3c1b1030afa52aad1bc16428bde757d9f1085538c1"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-diagnostic-exits.json",
+    "bytes": 170,
+    "sha256": "d83a45472f7a9c711785f408209455332e0a156063407413642dc143bedb4b87"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-diagnostic-source-hashes.json",
+    "bytes": 1364,
+    "sha256": "600a0c5c8a85200a77468415927510fdcbfa0eabbfca2a3b86d23753423ced30"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-existing-color-evidence.json",
+    "bytes": 1408,
+    "sha256": "1cf38db4333e7d93e849a5e2b18325e3cab0656226900e315d3d9a1afcd8b358"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/manifest.json",
+    "bytes": 1430,
+    "sha256": "e3c90c59fdee9a19d00830a467b51eb8850b4ba6a2773cbde0fbc3816465fb8c"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-actions-browser.test.mjs",
+    "bytes": 4720,
+    "sha256": "7a06092204bcbbc1fbb7f7527ca6a571ae8fabf4e4025815e1d49f6eb1e0e7ef"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-browser.test.mjs",
+    "bytes": 7202,
+    "sha256": "b7f8d46bf5f1e303900487ef03f6965a5f8c8fc14bbfe4a4b7d501a7e9db76ce"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-important-inline-browser.test.mjs",
+    "bytes": 4224,
+    "sha256": "4210130d7bfdf1255be93dcb29660dd16ecb7ca9dfdcad5b607e3bb194203019"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-none-browser.test.mjs",
+    "bytes": 3436,
+    "sha256": "82670a3597a2388e633797416f658ab45617e1bdfe00190674aedc74fca011dc"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/reminders-redesign.test.mjs",
+    "bytes": 2126,
+    "sha256": "bbe8dd46c23e39b7ec22aaf80ff1732e63695762992e3f5d9560b1c4842af53a"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-android-build.txt",
+    "bytes": 16990,
+    "sha256": "cec519536206449c9cb51c7e4659cf7dce090894b92e39aa111e37fb2378e672"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-artifact-hashes.json",
+    "bytes": 3512,
+    "sha256": "2f76d1f786fe6d7086b933d54f9b64919740290ec489fc583058cf93c32e7de0"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-build-exits.json",
+    "bytes": 115,
+    "sha256": "59dbb2d87956cc21791c9bddd7e16417e6eb1d2b0c35f3c3af42022f5f34b4d3"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-cap-sync.txt",
+    "bytes": 2219,
+    "sha256": "b23fc7dcd51bf2b95dd89e9dc85d1d6f03e5181d203b6685dd6de3fb4fafc7cf"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-exits.json",
+    "bytes": 42,
+    "sha256": "134fed9ec4f5c006abecf799aef0fb759c4891610c525932839090dc7054d92e"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-review-freeze.json",
+    "bytes": 4097,
+    "sha256": "4e4013010cb62d85bffc0885221c5829b2ce431cce0518505b5c478a41f63864"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-source-sync.txt",
+    "bytes": 222,
+    "sha256": "c08dc48d37bd257fb22c7ae59fc51ba7fc4159dee42098bce88f545a2b9e2bb1"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-sync-first-failure.txt",
+    "bytes": 341,
+    "sha256": "b550587f1fef7eeba0c4c4e692d54276e3e4bb27c4ed8bae451e7e5e3a23cac0"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-web-build.txt",
+    "bytes": 728,
+    "sha256": "1e284acd12032e5b3d6808d0215a9f55f8b8b89fe603904e82c973fa7cd2e8bc"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixture-exits.json",
+    "bytes": 78,
+    "sha256": "1b5eb749bf6dbd42396a828f6d340ed2ef972ee72d91bdb04289ae9eb0332040"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixture-root-exit.json",
+    "bytes": 19,
+    "sha256": "3bed2591497b89b762fbdeca5fc4da005cc8cb3bdede1fcb6de0d5e2c45f98d3"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixtures-knowledge-reminders.txt",
+    "bytes": 5190,
+    "sha256": "6873e980ad8f7f8bdb5f27cd13729aa2c6d7160292833f6159305117568e3cf2"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixtures-knowledge-roots.txt",
+    "bytes": 647,
+    "sha256": "6209ac4a64e6d13c131975b1d1db8b42698172a3e2a4b53f7b9f70a1eaa336d1"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixtures-settings.txt",
+    "bytes": 888,
+    "sha256": "09d2c7ec7ebf1d00869b5229f5b09038942da6b8c9324dde4da24a4f9752697a"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixtures-voice.txt",
+    "bytes": 1702,
+    "sha256": "76f6c9f5314bfde9b20e8332e1dfc9127ee0d4de36d9b64b21fc899b0559072f"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-focused.txt",
+    "bytes": 2820,
+    "sha256": "204ebf768800a4d02466edf111bdf0a993e27f139db42bd9bad4831a90be5809"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-frozen-sources.json",
+    "bytes": 1181,
+    "sha256": "6b2001041467829cb6accf3d207ec5b8fec2ea162297c597d06111d09ebf02d9"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-full-backup-input.json",
+    "bytes": 664,
+    "sha256": "e5f610a6e4441a68189f7f705c2b9f464fe52534bca7e5dbefa1ddd4f6c07014"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-full-failure-index.json",
+    "bytes": 16741,
+    "sha256": "2f0d5bc6d53373f6ceee16369e24b41fcaf56f3e695be57be86c71dd45beef02"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-graph-test-draft.mjs",
+    "bytes": 5165,
+    "sha256": "3e99ee1c40d5863448db252811f89a6df0aa47e69d40e26afd1fa1ec5bd79629"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-delayed-red.txt",
+    "bytes": 971,
+    "sha256": "1ccef4c9972c5fd56e392e6b4bf5764c1ffb18e9c406816edf4132c163fda7d5"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-diagnostic.json",
+    "bytes": 1275,
+    "sha256": "7e893d2854f2e5db85230829b6ad6f5d70ab8ca0dee73f2516e38298ef264ce9"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-diagnostic.mjs",
+    "bytes": 1333,
+    "sha256": "14a4267cae842a67f55db64e7c915529f5684896c76e37c42a329229e7d378bf"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-final.txt",
+    "bytes": 3572,
+    "sha256": "13575b60815fafbc4d01c5000138ac61f4ef665beaa3230d27c435b3d083aa34"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-green.txt",
+    "bytes": 3333,
+    "sha256": "38b623f8cd6e5dc87e481b4aad662ecef92e56cae3f32fe60b30dbbb1962a727"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-red.txt",
+    "bytes": 5849,
+    "sha256": "c85b9fccf2a7f7695e09a6d1ba42203051bde04472232c5697327d31c83f28fa"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-timeout-diagnostic.txt",
+    "bytes": 2971,
+    "sha256": "08c04dad291b50e17fbcd31594306bd2a0df7eeed861f39b6b0c3f1dbe374f95"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-import-comparison.json",
+    "bytes": 2390,
+    "sha256": "0d92c36296678fcfb2674f0dada9c99154f779ac0aa6a7d3b4244eb8028a779b"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-bounds.json",
+    "bytes": 584,
+    "sha256": "f644444594b16fa9de105e0a296f8cdce5caea3838f9f210906e537958bc94c0"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-diagnostic.mjs",
+    "bytes": 1903,
+    "sha256": "a58c4099e16fb53ed7ac9ed3826ad321947e701ea797b7be52066a2de776926e"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-diagnostic.txt",
+    "bytes": 369,
+    "sha256": "42fe886896ce17cb530d3a0b09680db2c3fe8bef71d13c95774a2498d4660338"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-green.txt",
+    "bytes": 541,
+    "sha256": "9067d68d35bf515657cbcb6b4c3806f4ee77003ee3f9f34679b0ee6fdc446113"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-matrix-diagnostic.txt",
+    "bytes": 1608,
+    "sha256": "c3fb9e578c33c883d0cf1d99daae723cbce167cfdb6dd9321b0ad3ef8aec79ab"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-mobile-generated.json",
+    "bytes": 20410,
+    "sha256": "6a593d93e70f5ac6d169a12c5421a9eb48662bca44ea43a0511af4e4c131bee2"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-safety-final.txt",
+    "bytes": 6116,
+    "sha256": "c15175511e6c0ab6411e695b63b893a480994e1668d51e94dde9a37d0873af97"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-safety-green.txt",
+    "bytes": 6033,
+    "sha256": "48275d245ca0a7258a1f617de33192101d5dc034598cb93e3e26443b8f69eea3"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-safety-red.txt",
+    "bytes": 1887,
+    "sha256": "049b62a7d764362dea76ff6599ac2f959175b4386e102d68591c0fb0410ee8bc"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-workspace-build.txt",
+    "bytes": 264,
+    "sha256": "7419f83d2eb7196dc46255980add592607c50d511fcd31ee41571781992acabb"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-matrix.txt",
+    "bytes": 491,
+    "sha256": "1fae161725e29c55513d231a95de7eb8f6b354a448633a8611ae63bea9c803b6"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-mobile-complete.txt",
+    "bytes": 22637,
+    "sha256": "460fb7d08e39e47a6a7cf49fc7c533a1c41368de3ef1b4dbb21e30022b33bc27"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-mobile-navigation.txt",
+    "bytes": 836,
+    "sha256": "b377b081a9e1dd5f312524086a04e5781651669578c7e4380cd26a1a0bd7ec17"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-mobile-tests.txt",
+    "bytes": 43759,
+    "sha256": "3625987f5985583eabc34258f38436fb0d3fd577adfa2873c01b36e87341d5c0"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-recovered-mobile-generated.json",
+    "bytes": 20408,
+    "sha256": "77981b487a91549eb6e64a5d0e7067171334df1388cbe049edfa444050174d82"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-report.md",
+    "bytes": 39237,
+    "sha256": "bb18b4b4e4790f19d21f0a14b5c92219efb57e3e08c7e36b6fb3125c90d89746"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-review-package.diff",
+    "bytes": 539708,
+    "sha256": "0f1207b8b88b180dd581471ff28ae7e61e0f899614c09bad04feb095b32d44e9"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-safety-test-draft.mjs",
+    "bytes": 852,
+    "sha256": "a46adba996597cf5d54d36a2b2b0913fd63fcff52fdd407b5ab75982277bea86"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-six-diagnostic.json",
+    "bytes": 31805,
+    "sha256": "fd850b4c10eb5b16474a5d7c2c6aa458a646fdd5d361b16456252dd5735f3c81"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-six-diagnostic.mjs",
+    "bytes": 8477,
+    "sha256": "45a769fce7490e9a6b852a64e2284e9d129eb29589c7c764021ea65d63c99179"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-six-diagnostic.txt",
+    "bytes": 11241,
+    "sha256": "fd075e86d40f213d8c492b7064f06b514166e2290d5f450df30bb88b73f00626"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-skill-test-index.json",
+    "bytes": 26743,
+    "sha256": "5f01ed70432bbbef61a1f786e4c42cac9fc91203f9b457d3db22842b32f0809e"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-source-sync.ps1",
+    "bytes": 1118,
+    "sha256": "26a2263e3960ccd2c6a92114ba9dc9792729c9aaa033c73551f18e740b3ba826"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-source-sync.txt",
+    "bytes": 222,
+    "sha256": "c08dc48d37bd257fb22c7ae59fc51ba7fc4159dee42098bce88f545a2b9e2bb1"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-sync-manifest-recovery.json",
+    "bytes": 1285,
+    "sha256": "ef38b8691b86b0ac2629c9e5784a54df820a96516070bee247c84e8f29cb172d"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-build.txt",
+    "bytes": 730,
+    "sha256": "1eee3e83bc2d7e0118ef52a11792ccb599e0ba0740d8d48fe67a75d34cd14b4d"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-complete.txt",
+    "bytes": 283019,
+    "sha256": "5031a779191f6ab49acf5bf49703e77ddf299bcc4cceb3bd8ccbaf4c6d64ca40"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-final.txt",
+    "bytes": 15616,
+    "sha256": "68ba91d4314bc2809abc9caa2d6836f6eddd73c2436cc29ee34fc3820abd0b2e"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-serial.txt",
+    "bytes": 43185,
+    "sha256": "d3813ecf5e9221c297b1675f9f2f79766f31cb0ae35487a75b4018b56bc7e67d"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-tests.txt",
+    "bytes": 28338,
+    "sha256": "ff41f3c4c281d421ee4efac19836dbd787c47b71e37479745737721e1d5c02e1"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-desktop-dark.png",
+    "bytes": 110414,
+    "sha256": "52f1d67a6ce129bc9ff0cb4849c10924f2d6e6a022ce49ef7668a3ecfa0454aa"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-desktop-large.png",
+    "bytes": 146099,
+    "sha256": "60d64307c66837a384ee34106c7fc7041d0a0a620595d58017f4fa36decb799c"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-desktop-light.png",
+    "bytes": 115018,
+    "sha256": "39c8443faec9006c15ab82466bdc32bfce7d6775797d2a2d776c141f23ddedb0"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-drag-before.png",
+    "bytes": 136828,
+    "sha256": "e44980578ce35578c5bbe86ee111fda9d82ad58702dced7f40b3391728af3f1c"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-graph-font-restored.png",
+    "bytes": 117858,
+    "sha256": "4a3038319b737abff8a89948a6ad36242d959733308ee13fb6fbae508e88a578"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-large-graph-fixed.png",
+    "bytes": 136919,
+    "sha256": "29f28022b186005153e3cc347d5afc79f56adda397ae5fd1659994d14a88ddea"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-layout-red.png",
+    "bytes": 143711,
+    "sha256": "51451892ab2e07098efc0408fbf2124d5cdcf64a1b2eb821add6f4ec1be4d1bd"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-matrix.json",
+    "bytes": 2006,
+    "sha256": "42b762a6754218e8853beb13cc236c0bf4b1a780f58aaa1037874b507002f88d"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-mobile-dark.png",
+    "bytes": 46314,
+    "sha256": "43c8e7d2b6181e587e0a81a436707b174f417cb09415ed5ac054d638df632d1c"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-mobile-large.png",
+    "bytes": 60257,
+    "sha256": "8d7445e00d58a190f0f5de3b0b683cfd15d6bf3e0000600c4c071bf20dcf4ef0"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-mobile-light.png",
+    "bytes": 46817,
+    "sha256": "cac18ed552daa9afacfd65906faa4cf999c11fa56b9b206ea8d711e88ea67374"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-ai-desktop.png",
+    "bytes": 49780,
+    "sha256": "1a37db357380f7adac8afa8ad6edab133d8f2c3aa720e5a48aefef46f68ccdbf"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-backup-dark.png",
+    "bytes": 44924,
+    "sha256": "ce3896e6d05ba13d90dc663e0b596e02c795f8df7a7fca7f59f14da808a6dc5f"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-backup-desktop.png",
+    "bytes": 109095,
+    "sha256": "752f3904dcfa634ef6094e33f58e7c19d99cce54d257b5e96b0a8b833b1f4f73"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-backup-mobile.png",
+    "bytes": 51013,
+    "sha256": "20cd65a05fc7f393e6d5ae45f8ff70b920247485f661ba5234514fcc7775babe"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-desktop.png",
+    "bytes": 47702,
+    "sha256": "feb1675bd307880d2fded63bf88bde2e96b07ac8d4b8cedf0d3ddec20566c123"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-integration-desktop.png",
+    "bytes": 48386,
+    "sha256": "7c06e62d05e403acb27ff952cff009fbb1ed5f3f832c901411927fb38688f116"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-integration-mobile.png",
+    "bytes": 28601,
+    "sha256": "609f5926a4fa553cfc31be40346761d91237ffc9227e71b5929449b550d7b9ef"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-mobile.png",
+    "bytes": 31446,
+    "sha256": "23df3c624c844c132005f87333311f031356f56c77940ed27e937af6180854a6"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-main-dark.png",
+    "bytes": 82152,
+    "sha256": "be4a43ceeb3d783a5de9bcd0f51ea916cc31d0da9c3f8d7011150beb98bfca7a"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-main-dock.png",
+    "bytes": 70956,
+    "sha256": "4a8db819c69a1450c6a31e63695b0bb806a0a46f3ee0a23d77f22881aa872f41"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-main-narrow.png",
+    "bytes": 48673,
+    "sha256": "c61ad1fb291e076182b6f8b509f2f1e04a977b28bc8e8e2fe5785a1a0628078a"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-preview-desktop.png",
+    "bytes": 59374,
+    "sha256": "5c45ff3fa0052aae39a56f7f2141d2818316e161213b3b2d1e23c60ec92c5456"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-preview-narrow.png",
+    "bytes": 38560,
+    "sha256": "66b152fbdcedf7631e400d7c5c6e6f813ab93a21342005f933f390b84aac23fd"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-preview-fidelity-narrow.png",
+    "bytes": 31779,
+    "sha256": "70115a09e7405fa1c3dab11c9a5b252258c3e5b138ea78c48b33ddab52e64d85"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-preview-fidelity.png",
+    "bytes": 53342,
+    "sha256": "511fcbdb36d09efbf2142829cbbc33deaa26d3f550b4c0c11a3df025615e4468"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-formats-desktop.png",
+    "bytes": 62114,
+    "sha256": "021dac6c2088bc857a15fbdcf613588ffa1540308adf74dba18211085aa38532"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-formats-mobile-dark.png",
+    "bytes": 44729,
+    "sha256": "9f9bcc63c82fbdfbeea8088ef30234cac7b365d19b3c8417355589fcc62406d4"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-formats-mobile-sidebar.png",
+    "bytes": 49387,
+    "sha256": "add8f46a58f2a88232755466dba86cd7ab8999e5a3d61c8d44ab1ec7f57dd787"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-plugins-desktop.png",
+    "bytes": 74825,
+    "sha256": "0e35b4593aa5cce9da51d49d33080687cf48f155602c22bbcbd30c0646ca48a2"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-plugins-mobile.png",
+    "bytes": 51305,
+    "sha256": "c1b0e703d52ff283b189a2e0ccd4658d3a1b0c191acc147116007654296f2254"
+  }
+]

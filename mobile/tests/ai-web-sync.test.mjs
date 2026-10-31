@@ -6,7 +6,9 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import vm from 'node:vm';
+import {createServer} from 'node:http';
+import {startWebServer} from '../../web/server/main.mjs';
+import {startChrome} from '../../web/tests/helpers/chrome-browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const script = path.join(root, 'scripts', 'sync-web-source.ps1');
@@ -87,11 +89,31 @@ test('web sync rejects a source hash mismatch before writing vendor assets', win
   assert.equal(fs.existsSync(input.destination), false);
 });
 
-test('web sync refreshes the knowledge page with a valid mobile return while preserving opener focus',windowsOnly,t=>{
-  const input=fixture(t);fs.writeFileSync(path.join(input.directory,'web','knowledge-base.html'),fs.readFileSync(path.join(root,'..','web','knowledge-base.html')));
+test('web sync current knowledge page returns home through its rendered module action',windowsOnly,async t=>{
+  const input=fixture(t);
+  const current=fs.readFileSync(path.join(root,'..','web','knowledge-base.html'));
+  fs.writeFileSync(path.join(input.directory,'web','knowledge-base.html'),current);
   const result=sync(input);assert.equal(result.status,0,result.stderr);
-  const html=fs.readFileSync(path.join(input.directory,'mobile','public','knowledge-base.html'),'utf8');
-  const definition=html.match(/function goBackToCockpit\(\)\s*\{[\s\S]*?\n\}/)?.[0];assert.ok(definition,'synced current page exposes its actual return action');
-  const location={href:'knowledge-base.html'},window={opener:null};vm.runInNewContext(definition+';goBackToCockpit();',{window,location});assert.equal(location.href,'index.html');
-  let focused=0,closed=0;window.opener={closed:false,focus:()=>focused++};window.close=()=>closed++;location.href='knowledge-base.html';vm.runInNewContext(definition+';goBackToCockpit();',{window,location});assert.equal(focused,1);assert.equal(closed,1);assert.equal(location.href,'knowledge-base.html');
+  const html=fs.readFileSync(path.join(input.directory,'mobile','public','knowledge-base.html'));
+  assert.deepEqual(html,current,'current module-based page is copied without stale inline-function transforms');
+  const backend=await startWebServer({knowledgeFilesystem:false,port:0,auth:{status:async()=>({status:'disconnected',accounts:[]}),close:async()=>{}},provider:{},vault:{load:async()=>null,save:async()=>{},clear:async()=>{}}});
+  t.after(()=>backend.close());
+  const proxy=createServer(async(req,res)=>{
+    try{
+      if(req.url.startsWith('/knowledge-base.html')){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);return;}
+      if(req.url==='/embedded-fixture'){res.setHeader('Content-Type','text/html');res.end('<iframe src="/knowledge-base.html?embedded=1" id="kb"></iframe>');return;}
+      if(req.url==='/'){res.setHeader('Content-Type','text/html');res.end('<title>Mobile home fixture</title><main id="mobile-home">Home</main>');return;}
+      const response=await fetch(new URL(req.url,backend.entryUrl));res.statusCode=response.status;
+      res.setHeader('Content-Type',response.headers.get('content-type')||'application/octet-stream');res.end(Buffer.from(await response.arrayBuffer()));
+    }catch(error){res.statusCode=500;res.end('fixture unavailable');}
+  });
+  await new Promise(resolve=>proxy.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>{proxy.close(resolve);proxy.closeAllConnections();}));
+  const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});
+  const origin='http://127.0.0.1:'+proxy.address().port;
+  await b.call('Page.navigate',{url:origin+'/knowledge-base.html'});await b.waitFor('!!window.knowledgeWorkspace');
+  assert.equal(await b.run('getComputedStyle(document.querySelector("[data-action=home]")).display!=="none"'),true);
+  await b.click('[data-action=home]');await b.waitFor('!!document.querySelector("#mobile-home")');
+  assert.equal(await b.run('location.href'),origin+'/');assert.deepEqual(b.exceptions,[]);
+  await b.call('Page.navigate',{url:origin+'/embedded-fixture'});await b.waitFor('!!document.querySelector("#kb")?.contentWindow?.knowledgeWorkspace');
+  assert.equal(await b.run('getComputedStyle(document.querySelector("#kb").contentDocument.querySelector("[data-action=home]")).display'), 'none','embedded knowledge has no duplicate home entry');
 });

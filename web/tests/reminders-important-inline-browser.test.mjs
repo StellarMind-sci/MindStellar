@@ -1,0 +1,25 @@
+import {fileURLToPath} from 'node:url';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {startChrome} from './helpers/chrome-browser.mjs';
+const bundle=await build({stdin:{contents:`import {initializeReminders} from './web/modules/reminders-runtime.mjs';window.initializeReminders=initializeReminders;`,resolveDir:fileURLToPath(new URL('../../',import.meta.url))},bundle:true,write:false,format:'iife',platform:'browser'});
+test('correct switch positions, inline important event CRUD and icon settings',{timeout:90000},async()=>{const b=await startChrome();try{
+ await b.run(bundle.outputFiles[0].text);
+ await b.run(`document.body.innerHTML='<main id="host"></main>';window.fail=false;window.refreshes=0;window.state={keyDates:[{id:'day1',label:'期末考试',date:'2026-12-20'}],reminders:{rules:[{id:'r',title:'测试',paused:true,source:{type:'custom'},kind:'time',date:'2026-12-20',time:'09:00',triggers:[{anchor:'start',offsetMinutes:0}],repeat:{frequency:'once'}}]}};window.reminders=initializeReminders({getState:()=>state,autoStart:false,refresh:()=>refreshes++,commit:async fn=>{const next=structuredClone(state);fn(next);if(fail)throw Error('disk full');state=next;},locks:{request:async(n,o,fn)=>fn({name:n})}});reminders.render(document.querySelector('#host'));`);
+ const position=()=>b.run(`(()=>{const b=document.querySelector('[data-pause]'),r=b.getBoundingClientRect(),k=b.querySelector('span').getBoundingClientRect();return (k.x+k.width/2-r.x)/r.width})()`);
+ assert.ok(await position()<.4,'off thumb belongs on left');await b.click('[data-pause]');await b.waitFor('state.reminders.rules[0].paused===false');assert.ok(await position()>.6,'on thumb belongs on right');
+ assert.equal(await b.run('document.querySelector("[data-edit]").textContent.trim()'),'');
+ assert.equal(await b.run('document.querySelectorAll("[data-important-row]").length'),1);
+ assert.equal(await b.run('document.querySelector("[data-important-new]").textContent.trim()'),'');
+ await b.click('[data-important-new]');assert.equal(await b.run('document.querySelectorAll("dialog").length'),0);
+ await b.fill('[data-important-form] [name=label]','生日');await b.fill('[data-important-form] [name=date]','2026-11-10');
+ await b.run('reminders.render(document.querySelector("#host"))');assert.equal(await b.run('document.querySelector("[data-important-form] [name=label]").value'),'生日','tick preserves draft');
+ await b.click('[data-important-save]');await b.waitFor('state.keyDates.length===2');await b.waitFor('!document.querySelector("[data-important-form]")');assert.equal(await b.run('document.querySelectorAll("[data-important-row]").length'),2);
+ await b.click('[data-important-edit=day1]');await b.fill('[data-important-form] [name=label]','期末考试新日期');await b.fill('[data-important-form] [name=date]','2026-12-21');await b.run('fail=true');await b.click('[data-important-save]');await b.waitFor('document.querySelector("[data-important-error]").textContent.includes("存储空间")');assert.equal(await b.run('state.keyDates[0].date'),'2026-12-20');await b.run('fail=false');await b.click('[data-important-save]');await b.waitFor('state.keyDates[0].date==="2026-12-21"');
+ await b.click('[data-important-remind=day1]');assert.equal(await b.run('document.querySelector("[name=sourceId]").value'),'day1');assert.equal(await b.run('document.querySelector("[name=date]").value'),'2026-12-21');await b.click('[data-close]');
+ await b.click('[data-important-new]');await b.fill('[data-important-form] [name=label]','不保存');await b.click('[data-important-cancel]');assert.equal(await b.run('state.keyDates.length'),2);
+ await b.click('[data-reminder-tab=settings]');assert.equal(await b.run('document.querySelector("[name=historyRetention]").value'),'7d');assert.deepEqual(await b.run('[...document.querySelector("[name=historyRetention]").options].map(o=>o.value)'),['none','3h','1d','7d','1m','forever']);assert.ok(await b.run('document.querySelectorAll(".reminder-settings-section h3 svg").length>=3'));
+ await b.fill('[name=historyRetention]','3h');await b.click('[data-settings-save]');await b.waitFor('state.reminders.settings.historyRetention==="3h"');
+ assert.deepEqual(b.exceptions,[]);
+ }finally{await b.close();}});

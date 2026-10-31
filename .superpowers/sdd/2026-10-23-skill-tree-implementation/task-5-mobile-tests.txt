@@ -1,0 +1,611 @@
+
+> mindstellar-mobile@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Java harness runs real snippets without loading shared user preferences
+ok 1 - Java harness runs real snippets without loading shared user preferences
+  ---
+  duration_ms: 3568.2065
+  type: 'test'
+  ...
+# Subtest: Java harness concurrent invocations keep retained settings invocation-local
+ok 2 - Java harness concurrent invocations keep retained settings invocation-local
+  ---
+  duration_ms: 6704.0957
+  type: 'test'
+  ...
+# Subtest: native model test normalizes connected into the canonical verified ok result
+ok 3 - native model test normalizes connected into the canonical verified ok result
+  ---
+  duration_ms: 5.3575
+  type: 'test'
+  ...
+# Subtest: all transport actions keep their serializable payload and request identity
+ok 4 - all transport actions keep their serializable payload and request identity
+  ---
+  duration_ms: 21.2119
+  type: 'test'
+  ...
+# Subtest: unknown actions and embedded credentials never reach the native transport
+ok 5 - unknown actions and embedded credentials never reach the native transport
+  ---
+  duration_ms: 4.1398
+  type: 'test'
+  ...
+# Subtest: configure sends a transient credential, not a secret inside persistent config
+ok 6 - configure sends a transient credential, not a secret inside persistent config
+  ---
+  duration_ms: 0.6552
+  type: 'test'
+  ...
+# Subtest: audioBlob is converted into base64 bytes with audio metadata only
+ok 7 - audioBlob is converted into base64 bytes with audio metadata only
+  ---
+  duration_ms: 1.155
+  type: 'test'
+  ...
+# Subtest: malformed, oversized or header-injecting audio is rejected before transport
+ok 8 - malformed, oversized or header-injecting audio is rejected before transport
+  ---
+  duration_ms: 11.8707
+  type: 'test'
+  ...
+# Subtest: aborted signals send no request or cancel precisely the pending native request
+ok 9 - aborted signals send no request or cancel precisely the pending native request
+  ---
+  duration_ms: 18.3702
+  type: 'test'
+  ...
+# Subtest: native error messages and causes cannot disclose credentials
+ok 10 - native error messages and causes cannot disclose credentials
+  ---
+  duration_ms: 2.0344
+  type: 'test'
+  ...
+# Subtest: jobs stay independent from disabled autonomy and proposals remain pending
+ok 11 - jobs stay independent from disabled autonomy and proposals remain pending
+  ---
+  duration_ms: 8.2145
+  type: 'test'
+  ...
+# Subtest: bridge also accepts the exact request({action,payload}) transport envelope
+ok 12 - bridge also accepts the exact request({action,payload}) transport envelope
+  ---
+  duration_ms: 0.6707
+  type: 'test'
+  ...
+# Subtest: native replies are JSON-only and nested secret-bearing fields are omitted
+ok 13 - native replies are JSON-only and nested secret-bearing fields are omitted
+  ---
+  duration_ms: 0.766
+  type: 'test'
+  ...
+# Subtest: Capacitor model object is unwrapped into the shared id/name array contract
+ok 14 - Capacitor model object is unwrapped into the shared id/name array contract
+  ---
+  duration_ms: 0.5634
+  type: 'test'
+  ...
+# Subtest: real Java vault cipher randomizes IVs and rejects tampered ciphertext
+ok 15 - real Java vault cipher randomizes IVs and rejects tampered ciphertext
+  ---
+  duration_ms: 3936.9556
+  type: 'test'
+  ...
+# Subtest: real Java endpoint policy forbids credential-bearing plaintext and URL auth
+ok 16 - real Java endpoint policy forbids credential-bearing plaintext and URL auth
+  ---
+  duration_ms: 3762.5806
+  type: 'test'
+  ...
+# Subtest: real Java schedule policy declares minimum interval and handles overnight windows
+ok 17 - real Java schedule policy declares minimum interval and handles overnight windows
+  ---
+  duration_ms: 4618.8345
+  type: 'test'
+  ...
+# Subtest: real Java multipart policy rejects filename/header injection and identifies secrets
+ok 18 - real Java multipart policy rejects filename/header injection and identifies secrets
+  ---
+  duration_ms: 4724.2487
+  type: 'test'
+  ...
+# Subtest: background snapshot excludes denied categories and unrelated browser state
+ok 19 - background snapshot excludes denied categories and unrelated browser state
+  ---
+  duration_ms: 5.215
+  type: 'test'
+  ...
+# Subtest: real Java budgets and learning conditions do not introduce an implicit daily cap
+ok 20 - real Java budgets and learning conditions do not introduce an implicit daily cap
+  ---
+  duration_ms: 4937.2707
+  type: 'test'
+  ...
+# Subtest: real Java credential retention preserves blanks only for the same authorized destination
+ok 21 - real Java credential retention preserves blanks only for the same authorized destination
+  ---
+  duration_ms: 4146.3748
+  type: 'test'
+  ...
+# Subtest: Java harness never accepts an actual failed assertion or compiler diagnostics
+ok 22 - Java harness never accepts an actual failed assertion or compiler diagnostics
+  ---
+  duration_ms: 13639.2267
+  type: 'test'
+  ...
+# Subtest: notification permission is an explicit native action, never a configure side effect
+ok 23 - notification permission is an explicit native action, never a configure side effect
+  ---
+  duration_ms: 0.6515
+  type: 'test'
+  ...
+# Subtest: real Java notification policy defaults off and suppresses NO_ACTION
+ok 24 - real Java notification policy defaults off and suppresses NO_ACTION
+  ---
+  duration_ms: 4042.8554
+  type: 'test'
+  ...
+# Subtest: AbortSignal remains a control-only field in the exact envelope and malformed controls are rejected
+ok 25 - AbortSignal remains a control-only field in the exact envelope and malformed controls are rejected
+  ---
+  duration_ms: 1.0147
+  type: 'test'
+  ...
+# Subtest: Java timestamp parsing preserves fractional seconds and rejects invalid calendar dates
+ok 26 - Java timestamp parsing preserves fractional seconds and rejects invalid calendar dates
+  ---
+  duration_ms: 4891.1036
+  type: 'test'
+  ...
+# Subtest: secret field variants never escape through the JS boundary
+ok 27 - secret field variants never escape through the JS boundary
+  ---
+  duration_ms: 1.0124
+  type: 'test'
+  ...
+# Subtest: Java redaction removes literal and encoded credential echoes
+ok 28 - Java redaction removes literal and encoded credential echoes
+  ---
+  duration_ms: 4245.7402
+  type: 'test'
+  ...
+# Subtest: real native wire mapping preserves Google/Anthropic multi-tool return turns
+ok 29 - real native wire mapping preserves Google/Anthropic multi-tool return turns
+  ---
+  duration_ms: 5940.9602
+  type: 'test'
+  ...
+# Subtest: real native wire mapping uses official OpenAI token bound and structured Responses tool output
+ok 30 - real native wire mapping uses official OpenAI token bound and structured Responses tool output
+  ---
+  duration_ms: 4705.7002
+  type: 'test'
+  ...
+# Subtest: real native usage mapping keeps shared entries and unknown counts are not zero facts
+ok 31 - real native usage mapping keeps shared entries and unknown counts are not zero facts
+  ---
+  duration_ms: 4936.7941
+  type: 'test'
+  ...
+# Subtest: native wire tool arguments are JSON strings for OpenAI and Responses, objects for Google
+ok 32 - native wire tool arguments are JSON strings for OpenAI and Responses, objects for Google
+  ---
+  duration_ms: 4712.5134
+  type: 'test'
+  ...
+# Subtest: Q10 native job completion emits a stable event only for independent jobs
+ok 33 - Q10 native job completion emits a stable event only for independent jobs
+  ---
+  duration_ms: 5412.236
+  type: 'test'
+  ...
+# Subtest: Q10 stable native event has shared domain parity and no replay after seen
+ok 34 - Q10 stable native event has shared domain parity and no replay after seen
+  ---
+  duration_ms: 9.1009
+  type: 'test'
+  ...
+# Subtest: Q10 static Android wiring persists the event before scheduling and sync retains native pending events
+ok 35 - Q10 static Android wiring persists the event before scheduling and sync retains native pending events
+  ---
+  duration_ms: 1.0931
+  type: 'test'
+  ...
+# Subtest: real transport forwards both audio Blob aliases through the native base64 boundary
+ok 36 - real transport forwards both audio Blob aliases through the native base64 boundary
+  ---
+  duration_ms: 2.5585
+  type: 'test'
+  ...
+# Subtest: review normalized secret names reject punctuation variants without erasing metadata flags
+ok 37 - review normalized secret names reject punctuation variants without erasing metadata flags
+  ---
+  duration_ms: 0.9169
+  type: 'test'
+  ...
+# Subtest: review real Java config whitelist and punctuation normalization preserve only public provider fields
+ok 38 - review real Java config whitelist and punctuation normalization preserve only public provider fields
+  ---
+  duration_ms: 4511.1336
+  type: 'test'
+  ...
+# Subtest: review real Java credential identity includes protocol and region, not only provider/base
+ok 39 - review real Java credential identity includes protocol and region, not only provider/base
+  ---
+  duration_ms: 4999.1441
+  type: 'test'
+  ...
+# Subtest: review real Java foreground connection ignores the separate background switch
+ok 40 - review real Java foreground connection ignores the separate background switch
+  ---
+  duration_ms: 4455.2494
+  type: 'test'
+  ...
+# Subtest: review static lifecycle clears sensitive pending results and never overwrites connection with background enabled
+ok 41 - review static lifecycle clears sensitive pending results and never overwrites connection with background enabled
+  ---
+  duration_ms: 0.7122
+  type: 'test'
+  ...
+# Subtest: review real Java blocks HTTPS private/metadata hosts and any private DNS answer
+ok 42 - review real Java blocks HTTPS private/metadata hosts and any private DNS answer
+  ---
+  duration_ms: 4016.25
+  type: 'test'
+  ...
+# Subtest: review real Java event merge retains all stable pending types and drops done replays
+ok 43 - review real Java event merge retains all stable pending types and drops done replays
+  ---
+  duration_ms: 4094.8257
+  type: 'test'
+  ...
+# Subtest: review real Java tool whitelist intersects global and autonomous capabilities
+ok 44 - review real Java tool whitelist intersects global and autonomous capabilities
+  ---
+  duration_ms: 4176.214
+  type: 'test'
+  ...
+# Subtest: review real Java failure result is main-readable and NO_ACTION stays out of the queue
+ok 45 - review real Java failure result is main-readable and NO_ACTION stays out of the queue
+  ---
+  duration_ms: 9065.3748
+  type: 'test'
+  ...
+# Subtest: review static worker enforces policies before committing and uses DNS precheck before native connection
+ok 46 - review static worker enforces policies before committing and uses DNS precheck before native connection
+  ---
+  duration_ms: 1.1366
+  type: 'test'
+  ...
+# Subtest: review real Java background persona includes twelve safe messages and non-overridable safety instructions
+ok 47 - review real Java background persona includes twelve safe messages and non-overridable safety instructions
+  ---
+  duration_ms: 4234.5355
+  type: 'test'
+  ...
+# Subtest: native snapshot uses the real worker minimal persona and permission-safe twelve-message projection
+ok 48 - native snapshot uses the real worker minimal persona and permission-safe twelve-message projection
+  ---
+  duration_ms: 4.0386
+  type: 'test'
+  ...
+# Subtest: static Android network XML permits only exact device loopback and never global cleartext
+ok 49 - static Android network XML permits only exact device loopback and never global cleartext
+  ---
+  duration_ms: 1.3811
+  type: 'test'
+  ...
+# Subtest: real Java TLS pinning routes every supported overload to vetted IP and retains the original TLS host
+ok 50 - real Java TLS pinning routes every supported overload to vetted IP and retains the original TLS host
+  ---
+  duration_ms: 4750.4905
+  type: 'test'
+  ...
+# Subtest: real Java TLS pinning rejects every mixed private DNS answer before connecting and cleans failed sockets
+ok 51 - real Java TLS pinning rejects every mixed private DNS answer before connecting and cleans failed sockets
+  ---
+  duration_ms: 4830.9676
+  type: 'test'
+  ...
+# Subtest: real Java TLS pinning installs a unique request factory without replacing system trust or hostname verification
+ok 52 - real Java TLS pinning installs a unique request factory without replacing system trust or hostname verification
+  ---
+  duration_ms: 3975.8961
+  type: 'test'
+  ...
+# Subtest: static native TLS pinning is installed before credentials and closed on cancellation and completion
+ok 53 - static native TLS pinning is installed before credentials and closed on cancellation and completion
+  ---
+  duration_ms: 0.6375
+  type: 'test'
+  ...
+# Subtest: real Java TLS pinning rejects unsupported routes before I/O and closes sockets returned after cancellation
+ok 54 - real Java TLS pinning rejects unsupported routes before I/O and closes sockets returned after cancellation
+  ---
+  duration_ms: 3782.2928
+  type: 'test'
+  ...
+# Subtest: skill real Java whitelist includes all CRUD and keeps permission/autonomy intersections
+ok 55 - skill real Java whitelist includes all CRUD and keeps permission/autonomy intersections
+  ---
+  duration_ms: 4013.4961
+  type: 'test'
+  ...
+# Subtest: web sync copies vendor assets recursively and preserves provenance bytes on repeated sync
+ok 56 - web sync copies vendor assets recursively and preserves provenance bytes on repeated sync
+  ---
+  duration_ms: 4111.6648
+  type: 'test'
+  ...
+# Subtest: web sync rejects a source hash mismatch before writing vendor assets
+ok 57 - web sync rejects a source hash mismatch before writing vendor assets
+  ---
+  duration_ms: 2671.9049
+  type: 'test'
+  ...
+# Subtest: web sync refreshes the knowledge page with a valid mobile return while preserving opener focus
+not ok 58 - web sync refreshes the knowledge page with a valid mobile return while preserving opener focus
+  ---
+  duration_ms: 1607.9491
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\mobile\\tests\\ai-web-sync.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: 'synced current page exposes its actual return action'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/tests/ai-web-sync.test.mjs:94:92)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: native back detects all dialog classes, stable collision-free IDs and preserves legacy drawer/page order
+ok 59 - native back detects all dialog classes, stable collision-free IDs and preserves legacy drawer/page order
+  ---
+  duration_ms: 10098.9674
+  type: 'test'
+  ...
+# Subtest: native back closes the focused top-layer dialog even when opened in reverse DOM order
+ok 60 - native back closes the focused top-layer dialog even when opened in reverse DOM order
+  ---
+  duration_ms: 8354.0988
+  type: 'test'
+  ...
+# Subtest: pending dialog cancel.preventDefault consumes repeated back without closing, navigating or exiting
+ok 61 - pending dialog cancel.preventDefault consumes repeated back without closing, navigating or exiting
+  ---
+  duration_ms: 7867.9375
+  type: 'test'
+  ...
+# Subtest: timetable cleanup runs once through native cancel, with fallback hook and cancellation guard
+ok 62 - timetable cleanup runs once through native cancel, with fallback hook and cancellation guard
+  ---
+  duration_ms: 8902.245
+  type: 'test'
+  ...
+# Subtest: back closes the topmost modal before changing page
+ok 63 - back closes the topmost modal before changing page
+  ---
+  duration_ms: 1.0287
+  type: 'test'
+  ...
+# Subtest: back returns to the configured default page when away from it
+ok 64 - back returns to the configured default page when away from it
+  ---
+  duration_ms: 0.803
+  type: 'test'
+  ...
+# Subtest: back exits the app on the configured default page
+ok 65 - back exits the app on the configured default page
+  ---
+  duration_ms: 0.7479
+  type: 'test'
+  ...
+# Subtest: creates and validates an application backup document
+ok 66 - creates and validates an application backup document
+  ---
+  duration_ms: 3.9201
+  type: 'test'
+  ...
+# Subtest: rejects malformed backups without accepting partial state
+ok 67 - rejects malformed backups without accepting partial state
+  ---
+  duration_ms: 0.4204
+  type: 'test'
+  ...
+# Subtest: creates one automatic backup per local calendar date
+ok 68 - creates one automatic backup per local calendar date
+  ---
+  duration_ms: 0.4131
+  type: 'test'
+  ...
+# Subtest: creates at most one daily backup for the same date
+ok 69 - creates at most one daily backup for the same date
+  ---
+  duration_ms: 3.3822
+  type: 'test'
+  ...
+# Subtest: exports current state through filesystem and share
+ok 70 - exports current state through filesystem and share
+  ---
+  duration_ms: 2.0547
+  type: 'test'
+  ...
+# Subtest: rejects malformed import before touching current data
+ok 71 - rejects malformed import before touching current data
+  ---
+  duration_ms: 3.8473
+  type: 'test'
+  ...
+# Subtest: creates a current backup before replacing data on valid import
+ok 72 - creates a current backup before replacing data on valid import
+  ---
+  duration_ms: 0.8256
+  type: 'test'
+  ...
+# Subtest: mobile entry preserves the original UI and adds native bootstrap
+ok 73 - mobile entry preserves the original UI and adds native bootstrap
+  ---
+  duration_ms: 5.7611
+  type: 'test'
+  ...
+# Subtest: mobile entry is offline-ready and has touch-safe narrow layout rules
+ok 74 - mobile entry is offline-ready and has touch-safe narrow layout rules
+  ---
+  duration_ms: 6.284
+  type: 'test'
+  ...
+# Subtest: mobile source ships the classic settings runtime referenced by its synced HTML
+ok 75 - mobile source ships the classic settings runtime referenced by its synced HTML
+  ---
+  duration_ms: 5.191
+  type: 'test'
+  ...
+# Subtest: initializes SQLite schema and returns default state when empty
+ok 76 - initializes SQLite schema and returns default state when empty
+  ---
+  duration_ms: 5.4861
+  type: 'test'
+  ...
+# Subtest: serializes immediate saves and writes each snapshot in order
+ok 77 - serializes immediate saves and writes each snapshot in order
+  ---
+  duration_ms: 9.5778
+  type: 'test'
+  ...
+# Subtest: replaces the database inside one transaction
+ok 78 - replaces the database inside one transaction
+  ---
+  duration_ms: 3.4863
+  type: 'test'
+  ...
+# Subtest: normalizes every persisted record with stable id and timestamps
+ok 79 - normalizes every persisted record with stable id and timestamps
+  ---
+  duration_ms: 4.4625
+  type: 'test'
+  ...
+# Subtest: round trips the existing front-end state shape through entity rows
+ok 80 - round trips the existing front-end state shape through entity rows
+  ---
+  duration_ms: 10.3364
+  type: 'test'
+  ...
+# Subtest: stamps changed records while preserving createdAt and removes deleted rows
+ok 81 - stamps changed records while preserving createdAt and removes deleted rows
+  ---
+  duration_ms: 5.7788
+  type: 'test'
+  ...
+# Subtest: mobile SQLite rows preserve timetable semester and course records
+ok 82 - mobile SQLite rows preserve timetable semester and course records
+  ---
+  duration_ms: 15.0004
+  type: 'test'
+  ...
+# Subtest: normalizing legacy mobile state adds an empty timetable without dropping existing data
+ok 83 - normalizing legacy mobile state adds an empty timetable without dropping existing data
+  ---
+  duration_ms: 0.8252
+  type: 'test'
+  ...
+# Subtest: mobile SQLite rows preserve editable timetable plans and their selected state
+ok 84 - mobile SQLite rows preserve editable timetable plans and their selected state
+  ---
+  duration_ms: 2.3375
+  type: 'test'
+  ...
+# Subtest: writes a JSON timetable into cache then invokes the native share sheet
+ok 85 - writes a JSON timetable into cache then invokes the native share sheet
+  ---
+  duration_ms: 6.099
+  type: 'test'
+  ...
+# Subtest: shares generated PNG from cache as binary without UTF8 encoding
+ok 86 - shares generated PNG from cache as binary without UTF8 encoding
+  ---
+  duration_ms: 0.8203
+  type: 'test'
+  ...
+# Subtest: image sharing refuses invalid base64 before touching the filesystem
+ok 87 - image sharing refuses invalid base64 before touching the filesystem
+  ---
+  duration_ms: 1.1092
+  type: 'test'
+  ...
+# Subtest: generic share preserves base64 bytes and uses Share.files for image/png
+ok 88 - generic share preserves base64 bytes and uses Share.files for image/png
+  ---
+  duration_ms: 1.6646
+  type: 'test'
+  ...
+# Subtest: generic share preserves base64 bytes and uses Share.files for text/plain
+ok 89 - generic share preserves base64 bytes and uses Share.files for text/plain
+  ---
+  duration_ms: 0.8891
+  type: 'test'
+  ...
+# Subtest: generic share preserves base64 bytes and uses Share.files for application/json
+ok 90 - generic share preserves base64 bytes and uses Share.files for application/json
+  ---
+  duration_ms: 0.4647
+  type: 'test'
+  ...
+# Subtest: generic filenames are path-safe with exactly one MIME-selected extension
+ok 91 - generic filenames are path-safe with exactly one MIME-selected extension
+  ---
+  duration_ms: 1.7536
+  type: 'test'
+  ...
+# Subtest: generic PNG validation accepts multi-megabyte exports without regexp stack overflow
+ok 92 - generic PNG validation accepts multi-megabyte exports without regexp stack overflow
+  ---
+  duration_ms: 117.204
+  type: 'test'
+  ...
+# Subtest: generic sharing rejects nonallowlisted MIME and malformed base64 before cache or share calls
+ok 93 - generic sharing rejects nonallowlisted MIME and malformed base64 before cache or share calls
+  ---
+  duration_ms: 11.1764
+  type: 'test'
+  ...
+# Subtest: generic sharing waits for cache write and then native share completion
+ok 94 - generic sharing waits for cache write and then native share completion
+  ---
+  duration_ms: 36.7908
+  type: 'test'
+  ...
+# Subtest: generic cache failure or missing URI never invokes share
+ok 95 - generic cache failure or missing URI never invokes share
+  ---
+  duration_ms: 1.3692
+  type: 'test'
+  ...
+# Subtest: generic share cancellation and errors propagate without a fake success result
+ok 96 - generic share cancellation and errors propagate without a fake success result
+  ---
+  duration_ms: 0.7906
+  type: 'test'
+  ...
+# Subtest: native storage facade exposes shareTimetableFile forwarding the payload and native result
+ok 97 - native storage facade exposes shareTimetableFile forwarding the payload and native result
+  ---
+  duration_ms: 47.9845
+  type: 'test'
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 96
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150252.0698

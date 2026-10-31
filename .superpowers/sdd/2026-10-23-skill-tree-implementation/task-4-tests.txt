@@ -1,0 +1,688 @@
+TAP version 13
+# Subtest: defaults contain complete separate non-secret config and safe autonomy
+ok 1 - defaults contain complete separate non-secret config and safe autonomy
+  ---
+  duration_ms: 6.3521
+  type: 'test'
+  ...
+# Subtest: normalization strips nested secrets, preserves approved and cancelled history, is detached
+ok 2 - normalization strips nested secrets, preserves approved and cancelled history, is detached
+  ---
+  duration_ms: 4.3124
+  type: 'test'
+  ...
+# Subtest: information read respects categories and never exposes full state or credentials
+ok 3 - information read respects categories and never exposes full state or credentials
+  ---
+  duration_ms: 31.2624
+  type: 'test'
+  ...
+# Subtest: tools expose function-style JSON schemas with actual business fields, not generic paths
+ok 4 - tools expose function-style JSON schemas with actual business fields, not generic paths
+  ---
+  duration_ms: 4.9597
+  type: 'test'
+  ...
+# Subtest: task preview leaves state byte-identical; approval writes task and retains history
+ok 5 - task preview leaves state byte-identical; approval writes task and retains history
+  ---
+  duration_ms: 15.1137
+  type: 'test'
+  ...
+# Subtest: cancel retains cancellation history without changing business state, even after uninstall
+ok 6 - cancel retains cancellation history without changing business state, even after uninstall
+  ---
+  duration_ms: 3.236
+  type: 'test'
+  ...
+# Subtest: editable preview is recalculated; tampered after snapshot cannot inject data
+ok 7 - editable preview is recalculated; tampered after snapshot cannot inject data
+  ---
+  duration_ms: 4.1618
+  type: 'test'
+  ...
+# Subtest: approve rechecks installation, capabilities and category permission, atomically rejects
+ok 8 - approve rechecks installation, capabilities and category permission, atomically rejects
+  ---
+  duration_ms: 23.5624
+  type: 'test'
+  ...
+# Subtest: snapshot conflicts reject stale business changes but unrelated changes survive
+ok 9 - snapshot conflicts reject stale business changes but unrelated changes survive
+  ---
+  duration_ms: 6.1343
+  type: 'test'
+  ...
+# Subtest: fixed arguments reject path, eval, prototype pollution and invalid tasks
+ok 10 - fixed arguments reject path, eval, prototype pollution and invalid tasks
+  ---
+  duration_ms: 1.9144
+  type: 'test'
+  ...
+# Subtest: course update uses real timetable course format and codec validation
+ok 11 - course update uses real timetable course format and codec validation
+  ---
+  duration_ms: 8.266
+  type: 'test'
+  ...
+# Subtest: plan block update uses plans.cards and validates time, weekdays and weekRule
+ok 12 - plan block update uses plans.cards and validates time, weekdays and weekRule
+  ---
+  duration_ms: 8.8662
+  type: 'test'
+  ...
+# Subtest: sleep CRUD derives real duration, rejects duplicate wake day and invalid health input
+ok 13 - sleep CRUD derives real duration, rejects duplicate wake day and invalid health input
+  ---
+  duration_ms: 38.5077
+  type: 'test'
+  ...
+# Subtest: exercise CRUD preserves existing SP policy and does not award on preview/edit/delete
+ok 14 - exercise CRUD preserves existing SP policy and does not award on preview/edit/delete
+  ---
+  duration_ms: 7.3911
+  type: 'test'
+  ...
+# Subtest: keydate CRUD supports legacy index identifiers and never replaces old dates
+ok 15 - keydate CRUD supports legacy index identifiers and never replaces old dates
+  ---
+  duration_ms: 5.7666
+  type: 'test'
+  ...
+# Subtest: event CRUD writes existing title/date/priority/completed/records schema
+ok 16 - event CRUD writes existing title/date/priority/completed/records schema
+  ---
+  duration_ms: 6.8428
+  type: 'test'
+  ...
+# Subtest: plugin install enables only known actual IDs and preserves other settings
+ok 17 - plugin install enables only known actual IDs and preserves other settings
+  ---
+  duration_ms: 2.4237
+  type: 'test'
+  ...
+# Subtest: report annotation snapshots immutable range and batch blockId/comment/score; history keeps latest
+ok 18 - report annotation snapshots immutable range and batch blockId/comment/score; history keeps latest
+  ---
+  duration_ms: 33.4575
+  type: 'test'
+  ...
+# Subtest: reminder preview is a real confirmed activity, never an unapproved notification
+ok 19 - reminder preview is a real confirmed activity, never an unapproved notification
+  ---
+  duration_ms: 2.1861
+  type: 'test'
+  ...
+# Subtest: job create/update/cancel require preview and keep cancelled job history
+ok 20 - job create/update/cancel require preview and keep cancelled job history
+  ---
+  duration_ms: 7.7488
+  type: 'test'
+  ...
+# Subtest: trigger config is previewed and validates whitelist, interval, window and conditions
+ok 21 - trigger config is previewed and validates whitelist, interval, window and conditions
+  ---
+  duration_ms: 5.0107
+  type: 'test'
+  ...
+# Subtest: createAdvisorJob validates once/daily/weekly schedule rather than accepting malformed work
+ok 22 - createAdvisorJob validates once/daily/weekly schedule rather than accepting malformed work
+  ---
+  duration_ms: 1.6287
+  type: 'test'
+  ...
+# Subtest: triggers are pure, deterministic and off by default
+ok 23 - triggers are pure, deterministic and off by default
+  ---
+  duration_ms: 2.0215
+  type: 'test'
+  ...
+# Subtest: interval trigger respects window, last activity, seen keys and installation
+ok 24 - interval trigger respects window, last activity, seen keys and installation
+  ---
+  duration_ms: 18.6996
+  type: 'test'
+  ...
+# Subtest: configured watched events at maximum frequency are deduplicated, with no daily four-run cap
+ok 25 - configured watched events at maximum frequency are deduplicated, with no daily four-run cap
+  ---
+  duration_ms: 3.0063
+  type: 'test'
+  ...
+# Subtest: daily goal 40 percent condition observes today focus data and the 16:30 boundary
+ok 26 - daily goal 40 percent condition observes today focus data and the 16:30 boundary
+  ---
+  duration_ms: 4.7948
+  type: 'test'
+  ...
+# Subtest: once, daily and weekly jobs run with autonomy off and outside autonomy hours; never mutate run state
+ok 27 - once, daily and weekly jobs run with autonomy off and outside autonomy hours; never mutate run state
+  ---
+  duration_ms: 3.4858
+  type: 'test'
+  ...
+# Subtest: tool read is immediate read-only data; disallowed state cannot propose mutations
+ok 28 - tool read is immediate read-only data; disallowed state cannot propose mutations
+  ---
+  duration_ms: 1.5592
+  type: 'test'
+  ...
+# Subtest: knowledge context reads only installed pluginData and skillProgress, never unrelated storage
+ok 29 - knowledge context reads only installed pluginData and skillProgress, never unrelated storage
+  ---
+  duration_ms: 1.5477
+  type: 'test'
+  ...
+# Subtest: knowledge card interactions require installed plugin, use real cards schema and preserve review history
+ok 30 - knowledge card interactions require installed plugin, use real cards schema and preserve review history
+  ---
+  duration_ms: 6.3241
+  type: 'test'
+  ...
+# Subtest: knowledge apply rejects refreshed external snapshot conflicts without overwriting data
+ok 31 - knowledge apply rejects refreshed external snapshot conflicts without overwriting data
+  ---
+  duration_ms: 2.6503
+  type: 'test'
+  ...
+# Subtest: skill note interaction writes only manualNotes and preserves hours, points and history
+ok 32 - skill note interaction writes only manualNotes and preserves hours, points and history
+  ---
+  duration_ms: 29.1394
+  type: 'test'
+  ...
+# Subtest: knowledge resource context allowlists metadata and never sends file bytes or opaque arbitrary fields
+ok 33 - knowledge resource context allowlists metadata and never sends file bytes or opaque arbitrary fields
+  ---
+  duration_ms: 0.8218
+  type: 'test'
+  ...
+# Subtest: editable style, connection metadata and launcher survive normalization without credentials
+ok 34 - editable style, connection metadata and launcher survive normalization without credentials
+  ---
+  duration_ms: 0.9245
+  type: 'test'
+  ...
+# Subtest: timer.ended and job.executed are independent subscribed event triggers
+ok 35 - timer.ended and job.executed are independent subscribed event triggers
+  ---
+  duration_ms: 4.2124
+  type: 'test'
+  ...
+# Subtest: task skill node identifiers cannot carry prototype keys into the legacy skill progress map
+ok 36 - task skill node identifiers cannot carry prototype keys into the legacy skill progress map
+  ---
+  duration_ms: 0.6475
+  type: 'test'
+  ...
+# Subtest: new knowledge card keeps caller calendar date across the UTC midnight boundary
+ok 37 - new knowledge card keeps caller calendar date across the UTC midnight boundary
+  ---
+  duration_ms: 2.0724
+  type: 'test'
+  ...
+# Subtest: denied report health block cannot bypass permission through a mixed annotation batch
+ok 38 - denied report health block cannot bypass permission through a mixed annotation batch
+  ---
+  duration_ms: 1.4501
+  type: 'test'
+  ...
+# Subtest: persisted report proposals reject a changed range and stale source aggregates on approval
+ok 39 - persisted report proposals reject a changed range and stale source aggregates on approval
+  ---
+  duration_ms: 5.0277
+  type: 'test'
+  ...
+# Subtest: configured autonomy budgets and capability denial never suppress explicit jobs
+ok 40 - configured autonomy budgets and capability denial never suppress explicit jobs
+  ---
+  duration_ms: 2.6054
+  type: 'test'
+  ...
+# Subtest: overnight autonomy window and recurring job day use the explicit now offset
+ok 41 - overnight autonomy window and recurring job day use the explicit now offset
+  ---
+  duration_ms: 1.458
+  type: 'test'
+  ...
+# Subtest: OAI JSON argument strings and dotted aliases run real tools without changing the input
+ok 42 - OAI JSON argument strings and dotted aliases run real tools without changing the input
+  ---
+  duration_ms: 2.1761
+  type: 'test'
+  ...
+# Subtest: knowledge previews and history contain no resource file bytes while draft preserves them
+ok 43 - knowledge previews and history contain no resource file bytes while draft preserves them
+  ---
+  duration_ms: 2.4876
+  type: 'test'
+  ...
+# Subtest: category context rejects opaque nested source fields instead of blindly sending full timetable and health objects
+ok 44 - category context rejects opaque nested source fields instead of blindly sending full timetable and health objects
+  ---
+  duration_ms: 1.6769
+  type: 'test'
+  ...
+# Subtest: event trigger metadata never forwards arbitrary event payload or file bytes
+ok 45 - event trigger metadata never forwards arbitrary event payload or file bytes
+  ---
+  duration_ms: 0.937
+  type: 'test'
+  ...
+# Subtest: secret field variants are removed from histories and custom styles while connection flags remain
+ok 46 - secret field variants are removed from histories and custom styles while connection flags remain
+  ---
+  duration_ms: 0.8754
+  type: 'test'
+  ...
+# Subtest: notifications are opt-in non-secret config and preserve the user enabled switch
+ok 47 - notifications are opt-in non-secret config and preserve the user enabled switch
+  ---
+  duration_ms: 0.627
+  type: 'test'
+  ...
+# Subtest: learning context includes real SP, streak and known SP history fields under learning permission
+ok 48 - learning context includes real SP, streak and known SP history fields under learning permission
+  ---
+  duration_ms: 12.6496
+  type: 'test'
+  ...
+# Subtest: privacy exercise preview projects both snapshots but keeps complete local SP conflict history
+ok 49 - privacy exercise preview projects both snapshots but keeps complete local SP conflict history
+  ---
+  duration_ms: 7.9771
+  type: 'test'
+  ...
+# Subtest: privacy exercise preview exposes learning SP only with permission and edit/delete delta stays zero
+ok 50 - privacy exercise preview exposes learning SP only with permission and edit/delete delta stays zero
+  ---
+  duration_ms: 10.7151
+  type: 'test'
+  ...
+# Subtest: privacy report preview filters each historical block in before and after without deleting local annotations
+ok 51 - privacy report preview filters each historical block in before and after without deleting local annotations
+  ---
+  duration_ms: 32.1741
+  type: 'test'
+  ...
+# Subtest: privacy report preview supports health alone and revoked learning hides comments in nested report data
+ok 52 - privacy report preview supports health alone and revoked learning hides comments in nested report data
+  ---
+  duration_ms: 10.6232
+  type: 'test'
+  ...
+# Subtest: privacy context keeps actual day-record fields but excludes nested historical proposals and annotations
+ok 53 - privacy context keeps actual day-record fields but excludes nested historical proposals and annotations
+  ---
+  duration_ms: 0.9234
+  type: 'test'
+  ...
+# Subtest: privacy knowledge preview projects binary-free before and after with typed review history
+ok 54 - privacy knowledge preview projects binary-free before and after with typed review history
+  ---
+  duration_ms: 4.1182
+  type: 'test'
+  ...
+# Subtest: privacy preview fails closed without current config or revoked capability and never echoes raw args
+ok 55 - privacy preview fails closed without current config or revoked capability and never echoes raw args
+  ---
+  duration_ms: 2.4228
+  type: 'test'
+  ...
+# Subtest: privacy neutral controls never forward unrelated activity or unclassified job text when any category is denied
+ok 56 - privacy neutral controls never forward unrelated activity or unclassified job text when any category is denied
+  ---
+  duration_ms: 4.4236
+  type: 'test'
+  ...
+# Subtest: privacy preview covers every registered mutation with whitelisted snapshots and no secret or opaque references
+ok 57 - privacy preview covers every registered mutation with whitelisted snapshots and no secret or opaque references
+  ---
+  duration_ms: 113.0415
+  type: 'test'
+  ...
+# Subtest: failed model test persists a safe failure and clears an earlier verified state
+ok 58 - failed model test persists a safe failure and clears an earlier verified state
+  ---
+  duration_ms: 16.5631
+  type: 'test'
+  ...
+# Subtest: page status clears persisted configured credentials when the current runtime has none
+ok 59 - page status clears persisted configured credentials when the current runtime has none
+  ---
+  duration_ms: 2.5354
+  type: 'test'
+  ...
+# Subtest: saving playback-only voice settings does not reconfigure the verified model connection
+ok 60 - saving playback-only voice settings does not reconfigure the verified model connection
+  ---
+  duration_ms: 8.7973
+  type: 'test'
+  ...
+# Subtest: model discovery credential failure also clears the service connection chip state
+ok 61 - model discovery credential failure also clears the service connection chip state
+  ---
+  duration_ms: 2.6633
+  type: 'test'
+  ...
+# Subtest: an unconfirmed model test result is not stored as a verified connection
+ok 62 - an unconfirmed model test result is not stored as a verified connection
+  ---
+  duration_ms: 16.1102
+  type: 'test'
+  ...
+# Subtest: permission denial during model discovery clears the service connection chip
+ok 63 - permission denial during model discovery clears the service connection chip
+  ---
+  duration_ms: 3.0418
+  type: 'test'
+  ...
+# Subtest: model task calls produce editable previews and only approval commits real data
+ok 64 - model task calls produce editable previews and only approval commits real data
+  ---
+  duration_ms: 71.0731
+  type: 'test'
+  ...
+# Subtest: cancellation and changed snapshots never apply previewed mutations
+ok 65 - cancellation and changed snapshots never apply previewed mutations
+  ---
+  duration_ms: 43.8618
+  type: 'test'
+  ...
+# Subtest: cancelled or uninstalled generations cannot append late responses or proposals
+ok 66 - cancelled or uninstalled generations cannot append late responses or proposals
+  ---
+  duration_ms: 22.1476
+  type: 'test'
+  ...
+# Subtest: revoked health permission forbids sending a report health reference
+ok 67 - revoked health permission forbids sending a report health reference
+  ---
+  duration_ms: 21.6044
+  type: 'test'
+  ...
+# Subtest: uninstall revokes credentials and jobs while preserving profile, chats and annotation history
+ok 68 - uninstall revokes credentials and jobs while preserving profile, chats and annotation history
+  ---
+  duration_ms: 3.2048
+  type: 'test'
+  ...
+# Subtest: background result remains retrievable when primary persistence fails and is acknowledged after commit
+ok 69 - background result remains retrievable when primary persistence fails and is acknowledged after commit
+  ---
+  duration_ms: 10.5741
+  type: 'test'
+  ...
+# Subtest: turning custom speech recognition off removes its gateway configuration
+ok 70 - turning custom speech recognition off removes its gateway configuration
+  ---
+  duration_ms: 2.4053
+  type: 'test'
+  ...
+# Subtest: stop aborts an in-flight speech request and discards its late result
+ok 71 - stop aborts an in-flight speech request and discards its late result
+  ---
+  duration_ms: 1.4571
+  type: 'test'
+  ...
+# Subtest: late background polls cannot revive a plugin after uninstall
+ok 72 - late background polls cannot revive a plugin after uninstall
+  ---
+  duration_ms: 2.7931
+  type: 'test'
+  ...
+# Subtest: revoked background data is not relabelled and replayed as safe history
+ok 73 - revoked background data is not relabelled and replayed as safe history
+  ---
+  duration_ms: 7.6746
+  type: 'test'
+  ...
+# Subtest: late connection setup after uninstall cannot restore configured status
+ok 74 - late connection setup after uninstall cannot restore configured status
+  ---
+  duration_ms: 49.2583
+  type: 'test'
+  ...
+# Subtest: historical full-category tool reads are excluded after permission revocation
+ok 75 - historical full-category tool reads are excluded after permission revocation
+  ---
+  duration_ms: 20.0718
+  type: 'test'
+  ...
+# Subtest: each reply inherits every category of history actually sent to the model
+ok 76 - each reply inherits every category of history actually sent to the model
+  ---
+  duration_ms: 42.1029
+  type: 'test'
+  ...
+# Subtest: background autonomous proposals cannot exceed the user autonomous capability subset
+ok 77 - background autonomous proposals cannot exceed the user autonomous capability subset
+  ---
+  duration_ms: 4.3267
+  type: 'test'
+  ...
+# Subtest: polling completed jobs does not manufacture duplicate job.executed events already owned by the host
+ok 78 - polling completed jobs does not manufacture duplicate job.executed events already owned by the host
+  ---
+  duration_ms: 5.4002
+  type: 'test'
+  ...
+# Subtest: connection reconfiguration is serialized so stale cleanup cannot clear a newer key
+ok 79 - connection reconfiguration is serialized so stale cleanup cannot clear a newer key
+  ---
+  duration_ms: 75.5397
+  type: 'test'
+  ...
+# Subtest: exercise model previews never disclose revoked learning SP history while local snapshots preserve it
+ok 80 - exercise model previews never disclose revoked learning SP history while local snapshots preserve it
+  ---
+  duration_ms: 57.1479
+  type: 'test'
+  ...
+# Subtest: report tool previews filter historical annotations from currently denied report categories
+ok 81 - report tool previews filter historical annotations from currently denied report categories
+  ---
+  duration_ms: 12.02
+  type: 'test'
+  ...
+# Subtest: multi-round tool conversations preserve provider thought signatures
+ok 82 - multi-round tool conversations preserve provider thought signatures
+  ---
+  duration_ms: 6.1148
+  type: 'test'
+  ...
+# Subtest: browser recognition passes the actual window payload without requiring a custom model
+ok 83 - browser recognition passes the actual window payload without requiring a custom model
+  ---
+  duration_ms: 0.9006
+  type: 'test'
+  ...
+# Subtest: one-time model consent is bound to the current STT endpoint and is never persisted
+ok 84 - one-time model consent is bound to the current STT endpoint and is never persisted
+  ---
+  duration_ms: 2.3141
+  type: 'test'
+  ...
+# Subtest: custom voice credentials cannot be silently discarded before a secure connection is configured
+ok 85 - custom voice credentials cannot be silently discarded before a secure connection is configured
+  ---
+  duration_ms: 0.7606
+  type: 'test'
+  ...
+# Subtest: restore suspension stops old background snapshots before replacing app data without sending business contents
+ok 86 - restore suspension stops old background snapshots before replacing app data without sending business contents
+  ---
+  duration_ms: 0.9251
+  type: 'test'
+  ...
+# Subtest: failed first configuration and failed revocation cannot falsely finish uninstall
+ok 87 - failed first configuration and failed revocation cannot falsely finish uninstall
+  ---
+  duration_ms: 3.057
+  type: 'test'
+  ...
+# Subtest: configuration intent must persist before any credential is sent and cleanup state survives normalization
+ok 88 - configuration intent must persist before any credential is sent and cleanup state survives normalization
+  ---
+  duration_ms: 49.816
+  type: 'test'
+  ...
+# Subtest: reference picker preserves one plan and report date scope in outgoing context
+ok 89 - reference picker preserves one plan and report date scope in outgoing context
+  ---
+  duration_ms: 24.7601
+  type: 'test'
+  ...
+# Subtest: report source remains available with only health or events permission
+ok 90 - report source remains available with only health or events permission
+  ---
+  duration_ms: 4.1947
+  type: 'test'
+  ...
+# Subtest: interactive cards default enabled and explicit disable suppresses tools and fallback cards
+ok 91 - interactive cards default enabled and explicit disable suppresses tools and fallback cards
+  ---
+  duration_ms: 28.675
+  type: 'test'
+  ...
+# Subtest: skill CRUD is strict and atomic with status, permission race and stale refusal
+ok 92 - skill CRUD is strict and atomic with status, permission race and stale refusal
+  ---
+  duration_ms: 64.4062
+  type: 'test'
+  ...
+# Subtest: controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+ok 93 - controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+  ---
+  duration_ms: 191.4367
+  type: 'test'
+  ...
+# Subtest: background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+ok 94 - background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+  ---
+  duration_ms: 77.1765
+  type: 'test'
+  ...
+# Subtest: read capability limits information context and growth injection is refused
+ok 95 - read capability limits information context and growth injection is refused
+  ---
+  duration_ms: 2.916
+  type: 'test'
+  ...
+# Subtest: all four object categories CRUD enforce independent permissions and recover original IDs
+ok 96 - all four object categories CRUD enforce independent permissions and recover original IDs
+  ---
+  duration_ms: 2509.5338
+  type: 'test'
+  ...
+# Subtest: concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+ok 97 - concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+  ---
+  duration_ms: 57.6579
+  type: 'test'
+  ...
+# Subtest: background projection contains only readable static/current information, no migration or evidence history
+ok 98 - background projection contains only readable static/current information, no migration or evidence history
+  ---
+  duration_ms: 11.3851
+  type: 'test'
+  ...
+# Subtest: archive preview lists affected routes and successors without removing constraints
+ok 99 - archive preview lists affected routes and successors without removing constraints
+  ---
+  duration_ms: 5.4128
+  type: 'test'
+  ...
+# Subtest: atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+ok 100 - atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+  ---
+  duration_ms: 6.7702
+  type: 'test'
+  ...
+# Subtest: explicit knowledge evidence freezes selected version and never resolves an existing quote again
+ok 101 - explicit knowledge evidence freezes selected version and never resolves an existing quote again
+  ---
+  duration_ms: 4.4507
+  type: 'test'
+  ...
+# Subtest: confirmed advisor calibration works on locked nodes without fabricating learning time
+ok 102 - confirmed advisor calibration works on locked nodes without fabricating learning time
+  ---
+  duration_ms: 52.1074
+  type: 'test'
+  ...
+# Subtest: stable milestone events share existing background trigger dedup
+ok 103 - stable milestone events share existing background trigger dedup
+  ---
+  duration_ms: 4.1271
+  type: 'test'
+  ...
+# Subtest: model archive impact respects independent read capabilities
+ok 104 - model archive impact respects independent read capabilities
+  ---
+  duration_ms: 24.0994
+  type: 'test'
+  ...
+# Subtest: review1 disabled existing learning cannot clear authority; trusted metadata-only keeps all associations
+ok 105 - review1 disabled existing learning cannot clear authority; trusted metadata-only keeps all associations
+  ---
+  duration_ms: 54.1769
+  type: 'test'
+  ...
+# Subtest: trusted learning transaction atomically records host reward, allocation, retry and pending intent
+ok 106 - trusted learning transaction atomically records host reward, allocation, retry and pending intent
+  ---
+  duration_ms: 8.8377
+  type: 'test'
+  ...
+# Subtest: trusted learning refuses locked/malformed allocations, stale revisions and plugin races without host writes
+ok 107 - trusted learning refuses locked/malformed allocations, stale revisions and plugin races without host writes
+  ---
+  duration_ms: 4.7627
+  type: 'test'
+  ...
+# Subtest: ordinary unassociated host learning remains available when corrupt skill initialization fails
+ok 108 - ordinary unassociated host learning remains available when corrupt skill initialization fails
+  ---
+  duration_ms: 0.8208
+  type: 'test'
+  ...
+# Subtest: commit failure preserves state and retry works
+ok 109 - commit failure preserves state and retry works
+  ---
+  duration_ms: 1.9791
+  type: 'test'
+  ...
+# Subtest: serial dispatch uses fresh state and rejects explicit stale revisions
+ok 110 - serial dispatch uses fresh state and rejects explicit stale revisions
+  ---
+  duration_ms: 70.2469
+  type: 'test'
+  ...
+# Subtest: guard rejects disable or revision races before synchronous mutation
+ok 111 - guard rejects disable or revision races before synchronous mutation
+  ---
+  duration_ms: 2.6287
+  type: 'test'
+  ...
+# Subtest: SP persistence failure rolls back wallet, claims, histories and notifications; retry once
+ok 112 - SP persistence failure rolls back wallet, claims, histories and notifications; retry once
+  ---
+  duration_ms: 4.2551
+  type: 'test'
+  ...
+# Subtest: initialize rejects corrupt restored state and snapshots are isolated between subscribers
+ok 113 - initialize rejects corrupt restored state and snapshots are isolated between subscribers
+  ---
+  duration_ms: 2.2425
+  type: 'test'
+  ...
+1..113
+# tests 113
+# suites 0
+# pass 113
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3859.6479

@@ -67,7 +67,7 @@ public class AdvisorWorker extends Worker {
             for(int i=0;i<events.length()&&remaining>0;i++){JSONObject event=events.optJSONObject(i);if(event==null||!contains(eventTypes,event.optString("type")))continue;
                 Object eventAt=event.has("createdAt")?event.opt("createdAt"):event.opt("at");long at=time(eventAt);if(eventAt!=null&&eventAt!=JSONObject.NULL&&(at<=0||at>now))continue;
                 String eventId=event.optString("id",eventAt==null?"":String.valueOf(eventAt));if(eventId.isEmpty())continue;
-                String id="event:"+event.optString("type")+":"+eventId;if(!seen(marks,id,now)){result.put(plan(id,"event","响应事件 "+event.optString("type")+"；只分析获准信息，任何修改先提案。",null));remaining--;}
+                String id="event:"+event.optString("type")+":"+eventId;if(!seen(marks,id,now)){result.put(plan(id,"event","响应事件 "+event.optString("type")+"；只分析获准信息，返回技能结构操作供宿主校验应用；校准及已有积累的目标修改须用户确认。后台只分析，不宣称已应用。",null));remaining--;}
             }
         }
         if(obj(config,"permissions").optBoolean("learning")){
@@ -77,13 +77,13 @@ public class AdvisorWorker extends Worker {
             for(int i=0;i<conditions.length()&&remaining>0;i++){JSONObject condition=conditions.getJSONObject(i);
                 if(!condition.optString("type").equals("daily-goal-below")||minute>=AdvisorPolicy.minuteOfDay(condition.optString("before")))continue;
                 double threshold=condition.optDouble("thresholdPercent",0);String id="condition:"+today+":"+i+":"+condition.optString("thresholdPercent")+":"+condition.optString("before");
-                if(AdvisorPolicy.goalBelow(goal,seconds,threshold)&&!seen(marks,id,now)){result.put(plan(id,"condition","今日学习时长低于日目标 "+threshold+"%；提供支持，任何修改先提案。",null));remaining--;}
+                if(AdvisorPolicy.goalBelow(goal,seconds,threshold)&&!seen(marks,id,now)){result.put(plan(id,"condition","今日学习时长低于日目标 "+threshold+"%；提供支持，返回技能结构操作供宿主校验应用；校准及已有积累的目标修改须用户确认。后台只分析，不宣称已应用。",null));remaining--;}
             }
         }
         long requested=autonomy.optLong("intervalMinutes",60),interval=AdvisorPolicy.periodicMinutes(requested)*60000;
         if(remaining>0&&(frequency.equals("interval")||frequency.equals("both"))&&(last==0||now-last>=interval)){
             String id="interval:"+requested+":"+(now/(requested*60000));
-            if(!seen(marks,id,now))result.put(plan(id,"interval","按自主行动设置检查获准信息；没有可行动变化时保持安静，任何修改先提案。",null));
+            if(!seen(marks,id,now))result.put(plan(id,"interval","按自主行动设置检查获准信息；没有可行动变化时保持安静，返回技能结构操作供宿主校验应用；校准及已有积累的目标修改须用户确认。后台只分析，不宣称已应用。",null));
         }
         return result;
     }

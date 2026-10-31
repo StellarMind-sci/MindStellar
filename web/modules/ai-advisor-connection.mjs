@@ -74,7 +74,7 @@ function createSingleConnection({fetch:fetcher,provider=createProviderClient({fe
   if(typeof action!=='string'||!payload||typeof payload!=='object'||Array.isArray(payload))throw new AdvisorError('request_invalid');
   if(action.startsWith('auth')){
    if(!auth)throw new AdvisorError('chatgpt_runtime_required');
-   if(action==='authBegin')return auth.begin(payload);if(action==='authStatus')return auth.status();if(action==='authCancel')return auth.cancel();
+   if(action==='authBegin')return auth.begin(payload);if(action==='authStatus')return auth.status(payload);if(action==='authCancel')return auth.cancel(payload);
    if(action==='authSelect'||action==='authSignOut'){cancel();return serial(async()=>{const result=await(action==='authSelect'?auth.select(payload):auth.signOut(payload));await clear();return result;});}
    throw new AdvisorError('action_unsupported');
   }

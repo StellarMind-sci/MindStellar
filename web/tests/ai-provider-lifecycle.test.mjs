@@ -129,6 +129,7 @@ test('real custom OAI configure/models/test/chat lifecycle preserves canonical t
 
 for (const protocol of ['anthropic', 'google']) test(`${protocol} maps tool definitions, replies and tool result history over HTTP`, async t => {
   const f = await fixture(t, x => {
+    if(protocol==='anthropic'&&x.url.endsWith('/models/fixture-model'))return {id:'fixture-model',max_tokens:65536};
     if (x.url.includes('/models') && !x.url.includes(':generateContent')) return protocol === 'google' ? { models: [{ name: 'models/fixture-model', supportedGenerationMethods: ['generateContent'] }] } : { data: [{ id: 'fixture-model' }], has_more: false };
     return protocol === 'anthropic' ? { content: [{type:'text',text:'review'},{type:'tool_use',id:'call-1',name:'propose_task',input:{title:'read'}}],usage:{input_tokens:4,output_tokens:2} } : { candidates: [{content:{role:'model',parts:[{text:'review'},{functionCall:{id:'call-1',name:'propose_task',args:{title:'read'}},thoughtSignature:'signed-part'}]}}],usageMetadata:{promptTokenCount:4,candidatesTokenCount:2,totalTokenCount:6} };
   });

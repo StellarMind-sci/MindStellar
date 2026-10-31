@@ -1,5 +1,7 @@
 // Shared, local line icons. Never interpolate model or file content into SVG.
 const paths={
+ save:'M5 3h12l4 4v14H3V3h2z M7 3v6h10V3 M7 21v-8h10v8',
+ copy:'M8 8h12v13H8z M4 16H2V2h13v3',edit:'M4 20l4-1L20 7l-4-4L4 15v5z M13 6l5 5',trash:'M3 6h18 M9 6V3h6v3 M6 6v15h12V6 M10 10v7 M14 10v7',
  sparkles:'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z M20 2v4 M18 4h4',
  brain:'M12 5c-3-4-8-1-6 3-4 1-4 6-1 7-2 4 4 7 7 3V5z M12 5c3-4 8-1 6 3 4 1 4 6 1 7 2 4-4 7-7 3 M8 8l1 3-3 2 M16 8l-1 3 3 2 M8 17l1-3 M16 17l-1-3',
  settings:'M10 3h4l1 3 3 1 3 3v4l-3 1-1 3-3 3h-4l-1-3-3-1-3-3v-4l3-1 1-3z M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
@@ -24,15 +26,17 @@ const paths={
 export function advisorIcon(name){return `<svg class="advisor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.sparkles}"/></svg>`;}
 
 export function advisorUsageView(data={}){
- const account=data.usage?.account,stale=account?.freshness==='stale';
+ const account=data.usage?.account,age=Date.now()-Date.parse(account?.observedAt),foreign=Boolean(account?.connectionId&&account.connectionId!==data.config?.connectionId||account?.model&&account.model!==data.config?.model),stale=account?.freshness==='stale'||Boolean(account?.observedAt&&(!Number.isFinite(age)||age>90000||age< -60000));
  const view={label:data.config?.authMode==='chatgpt'?'ChatGPT 套餐':'用量未查询',ratio:null,stale,manageUrl:data.config?.authMode==='chatgpt'?'https://chatgpt.com/settings/usage':null};
- if(!account||account.status!=='available')return view;
+ if(!account||account.status!=='available'||foreign)return view;
  const entries=Array.isArray(account.entries)?account.entries:[];
  const balance=entries.find(e=>e.kind==='balance'&&Number.isFinite(e.value)&&typeof e.unit==='string');
  if(balance)view.label='余额 '+balance.value+' '+balance.unit;
  const limit=entries.find(e=>e.kind==='key_limit'&&Number.isFinite(e.value)&&e.value>0);
  const remaining=entries.find(e=>e.kind==='key_limit_remaining'&&Number.isFinite(e.value)&&e.value>=0);
  if(limit&&remaining&&limit.unit===remaining.unit&&limit.source&&limit.source===remaining.source&&limit.window&&limit.window===remaining.window&&remaining.value<=limit.value){view.label='密钥剩余 '+remaining.value+' '+remaining.unit;if(!stale&&!account.isEstimated&&!limit.isEstimated&&!remaining.isEstimated&&account.observedAt)view.ratio=remaining.value/limit.value;}
+  const quota=entries.filter(e=>e.kind==='quota_used'&&e.unit==='%'&&Number.isFinite(e.value)&&e.value>=0&&e.value<=100).sort((a,b)=>b.value-a.value)[0];
+ if(quota){view.label='套餐已用 '+quota.value+'% · '+quota.window;if(!stale&&account.observedAt&&!account.isEstimated&&!quota.isEstimated)view.ratio=Math.max(0,Math.min(1,1-quota.value/100));}
  if(stale)view.label+='（已过期）';return view;
 }
 

@@ -1,0 +1,342 @@
+[
+  {
+    "path": "docs/skill-tree-acceptance-2026-10-23.md",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\docs__skill-tree-acceptance-2026-10-23.md",
+    "sha256": "99983838d702f266735f970dd8de2329f0816a14f6a73a0e6eca74788a1ae50f"
+  },
+  {
+    "path": "mobile/android/app/src/main/java/com/mindstellar/study/AdvisorPolicy.java",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\mobile__android__app__src__main__java__com__mindstellar__study__AdvisorPolicy.java",
+    "sha256": "a0f75bac631e88964456812775deb602bb6925194692dbd5756edfd432748e39"
+  },
+  {
+    "path": "mobile/android/app/src/main/java/com/mindstellar/study/AdvisorProtocol.java",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\mobile__android__app__src__main__java__com__mindstellar__study__AdvisorProtocol.java",
+    "sha256": "6590a05b774ee96b23ecc2e14cdeb0cafd5cbf769ca864009243b0c085ffc86b"
+  },
+  {
+    "path": "mobile/android/app/src/main/java/com/mindstellar/study/AdvisorWorker.java",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\mobile__android__app__src__main__java__com__mindstellar__study__AdvisorWorker.java",
+    "sha256": "804bbd9b722fbc5b865321ad12f77c5fe50e176d6cd62ef37104c676ce5b0581"
+  },
+  {
+    "path": "mobile/src/state-codec.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\mobile__src__state-codec.mjs",
+    "sha256": "d0f4ea2d61ee4a87731003e84b29f4060faab65eb8e474a74e117109f4cff313"
+  },
+  {
+    "path": "mobile/tests/ai-advisor-native.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\mobile__tests__ai-advisor-native.test.mjs",
+    "sha256": "8321fa52bdaa7ec1de3827f1a11b56da5f45255ef6c5e8c4eeb0da929f657485"
+  },
+  {
+    "path": "mobile/tests/ai-web-sync.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\mobile__tests__ai-web-sync.test.mjs",
+    "sha256": "38f509014e43da71faef45b3b17ffe3431ada9cabdd90349db4cd2221299ea99"
+  },
+  {
+    "path": "web/knowledge-base.html",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__knowledge-base.html",
+    "sha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b"
+  },
+  {
+    "path": "web/modules/ai-advisor-background.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__ai-advisor-background.mjs",
+    "sha256": "12a566329d3be02366dbd9087aef43b76033e2c9c1908a87d1f5f7a3f420c255"
+  },
+  {
+    "path": "web/modules/ai-advisor-cards.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__ai-advisor-cards.mjs",
+    "sha256": "9a1ad205f1d8f8dbb58b984356040ee447cd7922efc09434d53e45bda46cb062"
+  },
+  {
+    "path": "web/modules/ai-advisor-domain.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__ai-advisor-domain.mjs",
+    "sha256": "b4bd4c950d99abec7135d7636cab5d00bc2655e0c39c21f332a947aad5e7de77"
+  },
+  {
+    "path": "web/modules/ai-advisor-runtime.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__ai-advisor-runtime.mjs",
+    "sha256": "cc30b9fe930d3209eaf607f78f20df1ad8453fad76a02b0b71fc5324b3536661"
+  },
+  {
+    "path": "web/modules/ai-advisor-service.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__ai-advisor-service.mjs",
+    "sha256": "d68a3a7fd1698516d4a3882e80eec696325fdcbf4f8cdbc00de79690a6331fac"
+  },
+  {
+    "path": "web/modules/ai-advisor-settings.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__ai-advisor-settings.mjs",
+    "sha256": "9733a06bb177266a637b3a42ce956357ebaf8f98026170a1d32d99566e1cf7b2"
+  },
+  {
+    "path": "web/modules/ai-advisor-window.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__ai-advisor-window.mjs",
+    "sha256": "e9873cf22579a2b4c84da975d7a88ffeb0b32c240e7403462312e5f0c68b9055"
+  },
+  {
+    "path": "web/modules/knowledge-native-workspace.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__knowledge-native-workspace.mjs",
+    "sha256": "916fda5c0c04ec2f6c47a738dec972add12a5415f211932e8a188f73a390c383"
+  },
+  {
+    "path": "web/modules/knowledge-workspace.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__knowledge-workspace.mjs",
+    "sha256": "0e80b121cfa64060b578fbfcb18a0d4f775be42fd9d7808c8f153618d0657423"
+  },
+  {
+    "path": "web/modules/learning-experience.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__learning-experience.mjs",
+    "sha256": "22851db3d98d7634c94c6c2cf6a01e002ba86206e16b0ea31996a0774fd4de26"
+  },
+  {
+    "path": "web/modules/learning-workspace-runtime-entry.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__learning-workspace-runtime-entry.mjs",
+    "sha256": "f0dc0e2476713a357d2f9f61a5afac1373bcf87e46056a5670af8cc4fc45fc60"
+  },
+  {
+    "path": "web/modules/report-experience.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__report-experience.mjs",
+    "sha256": "f48d2fb3376a925aa2bf6c81c7b997aed37fc75421af029b9d9b077bba8b6ac0"
+  },
+  {
+    "path": "web/modules/skill-tree-advisor.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-advisor.mjs",
+    "sha256": "5e64e61246ee1bcb8ab2a67f831bd016092a9f0aee5c0b7b09cdeaffbbb171c0"
+  },
+  {
+    "path": "web/modules/skill-tree-backup.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-backup.mjs",
+    "sha256": "43bc8dc167c1737abcdf571d3d2888adfcd6258efac400e25c3a2d0f01cb8a93"
+  },
+  {
+    "path": "web/modules/skill-tree-domain.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-domain.mjs",
+    "sha256": "4061dc18aa72c304c5790077471760f0dfa6d4db21c634cef171c39115a3029f"
+  },
+  {
+    "path": "web/modules/skill-tree-graph.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-graph.mjs",
+    "sha256": "a3634772936befb5b764eeee12f6fde9adbae76c29ba682d535293d28e67f6ad"
+  },
+  {
+    "path": "web/modules/skill-tree-host.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-host.mjs",
+    "sha256": "95ff3906349f12a0193fd329b6be50b3ded4ae82ac189911e9d49a58857f39d4"
+  },
+  {
+    "path": "web/modules/skill-tree-knowledge.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-knowledge.mjs",
+    "sha256": "2b235d04831cd10da2797c1cdbfcc5834d771364f281889792641b8afac2d3d4"
+  },
+  {
+    "path": "web/modules/skill-tree-runtime.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-runtime.mjs",
+    "sha256": "c1163094f92df1042512dc097eb6b3a9bf53e3639dbfe6a1fbcb9990b3a81608"
+  },
+  {
+    "path": "web/modules/skill-tree-service.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-service.mjs",
+    "sha256": "28fcd9dda53375c86576e6c88b6f7666bea3d219de4658b10d7ab02aecdce6b4"
+  },
+  {
+    "path": "web/modules/skill-tree-styles.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-styles.mjs",
+    "sha256": "a55c120161a662c84fc881fc7f7a9657badfce09ab3a20ed4c3acfb2274e1ac8"
+  },
+  {
+    "path": "web/modules/skill-tree-templates.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-templates.mjs",
+    "sha256": "17ea693fbf9d287cce7b3e5bb5cebb8b616a89f912184c5c7ce6a0dcb01acbe9"
+  },
+  {
+    "path": "web/modules/skill-tree-ui.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__skill-tree-ui.mjs",
+    "sha256": "b30ec7095acffc69e8d5454d3d229222e3fcb961f674ae9d39e11d89336ab8bd"
+  },
+  {
+    "path": "web/modules/timetable-importers.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__modules__timetable-importers.mjs",
+    "sha256": "df719350184a88f2e7a092fb35846a62d46540c6db26b3f266d95ee5cdce64f4"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__scripts__learning-workspace-runtime.js",
+    "sha256": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0"
+  },
+  {
+    "path": "web/tests/ai-advisor-domain.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__ai-advisor-domain.test.mjs",
+    "sha256": "c095a08fc7badf6c607feb826b14d8658c4570839c4f9fe29f1e5e03737cfeed"
+  },
+  {
+    "path": "web/tests/ai-advisor-settings-ui.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__ai-advisor-settings-ui.test.mjs",
+    "sha256": "db563dcff985f4ab9971cf84d20cd43b948e0a531d90de0c4a85e522ad9450a7"
+  },
+  {
+    "path": "web/tests/ai-advisor-window.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__ai-advisor-window.test.mjs",
+    "sha256": "ec6908440fe2e027ac5c3f9afd9f8159e53e00b7265c11343ed4764ccf4a03ed"
+  },
+  {
+    "path": "web/tests/chrome-browser-lifecycle.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__chrome-browser-lifecycle.test.mjs",
+    "sha256": "9d77989f80949bbdcdbec77419ed546783fca4d2c20bb8fa5f0bd5e1d3ecfc52"
+  },
+  {
+    "path": "web/tests/helpers/chrome-browser.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__helpers__chrome-browser.mjs",
+    "sha256": "ad0cb5e836fd55c9988e49a518c6f8af993c1d8c5ecd4210aa6efbeb57d0ff62"
+  },
+  {
+    "path": "web/tests/knowledge-backup-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-backup-browser.test.mjs",
+    "sha256": "1f1684e63725a5c650391f50cf0493418ea74faba4108cfb5ae57ed88fd94fe7"
+  },
+  {
+    "path": "web/tests/knowledge-editing-integration-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-editing-integration-browser.test.mjs",
+    "sha256": "4861f193d5d176455abc7e9fa125603b3aa6152abab5a41a848b53a3570e8ba2"
+  },
+  {
+    "path": "web/tests/knowledge-embedded-shell.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-embedded-shell.test.mjs",
+    "sha256": "a77a08246347abbcc6a0683a28a55a1aca5668a2b47ef05b86b5ca99f85eadb7"
+  },
+  {
+    "path": "web/tests/knowledge-formal-server.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-formal-server.test.mjs",
+    "sha256": "5de2a2d58314eb36f3abed121e758c326de9288fc76e0921ba5ccedb4247881e"
+  },
+  {
+    "path": "web/tests/knowledge-formats-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-formats-browser.test.mjs",
+    "sha256": "03e4a559782e1f73ce16e2bf4792ab8c646e4e362c222dfd8a5cf4956a2e082f"
+  },
+  {
+    "path": "web/tests/knowledge-integration-ui.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-integration-ui.test.mjs",
+    "sha256": "01093ce7c350dc50a432419914e4f77a574969c291baa81e2e2d244055c25248"
+  },
+  {
+    "path": "web/tests/knowledge-layout-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-layout-browser.test.mjs",
+    "sha256": "5132a113cc08e94b8d21566aa30789d91eef8fdcdc3430280dc7e7eb4d0fb7aa"
+  },
+  {
+    "path": "web/tests/knowledge-preview-fidelity-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-preview-fidelity-browser.test.mjs",
+    "sha256": "f7a24dc8ba2050df91ccf30158f1fc120c4e3b05ffe59c5ffafbf43983616dcb"
+  },
+  {
+    "path": "web/tests/knowledge-storage-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-storage-browser.test.mjs",
+    "sha256": "473aa7e4a7e10ef6f4901bb15d3fb50b7a28d91811139bdb5c515d6a7a58a9aa"
+  },
+  {
+    "path": "web/tests/knowledge-workspace-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__knowledge-workspace-browser.test.mjs",
+    "sha256": "57e97a3dddbdced38aec70764acf3197ca7bd85e6d2dfd2535c9e9949ee28847"
+  },
+  {
+    "path": "web/tests/reminders-actions-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__reminders-actions-browser.test.mjs",
+    "sha256": "a92839415282741b2e0518f855ac69c671e03025455a237a68d81be6e07e385d"
+  },
+  {
+    "path": "web/tests/reminders-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__reminders-browser.test.mjs",
+    "sha256": "5bbe5c690c6a938658e6ddf2d70f2ed74719361cca1f1b683289a835a01d860b"
+  },
+  {
+    "path": "web/tests/reminders-important-inline-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__reminders-important-inline-browser.test.mjs",
+    "sha256": "21340036ac99f2b4567b2f40108afa4d7175cc46371cf9946be9d8f1cf363eef"
+  },
+  {
+    "path": "web/tests/reminders-none-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__reminders-none-browser.test.mjs",
+    "sha256": "d45fec1fd9ddf82e45b75b649d64b9e3245ea7963f763118566978fd85ef1211"
+  },
+  {
+    "path": "web/tests/reminders-redesign.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__reminders-redesign.test.mjs",
+    "sha256": "dca0c877fe674637f4f5064dfda68b7515790c59043a10ce9f9f0bf195031335"
+  },
+  {
+    "path": "web/tests/skill-tree-acceptance-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-acceptance-browser.test.mjs",
+    "sha256": "61063ca05ac9a2434313f15ae4fdfc7759c597e8074b21879e90d17cf7177b76"
+  },
+  {
+    "path": "web/tests/skill-tree-advisor-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-advisor-browser.test.mjs",
+    "sha256": "b4977cae200abdd994b908dbd2cdc25a1bcfc9706a8b1803cefc149ff02c0c8e"
+  },
+  {
+    "path": "web/tests/skill-tree-advisor.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-advisor.test.mjs",
+    "sha256": "9825b531881f3841b91ac16d8e9b795699ebf9db8b7abb737bb649c471591f54"
+  },
+  {
+    "path": "web/tests/skill-tree-backup.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-backup.test.mjs",
+    "sha256": "361a60913c44ce2eea44ba4c190967eede1dbbd1fbd7e09c1d66abefcd144151"
+  },
+  {
+    "path": "web/tests/skill-tree-domain.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-domain.test.mjs",
+    "sha256": "5c01fabe30d2dad5dc264847bc0b51d92b53bfbe8285c6cf177f2f4cc95de71b"
+  },
+  {
+    "path": "web/tests/skill-tree-graph-layout-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-graph-layout-browser.test.mjs",
+    "sha256": "559eaf8d052b235cb8df11a1c099b76d6fc25100eb455f7d9e249749eb4cb836"
+  },
+  {
+    "path": "web/tests/skill-tree-host-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-host-browser.test.mjs",
+    "sha256": "38b64c676e5d0f92631ed7d3970370c04f8a7c0e8fb6dad282bdee8a503aabef"
+  },
+  {
+    "path": "web/tests/skill-tree-host.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-host.test.mjs",
+    "sha256": "4159cee0abe8e3cac3bce57a3577ea4d98c265f8fce2ca04f432731dac5e14cc"
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-knowledge-browser.test.mjs",
+    "sha256": "e3f7cf59921e62b4d2e677e32ea50dc415ec36a2ee498e9c4a49560de6cae7f4"
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-lifecycle.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-knowledge-lifecycle.test.mjs",
+    "sha256": "86b7cbcf3c19c0eda08abc71b5dcf62e7132ec131ea9ca0df3e461cba4251327"
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-native.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-knowledge-native.test.mjs",
+    "sha256": "08cfd669ce1a4d025092265fa446b532604b1650c1c7bfb7f80f1fb3d9a37b31"
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-knowledge.test.mjs",
+    "sha256": "fb445e7b3128935a6320f8d8c463666b0fb84cb04bb939b06dfae5aa25bd5def"
+  },
+  {
+    "path": "web/tests/skill-tree-service.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-service.test.mjs",
+    "sha256": "0d06fa5b2801538569067374b75251ce8fce4c4131aa2acf0fd1addbf60cc56c"
+  },
+  {
+    "path": "web/tests/skill-tree-ui-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__tests__skill-tree-ui-browser.test.mjs",
+    "sha256": "20e885483a005ba0c9e2f61a7bd99b8b8e3521ea315bd8eaaa5b81ac3bf4e578"
+  },
+  {
+    "path": "web/知星MindStellar-v1.0.html",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\web__知星MindStellar-v1.0.html",
+    "sha256": "85304fabcb223ca20d85b6f439e1eee3a6f7fea6ed0ebb6afd69d28fbc41afc4"
+  }
+]

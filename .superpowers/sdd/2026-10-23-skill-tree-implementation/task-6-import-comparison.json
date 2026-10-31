@@ -1,0 +1,59 @@
+{
+  "functions": [
+    {
+      "function": "selectTimetableImportSource",
+      "before": {
+        "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-base/\u77e5\u661fMindStellar-v1.0.html",
+        "line": 6354,
+        "lines": 7,
+        "sha256": "2ccb8ba22c0055ff60d96f368419c4bc3407157fb9716de882881de88a4fa6af"
+      },
+      "current": {
+        "path": "web/\u77e5\u661fMindStellar-v1.0.html",
+        "line": 5949,
+        "lines": 7,
+        "sha256": "2ccb8ba22c0055ff60d96f368419c4bc3407157fb9716de882881de88a4fa6af"
+      },
+      "sameFunctionBlock": true
+    },
+    {
+      "function": "parseTimetablePdfInput",
+      "before": {
+        "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-base/\u77e5\u661fMindStellar-v1.0.html",
+        "line": 6442,
+        "lines": 15,
+        "sha256": "694825bb3f06eabfdb7401d2d654d8f32d867df90b9c1560c7205e10cea3fe86"
+      },
+      "current": {
+        "path": "web/\u77e5\u661fMindStellar-v1.0.html",
+        "line": 6037,
+        "lines": 15,
+        "sha256": "694825bb3f06eabfdb7401d2d654d8f32d867df90b9c1560c7205e10cea3fe86"
+      },
+      "sameFunctionBlock": true
+    },
+    {
+      "function": "openTimetableImportModal",
+      "before": {
+        "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-base/\u77e5\u661fMindStellar-v1.0.html",
+        "line": 6312,
+        "lines": 41,
+        "sha256": "3216a9b8be2580a2bd115cd70d98c7c4b32ae3e91b04fb62969513e6e760c28f"
+      },
+      "current": {
+        "path": "web/\u77e5\u661fMindStellar-v1.0.html",
+        "line": 5907,
+        "lines": 41,
+        "sha256": "3216a9b8be2580a2bd115cd70d98c7c4b32ae3e91b04fb62969513e6e760c28f"
+      },
+      "sameFunctionBlock": true
+    }
+  ],
+  "observations": [
+    "Host commit at main HTML6578 renders status and conditional key-date regions, not import modal.",
+    "Skill bridge refresh at6554 rerenders tasks/pomo/logs/goals/tree only.",
+    "Runtime entry initializes skill asynchronously, readiness not awaited by old import-center test setup.",
+    "DOM input identity/files before and after upload were not captured in final full run; integration timing risk remains unverified."
+  ],
+  "conclusion": "No claim of resolved behavior or exclusion of runtime integration risk. Three actual UI failures remain."
+}

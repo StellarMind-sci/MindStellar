@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: packaged knowledge HTML CSS and startup ESM dependencies exist without bare imports
+ok 1 - packaged knowledge HTML CSS and startup ESM dependencies exist without bare imports
+  ---
+  duration_ms: 84.2659
+  type: 'test'
+  ...
+# Subtest: offline packaged knowledge boots, saves, reloads and opens the same document
+ok 2 - offline packaged knowledge boots, saves, reloads and opens the same document
+  ---
+  duration_ms: 7562.2182
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9792.8206

@@ -1,0 +1,448 @@
+TAP version 13
+# Subtest: failed model test persists a safe failure and clears an earlier verified state
+ok 1 - failed model test persists a safe failure and clears an earlier verified state
+  ---
+  duration_ms: 14.8936
+  type: 'test'
+  ...
+# Subtest: page status clears persisted configured credentials when the current runtime has none
+ok 2 - page status clears persisted configured credentials when the current runtime has none
+  ---
+  duration_ms: 66.4904
+  type: 'test'
+  ...
+# Subtest: saving playback-only voice settings does not reconfigure the verified model connection
+ok 3 - saving playback-only voice settings does not reconfigure the verified model connection
+  ---
+  duration_ms: 9.8314
+  type: 'test'
+  ...
+# Subtest: model discovery credential failure also clears the service connection chip state
+ok 4 - model discovery credential failure also clears the service connection chip state
+  ---
+  duration_ms: 3.3353
+  type: 'test'
+  ...
+# Subtest: an unconfirmed model test result is not stored as a verified connection
+ok 5 - an unconfirmed model test result is not stored as a verified connection
+  ---
+  duration_ms: 2.1958
+  type: 'test'
+  ...
+# Subtest: permission denial during model discovery clears the service connection chip
+ok 6 - permission denial during model discovery clears the service connection chip
+  ---
+  duration_ms: 3.0755
+  type: 'test'
+  ...
+# Subtest: model task calls produce editable previews and only approval commits real data
+ok 7 - model task calls produce editable previews and only approval commits real data
+  ---
+  duration_ms: 179.4867
+  type: 'test'
+  ...
+# Subtest: cancellation and changed snapshots never apply previewed mutations
+ok 8 - cancellation and changed snapshots never apply previewed mutations
+  ---
+  duration_ms: 67.669
+  type: 'test'
+  ...
+# Subtest: cancelled or uninstalled generations cannot append late responses or proposals
+ok 9 - cancelled or uninstalled generations cannot append late responses or proposals
+  ---
+  duration_ms: 72.4683
+  type: 'test'
+  ...
+# Subtest: revoked health permission forbids sending a report health reference
+ok 10 - revoked health permission forbids sending a report health reference
+  ---
+  duration_ms: 39.5669
+  type: 'test'
+  ...
+# Subtest: uninstall revokes credentials and jobs while preserving profile, chats and annotation history
+ok 11 - uninstall revokes credentials and jobs while preserving profile, chats and annotation history
+  ---
+  duration_ms: 3.0537
+  type: 'test'
+  ...
+# Subtest: background result remains retrievable when primary persistence fails and is acknowledged after commit
+ok 12 - background result remains retrievable when primary persistence fails and is acknowledged after commit
+  ---
+  duration_ms: 9.988
+  type: 'test'
+  ...
+# Subtest: turning custom speech recognition off removes its gateway configuration
+ok 13 - turning custom speech recognition off removes its gateway configuration
+  ---
+  duration_ms: 2.4446
+  type: 'test'
+  ...
+# Subtest: stop aborts an in-flight speech request and discards its late result
+ok 14 - stop aborts an in-flight speech request and discards its late result
+  ---
+  duration_ms: 1.7539
+  type: 'test'
+  ...
+# Subtest: late background polls cannot revive a plugin after uninstall
+ok 15 - late background polls cannot revive a plugin after uninstall
+  ---
+  duration_ms: 1.6719
+  type: 'test'
+  ...
+# Subtest: revoked background data is not relabelled and replayed as safe history
+ok 16 - revoked background data is not relabelled and replayed as safe history
+  ---
+  duration_ms: 9.89
+  type: 'test'
+  ...
+# Subtest: late connection setup after uninstall cannot restore configured status
+ok 17 - late connection setup after uninstall cannot restore configured status
+  ---
+  duration_ms: 53.3136
+  type: 'test'
+  ...
+# Subtest: historical full-category tool reads are excluded after permission revocation
+ok 18 - historical full-category tool reads are excluded after permission revocation
+  ---
+  duration_ms: 13.8618
+  type: 'test'
+  ...
+# Subtest: each reply inherits every category of history actually sent to the model
+ok 19 - each reply inherits every category of history actually sent to the model
+  ---
+  duration_ms: 42.5252
+  type: 'test'
+  ...
+# Subtest: background autonomous proposals cannot exceed the user autonomous capability subset
+ok 20 - background autonomous proposals cannot exceed the user autonomous capability subset
+  ---
+  duration_ms: 6.2736
+  type: 'test'
+  ...
+# Subtest: polling completed jobs does not manufacture duplicate job.executed events already owned by the host
+ok 21 - polling completed jobs does not manufacture duplicate job.executed events already owned by the host
+  ---
+  duration_ms: 5.237
+  type: 'test'
+  ...
+# Subtest: connection reconfiguration is serialized so stale cleanup cannot clear a newer key
+ok 22 - connection reconfiguration is serialized so stale cleanup cannot clear a newer key
+  ---
+  duration_ms: 17.0544
+  type: 'test'
+  ...
+# Subtest: exercise model previews never disclose revoked learning SP history while local snapshots preserve it
+ok 23 - exercise model previews never disclose revoked learning SP history while local snapshots preserve it
+  ---
+  duration_ms: 35.5395
+  type: 'test'
+  ...
+# Subtest: report tool previews filter historical annotations from currently denied report categories
+ok 24 - report tool previews filter historical annotations from currently denied report categories
+  ---
+  duration_ms: 14.756
+  type: 'test'
+  ...
+# Subtest: multi-round tool conversations preserve provider thought signatures
+ok 25 - multi-round tool conversations preserve provider thought signatures
+  ---
+  duration_ms: 7.6733
+  type: 'test'
+  ...
+# Subtest: browser recognition passes the actual window payload without requiring a custom model
+ok 26 - browser recognition passes the actual window payload without requiring a custom model
+  ---
+  duration_ms: 41.5698
+  type: 'test'
+  ...
+# Subtest: one-time model consent is bound to the current STT endpoint and is never persisted
+ok 27 - one-time model consent is bound to the current STT endpoint and is never persisted
+  ---
+  duration_ms: 1.61
+  type: 'test'
+  ...
+# Subtest: custom voice credentials cannot be silently discarded before a secure connection is configured
+ok 28 - custom voice credentials cannot be silently discarded before a secure connection is configured
+  ---
+  duration_ms: 0.7294
+  type: 'test'
+  ...
+# Subtest: restore suspension stops old background snapshots before replacing app data without sending business contents
+ok 29 - restore suspension stops old background snapshots before replacing app data without sending business contents
+  ---
+  duration_ms: 1.0913
+  type: 'test'
+  ...
+# Subtest: failed first configuration and failed revocation cannot falsely finish uninstall
+ok 30 - failed first configuration and failed revocation cannot falsely finish uninstall
+  ---
+  duration_ms: 14.0942
+  type: 'test'
+  ...
+# Subtest: configuration intent must persist before any credential is sent and cleanup state survives normalization
+ok 31 - configuration intent must persist before any credential is sent and cleanup state survives normalization
+  ---
+  duration_ms: 6.8427
+  type: 'test'
+  ...
+# Subtest: reference picker preserves one plan and report date scope in outgoing context
+ok 32 - reference picker preserves one plan and report date scope in outgoing context
+  ---
+  duration_ms: 86.7186
+  type: 'test'
+  ...
+# Subtest: report source remains available with only health or events permission
+ok 33 - report source remains available with only health or events permission
+  ---
+  duration_ms: 4.7108
+  type: 'test'
+  ...
+# Subtest: interactive cards default enabled and explicit disable suppresses tools and fallback cards
+ok 34 - interactive cards default enabled and explicit disable suppresses tools and fallback cards
+  ---
+  duration_ms: 11.5073
+  type: 'test'
+  ...
+# Subtest: skill CRUD is strict and atomic with status, permission race and stale refusal
+ok 35 - skill CRUD is strict and atomic with status, permission race and stale refusal
+  ---
+  duration_ms: 71.6253
+  type: 'test'
+  ...
+# Subtest: controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+ok 36 - controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+  ---
+  duration_ms: 385.6576
+  type: 'test'
+  ...
+# Subtest: background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+ok 37 - background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+  ---
+  duration_ms: 137.9475
+  type: 'test'
+  ...
+# Subtest: read capability limits information context and growth injection is refused
+ok 38 - read capability limits information context and growth injection is refused
+  ---
+  duration_ms: 3.3989
+  type: 'test'
+  ...
+# Subtest: all four object categories CRUD enforce independent permissions and recover original IDs
+ok 39 - all four object categories CRUD enforce independent permissions and recover original IDs
+  ---
+  duration_ms: 3183.4065
+  type: 'test'
+  ...
+# Subtest: concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+ok 40 - concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+  ---
+  duration_ms: 93.9823
+  type: 'test'
+  ...
+# Subtest: background projection contains only readable static/current information, no migration or evidence history
+ok 41 - background projection contains only readable static/current information, no migration or evidence history
+  ---
+  duration_ms: 11.9821
+  type: 'test'
+  ...
+# Subtest: archive preview lists affected routes and successors without removing constraints
+ok 42 - archive preview lists affected routes and successors without removing constraints
+  ---
+  duration_ms: 5.9835
+  type: 'test'
+  ...
+# Subtest: atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+ok 43 - atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+  ---
+  duration_ms: 21.648
+  type: 'test'
+  ...
+# Subtest: explicit knowledge evidence freezes selected version and never resolves an existing quote again
+ok 44 - explicit knowledge evidence freezes selected version and never resolves an existing quote again
+  ---
+  duration_ms: 5.7821
+  type: 'test'
+  ...
+# Subtest: confirmed advisor calibration works on locked nodes without fabricating learning time
+ok 45 - confirmed advisor calibration works on locked nodes without fabricating learning time
+  ---
+  duration_ms: 60.2043
+  type: 'test'
+  ...
+# Subtest: stable milestone events share existing background trigger dedup
+ok 46 - stable milestone events share existing background trigger dedup
+  ---
+  duration_ms: 4.948
+  type: 'test'
+  ...
+# Subtest: model archive impact respects independent read capabilities
+ok 47 - model archive impact respects independent read capabilities
+  ---
+  duration_ms: 7.6135
+  type: 'test'
+  ...
+# Subtest: R1 calibration rejects learning or target changes during the actual model request
+ok 48 - R1 calibration rejects learning or target changes during the actual model request
+  ---
+  duration_ms: 24.1501
+  type: 'test'
+  ...
+# Subtest: R1 selected node binding rejects a different target and stale proposal editing
+ok 49 - R1 selected node binding rejects a different target and stale proposal editing
+  ---
+  duration_ms: 62.7938
+  type: 'test'
+  ...
+# Subtest: R2 pending task proposals retain origin through edits and reject later cancellation or pause
+ok 50 - R2 pending task proposals retain origin through edits and reject later cancellation or pause
+  ---
+  duration_ms: 101.7595
+  type: 'test'
+  ...
+# Subtest: R2 origin is rechecked at durable commit while a normally completed once job can confirm once
+ok 51 - R2 origin is rechecked at durable commit while a normally completed once job can confirm once
+  ---
+  duration_ms: 58.7068
+  type: 'test'
+  ...
+# Subtest: R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots
+ok 52 - R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots
+  ---
+  duration_ms: 6.4773
+  type: 'test'
+  ...
+# Subtest: malformed authority and allocations rejected before overwrite in web restore and native codec
+ok 53 - malformed authority and allocations rejected before overwrite in web restore and native codec
+  ---
+  duration_ms: 80.3794
+  type: 'test'
+  ...
+# Subtest: complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once
+ok 54 - complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once
+  ---
+  duration_ms: 89.9899
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after stop
+ok 55 - I1 deferred prepare cannot send after stop
+  ---
+  duration_ms: 74.3168
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after dispose
+ok 56 - I1 deferred prepare cannot send after dispose
+  ---
+  duration_ms: 4.5265
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after configuration
+ok 57 - I1 deferred prepare cannot send after configuration
+  ---
+  duration_ms: 4.9695
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after conversation
+ok 58 - I1 deferred prepare cannot send after conversation
+  ---
+  duration_ms: 65.7646
+  type: 'test'
+  ...
+# Subtest: I2 revocation after final commit prevents conversation-title transport
+ok 59 - I2 revocation after final commit prevents conversation-title transport
+  ---
+  duration_ms: 28.883
+  type: 'test'
+  ...
+# Subtest: I2 revocation after sixth tool commit prevents final-summary transport
+ok 60 - I2 revocation after sixth tool commit prevents final-summary transport
+  ---
+  duration_ms: 54.5839
+  type: 'test'
+  ...
+# Subtest: I2 quote-only send refuses disabled KB without refreshing immutable quote
+ok 61 - I2 quote-only send refuses disabled KB without refreshing immutable quote
+  ---
+  duration_ms: 3.3386
+  type: 'test'
+  ...
+# Subtest: I2 whole read revocation rejects resolver result and actual send
+ok 62 - I2 whole read revocation rejects resolver result and actual send
+  ---
+  duration_ms: 38.3534
+  type: 'test'
+  ...
+# Subtest: I2 original knowledge permission remains checked during actual send durable wait
+ok 63 - I2 original knowledge permission remains checked during actual send durable wait
+  ---
+  duration_ms: 7.8805
+  type: 'test'
+  ...
+# Subtest: I3 native post-create persist retains stable ID for link retry
+ok 64 - I3 native post-create persist retains stable ID for link retry
+  ---
+  duration_ms: 303.7006
+  type: 'test'
+  ...
+# Subtest: I3 native post-create refresh retains stable ID for link retry
+ok 65 - I3 native post-create refresh retains stable ID for link retry
+  ---
+  duration_ms: 10.5644
+  type: 'test'
+  ...
+# Subtest: I3 native post-create render retains stable ID for link retry
+ok 66 - I3 native post-create render retains stable ID for link retry
+  ---
+  duration_ms: 12.6515
+  type: 'test'
+  ...
+# Subtest: optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source
+ok 67 - optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source
+  ---
+  duration_ms: 160.9556
+  type: 'test'
+  ...
+# Subtest: workspace durability failure returns created ID and retry does not create again
+ok 68 - workspace durability failure returns created ID and retry does not create again
+  ---
+  duration_ms: 49.789
+  type: 'test'
+  ...
+# Subtest: double activation shares one create and one link
+ok 69 - double activation shares one create and one link
+  ---
+  duration_ms: 6.3342
+  type: 'test'
+  ...
+# Subtest: knowledge revocation at durable commit refuses link and retry retains document
+ok 70 - knowledge revocation at durable commit refuses link and retry retains document
+  ---
+  duration_ms: 3.2116
+  type: 'test'
+  ...
+# Subtest: selection cannot apply after node revision changes during picker
+ok 71 - selection cannot apply after node revision changes during picker
+  ---
+  duration_ms: 14.9838
+  type: 'test'
+  ...
+# Subtest: explicit evidence preserves quote snapshot and captures whole current revision without library scan
+ok 72 - explicit evidence preserves quote snapshot and captures whole current revision without library scan
+  ---
+  duration_ms: 7.8432
+  type: 'test'
+  ...
+# Subtest: runtime sender freezes selected references only and never refreshes captured skill revision
+ok 73 - runtime sender freezes selected references only and never refreshes captured skill revision
+  ---
+  duration_ms: 6.101
+  type: 'test'
+  ...
+1..73
+# tests 73
+# suites 0
+# pass 73
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5089.5088

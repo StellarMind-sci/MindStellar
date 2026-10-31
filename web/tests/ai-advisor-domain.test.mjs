@@ -1,3 +1,4 @@
+import {migrateSkillTreeState,mutateSkillTreeState} from '../modules/skill-tree-domain.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createPlan } from '../modules/timetable-workspace.mjs';
@@ -41,7 +42,7 @@ test('defaults contain complete separate non-secret config and safe autonomy', (
   assert.equal(data.config.autonomy.intervalMinutes, 60);
   assert.deepEqual(data.config.autonomy.timeWindow, { start: '09:00', end: '22:00' });
   assert.deepEqual(data.config.autonomy.events, []);
-  assert.deepEqual(Object.keys(data.config.permissions).sort(), ['events','health','learning','plugins','timetable']);
+  assert.deepEqual(Object.keys(data.config.permissions).sort(), ['events','health','learning','plugins','settings','timetable']);
   assert.ok(Array.isArray(data.config.capabilities));
   assert.equal(typeof data.config.voice.stt, 'object');
   assert.equal(JSON.stringify(data).includes('apiKey'), false);
@@ -373,7 +374,7 @@ test('knowledge context reads only installed pluginData and skillProgress, never
   state.skillProgress = {math:{hoursAccumulated:2,unlocked:true}};
   const context = api('readAdvisorContext')(state,state.aiAdvisor.config);
   assert.equal(context.plugins.pluginData['knowledge-base'].nodes[0].name,'集合');
-  assert.equal(context.plugins.skillProgress.math.hoursAccumulated,2);
+  assert.equal(context.plugins.skillProgress,undefined);assert.deepEqual(context.plugins.skillTree,{});
   assert.equal(context.plugins.pluginData.unknown,undefined);
   state.settings.plugins['knowledge-base'].status = 'not-installed';
   assert.equal(api('readAdvisorContext')(state).plugins.pluginData['knowledge-base'],undefined);
@@ -412,10 +413,11 @@ test('knowledge apply rejects refreshed external snapshot conflicts without over
 test('skill note interaction writes only manualNotes and preserves hours, points and history', () => {
   const state = fixture(); state.settings.plugins['skill-tree'] = {status:'installed',enabled:true};
   state.skillProgress = {math:{hoursAccumulated:2,spInjected:4,manualNotes:'旧笔记',unlocked:true,history:[{date:'2026-10-06',hours:2,source:'pomodoro'}]}};
+  migrateSkillTreeState(state,[]);
   const p = propose(state,'skill_update_note',{nodeId:'math',manualNotes:'注意定义'});
   assert.equal(state.skillProgress.math.manualNotes,'旧笔记');
-  const next = apply(state,p);
-  assert.equal(next.skillProgress.math.manualNotes,'注意定义');
+  assert.throws(()=>apply(state,p),/命令服务/);const next=structuredClone(state);mutateSkillTreeState(next,p.command,{actor:'advisor'});
+  assert.equal(next.skillTree.nodes.find(n=>n.id==='math').notes,'注意定义');assert.equal(next.skillProgress.math.manualNotes,'旧笔记');
   assert.equal(next.skillProgress.math.hoursAccumulated,2);
   assert.equal(next.skillProgress.math.spInjected,4);
   assert.equal(next.skillProgress.math.history.length,1);
@@ -438,7 +440,7 @@ test('editable style, connection metadata and launcher survive normalization wit
   assert.equal(typeof defaults.config.systemPrompt,'string');
   assert.ok(defaults.config.systemPrompt.length > 0);
   assert.equal(typeof defaults.config.authMode,'string');
-  assert.equal(typeof defaults.config.maxTokens,'number');
+  assert.equal(defaults.config.maxTokens,null);
   assert.equal(defaults.config.connection.configured,false);
   assert.equal(defaults.window.dock,'none');
   const saved = api('normalizeAdvisorData')({
@@ -551,7 +553,7 @@ test('category context rejects opaque nested source fields instead of blindly se
   assert.equal(JSON.stringify(context).includes('PRIVATE_BYTES'),false);
   assert.equal(context.timetable.courses[0].courseName,'数学');
   assert.equal(context.events.events[0].records[0].text,'准备材料');
-  assert.equal(context.plugins.skillProgress.math.manualNotes,'定义');
+  assert.equal(context.plugins.skillProgress,undefined);
 });
 
 test('event trigger metadata never forwards arbitrary event payload or file bytes', () => {
@@ -778,9 +780,9 @@ test('privacy preview covers every registered mutation with whitelisted snapshot
     event_create:{title:'汇报',date:'2026-10-09'},event_update:{id:'event-1',completed:true},event_delete:{id:'event-1'},
     plugin_install:{id:'knowledge-base'},report_annotate:{range:{start:'2026-10-07',end:'2026-10-07'},annotations:[{blockId:'tasks',comment:'任务反馈',score:80},{blockId:'health',comment:'健康反馈',score:85}]},
     reminder:{text:'当前提醒'},jobs_create:{title:'新工作',prompt:'新提示',schedule:{type:'once',at:'2026-10-08T08:00:00+09:00'}},jobs_update:{id:'job-1',prompt:'新提示'},jobs_cancel:{id:'job-1'},
-    trigger_config:{enabled:true,events:['timer.ended']},knowledge_create_card:{nodeId:'node-1',front:'问题',back:'答案'},knowledge_update_card:{id:'kb-1',back:'新答案'},skill_update_note:{nodeId:'math',manualNotes:'新笔记'},
+    trigger_config:{enabled:true,events:['timer.ended']},knowledge_create_card:{nodeId:'node-1',front:'问题',back:'答案'},knowledge_update_card:{id:'kb-1',back:'新答案'},
   };
-  const registered = api('getAdvisorTools')(state.aiAdvisor.config).map(row => row.function.name).filter(name => name !== 'information_read');
+  const registered = api('getAdvisorTools')(state.aiAdvisor.config).map(row => row.function.name).filter(name => name !== 'information_read'&&!name.startsWith('skill_')); // Skill tool projection is covered by skill-tree-advisor tests.
   assert.deepEqual(Object.keys(calls).sort(),registered.sort());
   const original = JSON.stringify(state);
   for (const [tool,args] of Object.entries(calls)) {

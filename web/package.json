@@ -1,10 +1,18 @@
 {
   "dependencies": {
+    "@fontsource/noto-sans-sc": "^5.2.9",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "docx": "^9.5.1",
+    "dompurify": "3.4.17",
     "exceljs": "4.4.0",
+    "highlight.js": "11.12.0",
     "html2canvas": "1.4.1",
     "jose": "6.2.12",
+    "jszip": "^3.10.1",
+    "katex": "0.19.0",
     "pdf-lib": "1.17.1",
-    "pdfjs-dist": "^4.10.38"
+    "pdfjs-dist": "^4.10.38",
+    "pptxgenjs": "^4.0.1"
   },
   "name": "web",
   "version": "1.0.0",
@@ -17,9 +25,10 @@
     "test": "node --test --test-concurrency=2 tests/*.test.mjs",
     "build:imports": "node scripts/build-imports.mjs",
     "build:workspace": "esbuild modules/learning-workspace-runtime-entry.mjs --bundle --format=iife --platform=browser --target=es2020 --outfile=scripts/learning-workspace-runtime.js",
-    "build": "npm run build:imports && npm run build:workspace",
+    "build": "npm run build:imports && npm run build:workspace && npm run build:knowledge-formats",
     "start": "node server/main.mjs --open",
-    "start:headless": "node server/main.mjs"
+    "start:headless": "node server/main.mjs",
+    "build:knowledge-formats": "node scripts/build-knowledge-formats.mjs"
   },
   "keywords": [],
   "author": "",

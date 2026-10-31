@@ -1,3 +1,5 @@
+import {warmupNativeShell} from './native-shell.mjs';
+import {createKnowledgeFilesystem} from './knowledge-filesystem.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -21,17 +23,17 @@ export async function findCodexExecutable(){
  for(const candidate of candidates){try{await access(candidate);return candidate;}catch{}}
  return 'codex.exe';
 }
-export function openBrowser(url){
+export function openBrowser(url,spawnProcess=spawn){
  const parsed=new URL(url);
  if(!(['auth.openai.com','chatgpt.com','auth0.openai.com'].includes(parsed.hostname)&&parsed.protocol==='https:')&&!(parsed.hostname==='127.0.0.1'&&parsed.protocol==='http:'))throw new Error('browser_url_invalid');
  return new Promise((resolve,reject)=>{
-  const child=spawn('rundll32.exe',['url.dll,FileProtocolHandler',parsed.href],{windowsHide:true,stdio:'ignore',shell:false});
-  child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(new Error('chatgpt_browser_failed')));
+  const child=spawnProcess('rundll32.exe',['url.dll,FileProtocolHandler',parsed.href],{windowsHide:true,stdio:'ignore',shell:false});
+  child.once('error',reject);child.once('spawn',()=>{child.unref();resolve();});
  });
 }
 export async function startWebServer({
  dataDir=process.env.MINDSTELLAR_DATA_DIR??path.join(process.env.LOCALAPPDATA??os.homedir(),'MindStellarWeb'),
- port=Number(process.env.MINDSTELLAR_PORT??18765),open=false,auth:providedAuth,provider:providedProvider,vault:providedVault
+ port=Number(process.env.MINDSTELLAR_PORT??18765),open=false,auth:providedAuth,provider:providedProvider,vault:providedVault,searchWeb,downloadDocument,knowledgeFilesystem:providedFilesystem
 }={}){
  if(process.platform!=='win32'&&!providedVault)throw new Error('当前版本使用 Windows 安全凭据存储。');
  const auth=providedAuth??createCodexAccounts({
@@ -46,10 +48,11 @@ export async function startWebServer({
   server=await createPersonalServer({connection:{async request(message){
    const result=await connection.request(message);
    return message.action==='status'?{...result,webEntryUrl:server?.entryUrl,authProvider:'codex-app-server'}:result;
-  }},webRoot:path.resolve(directory,'..'),port});
+  }},webRoot:path.resolve(directory,'..'),port,knowledgeFilesystem:providedFilesystem===false?undefined:providedFilesystem??createKnowledgeFilesystem({dataDir}),...(searchWeb?{searchWeb}:{}),...(downloadDocument?{downloadDocument}:{})});
  }catch(error){await connection.close();throw error;}
  let closing;
  const close=()=>closing??=(async()=>{await server.close();await connection.close();})();
+ if(!providedAuth)void warmupNativeShell().catch(()=>{});
  if(open)try{await openBrowser(server.entryUrl);}catch{console.error('浏览器未自动打开，请使用上方本机地址。');}
  return {entryUrl:server.entryUrl,close};
 }
@@ -61,4 +64,3 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   for(const event of ['SIGINT','SIGTERM'])process.once(event,()=>{void server.close().then(()=>process.exit(0));});
  }catch(error){console.error(ADVISOR_ERRORS[error.code??error.message]??'网页版服务启动失败，请检查端口 18765 是否被占用及安全存储是否可用。');process.exitCode=1;}
 }
-

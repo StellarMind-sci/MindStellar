@@ -1,0 +1,27 @@
+[
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "sha256": "29732777e4a4fccc97c48d18588bd9d8cf0f738e17dba741cc1ed59fd6099c1d"
+  },
+  {
+    "path": "mobile/public/scripts/learning-workspace-runtime.js",
+    "sha256": "29732777e4a4fccc97c48d18588bd9d8cf0f738e17dba741cc1ed59fd6099c1d"
+  },
+  {
+    "path": "mobile/www/scripts/learning-workspace-runtime.js",
+    "sha256": "29732777e4a4fccc97c48d18588bd9d8cf0f738e17dba741cc1ed59fd6099c1d"
+  },
+  {
+    "path": "mobile/android/app/src/main/assets/public/scripts/learning-workspace-runtime.js",
+    "sha256": "29732777e4a4fccc97c48d18588bd9d8cf0f738e17dba741cc1ed59fd6099c1d"
+  },
+  {
+    "path": "mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk!/assets/public/scripts/learning-workspace-runtime.js",
+    "sha256": "29732777e4a4fccc97c48d18588bd9d8cf0f738e17dba741cc1ed59fd6099c1d"
+  },
+  {
+    "path": "mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+    "sha256": "46e76ee2b98b4294da860064d818d0824d471a717a772d84f72067ca9200a48e",
+    "bytes": 35717749
+  }
+]

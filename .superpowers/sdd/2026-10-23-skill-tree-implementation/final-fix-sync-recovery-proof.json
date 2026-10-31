@@ -1,0 +1,38 @@
+[
+  {
+    "source": "web/modules/skill-tree-ui.mjs",
+    "path": "mobile/src/modules/skill-tree-ui.mjs",
+    "prior": "B30EC7095ACFFC69E8D5454D3D229222E3FCB961F674AE9D39E11D89336AB8BD",
+    "current": "00F21D4609E14A8788209069F9F440E32AE878A2F16E4195F61B4568755EF08E"
+  },
+  {
+    "source": "web/modules/knowledge-workspace.mjs",
+    "path": "mobile/src/modules/knowledge-workspace.mjs",
+    "prior": "0E80B121CFA64060B578FBFCB18A0D4F775BE42FD9D7808C8F153618D0657423",
+    "current": "BC3F3A0B0EB6A6087D44CFC10F70641E3617A23BDB0C5D0CBB36C0BDA8C88482"
+  },
+  {
+    "source": "web/modules/ai-advisor-service.mjs",
+    "path": "mobile/src/modules/ai-advisor-service.mjs",
+    "prior": "D68A3A7FD1698516D4A3882E80EEC696325FDCBF4F8CDBC00DE79690A6331FAC",
+    "current": "A6AAABCD212FEFBD22FFDC3E040AA253F4BDAA57C72069D9756FFC4A0F7F2374"
+  },
+  {
+    "source": "web/modules/ai-advisor-cards.mjs",
+    "path": "mobile/src/modules/ai-advisor-cards.mjs",
+    "prior": "9A1AD205F1D8F8DBB58B984356040EE447CD7922EFC09434D53E45BDA46CB062",
+    "current": "F116339E597513418B8A843ACA74565F8BC45D72A20C5F89D679CB7CCC7137B2"
+  },
+  {
+    "source": "web/scripts/learning-workspace-runtime.js",
+    "path": "mobile/public/scripts/learning-workspace-runtime.js",
+    "prior": "11CFF8C1E51D2D1BD896B94ECA1FDB7FC9EF79FD4AC3794E42EBD1CB30A92AA0",
+    "current": "C09BF924E55156FE60E50F79C41FD767F9C651CF9415DB709A915DB4663C04E9"
+  },
+  {
+    "source": "web/modules/skill-tree-knowledge.mjs",
+    "path": "mobile/src/modules/skill-tree-knowledge.mjs",
+    "prior": "2B235D04831CD10DA2797C1CDBFCC5834D771364F281889792641B8AFAC2D3D4",
+    "current": "E7B08DE0BCBD81167A1B498E999FC1B0FDC201627C0AB984AB711B6EE2AD4C26"
+  }
+]

@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {startChrome} from './helpers/chrome-browser.mjs';
+test('formal reminder actions fit desktop and mobile, with tabs and selection',{timeout:90000},async()=>{const b=await startChrome();const dir=new URL('../../docs/qa/reminder-actions-2026-10-15/',import.meta.url);await mkdir(dir,{recursive:true});try{
+ await b.call('Page.navigate',{url:new URL('../知星MindStellar-v1.0.html',import.meta.url).href});await b.waitFor('!!window.MindStellarExperience?.reminders');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:1094,height:676,deviceScaleFactor:1,mobile:false});
+ await b.run(`window.__n=Date.now();window.__d=new Date(__n);const pad=n=>String(n).padStart(2,'0');window.__date=[__d.getFullYear(),pad(__d.getMonth()+1),pad(__d.getDate())].join('-');window.__time=pad(__d.getHours())+':'+pad(__d.getMinutes());window.__mindstellarExperienceApi.commit(s=>{s.reminders={history:[],lastTick:__n-60000,rules:['a','b','c'].map((id,i)=>({id,title:['实验室讨论','复习高等数学','整理实验报告'][i],note:i?'':'带上实验记录，提前确认仪器状态。',location:i?'':'实验楼 302',source:{type:'custom'},kind:'time',date:__date,time:__time,createdAt:__n-60000,paused:i>0,triggers:[{anchor:'start',offsetMinutes:0}],repeat:{frequency:'once'},presentation:{banner:true,system:false,sound:false,speech:false}}))};}).then(()=>{switchPage('reminders');return window.MindStellarExperience.reminders.tick(__n)})`);
+ await b.waitFor('!!document.querySelector(".reminder-banner")');
+ await b.screenshot(fileURLToPath(new URL('banner-desktop.png',dir)));
+ await b.click('[data-banner-snooze]');await b.screenshot(fileURLToPath(new URL('snooze-desktop.png',dir)));
+ await b.click('[data-dismiss]');assert.equal(await b.run('window.__mindstellarExperienceApi.getState().reminders.history.at(-1).status'),'delivered');
+ await b.click('[data-edit=a]');await b.click('[name=silent]');await b.screenshot(fileURLToPath(new URL('silent-desktop.png',dir)));await b.click('[data-close]');
+ await b.run('document.querySelector("[data-rule-id=a]").dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true}))');await b.click('[data-select=b]');await b.screenshot(fileURLToPath(new URL('selection-desktop.png',dir)));
+ await b.click('[data-bulk-edit]');await b.screenshot(fileURLToPath(new URL('bulk-editor.png',dir)));await b.click('[data-close]');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});await b.run('document.documentElement.style.setProperty("--appearance-font-scale",30/14)');
+ assert.ok(await b.run('document.documentElement.scrollWidth<=innerWidth'),'selection fits 390px with 30px font');
+ await b.run('document.querySelector(".reminder-selection-bar").scrollIntoView({block:"start"})');await b.screenshot(fileURLToPath(new URL('selection-mobile-30.png',dir)));
+ await b.click('[data-bulk-edit]');assert.ok(await b.run('document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth'),'batch editor fits 390px with 30px font');await b.screenshot(fileURLToPath(new URL('bulk-mobile-30.png',dir)));await b.click('[data-close]');
+ await b.click('[data-reminder-tab=history]');await b.run('document.querySelector("[role=tablist]").dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}))');assert.equal(await b.run('document.querySelector("[aria-selected=true]").dataset.reminderTab'),'settings');
+ assert.deepEqual(b.exceptions,[]);
+ }finally{await b.close();}});

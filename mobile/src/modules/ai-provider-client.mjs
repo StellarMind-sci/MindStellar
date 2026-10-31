@@ -1,4 +1,5 @@
 const randomUUID=()=>globalThis.crypto.randomUUID();
+import {providerDiagnostic} from './ai-provider-diagnostics.mjs';
 import { getProvider } from './ai-provider-catalog.mjs';
 
 
@@ -80,7 +81,17 @@ export function createProviderClient({ fetch: fetcher = globalThis.fetch } = {})
     else if(credential?.apiKey)headers.Authorization=`Bearer ${credential.apiKey}`;
     let response;
     try{response=await fetcher(url,{method,headers,body:body?JSON.stringify(body):undefined,signal,redirect:'error'});}catch(e){if(signal?.aborted)throw new AdvisorError('cancelled',499);throw new AdvisorError('provider_unreachable',502);}
-    if(!response.ok){if(response.status===404&&method==='POST')throw new AdvisorError('provider_model_not_found',404);if([404,405,501].includes(response.status))throw new AdvisorError('provider_unsupported',501);throw new AdvisorError(response.status===401?'provider_credentials_rejected':response.status===403?'provider_permission_denied':response.status===429?'provider_rate_limited':'provider_failed',502);}
+    if(!response.ok){
+      let remote;try{remote=await response.json();}catch{}
+      const diagnostic=providerDiagnostic(response,remote,credential,body);
+      const modelMissing=diagnostic.param==='model'&&/supported API model names|model (?:not (?:found|exist)|does not exist)|unknown model/i.test(remote?.error?.message??'');
+      const quota=response.status===402||['insufficient_quota','insufficient_balance','balance_insufficient','credit_balance_too_low'].includes(remote?.error?.code);
+      const code=modelMissing?'provider_model_not_found':quota?'provider_quota_exhausted':response.status===401?'provider_credentials_rejected':response.status===403?'provider_permission_denied':
+       response.status===404&&method==='POST'?'provider_model_not_found':[404,405,501].includes(response.status)?'provider_unsupported':
+       response.status===429?'provider_rate_limited':[400,422].includes(response.status)?'provider_request_invalid':
+       [408,504].includes(response.status)?'request_timeout':'provider_failed';
+      const error=new AdvisorError(code,code==='provider_model_not_found'?404:code==='provider_unsupported'?501:502);error.diagnostic=diagnostic;throw error;
+    }
     try{return await response.json();}catch{throw new AdvisorError('provider_response_invalid',502);}
   }
   async function listModels(config,credential,signal) {
@@ -92,12 +103,19 @@ export function createProviderClient({ fetch: fetcher = globalThis.fetch } = {})
         const data=await json(url,{credential,protocol:config.protocol,signal});
         const rows=config.protocol==='google'||config.authMode==='chatgpt'?data.models:data.data;
         if(!Array.isArray(rows))throw new AdvisorError('provider_response_invalid',502);
-        for(const row of rows){if(config.authMode==='chatgpt'&&row.visibility!=='list')continue;if(config.protocol==='google'&&row.supportedGenerationMethods&&!row.supportedGenerationMethods.includes('generateContent'))continue;const id=config.authMode==='chatgpt'?row.slug:config.protocol==='google'?row.name?.replace(/^models\//,''):row.id;if(typeof id==='string')models.push({id,name:row.display_name??row.displayName??id});}
+        for(const row of rows){if(config.authMode==='chatgpt'&&row.visibility!=='list')continue;if(config.protocol==='google'&&row.supportedGenerationMethods&&!row.supportedGenerationMethods.includes('generateContent'))continue;const id=config.authMode==='chatgpt'?row.slug:config.protocol==='google'?row.name?.replace(/^models\//,''):row.id;if(typeof id==='string')models.push({id,name:row.display_name??row.displayName??row.name??id});}
         cursor=config.protocol==='google'?data.nextPageToken:(data.has_more?data.last_id:null);
         if(!cursor)break;if(seen.has(cursor)||page===19)throw new AdvisorError('model_pagination_incomplete',502);seen.add(cursor);
       }
       return {status:'available',models,source:'live',observedAt:new Date().toISOString(),manualAllowed:true};
     }catch(e){if(e.code==='provider_unsupported')return {status:'unsupported',models:[],source:config.baseUrl+'/models',observedAt:new Date().toISOString(),manualAllowed:true};throw e;}
+  }
+  function contentParts(content,protocol){
+   if(!Array.isArray(content))return content?[protocol==='google'?{text:String(content)}:{type:'text',text:String(content)}]:[];
+   return content.map(part=>{if(part.type==='text')return protocol==='google'?{text:String(part.text||'')}:{type:'text',text:String(part.text||'')};
+    const url=part.type==='image_url'&&part.image_url?.url,match=typeof url==='string'&&url.match(/^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/);if(!match||url.length>750000)throw new AdvisorError('chat_input_invalid');
+    return protocol==='google'?{inlineData:{mimeType:match[1],data:match[2]}}:{type:'image',source:{type:'base64',media_type:match[1],data:match[2]}};
+   });
   }
   async function chat(config,credential,{messages=[],tools=[],signal}={}) {
     if(!config.model)throw new AdvisorError('model_required');
@@ -106,7 +124,7 @@ export function createProviderClient({ fetch: fetcher = globalThis.fetch } = {})
     let url,body;
     if(config.authMode==='chatgpt'){
       url='https://api.openai.com/v1/responses';
-      const input=messages.filter(m=>m.role!=='system').flatMap(m=>m.role==='tool'?[{type:'function_call_output',call_id:m.tool_call_id??m.toolCallId,output:typeof m.content==='string'?m.content:JSON.stringify(m.content)}]:[...(m.content?[{role:m.role,content:String(m.content)}]:[]),...callsOf(m).map(c=>({type:'function_call',call_id:c.id,name:c.name,arguments:JSON.stringify(c.arguments),...(c.namespace?{namespace:c.namespace}:{})}))]);
+      const input=messages.filter(m=>m.role!=='system').flatMap(m=>m.role==='tool'?[{type:'function_call_output',call_id:m.tool_call_id??m.toolCallId,output:typeof m.content==='string'?m.content:JSON.stringify(m.content)}]:[...(m.content?[{role:m.role,content:Array.isArray(m.content)?m.content.map(p=>p.type==='text'?{type:'input_text',text:p.text}:{type:'input_image',image_url:p.image_url?.url}):String(m.content)}]:[]),...callsOf(m).map(c=>({type:'function_call',call_id:c.id,name:c.name,arguments:JSON.stringify(c.arguments),...(c.namespace?{namespace:c.namespace}:{})}))]);
       body={model:config.model,input,instructions:system,store:false,stream:true,...(definitions.length?{tools:[{type:'namespace',name:'mindstellar',description:'MindStellar local tools',tools:definitions.map(t=>({type:'function',...t}))}]}:{})};
       let response;try{response=await fetcher(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${credential?.apiKey??''}`},body:JSON.stringify(body),signal,redirect:'error'});}catch{throw new AdvisorError(signal?.aborted?'cancelled':'provider_unreachable',signal?.aborted?499:502);}
       if(!response.ok){
@@ -121,25 +139,30 @@ export function createProviderClient({ fetch: fetcher = globalThis.fetch } = {})
     if(config.protocol==='anthropic'){
       const converted=messages.filter(m=>m.role!=='system').map(m=>{
         if(m.role==='tool')return {role:'user',content:[{type:'tool_result',tool_use_id:m.tool_call_id??m.toolCallId,content:typeof m.content==='string'?m.content:JSON.stringify(m.content)}]};
-        const content=[];if(m.content)content.push({type:'text',text:String(m.content)});
+        const content=contentParts(m.content,'anthropic');
         for(const call of callsOf(m))content.push({type:'tool_use',id:call.id,name:call.name,input:call.arguments});
         return {role:m.role==='assistant'?'assistant':'user',content:content.length?content:[{type:'text',text:' '}]};
       });
       // Consecutive tool results belong in one user turn.
       const merged=[];for(const m of converted){if(merged.at(-1)?.role===m.role)merged.at(-1).content.push(...m.content);else merged.push(m);}
-      url=config.baseUrl+'/messages';body={model:config.model,max_tokens:config.maxTokens,messages:merged,...(system?{system}:{}),...(definitions.length?{tools:definitions.map(t=>({name:t.name,description:t.description,input_schema:t.parameters}))}:{})};
+      let outputLimit=config.maxTokens;
+      if(outputLimit==null){
+        let modelInfo;try{modelInfo=await json(config.baseUrl+'/models/'+encodeURIComponent(config.model),{credential,protocol:config.protocol,signal});}catch(error){if(error.code==='provider_unsupported')throw new AdvisorError('model_output_limit_required');throw error;}
+        outputLimit=modelInfo.max_tokens;if(!Number.isSafeInteger(outputLimit)||outputLimit<1)throw new AdvisorError('model_output_limit_required');
+      }
+      url=config.baseUrl+'/messages';body={model:config.model,max_tokens:outputLimit,messages:merged,...(system?{system}:{}),...(definitions.length?{tools:definitions.map(t=>({name:t.name,description:t.description,input_schema:t.parameters}))}:{})};
     }else if(config.protocol==='google'){
       const callNames=new Map();for(const m of messages)for(const c of callsOf(m))callNames.set(c.id,c.name);
       const contents=messages.filter(m=>m.role!=='system').map(m=>{
         if(m.role==='tool')return {role:'user',parts:[{functionResponse:{id:m.tool_call_id??m.toolCallId,name:m.name??callNames.get(m.tool_call_id??m.toolCallId),response:typeof m.content==='object'?m.content:{result:m.content}}}]};
-        const parts=[];if(m.content)parts.push({text:String(m.content)});
+        const parts=contentParts(m.content,'google');
         for(const c of callsOf(m))parts.push({functionCall:{id:c.id,name:c.name,args:c.arguments},...(c.thoughtSignature?{thoughtSignature:c.thoughtSignature}:{})});
         return {role:m.role==='assistant'?'model':'user',parts:parts.length?parts:[{text:' '}]};
       });
       url=`${config.baseUrl}/models/${encodeURIComponent(config.model.replace(/^models\//,''))}:generateContent`;
-      body={contents,generationConfig:{maxOutputTokens:config.maxTokens},...(system?{systemInstruction:{parts:[{text:system}]}}:{}),...(definitions.length?{tools:[{functionDeclarations:definitions}]}:{})};
+      body={contents,...(config.maxTokens!=null?{generationConfig:{maxOutputTokens:config.maxTokens}}:{}),...(system?{systemInstruction:{parts:[{text:system}]}}:{}),...(definitions.length?{tools:[{functionDeclarations:definitions}]}:{})};
     }else{
-      url=config.baseUrl+'/chat/completions';body={model:config.model,stream:false,max_completion_tokens:config.providerId==='openai'?config.maxTokens:undefined,max_tokens:config.providerId==='openai'?undefined:config.maxTokens,messages:messages.map(m=>{
+      url=config.baseUrl+'/chat/completions';body={model:config.model,stream:false,...(config.maxTokens!=null?{[config.providerId==='openai'?'max_completion_tokens':'max_tokens']:config.maxTokens}:{}),messages:messages.map(m=>{
         if(m.role==='tool')return {role:'tool',tool_call_id:m.tool_call_id??m.toolCallId,content:typeof m.content==='string'?m.content:JSON.stringify(m.content)};
         const calls=callsOf(m);return {role:m.role,content:m.content??null,...(calls.length?{tool_calls:calls.map(c=>({id:c.id,type:'function',function:{name:c.name,arguments:JSON.stringify(c.arguments)}}))}:{})};
       }),...(definitions.length?{tools:definitions.map(t=>({type:'function',function:t}))}:{})};
@@ -154,6 +177,8 @@ export function createProviderClient({ fetch: fetcher = globalThis.fetch } = {})
       return {text:parts.filter(x=>x.text&&!x.thought).map(x=>x.text).join(''),toolCalls:parts.filter(x=>x.functionCall).map(x=>({id:x.functionCall.id??randomUUID(),name:x.functionCall.name,arguments:args(x.functionCall.args),...(x.thoughtSignature?{thoughtSignature:x.thoughtSignature}:{})})),usage:requestUsage(data.usageMetadata,'google',url)};
     }
     const message=data.choices?.[0]?.message;if(!message)throw new AdvisorError('provider_response_invalid',502);
+    if(['length','content_filter','insufficient_system_resource','aborted'].includes(data.choices[0].finish_reason))throw new AdvisorError('provider_output_incomplete',502);
+    if(!String(message.content??'').trim()&&!callsOf(message).length)throw new AdvisorError('provider_output_empty',502);
     return {text:message.content??'',toolCalls:callsOf(message),usage:requestUsage(data.usage,'openai',url)};
   }
   async function usage(config,credential,signal) {
@@ -183,3 +208,4 @@ export function createProviderClient({ fetch: fetcher = globalThis.fetch } = {})
   }
   return Object.freeze({listModels,chat,usage,transcribe,testConnection:async(config,credential,signal)=>{const response=await chat(config,credential,{messages:[{role:'user',content:'Reply OK.'}],signal});return {ok:true,model:config.model,usage:response.usage};}});
 }
+

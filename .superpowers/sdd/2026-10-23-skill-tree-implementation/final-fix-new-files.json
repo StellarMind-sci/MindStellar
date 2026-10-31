@@ -1,0 +1,26 @@
+[
+  {
+    "path": "web/modules/skill-tree-projections.mjs",
+    "sha256": "6ae56ffb7300512bd68438bedee77c11bb7927750d6e2dfa1d490b63b68390af"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix-browser.test.mjs",
+    "sha256": "99d41450493532bace9c3ccd93ab73fb4409adbd570349dceb498199a08820c0"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix-native.test.mjs",
+    "sha256": "aaf378876911114d12f585c852ceae00799033b8b7c972dc18a39e5885722067"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix-packaging-browser.test.mjs",
+    "sha256": "1ae060871ca1bf5986302b87f4377051b2b511d9e5abc618d25f520c90ec4749"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix-placement-browser.test.mjs",
+    "sha256": "e735179f9685f0065b53c04dcb9fd548372bec6e87e11e036d18281b8470b61b"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix.test.mjs",
+    "sha256": "819f4a28be15a707ead2b6bb28974a36f543372ae4c03a95ab4e517e43dd5bdf"
+  }
+]

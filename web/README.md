@@ -3,9 +3,13 @@
 网页端开发副本为 `知星MindStellar-v1.0.html`，原始文件 `../知星MindStellar-v2-streak.html` 保持不变，便于回退。
 
 
-## 当前网页版入口（2026-10-09 · Codex App Server 重构）
+## 当前网页版入口（2026-10-23）
 
-双击本目录 **打开知星网页版.cmd**，使用 **http://127.0.0.1:18765/**。这是 HTML + 独立本机服务，不需要启动桌面应用。本轮没有更新 desktop 或 mobile。
+双击本目录 [打开知星网页版.cmd](打开知星网页版.cmd)，然后访问 [知星网页版](http://127.0.0.1:18765/)。重复打开会复用本机服务。也可在仓库根目录运行 `npm run start --prefix web`。
+
+**技能树验收：** 点击左上角设置图标 → 插件 → 技能树卡片的“打开”图标。若显示未安装，先点击该卡片的“安装”图标；若已停用，在“技能树设置”中勾选“启用技能树”后打开。进入后显示个人技能树，可通过“模板”添加能力；没有技能树时可新建或从模板创建。验收记录见 [技能树验收](../docs/skill-tree-acceptance-2026-10-23.md)。
+
+本轮仅更新 HTML／网页版。`desktop/打开知星.cmd` 仍可能启动旧成品，不作为这次验收入口；仓库根的 `知星MindStellar-v2-streak.html` 是历史原始文件。当前 HTML 是本目录的 [知星MindStellar-v1.0.html](知星MindStellar-v1.0.html)。
 
 - ChatGPT：模型配置选择 OpenAI → ChatGPT 套餐 → Continue with ChatGPT。使用 Codex App Server 的 account/login/start（type: chatgpt），由 Codex 管理授权、模型目录和任务；不再走旧的自行交换令牌流程。登录完成后会进行一次短连接测试，消耗少量套餐额度。
 - API Key：选择厂商和区域，填写密钥、保存连接、读取模型并测试。由本机服务发送厂商请求；刷新后保留已保存连接，网页不持久化密钥。
@@ -42,7 +46,7 @@ Windows 本地成品为 `../desktop/dist/MindStellar-win32-x64/MindStellar.exe`�
 
 ## 启动与课表导入
 
-正式入口为 `知星MindStellar-v1.0.html`。可双击直接打开；Excel、HTML、文字 PDF、备份及 AI 数据解析均使用本地脚本，不依赖 CDN。也可执行 `python -m http.server 8080 --directory web`，从本地服务器访问。
+推荐使用上面的本地网址入口。单独双击 `知星MindStellar-v1.0.html` 也可使用离线功能；Excel、HTML、文字 PDF、备份及 AI 数据解析均使用本地脚本，不依赖 CDN。单独 HTML 不提供本机服务的完整模型连接功能，且与本地网址的数据不自动共享。
 
 时间表右上角“导入”提供六种方式，统一先预览，确认后才保存到当前计划：
 

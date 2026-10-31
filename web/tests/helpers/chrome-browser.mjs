@@ -1,5 +1,6 @@
+import {fileURLToPath} from 'node:url';
 import {spawn,execFile} from 'node:child_process';
-import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname,basename} from 'node:path';
@@ -9,8 +10,10 @@ function bounded(promise,ms,message){
 }
 
 let windowsShell='pwsh.exe';
+// Includes PowerShell cold start and WMI scheduling under concurrent browser suites.
+const windowsProcessTimeoutMs=15000;
 // Keep creation times as well as PIDs so an unrelated process reusing a PID is never stopped.
-async function windowsTree(profile,rootPid,known=[],terminate=false,startedAt,exitedAt){
+async function windowsTree(profile,rootPid,known=[],terminate=false,startedAt,exitedAt,executeProcess=execFile){
   const script=String.raw`
 $ErrorActionPreference='Stop'
 $profile='PROFILE'
@@ -32,6 +35,15 @@ do {
   $ids=@($owned | ForEach-Object ProcessId)
   $owned=@($owned+@($items | Where-Object { $ids -contains $_.ParentProcessId }) | Sort-Object ProcessId -Unique)
 } while($before -ne $owned.Count)
+# CIM can retain a terminated process while Windows has already signalled its handle.
+# Keep the CIM PID/birth ownership guard, then consult the OS for liveness.
+function Test-OwnedAlive($entry,$snapshot){
+  if(@($snapshot | Where-Object { $_.ProcessId -eq $entry.id -and $_.CreationDate.ToUniversalTime().Ticks.ToString() -eq $entry.born }).Count -eq 0){return $false}
+  $handle=$null
+  try{$handle=[System.Diagnostics.Process]::GetProcessById([int]$entry.id);return !$handle.HasExited}
+  catch [System.ArgumentException]{return $false}
+  finally{if($handle){$handle.Dispose()}}
+}
 $identities=@($owned | ForEach-Object { @{id=$_.ProcessId;born=$_.CreationDate.ToUniversalTime().Ticks.ToString()} })
 if(TERMINATE -and $identities.Count -gt 0){
   foreach($entry in ($identities | Sort-Object born -Descending)){
@@ -41,7 +53,7 @@ if(TERMINATE -and $identities.Count -gt 0){
   $deadline=[DateTime]::UtcNow.AddSeconds(1)
   do {
     $items=@(Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,CreationDate,CommandLine,Name)
-    $remaining=@($identities | Where-Object { $entry=$_; @($items | Where-Object { $_.ProcessId -eq $entry.id -and $_.CreationDate.ToUniversalTime().Ticks.ToString() -eq $entry.born }).Count -gt 0 })
+    $remaining=@($identities | Where-Object { Test-OwnedAlive $_ $items })
     if($remaining.Count -eq 0){break}
     Start-Sleep -Milliseconds 50
   } while([DateTime]::UtcNow -lt $deadline)
@@ -49,15 +61,15 @@ if(TERMINATE -and $identities.Count -gt 0){
 }
 ConvertTo-Json -Compress -InputObject @($identities)
 `.replace('PROFILE',profile.replaceAll("'","''")).replace('ROOTPID',String(rootPid)).replace('ROOTSTART',startedAt.toISOString()).replace('ROOTEND',exitedAt?.toISOString()??'').replace('KNOWN',JSON.stringify(known).replaceAll("'","''")).replace('TERMINATE',terminate?'$true':'$false');
-  const execute=exe=>new Promise((resolve,reject)=>execFile(exe,['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{windowsHide:true,timeout:terminate?5000:3000},(error,output)=>error?reject(error):resolve(output)));
+  const execute=exe=>new Promise((resolve,reject)=>{const started=Date.now();executeProcess(exe,['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{windowsHide:true,timeout:windowsProcessTimeoutMs},(error,output,stderr)=>{if(error){error.message='Windows owned-process '+(terminate?'termination':'snapshot')+' failed: '+JSON.stringify({code:error.code,killed:error.killed,signal:error.signal,durationMs:Date.now()-started,stderr});reject(error);}else resolve(output);});});
   let stdout;try{stdout=await execute(windowsShell);}catch(error){if(windowsShell!=='pwsh.exe'||error.code!=='ENOENT')throw error;windowsShell='powershell.exe';stdout=await execute(windowsShell);}
   const processes=JSON.parse(stdout.trim());if(terminate&&processes.length)throw new Error('Isolated Chrome process tree did not exit');return processes;
 }
 
 // Optional dependencies exercise startup failures without launching unrelated processes.
-export async function startChrome({spawn:launch=spawn,fetch:request=globalThis.fetch,WebSocket:Socket=globalThis.WebSocket,startupTimeoutMs=15000,closeTimeoutMs=1000}={}){
+export async function startChrome({spawn:launch=spawn,execFile:executeProcess=execFile,fetch:request=globalThis.fetch,WebSocket:Socket=globalThis.WebSocket,startupTimeoutMs=15000,closeTimeoutMs=1000}={}){
   const profileRoot=resolve(tmpdir()),prefix='mindstellar-formal-qa-',profile=mkdtempSync(join(profileRoot,prefix));
-  let processHandle,socket,launchError,exited=false,resolveExit,closePromise,closing=false,sequence=0,rejectOpen,processTree=[],processStartedAt,processExitedAt;
+  let processHandle,socket,launchError,exited=false,resolveExit,closePromise,closing=false,sequence=0,rejectOpen,processTree=[],rootIdentity,processStartedAt,processExitedAt;
   const exit=new Promise(resolve=>resolveExit=resolve),pending=new Map(),exceptions=[],downloads=[];
   const markExited=()=>{exited=true;processExitedAt=new Date();resolveExit(true);};
   const rejectPending=()=>{for(const item of pending.values())item.reject(new Error('Isolated Chrome connection closed'));pending.clear();};
@@ -71,12 +83,19 @@ export async function startChrome({spawn:launch=spawn,fetch:request=globalThis.f
   function close(){return closePromise??=(async()=>{
     const windows=process.platform==='win32'&&Number.isInteger(processHandle?.pid);let shutdownError;
     // Snapshot descendants before Browser.close can make their parent disappear.
-    if(windows)try{processTree=await windowsTree(profile,processHandle.pid,processTree,false,processStartedAt,processExitedAt);}catch(error){shutdownError=error;}
+    if(windows)try{processTree=await windowsTree(profile,processHandle.pid,processTree,false,processStartedAt,processExitedAt,executeProcess);}catch(error){shutdownError=error;}
     const graceful=socket?.readyState===1?bounded(call('Browser.close'),closeTimeoutMs,'Chrome close timed out').catch(()=>{}):Promise.resolve();
     closing=true;await graceful;try{socket?.close();}catch{}rejectPending();
     try{
+      if(windows&&shutdownError)throw shutdownError;
       await waitForExit(200);
-      if(windows&&!shutdownError)await windowsTree(profile,processHandle.pid,processTree,true,processStartedAt,processExitedAt);
+      if(windows&&!shutdownError){
+        const known=rootIdentity&&!processTree.some(p=>p.id===rootIdentity.id&&p.born===rootIdentity.born)?[...processTree,rootIdentity]:processTree;
+        await windowsTree(profile,processHandle.pid,known,true,processStartedAt,processExitedAt,executeProcess);
+        // A successful, birth-guarded Windows check proves the captured root and
+        // every owned descendant exited, even if Node has not delivered 'exit'.
+        if(rootIdentity)markExited();
+      }
       if(processHandle&&!exited)processHandle.kill();
       if(!await waitForExit(3000))throw new Error('Isolated Chrome process did not exit');
     }catch(error){shutdownError??=error;}
@@ -89,7 +108,7 @@ export async function startChrome({spawn:launch=spawn,fetch:request=globalThis.f
     const executable=process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe';
     processStartedAt=new Date();processHandle=launch(executable,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
     processHandle.once('exit',markExited);processHandle.on('error',error=>{launchError=error;if(!processHandle.pid)markExited();});
-    if(process.platform==='win32'&&Number.isInteger(processHandle.pid))processTree=await windowsTree(profile,processHandle.pid,[],false,processStartedAt,processExitedAt);
+    if(process.platform==='win32'&&Number.isInteger(processHandle.pid)){processTree=await windowsTree(profile,processHandle.pid,[],false,processStartedAt,processExitedAt,executeProcess);rootIdentity=processTree.find(p=>p.id===processHandle.pid);}
     const portFile=join(profile,'DevToolsActivePort'),deadline=Date.now()+startupTimeoutMs;let port;
     while(!port&&Date.now()<deadline){
       if(launchError)throw launchError;if(exited)throw new Error('Isolated Chrome exited before startup');
@@ -119,7 +138,7 @@ export async function startChrome({spawn:launch=spawn,fetch:request=globalThis.f
     return {call,run,waitFor,exceptions,downloads,profile,
       async click(selector){await run('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');if(!el)throw new Error("Missing selector: "+'+JSON.stringify(selector)+');el.click()})()');},
       async fill(selector,value){await run('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.value='+JSON.stringify(value)+';el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));})()');},
-      async screenshot(path){await new Promise(r=>setTimeout(r,230));const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path,Buffer.from(shot.data,'base64'));},
+      async screenshot(path){await new Promise(r=>setTimeout(r,230));const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});mkdirSync(dirname(path instanceof URL?fileURLToPath(path):path),{recursive:true});writeFileSync(path,Buffer.from(shot.data,'base64'));},
       close
     };
   }catch(error){

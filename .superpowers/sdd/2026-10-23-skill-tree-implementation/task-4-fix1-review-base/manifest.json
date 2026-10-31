@@ -1,0 +1,22 @@
+[
+  {
+    "path": "web/modules/ai-advisor-service.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-4-fix1-review-base\\web__modules__ai-advisor-service.mjs",
+    "sha256": "26457fb42a94e7156f52e2cceee3d9a6a7b46bc917f00630a1c167a8bbb8232b"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-4-fix1-review-base\\web__scripts__learning-workspace-runtime.js",
+    "sha256": "212630f1d9feda6c7ec9bde8182919585f7c7dc7f796714f285035217902d846"
+  },
+  {
+    "path": "web/modules/skill-tree-advisor.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-4-fix1-review-base\\web__modules__skill-tree-advisor.mjs",
+    "sha256": "8d77cbe815374cee6721b28a6c03d692eb71b3b48a18ba97067b504bab545ded"
+  },
+  {
+    "path": "web/tests/skill-tree-advisor.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-4-fix1-review-base\\web__tests__skill-tree-advisor.test.mjs",
+    "sha256": "9825b531881f3841b91ac16d8e9b795699ebf9db8b7abb737bb649c471591f54"
+  }
+]

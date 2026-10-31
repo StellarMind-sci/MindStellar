@@ -1,6 +1,6 @@
 import {advisorError} from './ai-advisor-errors.mjs';
 import {createAdvisorConnection} from './ai-advisor-connection.mjs';
-const ACTIONS=['status','listModels','testConnection','chat','usage','disconnect','syncBackground','pollBackground','transcribe','uninstall','authBegin','authStatus','authCancel','authSelect','authSignOut','connections','selectConnection','modelCatalog'];
+const ACTIONS=['downloadDocument','searchWeb','status','listModels','testConnection','chat','usage','disconnect','syncBackground','pollBackground','transcribe','uninstall','authBegin','authStatus','authCancel','authSelect','authSignOut','connections','selectConnection','modelCatalog'];
 
 export function createAdvisorTransport(options={}){
  const direct=createAdvisorConnection({fetch:options.fetch});
@@ -25,7 +25,7 @@ export function createAdvisorTransport(options={}){
  async function request(action,input={}){
   const {signal,...payload}=input??{};if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
   const native=options.native===undefined?globalThis.window?.__mindstellarAdvisorNative:options.native;
-  try{return await(native?.request?native:await backend()??direct).request({action,payload:signal===undefined?payload:{...payload,signal}});}
+  try{if(['searchWeb','downloadDocument'].includes(action)&&!native?.request&&!(await backend()))throw advisorError('web_search_backend_required');return await(native?.request?native:await backend()??direct).request({action,payload:signal===undefined?payload:{...payload,signal}});}
   catch(error){if(error.name==='AbortError')throw error;throw advisorError(error.code??error.message,undefined,error.diagnostic);}
  }
  const api=Object.fromEntries(ACTIONS.map(action=>[action,input=>request(action,input)]));

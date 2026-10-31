@@ -1,0 +1,1848 @@
+[
+  {
+    "source": "web/modules/ai-advisor-attachments.mjs",
+    "path": "mobile/public/modules/ai-advisor-attachments.mjs",
+    "sourceSha256": "5ec1489e80b13d51fdc5b3360dec1406a308650ae5fe9e116a08696a2f787760",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-background.mjs",
+    "path": "mobile/public/modules/ai-advisor-background.mjs",
+    "sourceSha256": "12a566329d3be02366dbd9087aef43b76033e2c9c1908a87d1f5f7a3f420c255",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-cards.mjs",
+    "path": "mobile/public/modules/ai-advisor-cards.mjs",
+    "sourceSha256": "f116339e597513418b8a843aca74565f8bc45d72a20c5f89d679cb7ccc7137b2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-connection.mjs",
+    "path": "mobile/public/modules/ai-advisor-connection.mjs",
+    "sourceSha256": "2ab10cc645ca43f71b517b82eb3842a9d91ba18694e950cda0b0e8c7e150a248",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-document-parser.mjs",
+    "path": "mobile/public/modules/ai-advisor-document-parser.mjs",
+    "sourceSha256": "6b271279520eef822ab0a444c8b397e8600f488cb2e5fa9431e8ba60382ce495",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-domain.mjs",
+    "path": "mobile/public/modules/ai-advisor-domain.mjs",
+    "sourceSha256": "b4bd4c950d99abec7135d7636cab5d00bc2655e0c39c21f332a947aad5e7de77",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-errors.mjs",
+    "path": "mobile/public/modules/ai-advisor-errors.mjs",
+    "sourceSha256": "03411a0a1c3d31f248aa6f038418dd8bdd7e3d3d8061504db1094a1bf4b97935",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-file-tools.mjs",
+    "path": "mobile/public/modules/ai-advisor-file-tools.mjs",
+    "sourceSha256": "7d4ce29a7813a739fcd026ce58893c77ac43517561fbc89429017ce53208b192",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-interaction-contract.mjs",
+    "path": "mobile/public/modules/ai-advisor-interaction-contract.mjs",
+    "sourceSha256": "10b104e0ae77d4db3b465437eca3b3a6373977433342bd0e86da16e14b6ca903",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-markdown.mjs",
+    "path": "mobile/public/modules/ai-advisor-markdown.mjs",
+    "sourceSha256": "93bcfbcce6077ec2af5d401ca683601005b6ce9e645ce53184efc6b005288008",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-pdf-font.mjs",
+    "path": "mobile/public/modules/ai-advisor-pdf-font.mjs",
+    "sourceSha256": "1959ed910e51d29a23b8d6cd9148a9adb5d031f694b44d0e0f3046e66f1cbb34",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-prompts.mjs",
+    "path": "mobile/public/modules/ai-advisor-prompts.mjs",
+    "sourceSha256": "ebf63c30b562c6487d8dc1b4ebaa46bfa1e12726ce0d1752924d138aed11632b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-runtime.mjs",
+    "path": "mobile/public/modules/ai-advisor-runtime.mjs",
+    "sourceSha256": "cc30b9fe930d3209eaf607f78f20df1ad8453fad76a02b0b71fc5324b3536661",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-service.mjs",
+    "path": "mobile/public/modules/ai-advisor-service.mjs",
+    "sourceSha256": "a6aaabcd212fefbd22ffdc3e040aa253f4bdaa57c72069d9756ffc4a0f7f2374",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-settings.mjs",
+    "path": "mobile/public/modules/ai-advisor-settings.mjs",
+    "sourceSha256": "9733a06bb177266a637b3a42ce956357ebaf8f98026170a1d32d99566e1cf7b2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-speech.mjs",
+    "path": "mobile/public/modules/ai-advisor-speech.mjs",
+    "sourceSha256": "40aa46d25a8df8493a0f82c46068baaaf892bea6bd54d7a03468c491ae0a0289",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-transport.mjs",
+    "path": "mobile/public/modules/ai-advisor-transport.mjs",
+    "sourceSha256": "889af9044fdbb84fc59facf3d18b11d33add822cdef5038618cf1a5d24856f13",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-ui.mjs",
+    "path": "mobile/public/modules/ai-advisor-ui.mjs",
+    "sourceSha256": "908c265a67f30cc08da8fb9bbcba4d47d6cc37145f5573cd893680030ae427e8",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-usage-view.mjs",
+    "path": "mobile/public/modules/ai-advisor-usage-view.mjs",
+    "sourceSha256": "817371be925192dcc67a1c433362136132fbe8686677a0acff6ce6e41f099db2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-window-styles.mjs",
+    "path": "mobile/public/modules/ai-advisor-window-styles.mjs",
+    "sourceSha256": "22e47704d5b40077f9a25b5cb43c1fd7a1c54def6027d267bdefe1fa96c0ab5d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-advisor-window.mjs",
+    "path": "mobile/public/modules/ai-advisor-window.mjs",
+    "sourceSha256": "e9873cf22579a2b4c84da975d7a88ffeb0b32c240e7403462312e5f0c68b9055",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-attachment-opener.mjs",
+    "path": "mobile/public/modules/ai-attachment-opener.mjs",
+    "sourceSha256": "9e09c22d443bf4a96bf50738ffee91e466fdd7528d461a5a6268cf9e098e52bb",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-connection-registry.mjs",
+    "path": "mobile/public/modules/ai-connection-registry.mjs",
+    "sourceSha256": "c3a0a231687f05b4ab4099e4f09f9045455076f55311415880965ca657983e8b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-desktop-bridge.mjs",
+    "path": "mobile/public/modules/ai-desktop-bridge.mjs",
+    "sourceSha256": "7722848d8df6966c7901acf55385b182a6ac363297abee13c78cfd509f0e5147",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-provider-catalog.mjs",
+    "path": "mobile/public/modules/ai-provider-catalog.mjs",
+    "sourceSha256": "9df8f450dd49c925d6481d76a682ed409c5ea6d9054187315ffd6b2c4b8516ae",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-provider-client.mjs",
+    "path": "mobile/public/modules/ai-provider-client.mjs",
+    "sourceSha256": "3e5f0242044f3a07aa544288a6fa74d0ae306d9893f568e4754f0adb329e02dc",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/ai-provider-diagnostics.mjs",
+    "path": "mobile/public/modules/ai-provider-diagnostics.mjs",
+    "sourceSha256": "ad5c41655597e7accba4d2417b3800b077fa41278a3caf34172aa21a40b16d62",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/appearance-fonts.mjs",
+    "path": "mobile/public/modules/appearance-fonts.mjs",
+    "sourceSha256": "c018a713982ce932f203273d8a86c22a34bbb680b56df1a8c7135563c77912ef",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/appearance-model.mjs",
+    "path": "mobile/public/modules/appearance-model.mjs",
+    "sourceSha256": "51da6d31badcef52fabcf775e1aa9b11c3392fe8aac63bd529f79805389fc094",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/appearance-settings.mjs",
+    "path": "mobile/public/modules/appearance-settings.mjs",
+    "sourceSha256": "ae54251163316e232526da3fda899939dc19f0ed922bfe69419c4500e6e02fc6",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/appearance-styles.mjs",
+    "path": "mobile/public/modules/appearance-styles.mjs",
+    "sourceSha256": "2840845cccdfed38f96e40ba72aa76d2905152e264d7d2e7569967bc4e6de842",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/data-management.mjs",
+    "path": "mobile/public/modules/data-management.mjs",
+    "sourceSha256": "13a02a07499e28f4d1a7ba4ea82a6fd19ebe5210e22fe1537e7cfee5767db7b7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/experience-ui.mjs",
+    "path": "mobile/public/modules/experience-ui.mjs",
+    "sourceSha256": "30b04f3de048b802b4be3e583e2470b09ac6cc15a610c2b127df569ff11f4fa5",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/health-experience.mjs",
+    "path": "mobile/public/modules/health-experience.mjs",
+    "sourceSha256": "266064f05043cfc89381589e71b2856b24d738a8bb1fd56bc07603d55f61ec5f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/import-policy.mjs",
+    "path": "mobile/public/modules/import-policy.mjs",
+    "sourceSha256": "83eafd8f61ea42cbc0a42babb4c3b8e6e6ebcd33e03afa332f69f6c3e4b3bd15",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-advisor-ui.mjs",
+    "path": "mobile/public/modules/knowledge-advisor-ui.mjs",
+    "sourceSha256": "50b6b64b86e24732578353f17228258726491c041c5c8f03b079c4c024e961b5",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-advisor.mjs",
+    "path": "mobile/public/modules/knowledge-advisor.mjs",
+    "sourceSha256": "d8c2e7785031571607a107b611e8c88571bb0ed86546cf2dc5dca770203cfb9d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-backup-ui.mjs",
+    "path": "mobile/public/modules/knowledge-backup-ui.mjs",
+    "sourceSha256": "be297be0a55b2c2a72e864116bbdadb71022d3c3429ea23ad915014fde0694d0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-backup.mjs",
+    "path": "mobile/public/modules/knowledge-backup.mjs",
+    "sourceSha256": "9ebd094a58678199bff5f79f9d23dd76744fa76bc10b1c42af6359a095ad0a32",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-composer.mjs",
+    "path": "mobile/public/modules/knowledge-composer.mjs",
+    "sourceSha256": "097d35fa907274c9f63ef60a6c2e5190335d3c20acda7737eb5dfc319c6bf63c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-document-runtime-entry.mjs",
+    "path": "mobile/public/modules/knowledge-document-runtime-entry.mjs",
+    "sourceSha256": "e3767a629bd8a4dc16f0ba8a3fba0658a6f1821921a2873a9d7ba66c96174dd4",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-extract.mjs",
+    "path": "mobile/public/modules/knowledge-extract.mjs",
+    "sourceSha256": "7f50cef567ad68e3415f7e42ffaa658de57a4efb3154b1a7d86e9de0989805df",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-file-access.mjs",
+    "path": "mobile/public/modules/knowledge-file-access.mjs",
+    "sourceSha256": "1d8703dcb71a337d0c85c0f1bb23cc21edb921d03eb3a4f4d522f2c45fad5361",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-file-tree.mjs",
+    "path": "mobile/public/modules/knowledge-file-tree.mjs",
+    "sourceSha256": "35c908e68dacd62539e871baf86856af48f0dce1479111bc4b3392f0328f1d6f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-formats-runtime-entry.mjs",
+    "path": "mobile/public/modules/knowledge-formats-runtime-entry.mjs",
+    "sourceSha256": "4309771ce20bd99f442282d7c3038a52513d66a040c452e5149065f2f50adbce",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-formats.mjs",
+    "path": "mobile/public/modules/knowledge-formats.mjs",
+    "sourceSha256": "ba85c88a8f81fff2a1ca7669956586123355d5c4a1d16a0ccbff9e3a6f55f938",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-import-ui.mjs",
+    "path": "mobile/public/modules/knowledge-import-ui.mjs",
+    "sourceSha256": "9a55c51942e23436c875f7cc46d4648876ea971d3b4aa23ae37ed3aa872a3ff3",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-layout.mjs",
+    "path": "mobile/public/modules/knowledge-layout.mjs",
+    "sourceSha256": "2a20433cb60ad45a1fb73dce927dbabe369ff60c71dc16479e972e1ad7ede627",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-library-tools.mjs",
+    "path": "mobile/public/modules/knowledge-library-tools.mjs",
+    "sourceSha256": "97aaa541124de3b8953d972d5714d99df1575f28372050c482e56e3dc2d6dd47",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-library.mjs",
+    "path": "mobile/public/modules/knowledge-library.mjs",
+    "sourceSha256": "a8930d3bc0a34c9c2942b44a4cd95ab4f221409c58de5d14aac07e2216f3c8cf",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-markup.mjs",
+    "path": "mobile/public/modules/knowledge-markup.mjs",
+    "sourceSha256": "a7e71aa991c6df2edb9991f2f8d406d0a1936d62443383840c96890dd7413d03",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-media.mjs",
+    "path": "mobile/public/modules/knowledge-media.mjs",
+    "sourceSha256": "ab630e7da7c011e215b62e1dcab350bb2f96c803c6897fa2c5ef4e7a06a34c34",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-native-workspace.mjs",
+    "path": "mobile/public/modules/knowledge-native-workspace.mjs",
+    "sourceSha256": "916fda5c0c04ec2f6c47a738dec972add12a5415f211932e8a188f73a390c383",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-native.mjs",
+    "path": "mobile/public/modules/knowledge-native.mjs",
+    "sourceSha256": "eee730277278c065e3f47a56d8a674a617c41309ea28e036d1145563bfdad74b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-picker.mjs",
+    "path": "mobile/public/modules/knowledge-picker.mjs",
+    "sourceSha256": "096ed48956d74ba758beafe090635cb1daa59fe41d8721b63e6a7e3197e67e06",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-proposals-ui.css",
+    "path": "mobile/public/modules/knowledge-proposals-ui.css",
+    "sourceSha256": "9d745557bce003b0a063f40fb0a3368a53d71adac18520d0f68844fa6abecec7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-proposals-ui.mjs",
+    "path": "mobile/public/modules/knowledge-proposals-ui.mjs",
+    "sourceSha256": "847d26a16db05db7a8831265805bca6078c495ef46591c65236f3ff7452e5d48",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-proposals.mjs",
+    "path": "mobile/public/modules/knowledge-proposals.mjs",
+    "sourceSha256": "7bfce1f3c5fe34a2ff86e23a1a6ca9e1f1fac7d1e37222d0794a7589df7aebc1",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-retrieval.mjs",
+    "path": "mobile/public/modules/knowledge-retrieval.mjs",
+    "sourceSha256": "7ec9e8dbc5bfcd724984b288e8c8cfec034ea4e068184742726823af19b2feba",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-search.mjs",
+    "path": "mobile/public/modules/knowledge-search.mjs",
+    "sourceSha256": "216f8adaffeff6c99b02de4cd10fab9874bb714e234032a38ec21edbed2031e8",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-source-editor.mjs",
+    "path": "mobile/public/modules/knowledge-source-editor.mjs",
+    "sourceSha256": "daa51fe8b7386e087990617da0c7113ed169eb8a38eb3634e99a0b627f8a51a0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-text.mjs",
+    "path": "mobile/public/modules/knowledge-text.mjs",
+    "sourceSha256": "c6bcdf18dc4dd225ef1309b5edb18b24f7e1278de4bec0794acd97bb727778e2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-workspace-actions.mjs",
+    "path": "mobile/public/modules/knowledge-workspace-actions.mjs",
+    "sourceSha256": "45d91af09aeea60f6c844d09c274133dc895aa2b5cb4adf1586ff9dced1a5233",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-workspace-store.mjs",
+    "path": "mobile/public/modules/knowledge-workspace-store.mjs",
+    "sourceSha256": "c3cd0d6beb455d8df3a319064afed67c4443c02f8e46f7910c28524cded2d092",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/knowledge-workspace.mjs",
+    "path": "mobile/public/modules/knowledge-workspace.mjs",
+    "sourceSha256": "bc3f3a0b0eb6a6087d44cfc10f70641e3617a23bdb0c5d0cbb36c0bda8c88482",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/learning-experience-styles.mjs",
+    "path": "mobile/public/modules/learning-experience-styles.mjs",
+    "sourceSha256": "44730ad3facd1b3811e2397004842f2b46c1467d1109497d8b37fce9d31e0da9",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/learning-experience.mjs",
+    "path": "mobile/public/modules/learning-experience.mjs",
+    "sourceSha256": "22851db3d98d7634c94c6c2cf6a01e002ba86206e16b0ea31996a0774fd4de26",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/learning-workspace-runtime-entry.mjs",
+    "path": "mobile/public/modules/learning-workspace-runtime-entry.mjs",
+    "sourceSha256": "f0dc0e2476713a357d2f9f61a5afac1373bcf87e46056a5670af8cc4fc45fc60",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/pdf-timetable-adapter.mjs",
+    "path": "mobile/public/modules/pdf-timetable-adapter.mjs",
+    "sourceSha256": "30194c97629fe7ad03c01566ce72b8bb4beda7a7e11f0a517f000bfbac92e54c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/plugin-registry.mjs",
+    "path": "mobile/public/modules/plugin-registry.mjs",
+    "sourceSha256": "212326957778abe02d537a07c377f36f9577d7e41b43d2237c2e02fab51daeff",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-app-adapter.mjs",
+    "path": "mobile/public/modules/reminders-app-adapter.mjs",
+    "sourceSha256": "6a132a645ba5ba95f13c7a7a839d845e4cf407620f7a9d78a319a6f4b41ae55b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-backup.mjs",
+    "path": "mobile/public/modules/reminders-backup.mjs",
+    "sourceSha256": "5ed9fe34360751672220e89795cf34e2514e7b0d58b10c3c1faf49704a4ba624",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-domain.mjs",
+    "path": "mobile/public/modules/reminders-domain.mjs",
+    "sourceSha256": "c8b1d9819a6aa2b5b5323c87d1a0caeb32216daa4ff32c4f35c96f4cfbe1086d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-history.mjs",
+    "path": "mobile/public/modules/reminders-history.mjs",
+    "sourceSha256": "120dba49aeb377bc9b5618aaa6acb48c4ae4370a8d8febfbaba8fb536b404415",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-runtime.mjs",
+    "path": "mobile/public/modules/reminders-runtime.mjs",
+    "sourceSha256": "9f681fdc9993d0acb2861ed95b2bfb701fff1ecc84221e219cdeff3a86f79c64",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-schedule.mjs",
+    "path": "mobile/public/modules/reminders-schedule.mjs",
+    "sourceSha256": "35b423d1c1b64710df51fd0fde8940a8cce6a85483b1163773c02269beac9067",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-selection.mjs",
+    "path": "mobile/public/modules/reminders-selection.mjs",
+    "sourceSha256": "460ed0eb9dc276c35c4760dac5625bec9d6e0f88857c3b31d306752df0c2350d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-sources.mjs",
+    "path": "mobile/public/modules/reminders-sources.mjs",
+    "sourceSha256": "9c1775294605f03165d1c1e234a10368d1f805e930133e9f5a964b89e45f4857",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-styles.mjs",
+    "path": "mobile/public/modules/reminders-styles.mjs",
+    "sourceSha256": "1b682675bba7aef337f75664edbb51e9371733f18c29331f0ee5330ca260b220",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-ui-model.mjs",
+    "path": "mobile/public/modules/reminders-ui-model.mjs",
+    "sourceSha256": "0e61b2a7cc5a3ae76a1d09a7faa1de422ec1e993e297cc7a7bfc47395c838de9",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/reminders-ui.mjs",
+    "path": "mobile/public/modules/reminders-ui.mjs",
+    "sourceSha256": "a5f95f9d27f88066f8843a19f9832740b4587b31a5d07ecc4f71d8178c3da084",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/report-experience.mjs",
+    "path": "mobile/public/modules/report-experience.mjs",
+    "sourceSha256": "f48d2fb3376a925aa2bf6c81c7b997aed37fc75421af029b9d9b077bba8b6ac0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/session-policy.mjs",
+    "path": "mobile/public/modules/session-policy.mjs",
+    "sourceSha256": "d209f11cb2cf1e514ede3c6a66691d6af2c12079b66f628b0114adb80bf6a666",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/settings-state.mjs",
+    "path": "mobile/public/modules/settings-state.mjs",
+    "sourceSha256": "50ea0192700331f5113bd404e6a2b6ab0eac5c20b648df26f35664ce9a55577a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-advisor.mjs",
+    "path": "mobile/public/modules/skill-tree-advisor.mjs",
+    "sourceSha256": "5e64e61246ee1bcb8ab2a67f831bd016092a9f0aee5c0b7b09cdeaffbbb171c0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-backup.mjs",
+    "path": "mobile/public/modules/skill-tree-backup.mjs",
+    "sourceSha256": "43bc8dc167c1737abcdf571d3d2888adfcd6258efac400e25c3a2d0f01cb8a93",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-domain.mjs",
+    "path": "mobile/public/modules/skill-tree-domain.mjs",
+    "sourceSha256": "4061dc18aa72c304c5790077471760f0dfa6d4db21c634cef171c39115a3029f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-graph.mjs",
+    "path": "mobile/public/modules/skill-tree-graph.mjs",
+    "sourceSha256": "a3634772936befb5b764eeee12f6fde9adbae76c29ba682d535293d28e67f6ad",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-host.mjs",
+    "path": "mobile/public/modules/skill-tree-host.mjs",
+    "sourceSha256": "95ff3906349f12a0193fd329b6be50b3ded4ae82ac189911e9d49a58857f39d4",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-knowledge.mjs",
+    "path": "mobile/public/modules/skill-tree-knowledge.mjs",
+    "sourceSha256": "e7b08de0bcbd81167a1b498e999fc1b0fdc201627c0ab984ab711b6ee2ad4c26",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-projections.mjs",
+    "path": "mobile/public/modules/skill-tree-projections.mjs",
+    "sourceSha256": "6ae56ffb7300512bd68438bedee77c11bb7927750d6e2dfa1d490b63b68390af",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-runtime.mjs",
+    "path": "mobile/public/modules/skill-tree-runtime.mjs",
+    "sourceSha256": "c1163094f92df1042512dc097eb6b3a9bf53e3639dbfe6a1fbcb9990b3a81608",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-service.mjs",
+    "path": "mobile/public/modules/skill-tree-service.mjs",
+    "sourceSha256": "28fcd9dda53375c86576e6c88b6f7666bea3d219de4658b10d7ab02aecdce6b4",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-styles.mjs",
+    "path": "mobile/public/modules/skill-tree-styles.mjs",
+    "sourceSha256": "a55c120161a662c84fc881fc7f7a9657badfce09ab3a20ed4c3acfb2274e1ac8",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-templates.mjs",
+    "path": "mobile/public/modules/skill-tree-templates.mjs",
+    "sourceSha256": "17ea693fbf9d287cce7b3e5bb5cebb8b616a89f912184c5c7ce6a0dcb01acbe9",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/skill-tree-ui.mjs",
+    "path": "mobile/public/modules/skill-tree-ui.mjs",
+    "sourceSha256": "04baee625507308f6400597ddb4ab944a8378d9a9cedc2909b5b35cd1576628a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-brand-icons.mjs",
+    "path": "mobile/public/modules/timetable-brand-icons.mjs",
+    "sourceSha256": "dbabfb3b4890ef594f104dcc1d933fd5b173a49ea8d1ae327aad756833aaef9e",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-card-display.mjs",
+    "path": "mobile/public/modules/timetable-card-display.mjs",
+    "sourceSha256": "fb2317c0ef6f646c1f0177ff73466bef443797a7618ff8c99fbedc9377730d88",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-codec.mjs",
+    "path": "mobile/public/modules/timetable-codec.mjs",
+    "sourceSha256": "6f92abfbbb15280087783d32b2632a92ee64168c9c3fd0fa5bbcf75eb93df25c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-control-center.mjs",
+    "path": "mobile/public/modules/timetable-control-center.mjs",
+    "sourceSha256": "af7f637fc3df681442610822ccb184697a7a58b8a137ddf8c9dfc94aa13f0035",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-editor-views.mjs",
+    "path": "mobile/public/modules/timetable-editor-views.mjs",
+    "sourceSha256": "31e054a4967dfc7e174a32d9c0039169c04baef0349aca09d6e3a339301f72e0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-export-runtime-entry.mjs",
+    "path": "mobile/public/modules/timetable-export-runtime-entry.mjs",
+    "sourceSha256": "898977c52005a0186b94ad45e8a3a7368b7627a1f514db27b782631a833ce2a4",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-exports.mjs",
+    "path": "mobile/public/modules/timetable-exports.mjs",
+    "sourceSha256": "79f8dc52ea250eb419162f89d0e5bd670c76170fd597375838347f0d33f71489",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-file-save.mjs",
+    "path": "mobile/public/modules/timetable-file-save.mjs",
+    "sourceSha256": "db45e643df4396fb42cba824425b0ffac385ecd5a4bf499687b39177b9ce95c0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-image.mjs",
+    "path": "mobile/public/modules/timetable-image.mjs",
+    "sourceSha256": "de045f758f933b1e8ae1447e8a5389560598f16212548e163c9224aa98017b14",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-import-center.mjs",
+    "path": "mobile/public/modules/timetable-import-center.mjs",
+    "sourceSha256": "96bcd39a7e0739fa416c2bb03908852aefb67b3683e4ac4d9d5090b65fa42bc7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-import-runtime-entry.mjs",
+    "path": "mobile/public/modules/timetable-import-runtime-entry.mjs",
+    "sourceSha256": "1b30b4e635afac00f0662e3eaeb551cf86dab868b0cceaadadb41d773d1184e1",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-importers.mjs",
+    "path": "mobile/public/modules/timetable-importers.mjs",
+    "sourceSha256": "df719350184a88f2e7a092fb35846a62d46540c6db26b3f266d95ee5cdce64f4",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-layout.mjs",
+    "path": "mobile/public/modules/timetable-layout.mjs",
+    "sourceSha256": "90732b140df4c62487277e3d8b04dfd9a2a30f333deccf40cbeda52b49014623",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-management-runtime-entry.mjs",
+    "path": "mobile/public/modules/timetable-management-runtime-entry.mjs",
+    "sourceSha256": "03f68a676bf4cb64710e2f153ff46ac6ea1eaa37106c7278e9f5a34bd5fbd2e0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-management-ui.mjs",
+    "path": "mobile/public/modules/timetable-management-ui.mjs",
+    "sourceSha256": "8e4111953e666aeb03479ca73ce43fadce32a25379a274eae2d4b863df02513c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-presentation.mjs",
+    "path": "mobile/public/modules/timetable-presentation.mjs",
+    "sourceSha256": "c17994d71988a3fff72893784e6576f09b91d1b778165afe1ecf80a4afabaa29",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-share.mjs",
+    "path": "mobile/public/modules/timetable-share.mjs",
+    "sourceSha256": "748186faf48feac7474f946e8063b78333b95776de8a9014760e7837a91894ea",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-styles.mjs",
+    "path": "mobile/public/modules/timetable-styles.mjs",
+    "sourceSha256": "7d59c79922875d06864f747315d3a3bc048f28db7affeeb491d97f8a7613e092",
+    "existedBefore": false
+  },
+  {
+    "source": "web/modules/timetable-workspace.mjs",
+    "path": "mobile/public/modules/timetable-workspace.mjs",
+    "sourceSha256": "1f4b679d85e7ea38308ff6d0eb67a28db9e402175e2b6e0a562800e72e739ab4",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/knowledge-file-tree.css",
+    "path": "mobile/public/assets/knowledge-file-tree.css",
+    "sourceSha256": "ab31b9b7067bc96d23e353655e8832789e2edc715b8259e66fded5b548da7496",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/knowledge-import.css",
+    "path": "mobile/public/assets/knowledge-import.css",
+    "sourceSha256": "051bb284bcca00ec30d8c49757437bedfe6f78c427589327df094916ccb4d48f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/knowledge-layout.css",
+    "path": "mobile/public/assets/knowledge-layout.css",
+    "sourceSha256": "caaef76ef625ff2e9394f5ff4018a65a68625ee1f209a8cb056d326427b19a1e",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/knowledge-proposals-ui.css",
+    "path": "mobile/public/assets/knowledge-proposals-ui.css",
+    "sourceSha256": "9d745557bce003b0a063f40fb0a3368a53d71adac18520d0f68844fa6abecec7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/knowledge-search.css",
+    "path": "mobile/public/assets/knowledge-search.css",
+    "sourceSha256": "e6f07a8758dce407c6950e17473fbbf755655781cca4b7a0dbb4be9134122f7c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/knowledge-source-editor.css",
+    "path": "mobile/public/assets/knowledge-source-editor.css",
+    "sourceSha256": "ad8f4f7851d26b087f309ecaaaed0081b6d3724cf8cfa95425ce4016f374ee70",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/knowledge-workspace.css",
+    "path": "mobile/public/assets/knowledge-workspace.css",
+    "sourceSha256": "ec505fb79c7c1e49bd75b3b229bdd561f2bfb4fbe8b150e8262ef495635cdc95",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/brands/SOURCES.md",
+    "path": "mobile/public/assets/brands/SOURCES.md",
+    "sourceSha256": "8f2c8ef664965999b4eeede7489fc207324382042877397bc97f10be2899737f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/OFL-NotoSansSC.txt",
+    "path": "mobile/public/assets/fonts/OFL-NotoSansSC.txt",
+    "sourceSha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/katex.min.css",
+    "path": "mobile/public/assets/katex/katex.min.css",
+    "sourceSha256": "d4ab5b8ee16989b070cdb0ea24bd6ad48fc8df1b787f280f29d3ae4f959f2c00",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/vendor/anthropic.png",
+    "path": "mobile/public/assets/vendor/anthropic.png",
+    "sourceSha256": "c91922918edeef31af5e969413c0eecf583707d14588de3fecc1d649b4303bf7",
+    "existedBefore": true,
+    "beforeSha256": "c91922918edeef31af5e969413c0eecf583707d14588de3fecc1d649b4303bf7"
+  },
+  {
+    "source": "web/assets/vendor/deepseek-dark.svg",
+    "path": "mobile/public/assets/vendor/deepseek-dark.svg",
+    "sourceSha256": "357e144b8f2a169a0edb8eb4ef6472c9a6d4b5b8aa945561a61b09bed133e38d",
+    "existedBefore": true,
+    "beforeSha256": "357e144b8f2a169a0edb8eb4ef6472c9a6d4b5b8aa945561a61b09bed133e38d"
+  },
+  {
+    "source": "web/assets/vendor/deepseek.svg",
+    "path": "mobile/public/assets/vendor/deepseek.svg",
+    "sourceSha256": "1baca650464894bf16560ee7959495b6bccb822c9bd3bb206b5aa35c200acffe",
+    "existedBefore": true,
+    "beforeSha256": "1baca650464894bf16560ee7959495b6bccb822c9bd3bb206b5aa35c200acffe"
+  },
+  {
+    "source": "web/assets/vendor/google.png",
+    "path": "mobile/public/assets/vendor/google.png",
+    "sourceSha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
+    "existedBefore": true,
+    "beforeSha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1"
+  },
+  {
+    "source": "web/assets/vendor/openai.svg",
+    "path": "mobile/public/assets/vendor/openai.svg",
+    "sourceSha256": "1162b393a523a4f0b9c8abc728b0eab9014c21bca50eeeafd56740de287f54cd",
+    "existedBefore": true,
+    "beforeSha256": "1162b393a523a4f0b9c8abc728b0eab9014c21bca50eeeafd56740de287f54cd"
+  },
+  {
+    "source": "web/assets/vendor/openrouter-dark.svg",
+    "path": "mobile/public/assets/vendor/openrouter-dark.svg",
+    "sourceSha256": "385bbf00cd5718ad652fdfc05b4b4e7d0ea3a834cfd807e1133d3bee2b9a7c81",
+    "existedBefore": true,
+    "beforeSha256": "385bbf00cd5718ad652fdfc05b4b4e7d0ea3a834cfd807e1133d3bee2b9a7c81"
+  },
+  {
+    "source": "web/assets/vendor/openrouter.svg",
+    "path": "mobile/public/assets/vendor/openrouter.svg",
+    "sourceSha256": "91be6b8a91745f089bfe42b89a5cbcd4b666fca6473610f9a6c11a31bd7523bc",
+    "existedBefore": true,
+    "beforeSha256": "91be6b8a91745f089bfe42b89a5cbcd4b666fca6473610f9a6c11a31bd7523bc"
+  },
+  {
+    "source": "web/assets/vendor/sources.json",
+    "path": "mobile/public/assets/vendor/sources.json",
+    "sourceSha256": "ff0b93f0ab53358d431cbdd6e98a5660fbbe2153fe336d91ad0363b84b0bf9dc",
+    "existedBefore": true,
+    "beforeSha256": "ff0b93f0ab53358d431cbdd6e98a5660fbbe2153fe336d91ad0363b84b0bf9dc"
+  },
+  {
+    "source": "web/assets/vendor/zai-dark.png",
+    "path": "mobile/public/assets/vendor/zai-dark.png",
+    "sourceSha256": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d",
+    "existedBefore": true,
+    "beforeSha256": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d"
+  },
+  {
+    "source": "web/assets/vendor/zai.png",
+    "path": "mobile/public/assets/vendor/zai.png",
+    "sourceSha256": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d",
+    "existedBefore": true,
+    "beforeSha256": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d"
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_AMS-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_AMS-Regular.ttf",
+    "sourceSha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_AMS-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_AMS-Regular.woff",
+    "sourceSha256": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_AMS-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_AMS-Regular.woff2",
+    "sourceSha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Caligraphic-Bold.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Bold.ttf",
+    "sourceSha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff",
+    "sourceSha256": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+    "sourceSha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Caligraphic-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Regular.ttf",
+    "sourceSha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff",
+    "sourceSha256": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+    "sourceSha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Fraktur-Bold.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Bold.ttf",
+    "sourceSha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Fraktur-Bold.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Bold.woff",
+    "sourceSha256": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+    "sourceSha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Fraktur-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Regular.ttf",
+    "sourceSha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Fraktur-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Regular.woff",
+    "sourceSha256": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+    "sourceSha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Bold.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Bold.ttf",
+    "sourceSha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Bold.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Bold.woff",
+    "sourceSha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Bold.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Bold.woff2",
+    "sourceSha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-BoldItalic.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-BoldItalic.ttf",
+    "sourceSha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-BoldItalic.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-BoldItalic.woff",
+    "sourceSha256": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+    "sourceSha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Italic.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Italic.ttf",
+    "sourceSha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Italic.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Italic.woff",
+    "sourceSha256": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Italic.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Italic.woff2",
+    "sourceSha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Regular.ttf",
+    "sourceSha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Regular.woff",
+    "sourceSha256": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Main-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Main-Regular.woff2",
+    "sourceSha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Math-BoldItalic.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-BoldItalic.ttf",
+    "sourceSha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Math-BoldItalic.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-BoldItalic.woff",
+    "sourceSha256": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+    "sourceSha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Math-Italic.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-Italic.ttf",
+    "sourceSha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Math-Italic.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-Italic.woff",
+    "sourceSha256": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Math-Italic.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Math-Italic.woff2",
+    "sourceSha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Bold.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Bold.ttf",
+    "sourceSha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Bold.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Bold.woff",
+    "sourceSha256": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+    "sourceSha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Italic.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Italic.ttf",
+    "sourceSha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Italic.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Italic.woff",
+    "sourceSha256": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+    "sourceSha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Regular.ttf",
+    "sourceSha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Regular.woff",
+    "sourceSha256": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+    "sourceSha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Script-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Script-Regular.ttf",
+    "sourceSha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Script-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Script-Regular.woff",
+    "sourceSha256": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Script-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Script-Regular.woff2",
+    "sourceSha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size1-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size1-Regular.ttf",
+    "sourceSha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size1-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size1-Regular.woff",
+    "sourceSha256": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size1-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size1-Regular.woff2",
+    "sourceSha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size2-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size2-Regular.ttf",
+    "sourceSha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size2-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size2-Regular.woff",
+    "sourceSha256": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size2-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size2-Regular.woff2",
+    "sourceSha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size3-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size3-Regular.ttf",
+    "sourceSha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size3-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size3-Regular.woff",
+    "sourceSha256": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size3-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size3-Regular.woff2",
+    "sourceSha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size4-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size4-Regular.ttf",
+    "sourceSha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size4-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size4-Regular.woff",
+    "sourceSha256": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Size4-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Size4-Regular.woff2",
+    "sourceSha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Typewriter-Regular.ttf",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Typewriter-Regular.ttf",
+    "sourceSha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Typewriter-Regular.woff",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Typewriter-Regular.woff",
+    "sourceSha256": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+    "path": "mobile/public/assets/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+    "sourceSha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/font.css",
+    "path": "mobile/public/assets/fonts/ui-sans/font.css",
+    "sourceSha256": "f4d67531d62d9e8da3a03eb3d9e359a73e5ee3c3df87c642610ae123f234ef7f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/LICENSE.txt",
+    "path": "mobile/public/assets/fonts/ui-sans/LICENSE.txt",
+    "sourceSha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-100-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-100-400-normal.woff2",
+    "sourceSha256": "597b821e126e722b3d0627dbfe2e39bdfdb3c7a8f2b6ced3473775c701551a67",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-101-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-101-400-normal.woff2",
+    "sourceSha256": "8eef1fa6b5557ee00c1451df31ff4f56833a8460494446d943a8228d4daf9f72",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-102-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-102-400-normal.woff2",
+    "sourceSha256": "357be17c54c5bec1de5b00083811b9121707382705635d1a0ef5c3427451e656",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-103-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-103-400-normal.woff2",
+    "sourceSha256": "de0d9bc6e0e5d3b337ca93b5189a2a235b0f74dcfa58c94f9d9a8e1ccdf2483a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-104-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-104-400-normal.woff2",
+    "sourceSha256": "ef41ce86145108505d0c6f229229791ca8771d088a4d1c5a37840031adb5f0c7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-105-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-105-400-normal.woff2",
+    "sourceSha256": "0404d02207b7b072a32d9becab37de3420a8f31266978d756d0e1225301f6888",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-106-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-106-400-normal.woff2",
+    "sourceSha256": "6f1efc3f7a993358a56290ea16b4e241d3618f2791733209ef332737d2b1ac5d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-107-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-107-400-normal.woff2",
+    "sourceSha256": "6d4a79aff3792b5dd83aad78768e050c9e5cad336c6db1a6932b33db15a06664",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-108-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-108-400-normal.woff2",
+    "sourceSha256": "b1a0d456ebff097f0ef909ea1d0680a993ee018e0c8a319c77576abacdccc22c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-109-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-109-400-normal.woff2",
+    "sourceSha256": "7a7980f80559bb36dfff4ea64e9b03d926c98566fb7326181569ac1e8334b717",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-110-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-110-400-normal.woff2",
+    "sourceSha256": "e4d24ba921e93102c2b198187e4e0ed507aafd07e5cd6de032d5df7b76ee044b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-111-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-111-400-normal.woff2",
+    "sourceSha256": "f20ccaeab7d4244e651e6cac4296c2a26403108e70e8db5ac105b474670f1c28",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-112-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-112-400-normal.woff2",
+    "sourceSha256": "6624c02437475caaf043f015208ef74c74e8fe8633d54ae1d5fc3a9ed38e7ea0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-113-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-113-400-normal.woff2",
+    "sourceSha256": "f2fd94429f722da169fb4b0a3a132ef5bf92d0b0aa3ae3426006446d50994c36",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-114-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-114-400-normal.woff2",
+    "sourceSha256": "d58ca6082d43993a894bcee72181b98527d3ef003099ba61146e3df4883a7be2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-115-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-115-400-normal.woff2",
+    "sourceSha256": "d83b8291340e0024c8a573afe48b60ce22ed00d87619a7f3950b2193d19af6c9",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-116-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-116-400-normal.woff2",
+    "sourceSha256": "5744f8001a3e231990bd1fe87b080bdd4b4d0e658c84a3bcdb5555e57e32661a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-117-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-117-400-normal.woff2",
+    "sourceSha256": "bf7c1b4b8b0d1110c761720b977d237d350130d29db48aea0bc5189f572dad3d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-118-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-118-400-normal.woff2",
+    "sourceSha256": "b6be37866f0d950777a6ce2ab417aba11acc3c52786072b0d760da2a277cd248",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-119-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-119-400-normal.woff2",
+    "sourceSha256": "190237c828b2ea0f076bd1a4a1e6bbd7365e56a5ef837042e35763585250b3ac",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-21-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-21-400-normal.woff2",
+    "sourceSha256": "7af32afb6e5bc5c002758143cfa3e780f300740ce2101f95995f90c51ca07e01",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-22-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-22-400-normal.woff2",
+    "sourceSha256": "ffecbf6ea4b0e598abaa72dc50f0b1cbbde6de4b89f3400853e51cda18b2b03e",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-23-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-23-400-normal.woff2",
+    "sourceSha256": "635735a1ff65f4117480fdd5539a9e82527525ed3415316ee1e4a112f55074e1",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-24-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-24-400-normal.woff2",
+    "sourceSha256": "cd55851f977ad169931a3dadb030baf28b0ddca4ebed5db3dc768e36024f39ff",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-25-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-25-400-normal.woff2",
+    "sourceSha256": "81fa8ca5bacbda6e6d78cfcdcb43cb714b16efa4b5a080614fbf9c8188e23c19",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-26-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-26-400-normal.woff2",
+    "sourceSha256": "1ff769bd29425085aadb50467fcec022eb8b749019af66765b780e9a0f7cc969",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-27-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-27-400-normal.woff2",
+    "sourceSha256": "d3b6a5f1526dde1ecab11dba6a654e0884142e6424326e461b8f4056227338f7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-28-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-28-400-normal.woff2",
+    "sourceSha256": "013a27d2ea2d3330344f82447df2160c3075fe2cc21d45bd24ade319fb2cafde",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-29-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-29-400-normal.woff2",
+    "sourceSha256": "9a15d9ca2b3a0e2d3a3decbd923aab1b28c08cbe04d6ddaa0fc486210180b0db",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-30-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-30-400-normal.woff2",
+    "sourceSha256": "564a1aaea728633fbe7aa09b5bb43d43dd9ee3bdac8a600f031f2a761edd5e99",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-31-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-31-400-normal.woff2",
+    "sourceSha256": "18a82abced21f95dd62e67dab46c3612f4efe4acf4ba49bc699e0ef8a56a8e29",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-32-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-32-400-normal.woff2",
+    "sourceSha256": "5ce8d305e655b53de2b9b59c63c848775150789c8e983db68caeab86740c2e1a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-33-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-33-400-normal.woff2",
+    "sourceSha256": "bb8182f884d9a84289713b2d7c15115c36ee0a9be4f695596ecd6c9670b22d44",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-34-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-34-400-normal.woff2",
+    "sourceSha256": "0b08cfec4dfe8f751b4b2e7dd30fb52983754840891fa5c0fcf625214184d11f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-35-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-35-400-normal.woff2",
+    "sourceSha256": "65e8c613cbad5188cf0e9a9bb9efa8f0a6c1cf6d3c479dd34bf557d3da28ed7b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-36-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-36-400-normal.woff2",
+    "sourceSha256": "b0b1daf10780e6c6e4ee7c9c63dda6e9abc979310f28ff6c55a97329927bce95",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-37-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-37-400-normal.woff2",
+    "sourceSha256": "9c4e7b148a74989bbd9ccb983cd34d8d37377245d1b091ca246ea9592badfcd8",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-38-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-38-400-normal.woff2",
+    "sourceSha256": "f588ebfd432fb8574d7111c3115170717c3ae0785b88688251e92aa8d6a2ca23",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-39-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-39-400-normal.woff2",
+    "sourceSha256": "a678dc9faf6674688fe4f74866bddc4155f0091ac4058e112074a619fc08004c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-4-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-4-400-normal.woff2",
+    "sourceSha256": "ed2fe4daa3dde221f92e9d6ce967101b850bdff9d17065689070dc2650040518",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-40-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-40-400-normal.woff2",
+    "sourceSha256": "d1f0c930082af4cae9a7889dd2da82b43fbb58a3b5ebfaff7b8d3e40e8d2cff0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-41-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-41-400-normal.woff2",
+    "sourceSha256": "22b84cdfc5b47dcbf764478369109f9ec1a8c66d7963cf30dfc57de3abd64f42",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-42-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-42-400-normal.woff2",
+    "sourceSha256": "525eef80cf1b1fe2659167daa83bb853f83b643c5828f4cafb6d60aeb554ef6d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-43-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-43-400-normal.woff2",
+    "sourceSha256": "4326187b4e1370d12785707338cd16ba06eb7fc3bf866a7b8cb4087f71d666bd",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-44-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-44-400-normal.woff2",
+    "sourceSha256": "e0812601cf62c3ed71199189e20378c00dc567a12cbe05377098c2b9de903bd3",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-45-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-45-400-normal.woff2",
+    "sourceSha256": "b7f880a03391f72ea94333e2a4506d3ff6d651de4668ad8e92ceaefbba5264de",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-46-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-46-400-normal.woff2",
+    "sourceSha256": "332fc0db2f10a3fdce94edf5caf5632d94f95ce6cd3715e1ee8d032a1e4d5669",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-47-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-47-400-normal.woff2",
+    "sourceSha256": "31087e9afdd6b4d9a3b87054e06d9e1a357c5c7622f53d06a873dcbe89cab1ed",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-48-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-48-400-normal.woff2",
+    "sourceSha256": "567c513b94ef3e986099ba0abb2ce6cd148d1a7725f86e5f1ba941fc45b829cd",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-49-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-49-400-normal.woff2",
+    "sourceSha256": "5d33063a54f945d0d985e9da540f5abe2b6ad3a968da3367b872b5cd7efc2fc4",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-5-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-5-400-normal.woff2",
+    "sourceSha256": "c875a169469fae4dfab49cb63ae1e5ceab706ea083b44a27ae89da93bb021c1d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-50-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-50-400-normal.woff2",
+    "sourceSha256": "28208e128052edc267e874112fd7dd5f15f4fead0e2d93300a7421b8ffebba0a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-51-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-51-400-normal.woff2",
+    "sourceSha256": "566e608c80f851b7d830c2c85770790b7d6b3d4c532501a7c7d3edd99613fc3a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-52-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-52-400-normal.woff2",
+    "sourceSha256": "576dd5abc648c087d61168a9df804b6f94e3c8dcca32a52d3b1596326b8cd70c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-53-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-53-400-normal.woff2",
+    "sourceSha256": "8e8000bc63050f471435f43951bcf049974c9e771bd999c482ddd36fb9b26516",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-54-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-54-400-normal.woff2",
+    "sourceSha256": "153bd830dcd1700d3ddba1bf030cc7886b336fbfc9182e0991263386578ad989",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-55-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-55-400-normal.woff2",
+    "sourceSha256": "382d83fc17c0ff8051267bdb25518b8579149186658b4980ae0a591a46dae8c8",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-56-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-56-400-normal.woff2",
+    "sourceSha256": "81709277ab70ec4442552c26ec484ac4fea9825608e35937d46918853718de2f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-57-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-57-400-normal.woff2",
+    "sourceSha256": "ad1b3a57ac21ed3f8c95b16a229bc76cced8e49a7ccb46213cdaf9f5f2456eb2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-58-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-58-400-normal.woff2",
+    "sourceSha256": "0d53976e733bdac4cb5d82d3c81541c62e81316d5168ef9e32c13d3cb7350e88",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-59-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-59-400-normal.woff2",
+    "sourceSha256": "f1201d94e3bc475a5ed2ae50c1d8567612ceb726845671e3b6881dcbf58e7b11",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-6-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-6-400-normal.woff2",
+    "sourceSha256": "eb89d4458482416aa7cdc5bf2375ba2dadb558cc47743c248f1a9f59d82768aa",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-60-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-60-400-normal.woff2",
+    "sourceSha256": "267b7c3abf1331eac941f589248b677b1946adcb5ce0a393dc5ae4bc50e019e2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-61-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-61-400-normal.woff2",
+    "sourceSha256": "221fde0edcb420c15479b4f8a0f9ce44f2c18daed7e40edeac54add5dc46df6d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-62-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-62-400-normal.woff2",
+    "sourceSha256": "eb1ed88c9e62baa9c53869812906422ad7ff122f2c85f996d7ff60ddfe06d903",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-63-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-63-400-normal.woff2",
+    "sourceSha256": "fdf4cb489da2742f81f03387b786670b060778faa7cc94e5d31449c7abedf32c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-64-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-64-400-normal.woff2",
+    "sourceSha256": "6d7dab9e4d58643b61723efa00f66308298307b4f56009207d496ffe1c8f4480",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-65-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-65-400-normal.woff2",
+    "sourceSha256": "b44bb9883d57447817aaba196fafd75f67c1e2d2cbd3ec36d98690e798e94889",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-66-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-66-400-normal.woff2",
+    "sourceSha256": "63cce03a9ad8fada17258b8bb52b871d53e50bcffb4610fe371840da7866680c",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-67-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-67-400-normal.woff2",
+    "sourceSha256": "cb12154112692c66db52f2e4fdfaa4fc113ac0b9570adaec4ee4c55cc2fbdb76",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-68-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-68-400-normal.woff2",
+    "sourceSha256": "e0044aa161cc01383067bcce0fa368638d1ed083753fdc5db0082e96ae3631d2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-69-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-69-400-normal.woff2",
+    "sourceSha256": "fdd9aae52145fe71b3a2ecda23f7f2ef8460dc817cca0419b2b7c97e90e00dd7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-70-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-70-400-normal.woff2",
+    "sourceSha256": "57884ef84983279320e75440b40c8ffc7f94d4ae2aa904f453a594baebb4dbf3",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-71-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-71-400-normal.woff2",
+    "sourceSha256": "b01eb9c4a36dadd01aae9fd0679e108144a35c83d8b571b9ca7a5f3ddb8663e3",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-72-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-72-400-normal.woff2",
+    "sourceSha256": "b7eaf718308abdb9cde6e0796981df5d66e3b6ac09ef72e0fe7cdd72226afb3b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-73-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-73-400-normal.woff2",
+    "sourceSha256": "c0e3c0dc21700173d1f63678e8a4e675736242344abe371a528fc3448173dbb7",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-74-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-74-400-normal.woff2",
+    "sourceSha256": "9bd05189a915eecfeca3a047920951efc34fe4ff9acf807a953cc82424da6147",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-75-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-75-400-normal.woff2",
+    "sourceSha256": "d4bfa9e6b4acd3c4840bc74ac8846927f9b360b19523b0de39d878a1378a534e",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-76-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-76-400-normal.woff2",
+    "sourceSha256": "a8d0560ff9e88417d0e079864a47c6039dae7986cbbe85415bd8a78e4e3820ae",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-77-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-77-400-normal.woff2",
+    "sourceSha256": "e7827744951cb54a9fcae95b0ecd71618f51dd292ada890c590d5ad78782a890",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-78-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-78-400-normal.woff2",
+    "sourceSha256": "5888533210e5b7e327e9187d67d6f87333bf8921bb25d9a1960a445bcf9a767a",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-79-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-79-400-normal.woff2",
+    "sourceSha256": "a956682a0067e4f0bc614dfa53cb86ea077906784254708eed56610694a48546",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-80-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-80-400-normal.woff2",
+    "sourceSha256": "5eab3572e5dfc501ab8f17e54f1df1237f567b8eca1757ddcabdf74704a85ee8",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-81-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-81-400-normal.woff2",
+    "sourceSha256": "e9fd7c679cda8fd773244481d4390ebee71d0523e9a723a7fa3c243128349594",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-82-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-82-400-normal.woff2",
+    "sourceSha256": "70a3d11131391c5df15ec99c21d3c206562575e3e4adfb3e757aa9dc631e9415",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-83-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-83-400-normal.woff2",
+    "sourceSha256": "b412b8dc0f9e30e825c35445b725c3d5619f741fc01d757c35ffd258d581ef7b",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-84-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-84-400-normal.woff2",
+    "sourceSha256": "d1b5af0c20b10f416cbcab989c6a4ce295a25180d324a33763e70e60dd69bee0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-85-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-85-400-normal.woff2",
+    "sourceSha256": "f6bcaef8ab8e5f9f780af09b1820c8327cd1e391f2f837489e868c310e133dd0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-86-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-86-400-normal.woff2",
+    "sourceSha256": "ae918e4d6d8a608f411b816d2098365e0ea33bcfc3586843aae4ab0e5215f923",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-87-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-87-400-normal.woff2",
+    "sourceSha256": "bfedc5f12e9b48fab4a9e33df40f8916eacc58ecc8708353f4202736214af745",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-88-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-88-400-normal.woff2",
+    "sourceSha256": "bcfdf8cf98bd6309f105f8355329db988ab89c9342bf7011468b7880d4d96cd8",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-89-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-89-400-normal.woff2",
+    "sourceSha256": "6fe0b048940f7476c957e5af8bcab55110e4b25c50a1ec35339ff1bfe971dd84",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-90-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-90-400-normal.woff2",
+    "sourceSha256": "29e5f26e91a5bef53dec181db1ba48b7fbc930a3a447250c480b15f2d8b80aa2",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-91-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-91-400-normal.woff2",
+    "sourceSha256": "2b58832ab88ec951c9844b0d5bc0409d087269f4be2644906810848d87faabad",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-97-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-97-400-normal.woff2",
+    "sourceSha256": "080d7bb6884be3cf146348a70fa5cd912eb0b1ce64d12a0d09c541e74722f6ce",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-98-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-98-400-normal.woff2",
+    "sourceSha256": "0695f65b38d373d6fe451a8104b9236a63223285438473adbfb767f36bb11b92",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-99-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-99-400-normal.woff2",
+    "sourceSha256": "1ded3d06687b7ba7a315d4a5442431af6e69718272666abfd2b78f66fd65f327",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-chinese-simplified-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-chinese-simplified-400-normal.woff2",
+    "sourceSha256": "95e3633b6a98f764ba3adfb54504a0cd4799328c009adf9081d6c1850f9c4c78",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-cyrillic-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-cyrillic-400-normal.woff2",
+    "sourceSha256": "8cb87d06499a5084cd4b794e90b319c5526ab1da25db009a54f8f8ccd60ba948",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-latin-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-latin-400-normal.woff2",
+    "sourceSha256": "2a75408e073f2d7e03e14c24f25fb093571b73a030f2f483ae256d6975e930d0",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-latin-ext-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-latin-ext-400-normal.woff2",
+    "sourceSha256": "e4210347a3d738093686d2d605c45b0dd0c7441acc3da8094cea25943c8fd40f",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-sans/noto-sans-sc-vietnamese-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-sans/noto-sans-sc-vietnamese-400-normal.woff2",
+    "sourceSha256": "f07ef64be4c8a5064101c6ecc586a3b487a5ebed8164e21ff7260f4cf5790008",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-serif/font.css",
+    "path": "mobile/public/assets/fonts/ui-serif/font.css",
+    "sourceSha256": "128318b73582123167b2bac77d539359381b986e3fda5d35dff8c9ad52f89ee5",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-serif/LICENSE.txt",
+    "path": "mobile/public/assets/fonts/ui-serif/LICENSE.txt",
+    "sourceSha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-serif/noto-serif-sc-chinese-simplified-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-chinese-simplified-400-normal.woff2",
+    "sourceSha256": "8253fcd74e0ca536148c1ebb6719f62d1a62a5c69951e92cc9e20e7c73b578a9",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-serif/noto-serif-sc-cyrillic-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-cyrillic-400-normal.woff2",
+    "sourceSha256": "d285e299d619de3d1da105bc7f57c75f346e29268c376435c80bc2de1bf47188",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-serif/noto-serif-sc-latin-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-latin-400-normal.woff2",
+    "sourceSha256": "834a1c5591d430a61a2ec1f718cb8dc1a867c8359b457d41476afc5a3756764d",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-serif/noto-serif-sc-latin-ext-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-latin-ext-400-normal.woff2",
+    "sourceSha256": "456f28252e7a76c23d86a61a480f194772da0fc886483d3e3b6389420521aeb6",
+    "existedBefore": false
+  },
+  {
+    "source": "web/assets/fonts/ui-serif/noto-serif-sc-vietnamese-400-normal.woff2",
+    "path": "mobile/public/assets/fonts/ui-serif/noto-serif-sc-vietnamese-400-normal.woff2",
+    "sourceSha256": "2cadda387f0bc5b1ff3a3bcd4599ededcd1b6224dcb6d34462ce82b2a0ef32be",
+    "existedBefore": false
+  }
+]

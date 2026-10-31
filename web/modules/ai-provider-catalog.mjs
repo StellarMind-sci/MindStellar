@@ -14,8 +14,8 @@ const rows = [
 ];
 const subscriptions = {
   openai: { status:'codex_app_server', supported:true, platforms:['local-web-backend'], url:'https://learn.chatgpt.com/docs/app-server#auth-endpoints', explanation:'网页版本机服务通过 Codex App Server 独立登录 ChatGPT，授权与模型任务由 Codex 管理。直接双击 HTML 不支持订阅登录；请使用“打开知星网页版.cmd”。账户资格、模型和额度以官方结果为准。' },
-  anthropic: { status:'not_permitted', supported:false, url:'https://code.claude.com/docs/en/legal-and-compliance', explanation:'Claude 个人订阅凭据不得用于第三方顾问。请使用 Claude Console API Key。' },
-  zai: { status:'coding_only', supported:false, url:'https://docs.z.ai/devpack/overview', explanation:'Coding Plan 仅供指定编码工具使用，不作为通用顾问额度。请使用普通 API Key。' }
+  anthropic: { status:'not_permitted', supported:false, url:'https://code.claude.com/docs/en/legal-and-compliance', verifiedAt:'2026-10-12', explanation:'Claude Pro / Max 等会员订阅用于 Anthropic 官方产品；当前不提供知星第三方顾问的会员登录与额度授权。请使用 Claude Console API Key（与会员订阅分开计费），或在官方 Claude / Claude Code 使用会员权益。' },
+  zai: { status:'restricted_tools', supported:false, verifiedAt:'2026-10-12', url:'https://docs.bigmodel.cn/cn/coding-plan/tool/others', globalUrl:'https://docs.z.ai/devpack/tool/others', explanation:'GLM Coding Plan 使用套餐 API Key 和专用端点，并非通用账号 OAuth。中国站与国际站均限定官方列出的工具环境；知星尚不在支持名单内，因此不能在此使用套餐额度。可连接普通 GLM API Key（按 API 账户计费），或前往官方支持的工具使用套餐。' }
 };
 const brands={
   openai:{logo:'assets/vendor/openai.svg',logoSource:'https://openai.com/brand/',logoTerms:'https://openai.com/brand/',attribution:'OpenAI logo belongs to OpenAI; provider identification only, no endorsement.'},
@@ -60,7 +60,10 @@ export function normalizeProviderConfig(input = {}) {
   const baseUrl = validateEndpoint(official ? selectedBase : (input.baseUrl ?? selectedBase));
   const model = input.model ?? input.modelId ?? input.selectedModelId ?? '';
   if (typeof model !== 'string' || model.length>256 || /[\r\n?#\\]/.test(model)) throw new Error('model_invalid');
-  const config = { providerId, protocol:provider.protocol, region, baseUrl, model, authMode:input.authMode ?? (official?'apiKey':'local'), maxTokens: Math.min(16384, Math.max(1, Number(input.maxTokens)||1024)) };
+  const rawLimit=input.maxTokens;
+  const maxTokens=rawLimit==null||typeof rawLimit==='string'&&!rawLimit.trim()?null:Number(rawLimit);
+  if(maxTokens!==null&&(!['number','string'].includes(typeof rawLimit)||!Number.isSafeInteger(maxTokens)||maxTokens<1))throw new Error('max_tokens_invalid');
+  const config = { providerId, protocol:provider.protocol, region, baseUrl, model, authMode:input.authMode ?? (official?'apiKey':'local'), maxTokens };
   if(input.connectionId){if(typeof input.connectionId!=='string'||!/^[a-zA-Z0-9_-]{1,100}$/.test(input.connectionId))throw new Error('configuration_mismatch');config.connectionId=input.connectionId;}
   if(config.authMode==='chatgpt'){if(typeof input.accountId!=='string'||! /^[a-zA-Z0-9_-]{1,100}$/.test(input.accountId))throw new Error('chatgpt_account_required');config.accountId=input.accountId;}
   if (input.stt) config.stt = { endpoint:validateEndpoint(input.stt.endpoint), model:String(input.stt.model ?? '').slice(0,256) };

@@ -68,10 +68,10 @@ function renderDrawer(workspace){
  if(surface==='timeline'){title='时间轴设置';body=timelineView(timelineDraft);footer=button('close-control-surface','取消')+button('timeline-save','保存时间轴','','tt-primary');}
  else if(planDraft){body=planEditor(planDraft);footer=button('cancel-plan','取消')+button('save-plan','保存时间表','','tt-primary');}
  else if(editingCard){body=cardEditor(editingCard,selected);footer=button('cancel-card','取消')+button('save-card','保存时间卡','','tt-primary');}
- else if(detailCardId){const card=selected?.cards.find(c=>c.id===detailCardId);body=card?detailView(card):heading('时间卡不存在');footer=button('back-cards','返回时间卡')+(card?button('delete-card','删除时间卡','data-card-id="'+e(card.id)+'"')+button('edit-card','编辑时间卡','data-card-id="'+e(card.id)+'"','tt-primary'):'');}
+ else if(detailCardId){const card=selected?.cards.find(c=>c.id===detailCardId);body=card?detailView(card):heading('时间卡不存在');footer=button('back-cards','返回时间卡')+(card?button('remind-card',icon('bell')+'添加提醒','data-card-id="'+e(card.id)+'"')+button('delete-card','删除时间卡','data-card-id="'+e(card.id)+'"')+button('edit-card','编辑时间卡','data-card-id="'+e(card.id)+'"','tt-primary'):'');}
  else if(section==='plans')body=plansView(workspace);
  else if(section==='cards')body=cardsView(selected);
- else if(section==='reminders')body='<p class="tt-hint">提醒暂未开放。</p>';
+ else if(section==='reminders')body=heading('课表提醒')+'<p class="tt-hint">在时间卡详情中添加关联提醒，或在提醒中心统一管理。</p>'+button('reminder-center',icon('bell')+'打开提醒中心');
  else if(section==='help')body=heading('使用帮助')+'<section class="tt-section"><h4>切换与管理</h4><p class="tt-hint">点击时间表标题进入管理；顶部箭头、周数输入和进度条切换周次。时间列的时钟图标可编辑时间轴。</p>'+button('today-week','回到本周')+'</section><section class="tt-section"><h4>时间卡显示</h4><p class="tt-hint">时间卡按真实持续时长显示。浅灰卡片表示非本周、但未来还会发生的安排；已结束卡片仍可在时间卡设置中找到。重叠的本周安排并排显示。</p></section><section class="tt-section"><h4>备份和导入</h4><p class="tt-hint">JSON 导出用于备份当前时间表；HTML、PDF 和 AI 使用原有课程导入器。导入完成后，到时间表管理复制旧课表，再补全缺少的钟点时间。</p></section>';
  else body=shareView(sharing,clampSelectedWeek(workspace.currentWeek,sharing?.weekCount),shareTarget,shareFormat);
  const nav=surface==='settings'?'<nav class="timetable-v2-settings-tabs" aria-label="设置分类">'+tabs.map(tab=>button('settings-section',icon(tab.icon)+tab.label,'data-timetable-settings-section="'+tab.id+'" aria-pressed="'+(section===tab.id)+'"',section===tab.id?'active':'')).join('')+'</nav>':'';
@@ -167,6 +167,8 @@ function onAction(event){
  try{
   if(action==='open-create-menu'||action==='open-import-menu'){const next=action==='open-create-menu'?'create':'import';menu=menu===next?null:next;render();}
   else if(['title-manage','open-management','open-timetable-settings'].includes(action))openSettings('plans');
+  else if(action==='reminder-center'){closeSurface();window.MindStellarExperience?.reminders?.openCenter();}
+  else if(action==='remind-card'){const ref={type:'timetable',id:target.dataset.cardId,planId:plan()?.id};closeSurface();window.MindStellarExperience?.reminders?.openEditor(ref);}
   else if(action==='manage-cards')openSettings('cards');
   else if(action==='settings-section')openSettings(target.dataset.timetableSettingsSection);
   else if(action==='close-control-surface')closeSurface();
@@ -225,3 +227,5 @@ export function initializeTimetableManagement(){
  // Deferred bundles run in the interactive phase, before the page startup handlers.
  if(document.readyState==='loading'||(document.readyState==='interactive'&&document.currentScript?.defer))document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 }
+
+window.openTimetableReminderSource=ref=>{const selected=data().plans.find(p=>p.id===ref.planId);if(!selected?.cards.some(c=>c.id===ref.id)){window.MindStellarExperience?.reminders?.openCenter();return;}commit(next=>{next.selectedPlanId=selected.id;});resetDrafts();surface='settings';section='cards';detailCardId=ref.id;render();};
