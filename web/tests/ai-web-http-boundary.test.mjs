@@ -7,6 +7,10 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 
+const alternateCredential = crypto.randomUUID();
+const providerCredential = crypto.randomUUID();
+const runtimeCredential = crypto.randomUUID();
+
 const moduleUrl = new URL('../server/personal-server.mjs', import.meta.url);
 function request(origin, route, {method = 'GET', headers = {}, body} = {}) {
   const url = new URL(origin);
@@ -371,11 +375,12 @@ test('authenticated runtime reports actual subscription support without exposing
     [{supportsSubscription: false}, false], [{supportsSubscription: true}, true], [{}, false],
     [{capabilities: {subscription: true}}, true], [{supportsSubscription: false, capabilities: {subscription: true}}, false],
   ]) {
-    const h = await fixture(t, {handler: async () => ({...state, config: {apiKey: 'fixture-private-runtime-key'}, connections: [{accountId: 'private-account'}], activeConnectionId: 'private-connection'})});
+    const h = await fixture(t, {handler: async () => ({...state, config: {apiKey: runtimeCredential}, connections: [{accountId: 'private-account'}], activeConnectionId: 'private-connection'})});
     const {runtime, probeCalls} = await h.login();
     assert.equal(runtime.json.supportsSubscription, expected);
     assert.equal(runtime.json.personalBackend, true);
-    assert.doesNotMatch(runtime.text, /fixture-private-runtime-key|private-account|private-connection/);
+    assert.ok(!runtime.text.includes(runtimeCredential));
+    assert.doesNotMatch(runtime.text, /private-account|private-connection/);
     assert.equal(probeCalls.length, 1);
     assert.equal(probeCalls[0].action, 'status');
   }
@@ -395,14 +400,14 @@ test('runtime capability probing has the same owned cancellation and time budget
 test('real HTTP model selection and addressed config use the existing registry without replacing saved credentials', async t => {
   const {createAdvisorConnection} = await import('../../web/modules/ai-advisor-connection.mjs');
   const registry = createAdvisorConnection({provider: {
-    chat: async (config, credential) => ({text: config.model + ':' + (credential.apiKey === 'fixture-ds-key' ? 'deepseek' : 'zai'), toolCalls: [], usage: {totalTokens: 2}}),
+    chat: async (config, credential) => ({text: config.model + ':' + (credential.apiKey === providerCredential ? 'deepseek' : 'zai'), toolCalls: [], usage: {totalTokens: 2}}),
     listModels: async config => ({models: [{id: config.providerId + '-fixture', name: 'Fixture model'}]}),
   }});
   t.after(() => registry.close());
   const h = await fixture(t, {handler: input => registry.request(input)});
   await h.login();
-  const first = await h.post('configure', {config: {providerId: 'deepseek', model: 'ds-fixture'}, credential: 'fixture-ds-key'});
-  const second = await h.post('configure', {config: {providerId: 'zai', region: 'cn', model: 'glm-fixture'}, credential: 'fixture-glm-key'});
+  const first = await h.post('configure', {config: {providerId: 'deepseek', model: 'ds-fixture'}, credential: providerCredential});
+  const second = await h.post('configure', {config: {providerId: 'zai', region: 'cn', model: 'glm-fixture'}, credential: alternateCredential});
   assert.equal(first.json.ok, true);
   assert.equal(second.json.ok, true);
   const selected = await h.post('selectConnection', {connectionId: first.json.data.connectionId, model: 'ds-selected'});
@@ -414,7 +419,9 @@ test('real HTTP model selection and addressed config use the existing registry w
   assert.equal(addressed.json.data.text, 'glm-addressed:zai');
   assert.equal((await h.post('listModels', {config: first.json.data.config})).json.data.models[0].id, 'deepseek-fixture');
   assert.equal((await h.post('modelCatalog', {refresh: true})).json.data.groups.length, 2);
-  assert.doesNotMatch(selected.text + addressed.text, /fixture-ds-key|fixture-glm-key/);
+  for (const value of [providerCredential, alternateCredential]) {
+    assert.ok(!(selected.text + addressed.text).includes(value));
+  }
 });
 
 test('background sync and polling preserve explicitly addressed connection and config fields', async t => {

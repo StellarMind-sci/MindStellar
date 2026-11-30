@@ -2,15 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProviderClient} from '../modules/ai-provider-client.mjs';
 
+const planCredential = crypto.randomUUID();
+
 const config={providerId:'openai',authMode:'chatgpt',protocol:'openai',baseUrl:'https://api.openai.com/v1',model:'account-slug',maxTokens:123};
-const credential={apiKey:'fixture-plan-token'};
+const credential={apiKey:planCredential};
 const completed={type:'response.completed',response:{status:'completed',output:[{type:'message',content:[{type:'output_text',text:'你好'}]}],usage:{input_tokens:2,output_tokens:1,total_tokens:3}}};
 const frame=event=>'event: '+event.type+'\r\ndata: '+JSON.stringify(event)+'\r\n\r\n';
 const sse=events=>new Response(events.map(frame).join(''),{headers:{'Content-Type':'text/event-stream'}});
 
 test('subscription request omits unsupported output limits and namespaces local functions',async()=>{
   let sent;
-  const client=createProviderClient({fetch:async(url,init)=>{assert.equal(url,'https://api.openai.com/v1/responses');assert.equal(init.headers.Authorization,'Bearer fixture-plan-token');sent=JSON.parse(init.body);return sse([completed]);}});
+  const client=createProviderClient({fetch:async(url,init)=>{assert.equal(url,'https://api.openai.com/v1/responses');assert.equal(init.headers.Authorization,'Bearer ' + planCredential);sent=JSON.parse(init.body);return sse([completed]);}});
   assert.equal((await client.chat(config,credential,{messages:[{role:'system',content:'Guide'},{role:'user',content:'Hello'}],tools:[{name:'task_create',parameters:{type:'object',properties:{}}}]})).text,'你好');
   assert.equal(sent.store,false);assert.equal(sent.stream,true);assert.equal(Object.hasOwn(sent,'max_output_tokens'),false);
   assert.equal(sent.instructions,'Guide');assert.deepEqual(sent.input,[{role:'user',content:'Hello'}]);

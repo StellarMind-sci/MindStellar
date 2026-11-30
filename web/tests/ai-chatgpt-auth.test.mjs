@@ -4,6 +4,14 @@ import { createHash } from 'node:crypto';
 import { generateKeyPair, exportJWK, SignJWT } from 'jose';
 import {createAdvisorConnection} from '../modules/ai-advisor-connection.mjs';
 
+const priorAccess = crypto.randomUUID();
+const priorRefresh = crypto.randomUUID();
+const priorIdToken = crypto.randomUUID();
+const initialAccess = crypto.randomUUID();
+const initialRefresh = crypto.randomUUID();
+const rotatedAccess = crypto.randomUUID();
+const rotatedRefresh = crypto.randomUUID();
+
 // Only the remote identity provider and OS vault are replaced. OAuth callback uses real HTTP.
 async function harness(options={}) {
   const module=await import('../../desktop/modules/chatgpt-auth.mjs').catch(()=>({}));
@@ -22,11 +30,11 @@ async function harness(options={}) {
     assert.equal(endpoint,'https://auth.openai.com/api/accounts/oauth/token');
     const params=new URLSearchParams(init.body);
     if(params.get('grant_type')==='refresh_token'){
-      refreshes++;assert.equal(params.get('refresh_token'),'refresh-fixture');assert.equal(params.has('scope'),false);assert.equal(params.get('client_id'),clientId);assert.equal(params.get('resource'),'https://api.openai.com/v1');
+      refreshes++;assert.equal(params.get('refresh_token'),initialRefresh);assert.equal(params.has('scope'),false);assert.equal(params.get('client_id'),clientId);assert.equal(params.get('resource'),'https://api.openai.com/v1');
       if(options.onRefresh)return options.onRefresh(init);
       if(options.refreshError)return Response.json({error:options.refreshError},{status:options.refreshStatus??400});
-      if(options.refreshSubject){const token=await new SignJWT({}).setProtectedHeader({alg:'RS256',kid:'fixture'}).setIssuer('https://auth.openai.com').setAudience(clientId).setSubject(options.refreshSubject).setIssuedAt().setExpirationTime('1h').sign(privateKey);return Response.json({access_token:'access-rotated',refresh_token:'refresh-rotated',id_token:token,token_type:'Bearer',expires_in:3600});}
-      return Response.json({access_token:'access-rotated',refresh_token:'refresh-rotated',token_type:'Bearer',expires_in:3600});
+      if(options.refreshSubject){const token=await new SignJWT({}).setProtectedHeader({alg:'RS256',kid:'fixture'}).setIssuer('https://auth.openai.com').setAudience(clientId).setSubject(options.refreshSubject).setIssuedAt().setExpirationTime('1h').sign(privateKey);return Response.json({access_token:rotatedAccess,refresh_token:rotatedRefresh,id_token:token,token_type:'Bearer',expires_in:3600});}
+      return Response.json({access_token:rotatedAccess,refresh_token:rotatedRefresh,token_type:'Bearer',expires_in:3600});
     }
     assert.equal(params.get('client_id'),clientId);
     if(failExchange){failExchange=false;return Response.json({error:'invalid_grant'},{status:400});}
@@ -34,11 +42,11 @@ async function harness(options={}) {
     assert.equal(createHash('sha256').update(params.get('code_verifier')).digest('base64url'),url.searchParams.get('code_challenge'));
     const token=await new SignJWT({nonce:options.badNonce?'wrong':url.searchParams.get('nonce'),email:'learner@example.test'})
       .setProtectedHeader({alg:'RS256',kid:'fixture'}).setIssuer(options.issuer??'https://auth.openai.com').setAudience(options.audience??clientId).setSubject(options.subject??'user1').setIssuedAt().setExpirationTime(options.expiration??'1h').sign(options.signingKey??privateKey);
-    return Response.json({id_token:token,access_token:'access-fixture',refresh_token:'refresh-fixture',token_type:'Bearer',expires_in:options.expires??3600,scope:options.identityOnly?'openid profile email':'openid resource.invoke chatgpt.tokens.use.direct offline_access'});
+    return Response.json({id_token:token,access_token:initialAccess,refresh_token:initialRefresh,token_type:'Bearer',expires_in:options.expires??3600,scope:options.identityOnly?'openid profile email':'openid resource.invoke chatgpt.tokens.use.direct offline_access'});
   };
   const broker=module.createChatGptAuth({vault:{load:()=>vaultSerial(()=>structuredClone(saved)),save:value=>vaultSerial(async()=>{
     const snapshot=structuredClone(value);
-    if(saveGate&&snapshot.accounts.some(a=>a.accessToken==='access-fixture')){
+    if(saveGate&&snapshot.accounts.some(a=>a.accessToken===initialAccess)){
       const gate=saveGate;saveGate=null;gate.enter();await gate.released;
     }
     saved=snapshot;
@@ -56,7 +64,7 @@ async function harness(options={}) {
 
 function existingRegistration(){return {
   hostId:'urn:uuid:11111111-1111-4111-8111-111111111111',activeAccountId:'account-a',registeredClientId:'oaiapp_account_a',
-  accounts:[{id:'account-a',clientId:'oaiapp_account_a',subject:'user1',issuer:'https://auth.openai.com',label:'learner@example.test · 1',accessToken:'prior-access',refreshToken:'prior-refresh',idToken:'prior-id',scopes:['openid','chatgpt.tokens.use.direct'],expiresAt:Date.now()+3600000}]
+  accounts:[{id:'account-a',clientId:'oaiapp_account_a',subject:'user1',issuer:'https://auth.openai.com',label:'learner@example.test · 1',accessToken:priorAccess,refreshToken:priorRefresh,idToken:priorIdToken,scopes:['openid','chatgpt.tokens.use.direct'],expiresAt:Date.now()+3600000}]
 };}
 
 test('cancellation during the final credential save restores the prior account and never returns focus',async t=>{
@@ -77,7 +85,7 @@ test('cancellation during the final credential save restores the prior account a
     assert.equal(state.status,'cancelled');assert.equal(h.returns,0);
     assert.equal(response.status,400);
     assert.deepEqual(state.accounts.map(a=>a.signedIn),initial?[true]:[]);
-    if(initial)assert.equal((await h.broker.credential('account-a')).apiKey,'prior-access');
+    if(initial)assert.equal((await h.broker.credential('account-a')).apiKey,priorAccess);
   });
 });
 
@@ -105,11 +113,11 @@ test('authorization expiry aborts a browser-open wait without exposing credentia
 
 test('switching to another saved account cannot discard a rotating refresh result',async t=>{
   let enter,release;const entered=new Promise(resolve=>{enter=resolve;}),released=new Promise(resolve=>{release=resolve;});
-  const initial=existingRegistration(),h=await harness({saved:initial,expires:1,onRefresh:async()=>{enter();await released;return Response.json({access_token:'access-rotated',refresh_token:'refresh-rotated',token_type:'Bearer',expires_in:3600});}});t.after(()=>{release();return h.broker.close();});
+  const initial=existingRegistration(),h=await harness({saved:initial,expires:1,onRefresh:async()=>{enter();await released;return Response.json({access_token:rotatedAccess,refresh_token:rotatedRefresh,token_type:'Bearer',expires_in:3600});}});t.after(()=>{release();return h.broker.close();});
   await h.broker.begin();await h.callback();const {activeAccountId}=await h.broker.status();
   const first=h.broker.credential(activeAccountId);const result=first.then(value=>({value}),error=>({error}));await entered;
   const selection=h.broker.select({accountId:'account-a'});release();await selection;
-  assert.equal((await result).value?.apiKey,'access-rotated');assert.equal(h.saved.accounts.find(a=>a.id===activeAccountId).refreshToken,'refresh-rotated');assert.deepEqual(h.saved.accounts[0],initial.accounts[0]);assert.equal(h.saved.activeAccountId,'account-a');
+  assert.equal((await result).value?.apiKey,rotatedAccess);assert.equal(h.saved.accounts.find(a=>a.id===activeAccountId).refreshToken,rotatedRefresh);assert.deepEqual(h.saved.accounts[0],initial.accounts[0]);assert.equal(h.saved.activeAccountId,'account-a');
 });
 
 test('refresh cannot replace a saved account with a signed ID token for a different subject',async t=>{
@@ -118,7 +126,7 @@ test('refresh cannot replace a saved account with a signed ID token for a differ
 });
 
 test('malformed rotating refresh tokens cannot replace the existing token set',async t=>{
-  const h=await harness({expires:1,onRefresh:async()=>Response.json({access_token:'access-rotated',refresh_token:{invalid:true},token_type:'Bearer',expires_in:3600})});t.after(()=>h.broker.close());await h.broker.begin();await h.callback();const before=structuredClone(h.saved);
+  const h=await harness({expires:1,onRefresh:async()=>Response.json({access_token:rotatedAccess,refresh_token:{invalid:true},token_type:'Bearer',expires_in:3600})});t.after(()=>h.broker.close());await h.broker.begin();await h.callback();const before=structuredClone(h.saved);
   await assert.rejects(h.broker.credential(before.activeAccountId),e=>e.code==='chatgpt_token_invalid');assert.deepEqual(h.saved,before);
 });
 
@@ -159,10 +167,10 @@ test('adding an account ignores a global client already mapped to a saved regist
   assert.deepEqual(h.saved.accounts[0],initial.accounts[0]);assert.equal(h.saved.accounts.length,2);
   const added=h.saved.accounts[1];assert.equal(added.clientId,'oaiapp_fixture');assert.equal(added.subject,'user1');assert.equal(added.issuer,'https://auth.openai.com');
   assert.equal(h.saved.activeAccountId,added.id);
-  assert.equal((await h.broker.credential(added.id)).apiKey,'access-fixture');
+  assert.equal((await h.broker.credential(added.id)).apiKey,initialAccess);
   await h.broker.begin({});assert.equal(h.url.searchParams.get('client_id'),'dynamic_agent_client');
   await h.broker.begin({accountId:'account-a'});
-  assert.equal(h.url.searchParams.get('client_id'),'oaiapp_account_a');assert.equal(h.url.searchParams.get('id_token_hint'),'prior-id');
+  assert.equal(h.url.searchParams.get('client_id'),'oaiapp_account_a');assert.equal(h.url.searchParams.get('id_token_hint'),priorIdToken);
   assert.equal(h.url.searchParams.has('agent_name_hint'),false);
 });
 
@@ -195,8 +203,8 @@ test('OAuth registers with PKCE and validates signed identity without returning 
   assert.equal((await h.callback()).status,200);
   assert.equal(h.returns,1,'successful callback returns focus to the application');
   const state=await h.broker.status();assert.equal(state.status,'connected');assert.equal(state.accounts.length,1);assert.equal(state.accounts[0].planEnabled,true);
-  for(const secret of ['access-fixture','refresh-fixture','id_token'])assert.equal(JSON.stringify(state).includes(secret),false);
-  assert.equal((await h.broker.credential(state.activeAccountId)).apiKey,'access-fixture');
+  for(const secret of [initialAccess,initialRefresh,'id_token'])assert.equal(JSON.stringify(state).includes(secret),false);
+  assert.equal((await h.broker.credential(state.activeAccountId)).apiKey,initialAccess);
   const host=h.url.searchParams.get('ext_agent_host_id');await h.broker.begin({accountId:state.activeAccountId});
   assert.equal(h.url.searchParams.get('client_id'),'oaiapp_fixture');assert.equal(h.url.searchParams.get('ext_agent_host_id'),host);assert.equal(h.url.searchParams.has('agent_name_hint'),false);
 });
@@ -222,9 +230,9 @@ test('invalid ID-token nonce is rejected; identity-only login cannot infer',asyn
 test('near-expiry concurrent requests rotate once; sign-out revokes and keeps registration without tokens',async t=>{
   const h=await harness({expires:1});t.after(()=>h.broker.close());await h.broker.begin();await h.callback();const {activeAccountId}=await h.broker.status();
   const credentials=await Promise.all([h.broker.credential(activeAccountId),h.broker.credential(activeAccountId)]);
-  assert.equal(h.refreshes,1);assert.deepEqual(credentials.map(x=>x.apiKey),['access-rotated','access-rotated']);
+  assert.equal(h.refreshes,1);assert.deepEqual(credentials.map(x=>x.apiKey),[rotatedAccess,rotatedAccess]);
   await h.broker.signOut({accountId:activeAccountId});assert.equal(h.revokes,1);
-  assert.equal(JSON.stringify(h.saved).includes('access-rotated'),false);assert.equal(JSON.stringify(h.saved).includes('refresh-rotated'),false);
+  assert.equal(JSON.stringify(h.saved).includes(rotatedAccess),false);assert.equal(JSON.stringify(h.saved).includes(rotatedRefresh),false);
   assert.equal(h.saved.accounts[0].clientId,'oaiapp_fixture');await assert.rejects(h.broker.credential(activeAccountId),/chatgpt_login_required/);
 });
 
@@ -233,7 +241,7 @@ test('local fixture E2E signs in, discovers subscription models, completes Respo
   const api=createAdvisorConnection({auth:h.broker,persistent:false,runtime:'local',backgroundEnabled:false,fetch:async(url,init)=>{
     requests.push({url,authorization:init.headers.Authorization,body:init.body?JSON.parse(init.body):null});
     if(url.startsWith('https://api.deepseek.com')){assert.equal(init.headers.Authorization,'Bearer independent-api-fixture');return Response.json({choices:[{message:{content:'API OK'}}]});}
-    assert.equal(init.headers.Authorization,'Bearer access-fixture');
+    assert.equal(init.headers.Authorization,'Bearer ' + initialAccess);
     if(url==='https://api.openai.com/v1/models')return Response.json({models:[{slug:'plan-slug',display_name:'Plan model',visibility:'list'},{slug:'hidden',display_name:'Internal',visibility:'hidden'}]});
     assert.equal(url,'https://api.openai.com/v1/responses');const body=JSON.parse(init.body);assert.equal(body.store,false);assert.equal(body.stream,true);assert.equal(body.model,'plan-slug');assert.equal(Object.hasOwn(body,'max_output_tokens'),false);
     return new Response('data: '+JSON.stringify({type:'response.completed',response:{status:'completed',output:[{type:'message',content:[{type:'output_text',text:'Subscription OK'}]}],usage:{input_tokens:2,output_tokens:1,total_tokens:3}}})+'\n\n',{headers:{'Content-Type':'text/event-stream'}});
@@ -245,7 +253,7 @@ test('local fixture E2E signs in, discovers subscription models, completes Respo
   await api.request({action:'configure',payload:{config}});await api.request({action:'authSelect',payload:{accountId:auth.activeAccountId}});
   assert.deepEqual((await api.request({action:'listModels',payload:{config}})).models,[{id:'plan-slug',name:'Plan model'}]);
   assert.equal((await api.request({action:'chat',payload:{messages:[{role:'user',content:'Hello'}]}})).text,'Subscription OK');
-  const state=await api.request({action:'status'});assert.equal(state.supportsSubscription,true);assert.equal(state.connections.length,2);assert.equal(JSON.stringify(state).includes('access-fixture'),false);
+  const state=await api.request({action:'status'});assert.equal(state.supportsSubscription,true);assert.equal(state.connections.length,2);assert.equal(JSON.stringify(state).includes(initialAccess),false);
   await api.request({action:'authSignOut',payload:{accountId:auth.activeAccountId}});assert.equal(h.revokes,1);
   await api.request({action:'selectConnection',payload:{connectionId:apiRecord.connectionId}});assert.equal((await api.request({action:'testConnection'})).ok,true);assert.equal(requests.at(-1).authorization,'Bearer independent-api-fixture');
   assert.equal((await api.request({action:'status'})).connections.length,1);
