@@ -2,7 +2,7 @@ import {knowledgeSections} from './knowledge-formats.mjs';
 let runtime;
 async function documentRuntime(){
  if(globalThis.MindStellarKnowledgeDocuments)return globalThis.MindStellarKnowledgeDocuments;
- if(typeof document==='undefined'){const {parseAdvisorDocument}=await import('./ai-advisor-document-parser.mjs');return {parse:parseAdvisorDocument};}
+ if(typeof document==='undefined'){const nodeParser='./ai-advisor-document-parser.mjs';const {parseAdvisorDocument}=await import(nodeParser);return {parse:parseAdvisorDocument};}
  runtime??=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='scripts/knowledge-document-runtime.js';script.onload=()=>globalThis.MindStellarKnowledgeDocuments?resolve(globalThis.MindStellarKnowledgeDocuments):reject(Error('文档解析器未能启动。'));script.onerror=()=>reject(Error('文档解析器加载失败，请刷新后重试。'));document.head.append(script);}).catch(error=>{runtime=null;throw error;});return runtime;
 }
 export async function extractKnowledgePages(d,{signal}={}){

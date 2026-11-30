@@ -1,4 +1,5 @@
 import {SKILL_TOOLS,isSkillTool,skillPreview,skillReadContext,projectSkillPreview} from './skill-tree-advisor.mjs';
+import {LIBRARY_CAPABILITY_NAMES,libraryCapabilities,libraryReadAllowed} from './advisor-module-policy.mjs';
 import {normalizeSettings,BASE_TABS,OPTIONAL_TABS,PLUGIN_ID} from './settings-state.mjs';
 import {DEFAULT_SYSTEM_PROMPT,migrateAdvisorPrompts,availableAdvisorStyles,BUILTIN_STYLES} from './ai-advisor-prompts.mjs';
 import { upsertSleepRecord, upsertExerciseRecord, deleteHealthRecord } from './health-experience.mjs';
@@ -177,8 +178,8 @@ export function createAdvisorDefaults() {
       advisorName:'AI 顾问',provider:'openai',providerId:'openai',model:'',baseUrl:'',protocol:'openai',region:'global',
       style:'supportive',customStyles:[],hiddenStyles:[],stylePromptOverrides:{supportive:null,coach:null,analyst:null},systemPrompt:DEFAULT_SYSTEM_PROMPT,
       authMode:'api-key',accountId:'',connectionId:'',maxTokens:null,connection:{configured:false,credentialStored:false,cleanupRequired:false,status:'disconnected',error:null,checkedAt:null,models:[]},
-      notifications:{enabled:false},interactiveCards:true,
-      capabilities:TOOLS.map(item => item[0]), permissions:Object.fromEntries(CATEGORIES.map(category => [category,category!=='settings'])),
+      notifications:{enabled:false},interactiveCards:true,browserImportantPolicy:'ask',
+      libraryPermissionsVersion:1,capabilities:[...TOOLS.map(item => item[0]),...LIBRARY_CAPABILITY_NAMES], permissions:{...Object.fromEntries(CATEGORIES.map(category => [category,category!=='settings'])),browserRead:false,browserOperate:false},
       autonomy:{enabled:false,intervalMinutes:60,frequency:'interval',timeWindow:{start:'09:00',end:'22:00'},events:[],conditions:[],capabilities:TOOLS.map(item => item[0]),budget:{maxRunsPerDay:null,maxTokensPerDay:null}},
       voice:{enabled:false,voiceURI:'',rate:1,pitch:1,stt:{mode:'off',consent:false,browserConsent:false,rememberedModelConsent:'',provider:'',model:'',baseUrl:'',protocol:'openai',region:'global'}},
     },
@@ -195,10 +196,15 @@ function normalizeConfig(input) {
   if(!availableAdvisorStyles(config).length)config.hiddenStyles=[];
   if(!availableAdvisorStyles(config).some(([id])=>id===config.style))config.style=availableAdvisorStyles(config)[0][0];
   config.interactiveCards=config.interactiveCards!==false;
-  config.capabilities = array(config.capabilities).filter(name => TOOL_MAP.has(name));
+  const libraryGrants=libraryCapabilities(input);
+  config.capabilities = array(config.capabilities).filter(name => TOOL_MAP.has(name)||libraryGrants.includes(name));
+  config.libraryPermissionsVersion=1;
   for (const category of CATEGORIES) config.permissions[category] = config.permissions[category] === true;
+  config.permissions.browserRead = config.permissions.browserRead === true;
+  config.permissions.browserOperate = config.permissions.browserRead && config.permissions.browserOperate === true;
+  if(config.browserImportantPolicy !== 'ask') config.browserImportantPolicy = 'deny';
   config.autonomy.enabled = config.autonomy.enabled === true;
-  config.autonomy.capabilities = array(config.autonomy.capabilities).filter(name => TOOL_MAP.has(name));
+  config.autonomy.capabilities = array(config.autonomy.capabilities).filter(name => TOOL_MAP.has(name)||LIBRARY_CAPABILITY_NAMES.includes(name));
   config.autonomy.events = array(config.autonomy.events).filter(name => EVENTS.includes(name));
   config.autonomy.conditions = array(config.autonomy.conditions);
   return config;
@@ -339,8 +345,8 @@ export function readAdvisorContext(state, config = state.aiAdvisor?.config) {
     const catalog = {}, pluginData = {};
     for (const id of PLUGINS) {
       catalog[id] = pick(state.settings?.plugins?.[id],['status','enabled','version']);
-      if (id === 'knowledge-base' && installed(state,id) && state.pluginData?.[id] !== undefined) pluginData[id] = knowledgeContext(state.pluginData[id]);
-      if (id === 'skill-tree' && installed(state,id) && state.pluginData?.[id] !== undefined) pluginData[id] = {nodes:array(state.pluginData[id].nodes).map(item => pick(item,['id','name','type','description','parentId']))};
+      if (id === 'knowledge-base' && installed(state,id) && libraryReadAllowed(settings) && state.pluginData?.[id] !== undefined) pluginData[id] = knowledgeContext(state.pluginData[id]);
+      if (id === 'skill-tree' && installed(state,id) && settings.capabilities.includes('skill_node_read') && state.pluginData?.[id] !== undefined) pluginData[id] = {nodes:array(state.pluginData[id].nodes).map(item => pick(item,['id','name','type','description','parentId']))};
     }
     result.plugins = {catalog,pluginData};
     if (installed(state,'skill-tree')) result.plugins.skillTree = publicJSON(skillReadContext(state,config));

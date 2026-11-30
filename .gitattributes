@@ -1,1 +1,11 @@
 * text=auto
+
+# Production digests include the original bytes, including mixed line endings.
+/web/assets/** -text
+/web/modules/** -text
+/web/scripts/*.js -text
+/web/*.html -text
+/web/plugins/*.mindplugin -text
+/web/academic-bridge/*.mjs -text
+/web/browser-extension/** -text
+/web/release-inputs/** -text

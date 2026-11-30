@@ -4,7 +4,7 @@
   root.MindStellarPageSettings = api;
 }(globalThis, function () {
   const PAGE_IDS = ['timetable', 'learning-clock', 'report', 'health', 'events', 'reminders'];
-  const DEFAULT_HOMEPAGE_TABS = ['timetable', 'learning-clock', 'report'];
+  const DEFAULT_HOMEPAGE_TABS = ['learning-clock', 'timetable', 'report'];
   const PLUGIN_IDS = ['knowledge-base', 'skill-tree', 'ai-advisor'];
 
   function copy(value) {
@@ -52,13 +52,14 @@
       PAGE_IDS.filter((id) => !homepageTabs.includes(id) && !requestedHidden.includes(id)),
     );
     const plugins = {};
-    PLUGIN_IDS.forEach((id) => {
+    [...new Set([...PLUGIN_IDS,...Object.keys(source.plugins||{}).filter(id=>/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)&&!['constructor','prototype'].includes(id))])].forEach((id) => {
       plugins[id] = normalizePlugin(source.plugins && source.plugins[id]);
     });
     const defaultPage = homepageTabs.includes(source.defaultPage)
       ? source.defaultPage
       : homepageTabs[0];
     return {
+      ...(source.workspaceNavigation && typeof source.workspaceNavigation === 'object' ? {workspaceNavigation: source.workspaceNavigation} : {}),
       homepageTabs,
       hiddenPageOrder,
       defaultPage,

@@ -1,5 +1,6 @@
 // Shared, local line icons. Never interpolate model or file content into SVG.
 const paths={
+ info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 11v6 M12 7v1',
  save:'M5 3h12l4 4v14H3V3h2z M7 3v6h10V3 M7 21v-8h10v8',
  copy:'M8 8h12v13H8z M4 16H2V2h13v3',edit:'M4 20l4-1L20 7l-4-4L4 15v5z M13 6l5 5',trash:'M3 6h18 M9 6V3h6v3 M6 6v15h12V6 M10 10v7 M14 10v7',
  sparkles:'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z M20 2v4 M18 4h4',

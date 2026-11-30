@@ -83,6 +83,7 @@ function initializeReminders(api) {
     ui.refresh();
   }
   async function requestPermission() {
+    if(globalThis.__mindstellarPermissions?.platform==="android")return (await globalThis.__mindstellarPermissions.request()).granted?"granted":"denied";
     if (!globalThis.Notification) return "unsupported";
     try {
       return await Notification.requestPermission();
@@ -110,7 +111,9 @@ function initializeReminders(api) {
     if (visible.some((x) => x.prefs.banner)) showBanner();
     const audible = visible.filter((x) => !quietAt(x.prefs, clock()));
     let notificationShown = false;
-    if (visible.some((x) => x.prefs.system) && globalThis.Notification?.permission === "granted") {
+    if(visible.some(x=>x.prefs.system)&&globalThis.__mindstellarPermissions?.platform==='android'){
+      try{notificationShown=(await globalThis.__mindstellarPermissions.show({title})).shown;}catch{}
+    }else if (visible.some((x) => x.prefs.system) && globalThis.Notification?.permission === "granted") {
       try {
         const n = new Notification(title, { tag: summary ? "mindstellar-summary" : first.id, body: "打开知星提醒中心查看和处理", silent: true });
         notificationShown = true;

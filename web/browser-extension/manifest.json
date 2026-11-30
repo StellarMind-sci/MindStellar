@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "知星 Browser",
+  "version": "2.4.1",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoMZlAqd54UNX3RWtVvaVIm9SMiw6cvYJZv0c9PvHAsKx3PgDjaCddphiX3Fp1NqOBHZm8ot8roALRMRjBSydtrJavazIveH3HpuJ93DhesdLRHOYJYgbcbcz/F/zWZsuWVfdtARK8aSerrBuHB87sWDoyk+ZeKbd0sttHLIhF6Bxbhte/7lZEkOHCqSOFhetlScUX0yO4BkSYMIYFD8UnTIOQNb0yoVfLM/b2iacVU06WXBfBpZcofZiOUSwTvaTlIHFUALVNcKMec40pmXg8lofG8wNpeqFl/UpnFHmiUUUHSn2ZQD2Dg8J60nOjXTzdEwv1sv4x5MBb+h4NkEdzQIDAQAB",
+  "description": "在浏览器侧边栏使用知星、摘录网页、授权读取网页并导入课表。",
+  "permissions": [
+    "offscreen",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "contextMenus",
+    "sidePanel"
+  ],
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "打开知星侧边栏"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "host_permissions": [
+    "https://mindstellar.pages.dev/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+      ],
+      "js": [
+        "app-bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mindstellar.pages.dev/*"
+      ],
+      "js": [
+        "app-bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mindstellar.pages.dev/*"
+      ],
+      "js": [
+        "study-link.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "128": "icon128.png"
+  }
+}

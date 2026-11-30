@@ -1,6 +1,6 @@
 import { normalizeTimetable } from './timetable-codec.mjs';
 import { parseWeekText } from './timetable-layout.mjs';
-import { parseImportRows } from './timetable-importers.mjs';
+import { parseImportRows } from './timetable-import-rows.mjs';
 
 const DAY_WORDS = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 日: 7, 天: 7 };
 

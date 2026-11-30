@@ -1,10 +1,11 @@
+import {scopedKnowledgeKey} from './knowledge-account.mjs';
 export function initializeKnowledgeLayout(){
  const $=s=>document.querySelector(s),app=$('#app'),main=$('.main'),agent=$('#agent'),reading=$('#reading-space');
- let saved={};try{saved=JSON.parse(localStorage.getItem('mindstellar.knowledge.layout')||'{}');}catch{}
+ let saved={};try{saved=JSON.parse(localStorage.getItem(scopedKnowledgeKey('mindstellar.knowledge.layout'))||'{}');}catch{}
  const state={sidebar:Math.max(180,Math.min(480,saved.sidebar||246)),split:Math.max(25,Math.min(75,saved.split||50)),dock:['left','right','bottom'].includes(saved.dock)?saved.dock:'bottom',aiWidth:Math.max(280,Math.min(650,saved.aiWidth||360)),aiHeight:Math.max(180,Math.min(600,saved.aiHeight||280))};
  const content=document.createElement('div');content.className='knowledge-document-content';for(const child of [...main.children])if(child!==agent)content.append(child);main.prepend(content);
  function paint(){app.style.setProperty('--sidebar-width',state.sidebar+'px');reading.style.setProperty('--preview-split',state.split+'%');main.style.setProperty('--ai-width',state.aiWidth+'px');main.style.setProperty('--ai-height',state.aiHeight+'px');main.dataset.aiDock=state.dock;main.classList.toggle('ai-visible',!agent.hidden);}
- function persist(){localStorage.setItem('mindstellar.knowledge.layout',JSON.stringify(state));}
+ function persist(){localStorage.setItem(scopedKnowledgeKey('mindstellar.knowledge.layout'),JSON.stringify(state));}
  function splitter(host,id,label,vertical,update){const handle=document.createElement('div');handle.id=id;handle.className='knowledge-splitter';handle.tabIndex=0;handle.setAttribute('role','separator');handle.setAttribute('aria-label',label);host.append(handle);let start;
  handle.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();start={x:e.clientX,y:e.clientY,...state};handle.setPointerCapture(e.pointerId);document.body.classList.add('knowledge-resizing');};
  handle.onpointermove=e=>{if(!start)return;update(e.clientX-start.x,e.clientY-start.y,start);paint();};

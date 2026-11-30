@@ -30,6 +30,7 @@ export function normalizeSettings(value = {}) {
     'ai-advisor':normalizePlugin(source.plugins?.['ai-advisor']),
     'skill-tree':normalizePlugin(source.plugins?.['skill-tree']),
   };
+  for(const [id,plugin] of Object.entries(source.plugins||{}))if(!Object.hasOwn(plugins,id)&&/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)&&!['constructor','prototype'].includes(id))plugins[id]=normalizePlugin(plugin);
   const requestedVisible = unique(Array.isArray(source.visibleTabs) ? source.visibleTabs : []);
   const visibleTabs = BASE_TABS.concat(
     OPTIONAL_TABS.filter(module => enabledModules.includes(module) && requestedVisible.includes(module)),
@@ -44,7 +45,7 @@ export function normalizeSettings(value = {}) {
   const tabOrder = requestedOrder
     .filter(tab => visibleTabs.includes(tab))
     .concat(visibleTabs.filter(tab => !requestedOrder.includes(tab)));
-  const defaultPage = tabOrder.includes(source.defaultPage) ? source.defaultPage : 'timetable';
+  const defaultPage = tabOrder.includes(source.defaultPage) ? source.defaultPage : 'learning-clock';
   return {
     defaultPage,
     enabledModules,

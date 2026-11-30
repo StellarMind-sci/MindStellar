@@ -1,3 +1,4 @@
+import {openShareDialog} from './share-dialog.mjs';
 import {clampSelectedWeek,createPlan,movePlan,normalizeWeekRule,normalizeWorkspace,copyLegacySemesterToPlan} from './timetable-workspace.mjs';
 import {normalizeClock,clockMinutes,minuteClock,parseWeekText,currentPlanWeek,effectiveTimeline,validateTimeline,dateKey,parseDate} from './timetable-layout.mjs';
 import {escapeHtml as e,icon,button,iconButton,renderPlanner,renderGrid} from './timetable-presentation.mjs';
@@ -31,7 +32,7 @@ function showError(failure){error=String(failure?.message||failure);const node=d
 function discardShare(){shareVersion++;shareBlob=null;sharePayload=null;if(shareUrl)URL.revokeObjectURL(shareUrl);shareUrl=null;}
 function resetDrafts(){editingCard=null;detailCardId=null;planDraft=null;timelineDraft=null;sharePlanId=null;shareReturn=null;error='';discardShare();}
 function closeSurface(){surface=null;menu=null;resetDrafts();drawer()?.close();render();}
-function openSettings(next='plans'){resetDrafts();surface='settings';menu=null;section=next;render();}
+function openSettings(next='plans'){if(next==='share'){openUnifiedShare(plan());return;}resetDrafts();surface='settings';menu=null;section=next;render();}
 function goBack(){
  if(editingCard){const existingId=editingCard.id;editingCard=null;detailCardId=existingId||null;error='';render();}
  else if(detailCardId){detailCardId=null;render();}
@@ -41,7 +42,8 @@ function goBack(){
 }
 function menuMarkup(){
  if(!menu)return '';
- const content=menu==='create'?button('new-plan',icon('calendar')+'新建时间表')+button('new-course-card',icon('academic')+'课程时间卡')+button('new-general-card',icon('general')+'通用时间卡'):['academic','excel','html','pdf','backup','ai'].map(source=>button('import-source',icon(source==='ai'?'spark':'file')+({academic:'教务导入',excel:'Excel 导入',html:'HTML 导入',pdf:'PDF 导入',backup:'数据备份导入',ai:'AI（提示词）导入'})[source],'data-import-source="'+source+'"')).join('');
+ const labels={academic:'教务导入',excel:'Excel 导入',html:'HTML 导入',pdf:'PDF 导入',backup:'数据备份导入',ai:'AI（提示词）导入'};
+ const content=menu==='create'?button('new-plan',icon('calendar')+'新建时间表')+button('new-course-card',icon('academic')+'课程时间卡')+button('new-general-card',icon('general')+'通用时间卡'):Object.entries(labels).map(([source,label])=>button('import-source',icon(source==='ai'?'spark':source==='academic'?'academic':'file')+label,'data-import-source="'+source+'"')).join('');
  return '<div class="tt-menu" role="group" aria-label="'+(menu==='create'?'创建':'导入')+'">'+content+'</div>';
 }
 function ensureDrawer(){
@@ -127,6 +129,10 @@ function loadExportRuntime(){
  if(!exportRuntimePromise)exportRuntimePromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('./scripts/timetable-export-runtime.js',document.baseURI).href;script.onload=()=>window.MindStellarTimetableExports?resolve(window.MindStellarTimetableExports):reject(new Error('导出模块未就绪'));script.onerror=()=>{script.remove();exportRuntimePromise=null;reject(new Error('无法加载本地导出模块，请确认 scripts 文件夹完整'));};document.head.appendChild(script);});
  return exportRuntimePromise;
 }
+function openUnifiedShare(selected){
+ if(!selected)return;const snapshot=clone(selected),week=clampSelectedWeek(data().currentWeek,snapshot.weekCount);
+ openShareDialog({formats:[{id:'png',label:'图片 PNG'},{id:'pdf',label:'文档 PDF'},{id:'xlsx',label:'Excel'},{id:'json',label:'备份 JSON'}],prepare:async format=>{const runtime=await loadExportRuntime(),result=await runtime.buildTimetableFile(snapshot,week,format);return {kind:'timetable',title:snapshot.name,scope:format==='png'||format==='pdf'?'第 '+week+' 周':'完整当前时间表（含隐藏字段）',text:'',files:[new File([result.blob],result.filename,{type:result.blob.type})],previewBlob:result.previewBlob};}});
+}
 async function prepareShare(selected,week){
  discardShare();const version=shareVersion,format=shareFormat;
  try{
@@ -174,7 +180,11 @@ function onAction(event){
   else if(action==='close-control-surface')closeSurface();
   else if(action==='drawer-back')goBack();
   else if(action==='open-timeline')beginTimeline();
-  else if(action==='import-source'){const source=target.dataset.importSource;closeSurface();window.openTimetableImportModal?.();const tab=[...document.querySelectorAll('#timetable-import-modal .import-source-tabs button')].find(item=>item.getAttribute('onclick')?.includes(source));window.selectTimetableImportSource?.(source,tab);}
+  else if(action==='import-source'){
+   const source=target.dataset.importSource;
+   closeSurface();
+   window.openTimetableImportModal?.({source});
+  }
   else if(action==='previous-week')setWeek((Number(data().currentWeek)||1)-1);
   else if(action==='next-week')setWeek((Number(data().currentWeek)||1)+1);
   else if(action==='today-week'){setWeek(currentPlanWeek(plan()));}
@@ -188,7 +198,7 @@ function onAction(event){
   else if(action==='plan-up'||action==='plan-down'){commit(next=>{const index=next.plans.findIndex(p=>p.id===target.dataset.planId);next.plans=movePlan(next,target.dataset.planId,index+(action==='plan-up'?-1:1)).plans;});render();}
   else if(action==='copy-legacy'){commit(next=>{const copied=copyLegacySemesterToPlan(next,target.dataset.semesterId);copied.id=id('plan-copy');next.plans.push(copied);next.selectedPlanId=copied.id;next.currentWeek=1;});render();}
   else if(action==='export-plan')exportPlan(target.dataset.planId||plan()?.id);
-  else if(action==='share-plan'){resetDrafts();surface='settings';section='share';sharePlanId=target.dataset.planId;shareReturn='plans';render();}
+  else if(action==='share-plan')openUnifiedShare(data().plans.find(p=>p.id===target.dataset.planId)||plan());
   else if(action==='new-course-card'||action==='new-general-card')beginCard(action==='new-course-card'?'course':'general');
   else if(action==='show-detail'){resetDrafts();menu=null;surface='settings';section='cards';detailCardId=target.dataset.cardId;render();}
   else if(action==='edit-card'){const card=plan()?.cards.find(c=>c.id===target.dataset.cardId);if(card)beginCard(card.type,card);}
@@ -221,6 +231,14 @@ function bindEvents(){
 }
 window.renderTimetablePlanner=render;
 window.openTimetableManagement=()=>openSettings('plans');
+window.openTimetableSearchResult=result=>{
+ if(editingCard||planDraft||timelineDraft)throw Error('请先保存或取消时间表中未保存的编辑');
+ const selected=data().plans.find(p=>p.id===(result.kind==='plan'?result.id:result.parentId));
+ if(!selected||result.kind==='time-card'&&!selected.cards.some(c=>c.id===result.id))throw Error('时间表或时间卡已删除，请刷新搜索');
+ commit(next=>{next.selectedPlanId=selected.id;});resetDrafts();surface='settings';section=result.kind==='time-card'?'cards':'plans';detailCardId=result.kind==='time-card'?result.id:null;render();
+ const target=result.kind==='time-card'?drawer()?.querySelector('.tt-drawer-body'):[...drawer().querySelectorAll('[data-plan-row]')].find(el=>el.dataset.planRow===selected.id);
+ if(!target)throw Error('时间表定位尚未就绪，请刷新后重试');target.classList.add('global-search-highlight');target.scrollIntoView({block:'center'});setTimeout(()=>target.classList.remove('global-search-highlight'),6000);return true;
+};
 window.closeTimetableSettings=closeSurface;
 export function initializeTimetableManagement(){
  const start=()=>{injectTimetableStyles();bindEvents();render();const current=bridge();if(current?.attachNativeStorage&&!current.__timetableManagementWrapped){const original=current.attachNativeStorage;current.attachNativeStorage=storage=>{const result=original(storage);queueMicrotask(()=>{resetDrafts();surface=null;render();});return result;};current.__timetableManagementWrapped=true;}};

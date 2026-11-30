@@ -1,0 +1,11 @@
+{
+  "announcements": [
+    {
+      "id": "mindstellar-v1-launch",
+      "title": "知星 MindStellar 第一代版本发布",
+      "body": "欢迎来到知星 MindStellar 1.0.0。\n\n第一代知星将学习计时、时间表、学习报告、事务与提醒汇聚在一起，并支持通过插件扩展 AI 顾问、知识库和技能树。\n\n你可以从一项学习任务开始，记录每一次专注，慢慢建立自己的学习节奏。\n\n这也是一个仍在成长的项目。欢迎在设置 → 其他 → 反馈中告诉我遇到的问题和建议。谢谢你成为知星的第一批使用者！",
+      "important": false,
+      "url": "https://github.com/StellarMind-sci/MindStellar"
+    }
+  ]
+}

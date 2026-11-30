@@ -12,7 +12,7 @@ function prefs(value){if(!object(value))fail('偏好须为对象');for(const nam
 export function validateReminderBackup(data){
  if(!object(data))fail('数据须为对象');
  for(const [key,fields] of [['tasks',['deadlineTime']],['events',['startTime','endTime']]])for(const item of data[key]||[])for(const field of fields)if(item[field]!==undefined&&item[field]!==''&&!clock(item[field]))fail(field+' 钟点无效');
- for(const day of data.keyDates||[]){if(!object(day)||typeof day.label!=='string'||!parseDate(day.date))fail('重要日子格式无效');if(day.id!==undefined&&!id(day.id))fail('重要日子标识无效');}
+ for(const day of data.keyDates||[]){if(!object(day)||typeof day.label!=='string')fail('重要事件格式无效，请检查事件名称');if(day.date!==''&&(typeof day.date!=='string'||!parseDate(day.date)))fail('重要事件日期无效，请重新选择有效日期，或清空日期设为待定');if(day.id!==undefined&&!id(day.id))fail('重要事件标识无效，请检查事件记录');}
  if(data.reminders===undefined)return data;
  const r=data.reminders;if(!object(r)||r.version!==1)fail('不支持的版本');
  if(!Array.isArray(r.rules)||!Array.isArray(r.history))fail('规则和历史须为数组');

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知星</title><link rel="stylesheet" href="sidepanel.css"></head>
+<body>
+<div id="feedback" hidden><span id="status" role="status"></span><div class="feedback-actions"><button id="dismiss" aria-label="关闭提示" title="关闭提示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>
+<section id="picker" hidden><label for="target-tab">选择课表页面</label><select id="target-tab"></select><small id="target-detail" aria-live="polite"></small><div class="actions"><button id="cancel-target">取消</button><button id="use-target">使用此页</button></div></section>
+<section id="consent" aria-labelledby="consent-title" hidden><strong id="consent-title"></strong><div id="site"></div><div class="actions"><button id="once">仅本次</button><button id="always">始终允许</button><button id="deny">取消</button></div></section>
+<iframe id="app" title="知星工作区" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox allow-modals allow-presentation" allow="clipboard-read; clipboard-write"></iframe>
+<dialog id="files"><form method="dialog"><label>选择下载文件<select id="file-list"></select></label><div class="actions"><button value="cancel" type="submit">取消</button><button value="select" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>下载</button></div></form></dialog>
+<dialog id="operation-error" aria-labelledby="operation-error-title"><form method="dialog"><strong id="operation-error-title">操作未完成</strong><p id="operation-error-detail"></p><div class="actions"><button aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></form></dialog>
+<script type="module" src="sidepanel.mjs"></script></body></html>

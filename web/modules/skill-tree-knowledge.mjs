@@ -1,5 +1,6 @@
 import {experienceIcon} from './experience-ui.mjs';
 export async function getSkillKnowledgeWorkspace(){
+ if(window.MindStellarExperience?.plugins)return window.MindStellarExperience.plugins.knowledgeWorkspace();
  const frame=document.getElementById('knowledge-workspace-frame');if(!frame)throw Error('知识库暂时不可用，请重新打开后重试。');
  if(!frame.getAttribute('src'))frame.src='knowledge-base.html?embedded=1';
  const start=Date.now();while(!frame.contentWindow?.knowledgeWorkspace){if(Date.now()-start>20000)throw Error('知识库加载超时，请重试。');await new Promise(resolve=>setTimeout(resolve,50));}

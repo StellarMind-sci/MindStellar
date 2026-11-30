@@ -18,6 +18,7 @@ const docks = ['none', 'left', 'right', 'bottom'];
 /** UI-only adapter. getData/updateData refer to state.aiAdvisor, never the whole business state. */
 export function initializeAdvisorWindow(api, options = {}) {
   const embedded=!!options.embeddedHost;
+  let pageHost, pageMode=false;
   let installed = false, disposed = false, root, launcher, panel, body, composer, input, status, messages, referencesView, proposalsView, draftsView, popover, modelButton, modeButton, dockPreview;
   let references = [], cleanup = [], gesture, suppressLauncherClick = false, writeQueue = Promise.resolve();
   let busy = false, operation = 0, sendButton, stopButton;
@@ -186,12 +187,14 @@ export function initializeAdvisorWindow(api, options = {}) {
   ],panel.querySelector('#ai-advisor-attach'));}
   function showModes(){menu('本次功能',[
     {icon:'chat',label:'对话',action:()=>{selectedMode='conversation';input.placeholder='聊聊今天的学习与想法…';}},
+    ...(api.browserConnected?.()?[{icon:'link',label:'使用当前网页',action:()=>{selectedMode='browser';render();input.focus();}}]:[]),
     {icon:'chart',label:'报告分析',action:()=>{selectedMode='report';input.placeholder='添加报告引用，说明想分析的问题…';}},
     {icon:'calendar',label:'学习计划',action:()=>{selectedMode='plan';input.placeholder='告诉我目标、可用时间与当前进度…';}},
+    ...(api.startPluginCreation?[{icon:'sparkles',label:'任务模式 · 制作插件',attrs:{'data-advisor-plugin-task':''},action:()=>api.startPluginCreation()}]:[]),
     {icon:'mic',label:'语音输入方式',action:showVoiceChoices}
   ],modeButton);}
   function animateWindow(opening){
-    if(embedded)return;
+    if(embedded||pageMode)return;
     windowAnimation?.cancel();if(!panel.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const target=panel.getBoundingClientRect(),origin=launcher.getBoundingClientRect();
     const collapsed={transform:`translate(${origin.x+origin.width/2-target.x-target.width/2}px,${origin.y+origin.height/2-target.y-target.height/2}px) scale(${origin.width/target.width},${origin.height/target.height})`,opacity:0,borderRadius:'50%'};
@@ -224,7 +227,7 @@ export function initializeAdvisorWindow(api, options = {}) {
   }
   function paint() {
     if (!panel) return;
-    if(embedded){positionMenu();return;}
+    if(embedded||pageMode){if(pageMode&&pageHost?.classList.contains('active'))pageHost.style.height=Math.max(0,viewport().height-pageHost.getBoundingClientRect().top)+'px';body.hidden=composer.hidden=false;positionMenu();return;}
     const v = viewport(), r = floatRect();
     if (geometry.maximized) Object.assign(r, { x: 8, y: 8, width: v.width - 16, height: v.height - 16 });
     else if (geometry.dock === 'left' || geometry.dock === 'right') Object.assign(r, { x: geometry.dock === 'left' ? 8 : v.width - r.width - 8, y: 8, height: v.height - 16 });
@@ -242,11 +245,12 @@ export function initializeAdvisorWindow(api, options = {}) {
     for (const handle of panel.querySelectorAll('[data-advisor-resize]')) handle.hidden = geometry.minimized || geometry.maximized || geometry.dock !== 'none';
   }
   function restore() { geometry.dock = 'none'; geometry.maximized = geometry.minimized = false; paint(); persist(); }
-  function close() {if(!panel)return;operation++;closePreview(); if (busy || consentView) cancel();popover.hidden=true; const animation=animateWindow(false);const target=panel;if(animation)animation.finished.then(()=>{if(launcher?.getAttribute('aria-expanded')==='false')target.hidden=true;}).catch(()=>{});else panel.hidden=true; launcher.setAttribute('aria-expanded', 'false'); if(embedded)options.onClose?.();else launcher.focus(); }
+  function close() {if(!panel)return;if(pageMode){options.onLeavePage?.();return;}operation++;closePreview(); if (busy || consentView) cancel();popover.hidden=true; const animation=animateWindow(false);const target=panel;if(animation)animation.finished.then(()=>{if(launcher?.getAttribute('aria-expanded')==='false')target.hidden=true;}).catch(()=>{});else panel.hidden=true; launcher.setAttribute('aria-expanded', 'false'); if(embedded)options.onClose?.();else launcher.focus(); }
   function modify(kind, dx, dy, base) {
     if (kind === 'launcher') {
       const v = viewport(); geometry.launcher = { x: clamp(base.x + dx, 0, v.width - 48), y: clamp(base.y + dy, 0, v.height - 48) };
     } else if (kind === 'move') {
+      if(pageMode)return;
       geometry.dock = 'none'; geometry.maximized = false;
       geometry.x = base.x + dx; geometry.y = base.y + dy;
       const r = floatRect(); geometry.x = r.x; geometry.y = r.y;
@@ -264,6 +268,7 @@ export function initializeAdvisorWindow(api, options = {}) {
   }
   function bindGeometry(el, kind) {
     listen(el, 'pointerdown', event => {
+      if(pageMode&&kind!=='launcher')return;
       if (event.button !== 0 || gesture) return;
       const r = kind === 'launcher' ? { x: parseFloat(launcher.style.left), y: parseFloat(launcher.style.top) } : floatRect();
       gesture = { el, kind, id: event.pointerId, x: event.clientX, y: event.clientY, base: r, moved: false };
@@ -318,6 +323,7 @@ export function initializeAdvisorWindow(api, options = {}) {
       }catch(error){onError(error);}return;
     }
     openPreview(reference.label||reference.name||'引用预览',()=>{});const view=previewView;
+    if(['browser-page','browser-selection'].includes(reference.kind)){const {title,url,text,partial}=reference.snapshot;view.append(node('strong',title),node('p',url));if(partial)view.append(node('small','本次仅引用以下文字，可缩小选区后重新提问。'));view.append(node('pre',text||'未提供网页正文'));return;}
     if(reference.kind==='skill-tree'){view.append(node('p',reference.label||'技能树'),node('p',reference.nodeId?'评估所选能力的当前阶段。':'规划所选技能树。'));return;}
     if(reference.kind?.startsWith('knowledge')){const snapshot=reference.snapshot||reference;view.append(node('p',snapshot.location||('第 '+(snapshot.page||1)+' 页')),node('pre',snapshot.text||'发送时按问题检索这份文件的相关片段。'));return;}
     try{const describe=(value,parent,depth=0)=>{if(depth>5)return;if(value==null)return;if(typeof value!=='object'){parent.append(node('p',String(value)));return;}for(const [key,item]of Object.entries(value)){if(['id','planId','sourceId','kind'].includes(key))continue;const section=node('div');if(!Array.isArray(value))section.append(node('strong',({label:'名称',name:'名称',title:'标题',text:'内容',start:'开始',end:'结束',range:'日期范围',data:'内容',snapshot:'引用快照',courses:'课程',plans:'时间表',cards:'安排',subject:'学科',courseName:'课程',teacher:'教师',location:'地点',note:'备注',blocks:'报告内容'}[key]||key)));describe(item,section,depth+1);parent.append(section);}};describe(reference,view);
@@ -357,8 +363,9 @@ export function initializeAdvisorWindow(api, options = {}) {
   }
   function paintBusy() {
     if (!panel) return;
-    panel.setAttribute('aria-busy', String(busy)); sendButton.disabled = busy;sendButton.hidden=busy;stopButton.hidden=!busy&&!consentView;
-    stopButton.disabled = !busy && !consentView;
+    panel.setAttribute('aria-busy', String(busy)); sendButton.disabled = busy;sendButton.hidden=busy;const canStop=busy||Boolean(consentView)||api.browserConnected?.()===true;
+    stopButton.hidden=!canStop;stopButton.disabled=!canStop;
+    stopButton.title=api.browserConnected?.()?'停止顾问并断开网页操作':'取消当前异步请求';stopButton.setAttribute('aria-label',stopButton.title);
     voiceMode.disabled = busy;input.readOnly=Boolean(voiceSession?.recognition);
     modelButton.disabled = busy;
     const modelSelect=popover.querySelector('[data-advisor-model-picker]');if(modelSelect)modelSelect.disabled=busy||modelSelect.options.length<=1||typeof api.selectConnection!=='function';
@@ -394,7 +401,8 @@ export function initializeAdvisorWindow(api, options = {}) {
     if (!text || busy) return;
     const attached = Object.freeze(references.slice());
     const conversation=displayedConversation;
-    chatPending=true;return perform(() => api.send(text, attached), '', () => {
+    chatPending=true;return perform(() => selectedMode==='browser'?api.send(text,attached,{browserScope:true}):api.send(text,attached), '', () => {
+      if(selectedMode==='browser')selectedMode='conversation';
       if(conversation!==displayedConversation){const draft=conversationDrafts.get(conversation);if(draft?.text.trim()===text)draft.text='';if(draft)draft.references=draft.references.filter(r=>!attached.includes(r));return;}
       if (input.value.trim() === text) input.value = '';
       references = references.filter(reference => !attached.includes(reference));
@@ -536,7 +544,7 @@ export function initializeAdvisorWindow(api, options = {}) {
     composer.append(consentView); paintBusy(); agree.focus();
   }
   function renderProposals(data){
-    const current=data.activeConversationId||'default',visible=(data.proposals||[]).filter(p=>!p.hiddenFromChat&&(p.conversationId||'default')===current),fingerprint=JSON.stringify([current,visible,lastMessageFingerprint]);if(fingerprint===lastProposalFingerprint)return;lastProposalFingerprint=fingerprint;
+    const current=data.activeConversationId||'default',visible=(data.proposals||[]).filter(p=>!p.hiddenFromChat&&(p.conversationId||'default')===current).map(p=>p.tool==='browser_confirm_action'&&p.status==='pending'&&api.browserApprovalAvailable?.(p.id)===false?{...p,status:'expired'}:p),fingerprint=JSON.stringify([current,visible,lastMessageFingerprint]);if(fingerprint===lastProposalFingerprint)return;lastProposalFingerprint=fingerprint;
     panel.querySelectorAll('.ai-advisor-proposal').forEach(el=>el.remove());proposalsView.replaceChildren();panel.querySelectorAll('[data-pending-card-origin]').forEach(el=>el.remove());
     for(const id of proposalNodes.keys())if(!visible.some(p=>p.id===id))proposalNodes.delete(id);
     const turns=(data.messages||[]).filter(m=>(m.conversationId||'default')===current);
@@ -615,7 +623,15 @@ export function initializeAdvisorWindow(api, options = {}) {
     const usage=advisorUsageView(data);if(data.usage?.account?.status==='available'&&usage.ratio===null&&/余额|剩余|过期/.test(usage.label))modelButton.append(node('small',usage.label,{class:'ai-advisor-usage-label'}));modelButton.title=(data.config?.model||'选择模型')+(data.usage?.account?' · '+usage.label+' · '+(data.usage.account.observedAt||''):'');
     if(usage.ratio!==null){brain.dataset.usageRatio=String(usage.ratio);brain.style.background=`conic-gradient(var(--accent,#53B559) ${usage.ratio*360}deg, var(--soft-line,#e2ded2) 0deg)`;brain.style.borderRadius='50%';brain.style.padding='4px';brain.title=(data.config?.authMode==='chatgpt'?'账户共享套餐':'当前密钥')+'剩余 '+Math.round(usage.ratio*100)+'% · '+usage.label;brain.setAttribute('aria-label',brain.title);}
 
-    modeButton.innerHTML=advisorIcon(selectedMode==='report'?'chart':selectedMode==='plan'?'calendar':'chat');modeButton.title='当前功能：'+({conversation:'对话',report:'报告分析',plan:'学习计划'}[selectedMode]);
+    const pluginTask=data.conversations?.find(c=>c.id===current)?.task==='plugin-create';
+    panel.toggleAttribute('data-plugin-creation-task',pluginTask);modeButton.disabled=pluginTask;
+    panel.querySelector('#ai-advisor-attach').disabled=pluginTask;
+    if(selectedMode==='browser'&&!api.browserConnected?.())selectedMode='conversation';
+    const scope=panel.querySelector('[data-browser-target]'),target=api.getProgress?.()?.browserSite;if(scope){scope.hidden=!target;scope.textContent=target?'目标网站 · '+target:'';}
+    input.placeholder=pluginTask?'填写插件名称、用途和功能…':selectedMode==='report'?'添加报告引用，说明想分析的问题…':selectedMode==='plan'?'告诉我目标、可用时间与当前进度…':selectedMode==='browser'?'说明要在当前网页完成的操作…':'聊聊今天的学习与想法…';
+    modeButton.innerHTML=advisorIcon(pluginTask?'sparkles':selectedMode==='report'?'chart':selectedMode==='plan'?'calendar':selectedMode==='browser'?'link':'chat');modeButton.title='当前功能：'+(pluginTask?'制作插件':{conversation:'对话',report:'报告分析',plan:'学习计划',browser:'使用当前网页'}[selectedMode]);
+    modeButton.setAttribute('aria-label',pluginTask?'制作插件任务':'选择功能或模式');
+    if(pluginTask){const empty=messages.querySelector('.ai-advisor-empty');if(empty){empty.querySelector('h3').textContent='制作你的插件';empty.querySelector('p').textContent='补充需求后发送，生成结果将保存到个人区。';}}
     const configuredMode = data.config?.voice?.stt?.mode || 'off';
     if (lastVoiceConfig !== configuredMode) { voiceMode.value = ['browser', 'model'].includes(configuredMode) ? configuredMode : 'off'; lastVoiceConfig = configuredMode; }
     voiceMode.querySelector('option[value="model"]').disabled = !modelVoiceReady(policy);
@@ -628,13 +644,13 @@ export function initializeAdvisorWindow(api, options = {}) {
     root = node('div', null, { 'data-ai-advisor-root': '' }); root.append(node('style', advisorWindowStyles+advisorCardStyles));
     launcher = iconButton('sparkles', '打开顾问；方向键移动，Shift 微调', event => {
       if (suppressLauncherClick && event.detail > 0) { suppressLauncherClick = false; return; }
-      suppressLauncherClick = false;if(launcher.getAttribute('aria-expanded')==='true')close();else open();
+      suppressLauncherClick = false;if(pageMode){open();return;}if(launcher.getAttribute('aria-expanded')==='true')close();else open();
     }, { id: 'ai-advisor-launcher', 'aria-controls': 'ai-advisor-window', 'aria-expanded': 'false' });
     panel = node('section', null, { id: 'ai-advisor-window', role: 'dialog', 'aria-label': '全局顾问', 'aria-modal': 'false' }); panel.hidden = true;
     const header = node('header', null, { class: 'ai-advisor-header' }), titleLine = node('div', null, { class: 'ai-advisor-title-line' });
     const dragHandle = button('知星顾问', '移动窗口；方向键移动，Shift 微调', () => {}, { 'data-advisor-drag': '' });
     listen(dragHandle,'dblclick',editConversationTitle);
-    titleLine.append(iconButton('chat','选择聊天对话',showConversations,{'data-advisor-action':'conversations'}),dragHandle,iconButton('plus','新建对话',()=>perform(async()=>{await api.createConversation?.();render();input.focus();},'正在新建对话…'),{'data-advisor-action':'new'}),iconButton('settings','AI 顾问设置',()=>showSettings(),{'data-advisor-action':'settings'}),iconButton('minus','最小化',()=>{geometry.minimized=true;paint();persist();},{'data-advisor-action':'minimize'}),iconButton('maximize','最大化或恢复浮动',()=>{if(geometry.maximized)restore();else{geometry.maximized=true;geometry.minimized=false;paint();persist();}},{'data-advisor-action':'maximize'}),iconButton('close','关闭窗口',close));header.append(titleLine);
+    titleLine.append(iconButton('chat','选择聊天对话',showConversations,{'data-advisor-action':'conversations'}),dragHandle,iconButton('plus','新建对话',()=>perform(async()=>{await api.createConversation?.();render();input.focus();},'正在新建对话…'),{'data-advisor-action':'new'}),iconButton('settings','AI 顾问设置',()=>showSettings(),{'data-advisor-action':'settings'}),iconButton('minus','最小化',()=>{geometry.minimized=true;paint();persist();},{'data-advisor-action':'minimize'}),iconButton('maximize','最大化或恢复浮动',()=>{if(geometry.maximized)restore();else{geometry.maximized=true;geometry.minimized=false;paint();persist();}},{'data-advisor-action':'maximize'}),iconButton('close','关闭窗口',close,{'data-advisor-action':'close'}));header.append(titleLine);
     popover=node('div',null,{class:'ai-advisor-popover',role:'region','aria-label':'顾问操作菜单'});popover.hidden=true;
     body = node('div', null, { class: 'ai-advisor-body' });
     messages = node('div', null, { id: 'ai-advisor-messages', role: 'log', 'aria-live': 'polite', 'aria-relevant': 'additions text', 'aria-label': '顾问聊天记录' });
@@ -659,7 +675,7 @@ export function initializeAdvisorWindow(api, options = {}) {
     voiceMode.hidden=true;const voiceStorage=node('div',null,{hidden:''});voiceStorage.append(voiceMode);
     const attach=iconButton('attach','添加文件或内部资料',showAttachments,{id:'ai-advisor-attach'}),spacer=node('span',null,{class:'ai-advisor-spacer'});
     controls.append(attach,spacer,voiceButton,sendButton,stopButton);const inputBox=node('div',null,{class:'ai-advisor-input-box'});inputBox.append(input,controls);
-    const footer=node('div',null,{class:'ai-advisor-composer-footer'});modelButton=button('','选择模型与用量',showModels,{id:'ai-advisor-model'});modeButton=iconButton('chat','选择功能或模式',showModes,{id:'ai-advisor-mode'});footer.append(modelButton,modeButton);composer.append(referencesView,inputBox,footer,status,voiceStorage);
+    const footer=node('div',null,{class:'ai-advisor-composer-footer'});modelButton=button('','选择模型与用量',showModels,{id:'ai-advisor-model'});modeButton=iconButton('chat','选择功能或模式',showModes,{id:'ai-advisor-mode'});footer.append(modelButton,modeButton);const browserTarget=node('small',null,{'data-browser-target':'',role:'status'});browserTarget.hidden=true;browserTarget.style.overflowWrap='anywhere';composer.append(browserTarget,referencesView,inputBox,footer,status,voiceStorage);
     listen(composer, 'submit', event => { event.preventDefault(); send(); });
     listen(input,'paste',event=>{const files=[...(event.clipboardData?.files||[])];if(files.length){event.preventDefault();attachFiles(files).catch(onError);}});
     listen(input, 'keydown', event => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); send(); } });
@@ -671,13 +687,28 @@ export function initializeAdvisorWindow(api, options = {}) {
     if(!embedded){bindGeometry(dragHandle, 'move'); bindGeometry(launcher, 'launcher');}else{root.dataset.advisorEmbedded='';launcher.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','知识库顾问');dragHandle.setAttribute('aria-label','对话名称；双击重命名');dragHandle.title='对话名称；双击重命名';for(const button of titleLine.querySelectorAll('[data-advisor-action=minimize],[data-advisor-action=maximize]'))button.remove();}
     listen(panel, 'keydown', event => { if (event.key === 'Escape') { event.preventDefault();if(previewView){closePreview();input.focus();}else if(!popover.hidden){popover.hidden=true;menuAnchor?.focus();}else close(); } });
     dockPreview=node('div',null,{class:'ai-advisor-dock-preview','aria-hidden':'true',hidden:''});listen(document,'pointerdown',event=>{if(!popover.contains(event.target)&&!menuAnchor?.contains(event.target))popover.hidden=true;});
+    if(!embedded)listen(window,'mindstellar-page-changed',()=>{if(pageHost?.classList.contains('active'))openPage();});
     listen(window, 'resize', paint); root.append(dockPreview,launcher, panel); (options.embeddedHost||document.body).append(root);usageTimer=setInterval(()=>{refreshUsage();if(installed&&!panel.hidden)render();},60000); render();
   }
-  function open({ reference, text } = {}) {
+  function open({ reference, text, preservePage = false } = {}) {
     if (!installed || disposed) return false;
+    if(pageMode && !preservePage){geometry.maximized=false;geometry.dock='none';setPageMode(false);if(pageHost?.classList.contains('active'))options.onLeavePage?.();}
     if (reference != null) { try { references.push(freeze(clone(reference))); } catch (error) { onError(error); return false; } }
     if (text != null) input.value = String(text);
     const wasClosed=panel.hidden||launcher.getAttribute('aria-expanded')==='false';geometry.minimized = false; panel.hidden = false; launcher.setAttribute('aria-expanded', 'true'); render();if(wasClosed)animateWindow(true);void refreshUsage();input.focus(); return true;
+  }
+  function setPageMode(value){
+    pageMode=value;windowAnimation?.cancel();panel.toggleAttribute('data-advisor-page',value);
+    panel.setAttribute('role',value?'region':'dialog');panel.setAttribute('aria-label',value?'AI 顾问会话':'全局顾问');
+    (value?pageHost:root).append(panel);
+    for(const control of panel.querySelectorAll('[data-advisor-action=minimize],[data-advisor-action=maximize],[data-advisor-resize]'))control.hidden=value;
+    const title=panel.querySelector('[data-advisor-drag]');title.setAttribute('aria-label',value?'对话名称；双击重命名':'移动窗口；方向键移动，Shift 微调');title.title=title.getAttribute('aria-label');
+    launcher.setAttribute('aria-expanded',String(!value&&!panel.hidden));
+  }
+  function openPage(){
+    if(!installed||disposed||embedded)return false;
+    if(!pageHost){pageHost=node('main',null,{id:'page-ai-advisor',class:'page','aria-label':'AI 顾问'});document.body.append(pageHost);}
+    setPageMode(true);panel.hidden=false;render();void refreshUsage();return true;
   }
   async function submit(options = {}) {
     if (!installed || disposed) return;
@@ -699,7 +730,9 @@ export function initializeAdvisorWindow(api, options = {}) {
     clearConsent(); releaseVoice(voiceSession, true); voiceSession = null;
     if(!embedded||wasBusy)stopApi();
     if (gesture) { try { gesture.el.releasePointerCapture(gesture.id); } catch {} gesture = null; }
-    cleanup.forEach(remove => remove()); cleanup = []; root?.remove();
+    cleanup.forEach(remove => remove()); cleanup = [];
+    if(pageHost?.classList.contains('active'))options.onLeavePage?.();
+    pageHost?.remove();pageHost=null;pageMode=false;root?.remove();
     root = launcher = panel = status = draftsView = null; references = []; pendingDrafts = [];
   }
   function setInstalled(value) {
@@ -707,5 +740,19 @@ export function initializeAdvisorWindow(api, options = {}) {
     installed = Boolean(value); if (installed) mount(); else unmount();
   }
   function dispose() { if (disposed) return; if (installed) { installed = false; unmount(); } disposed = true; }
-  return { open, close, submit, render, setInstalled, dispose };
+  async function locateSearchResult(result) {
+    if (!installed || disposed) throw new Error('AI 顾问已停用，请先启用');
+    if (panel?.querySelector('[data-message-editor]') || titleEditing) throw new Error('请先保存或取消当前未保存的编辑');
+    const data = api.getData(), conversationId = result.kind === 'conversation' ? result.id : result.parentId;
+    if (!data.conversations?.some(c => c.id === conversationId)) throw new Error('会话已删除，请刷新搜索');
+    if (result.kind === 'message' && !data.messages?.some(m => m.id === result.id && (m.conversationId || 'default') === conversationId)) throw new Error('消息已删除，请刷新搜索');
+    await api.selectConversation(conversationId);
+    open(); render();
+    const target = result.kind === 'message' ? [...messages.querySelectorAll('[data-message-id]')].find(el => el.dataset.messageId === result.id) : panel.querySelector('[data-advisor-drag]');
+    if (!target) throw new Error('消息定位尚未就绪，请刷新后重试');
+    target.classList.add('global-search-highlight'); target.scrollIntoView({block:'center'}); target.focus?.({preventScroll:true});
+    setTimeout(() => target.classList.remove('global-search-highlight'), 6000);
+    return true;
+  }
+  return { open, openPage, close, submit, render, setInstalled, dispose, locateSearchResult };
 }

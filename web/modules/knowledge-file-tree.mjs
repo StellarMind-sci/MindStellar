@@ -1,4 +1,5 @@
-export const FILE_TREE_STORAGE_KEY = 'mindstellar.knowledge.fileTree.v1';
+import {scopedKnowledgeKey} from './knowledge-account.mjs';
+export const FILE_TREE_STORAGE_KEY = scopedKnowledgeKey('mindstellar.knowledge.fileTree.v1');
 const clone = value => JSON.parse(JSON.stringify(value));
 const uid = () => `folder-${globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2)}`;
 export function createFileTreeModel(raw = {}, docs = [], nativeFolders = null) {
@@ -20,7 +21,7 @@ export function createFileTreeModel(raw = {}, docs = [], nativeFolders = null) {
       const group=String(doc.group || '').trim();
       let folder=group && folders.find(f=>f.name===group && !f.parentId);
       if (group && !folder) {folder={id:uid(),name:group,parentId:null,order:folders.length};folders.push(folder);}
-      files[doc.id]={parentId:folder?.id || null,order:Object.keys(files).length};
+      files[doc.id]={parentId:doc.parentId ?? folder?.id ?? null,order:Object.keys(files).length};
     }
   }
   const folder = id => folders.find(f=>f.id===id);

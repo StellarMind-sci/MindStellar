@@ -1,7 +1,7 @@
 import {initializeReminders} from './reminders-runtime.mjs';
 
-const STORAGE_KEY='studyCockpitData_v2';
 export function initializeReminderApp(api,env=globalThis){
+ const STORAGE_KEY=env.__mindstellarStudyStorageKey||'studyCockpitData_v2';
  const bridge=env.__mindstellarPageBridge;
  let lastSyncedRaw,lastSyncedState=api.getState();
  try{lastSyncedRaw=env.localStorage?.getItem(STORAGE_KEY);}catch{}

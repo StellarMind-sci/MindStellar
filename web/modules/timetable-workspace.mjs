@@ -126,6 +126,7 @@ export function createPlan(input = {}, now = new Date().toISOString()) {
     timelineMode: source.timelineMode === 'blocks' ? 'blocks' : 'clock',
     timeline: timelineSource.map(normalizeTimelineEntry),
     cards: (Array.isArray(source.cards) ? source.cards : []).map((card, index) => normalizeCard(card, index, weekCount)),
+    importSources: Array.isArray(source.importSources) ? clone(source.importSources) : [],
     createdAt: asText(source.createdAt, now),
     updatedAt: asText(source.updatedAt, now),
   };

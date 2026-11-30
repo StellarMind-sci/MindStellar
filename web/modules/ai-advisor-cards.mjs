@@ -30,7 +30,7 @@ function entityPair(p){
 export function createAdvisorProposalCard(document,proposal,{schema,onApprove,onCancel,onSave,onError,busy=false}={}){
  const node=(tag,text,attrs={})=>{const el=document.createElement(tag);if(text!=null)el.textContent=String(text);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,String(v));return el;};
  const card=node('article',null,{class:'ai-advisor-proposal ai-advisor-card','data-proposal-id':proposal.id||''});
- const pending=proposal.status==='pending',interactive=proposal.tool==='present_card',args=proposal.args||{};
+ const pending=proposal.status==='pending',interactive=proposal.tool==='present_card',browser=proposal.tool==='browser_confirm_action',args=proposal.args||{};
  let running=false;const inlineReaders=[];
  const errorView=node('p','',{class:'ai-advisor-card-error',role:'alert'});
  const perform=async fn=>{if(busy||running||!pending)return;running=true;const controls=[...card.querySelectorAll('button,input,select,textarea')];const prior=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);try{await fn?.();}catch(error){errorView.textContent='操作未完成，请检查填写内容后重试。';onError?.(error);}finally{running=false;controls.forEach((x,i)=>x.disabled=prior[i]);}};
@@ -52,8 +52,9 @@ export function createAdvisorProposalCard(document,proposal,{schema,onApprove,on
   if(typeof value!=='object'){parent.append(renderAdvisorMarkdown(document,human(value)));return;}
   const dl=node('dl');for(const [key,item]of Object.entries(value)){if(hidden.has(key)||!labels[key])continue;dl.append(node('dt',labels[key]));const dd=node('dd');details(item,dd,depth+1);dl.append(dd);}parent.append(dl);
  }
- card.append(node('h3',interactive?(args.title||'本次结果'):(titles[proposal.tool]||'修改提案')),node('span',({pending:interactive?'待确认':'待批准 · 尚未执行',approved:proposal.tool==='skill_calibrate'?'已确认校准':interactive?'已确认':'已应用 · 用户批准',applied:'已执行',cancelled:'已取消',rejected:'已拒绝',conflict:'快照冲突 · 未执行',failed:'执行失败'}[proposal.status]||'状态未知'),{class:'ai-advisor-card-status'}));
+ card.append(node('h3',interactive?(args.title||'本次结果'):(browser?'网页操作':titles[proposal.tool]||'修改提案')),node('span',({pending:interactive?'待确认':'待批准 · 尚未执行',approved:proposal.tool==='skill_calibrate'?'已确认校准':interactive?'已确认':'已应用 · 用户批准',applied:'已执行',processing:'正在核对网页结果',expired:'授权已失效 · 请重新发起操作',cancelled:'已取消',rejected:'已拒绝',conflict:'快照冲突 · 未执行',failed:'执行失败'}[proposal.status]||'状态未知'),{class:'ai-advisor-card-status'}));
  if(interactive){if(args.summary)card.append(renderAdvisorMarkdown(document,args.summary));const list=node('dl',null,{'data-proposal-after':''});for(const item of args.items||[]){list.append(node('dt',item.label||'内容'),richValue(item.value));}for(const [index,field]of (args.fields||[]).entries()){list.append(node('dt',field.label||'填写项目'));if(pending){const dd=node('dd');dd.append(inlineField(field,index));list.append(dd);}else list.append(richValue(field.value));}card.append(list);}
+ else if(browser){card.append(node('p',proposal.site),node('p',proposal.summary));}
  else{const [before,after]=entityPair(proposal);const beforeView=node('details',null,{'data-proposal-before':''});beforeView.append(node('summary','修改前'));details(before,beforeView);const afterView=node('section',null,{'data-proposal-after':''});afterView.append(node('h4',proposal.status==='approved'?'已批准的结果':'批准后预览'));details(after,afterView);card.append(afterView,beforeView);}
  if(proposal.continuationError)errorView.textContent='选择已记录，但后续回复未完成。可重新思考或发送消息继续。';
  const actions=node('div',null,{class:'ai-advisor-card-actions'});
@@ -83,7 +84,7 @@ export function createAdvisorProposalCard(document,proposal,{schema,onApprove,on
   else{const parameters=schema?.function?.parameters||schema?.parameters||schema||{type:'object',properties:Object.fromEntries(Object.entries(args).map(([key,value])=>[key,{type:Array.isArray(value)?'array':typeof value}]))};read=field(editor,'',parameters,args,'');}
   const save=button('保存预览',()=>{let next;try{next=read();}catch(error){errorView.textContent='请检查填写内容后再保存。';onError?.(error);return;}return perform(async()=>{await onSave?.(next);editor.remove();});}, 'check',{'data-proposal-save':''});editor.append(node('p','保存后更新预览，批准后才会应用。'),save,button('放弃编辑',()=>editor.remove(),'close'));card.append(editor);editor.querySelector('input,select')?.focus();
  }
- for(const [kind,text,icon,fn]of [['approve',interactive?'确认':'批准','check',()=>perform(approve)],['edit','编辑','edit',edit],['cancel','取消','close',()=>perform(()=>onCancel?.())]]){const el=button(text,fn,icon,{'data-proposal-action':kind});el.setAttribute('aria-label',text);el.title=text;el.lastElementChild.hidden=true;el.disabled=busy||!pending;actions.append(el);}
+ for(const [kind,text,icon,fn]of [['approve',interactive?'确认':'批准','check',()=>perform(approve)],['edit','编辑','edit',edit],['cancel','取消','close',()=>perform(()=>onCancel?.())]]){if(browser&&kind==='edit')continue;const el=button(text,fn,icon,{'data-proposal-action':kind});el.setAttribute('aria-label',text);el.title=text;el.lastElementChild.hidden=true;el.disabled=busy||!pending;actions.append(el);}
  if(pending)card.insertBefore(actions,card.children[2]||null);card.append(errorView);return card;
 }
 export const advisorCardStyles=`

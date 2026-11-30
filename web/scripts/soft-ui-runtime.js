@@ -23,45 +23,11 @@ body {
   letter-spacing:.005em;
 }
 
-.topbar {
-  min-height:94px;
-  padding:14px 28px !important;
-  background:color-mix(in srgb, var(--bg-card) 90%, transparent) !important;
-  border-bottom:1px solid var(--soft-line) !important;
-  box-shadow:0 4px 20px rgba(88, 68, 37, .025);
-}
-.brand-settings-button, .settings-inline-voice-test, .page-card-default, .settings-card-action {
+.settings-inline-voice-test, .page-card-default, .settings-card-action {
   border-radius:var(--soft-radius-pill) !important;
   transition:transform var(--soft-duration) var(--soft-ease), background var(--soft-duration) var(--soft-ease), box-shadow var(--soft-duration) var(--soft-ease) !important;
 }
-.nav-tabs {
-  padding:5px !important;
-  gap:3px !important;
-  background:color-mix(in srgb, var(--bg-card) 76%, transparent) !important;
-  border:0 !important;
-  border-radius:22px !important;
-  box-shadow:0 5px 18px rgba(80, 61, 34, .045);
-}
-.nav-tab {
-  min-height:56px !important;
-  border:0 !important;
-  border-radius:16px !important;
-  color:var(--text-muted) !important;
-  transition:transform var(--soft-duration) var(--soft-ease), background var(--soft-duration) var(--soft-ease), color var(--soft-duration) var(--soft-ease), box-shadow var(--soft-duration) var(--soft-ease) !important;
-}
-.nav-tab::after { display:none !important; }
-.nav-tab:hover { background:color-mix(in srgb, var(--bg-card) 70%, transparent) !important; transform:translateY(-1px); }
-.nav-tab.active { background:var(--soft-surface) !important; color:var(--accent-ink) !important; box-shadow:0 3px 10px rgba(80, 61, 34, .07) !important; }
-.status-bar { gap:8px !important; }
-.stat-chip {
-  min-height:38px;
-  padding:6px 12px !important;
-  background:color-mix(in srgb, var(--bg-card) 72%, transparent) !important;
-  border:1px solid var(--soft-line) !important;
-  border-radius:var(--soft-radius-control) !important;
-  box-shadow:none !important;
-}
-.countdown-bar, .daily-greeting, .alert-bar {
+.countdown-bar {
   background:color-mix(in srgb, var(--bg-card) 66%, transparent) !important;
   border-color:var(--soft-line-light) !important;
 }
@@ -77,7 +43,7 @@ body {
 .card-title { padding-bottom:12px !important; }
 .layout, .report-shell { gap:20px !important; }
 
-.btn, button:not(.nav-tab):not(.settings-section-nav button):not(.timetable-v2-management-nav button) {
+.btn, button:not(.settings-section-nav button):not(.timetable-v2-management-nav button) {
   border-radius:var(--soft-radius-control) !important;
   transition:transform var(--soft-duration) var(--soft-ease), background var(--soft-duration) var(--soft-ease), color var(--soft-duration) var(--soft-ease), border-color var(--soft-duration) var(--soft-ease), box-shadow var(--soft-duration) var(--soft-ease) !important;
 }
@@ -127,6 +93,7 @@ input:focus, select:focus, textarea:focus { background:var(--bg-card) !important
   grid-template-columns:222px minmax(0,1fr) !important;
   overflow:hidden;
 }
+body.has-workspace-navigation .settings-workspace { grid-template-columns:minmax(0,1fr) !important; }
 .settings-sidebar { background:var(--bg-soft,var(--bg-card)) !important; border-right:0 !important; padding:20px 14px !important; }
 .settings-section-nav { gap:5px !important; }
 .settings-section-nav button {
@@ -214,7 +181,6 @@ input:focus, select:focus, textarea:focus { background:var(--bg-card) !important
 .timetable-v2-badge { border-radius:var(--soft-radius-pill) !important; padding:3px 8px !important; }
 
 @media (max-width: 820px) {
-  .topbar { min-height:auto; padding:12px 16px !important; }
   .settings-workspace { grid-template-columns:1fr !important; border-radius:20px !important; }
   .settings-sidebar { padding:8px !important; }
   .settings-section-nav button { min-height:42px; border-radius:var(--soft-radius-pill) !important; }

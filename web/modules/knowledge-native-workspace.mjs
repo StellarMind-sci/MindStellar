@@ -1,12 +1,13 @@
+import {knowledgeOwner} from './knowledge-account.mjs';
 import {knowledgeNativeRequest as request,knowledgeNativeFile,knowledgeNativeUpload,knowledgeNativeSession,knowledgeMime} from './knowledge-native.mjs';
 import {chooseKnowledgeImport,showKnowledgeImportMenu} from './knowledge-import-ui.mjs';
 import {portableText} from './knowledge-media.mjs';
-const textType=name=>/\.(md|txt|json|csv|tsv|log|py|java|cpp|c|h|hpp|js|ts|css|html|xml|yaml|yml|sql|rs|go|rb|sh)$/i.test(name);
+const textType=name=>/\.(md|markdown|txt|json|csv|tsv|log|py|java|cpp|c|h|hpp|js|ts|css|html|xml|yaml|yml|sql|rs|go|rb|sh)$/i.test(name);
 const nodeKey=loc=>(loc.mountId||'root')+':'+(loc.relativePath||'');
 const childOf=(loc,parent)=>loc.mountId===parent.mountId&&(loc.relativePath===parent.relativePath||loc.relativePath.startsWith(parent.relativePath?parent.relativePath+'/':''));
 const parentOf=loc=>({mountId:loc.mountId,relativePath:loc.relativePath.split('/').slice(0,-1).join('/')});
 export function initializeNativeKnowledgeFiles({docs,current,tree,persist,loadFile,render,select,toast,media,handles,isSaving=()=>false,canEdit=()=>true}){
- let status=null,folders=[],entries=[],refreshing=null,ready=null,busy=false,enabled=false,initializing=false;
+ let status=null,folders=[],entries=[],refreshing=null,ready=null,busy=false,enabled=false,initializing=false,connectionError=null;
  const rootLocator=()=>({mountId:'root',relativePath:''});
  function fileStatus(message=''){const el=document.getElementById('knowledge-file-status');if(el){el.textContent=message;el.hidden=!message;}const b=document.getElementById('drop-hint');if(b)b.setAttribute('aria-busy',String(!!message));}
  function basePath(loc){return loc.mountId==='root'?status?.rootPath:status?.mounts?.find(m=>m.id===loc.mountId)?.path;}
@@ -37,7 +38,9 @@ export function initializeNativeKnowledgeFiles({docs,current,tree,persist,loadFi
    folders=entries.filter(e=>e.kind==='folder').map(e=>({...e,nativeLocation:e.locator}));
    const found=new Set();let changed=false;
    for(const entry of entries.filter(e=>e.kind==='file')){
-    const base=basePath(entry.locator);let d=docs.find(d=>d.nativeRoot===base&&nodeKey(d.nativeLocation||{mountId:'root',relativePath:d.nativePath})===nodeKey(entry.locator)&&!d.deleted);
+    const base=basePath(entry.locator);
+    if(docs.some(d=>d.managementRemoved&&d.deleted&&!d.originalDeleted&&d.nativeRoot===base&&nodeKey(d.nativeLocation||{mountId:'root',relativePath:d.nativePath})===nodeKey(entry.locator)))continue;
+    let d=docs.find(d=>d.nativeRoot===base&&nodeKey(d.nativeLocation||{mountId:'root',relativePath:d.nativePath})===nodeKey(entry.locator)&&!d.deleted);
     if(!d){d={id:crypto.randomUUID(),name:entry.name,type:textType(entry.name)?'note':/\.pdf$/i.test(entry.name)?'pdf':/\.epub$/i.test(entry.name)?'epub':knowledgeMime(entry.name).split('/')[0]==='image'?'image':knowledgeMime(entry.name).split('/')[0]==='audio'?'audio':knowledgeMime(entry.name).split('/')[0]==='video'?'video':'office',text:'',saved:true,nativeLoaded:false};docs.push(d);binding(d,entry);await persist(d);changed=true;}
     found.add(d.id);if(d.nativeHidden||d.name!==entry.name)changed=true;binding(d,entry);
     const shouldLoad=d.type==='note'||current()?.id===d.id;
@@ -67,6 +70,7 @@ export function initializeNativeKnowledgeFiles({docs,current,tree,persist,loadFi
   await persist({...d,text:baseline,dirty:false,hasLocalEdits:false});return d;
  }
  async function initialize(){
+  if(knowledgeOwner)return false;
   if(ready)return ready;
   ready=(async()=>{initializing=true;try{await knowledgeNativeSession();enabled=true;await updateStatus();
    for(const d of docs.filter(d=>d.nativePath&&!d.nativeLocation))d.nativeLocation={mountId:'root',relativePath:d.nativePath};
@@ -74,14 +78,15 @@ export function initializeNativeKnowledgeFiles({docs,current,tree,persist,loadFi
    for(const folder of tree()?.getMetadata()?.folders||[])if(!folder.nativeLocation){const relativePath=tree().getPath(folder.id).replace(/^知识库\//,'');if(relativePath)await request('folder/create',payload({mountId:'root',relativePath}));}
    if(legacy.length){fileStatus('正在整理已有资料到知识库目录…');for(const d of legacy)try{await ensure(d);}catch(error){toast(d.name+'：'+error.message);}}
    const metadata=tree()?.getMetadata();if(metadata&&legacy.every(d=>d.nativeLocation)){metadata.folders=metadata.folders.filter(f=>f.nativeLocation);tree()?.restoreMetadata(metadata);}
-   await refresh({force:true});fileStatus('');return true;
-  }catch(error){enabled=false;fileStatus(error.message);return false;}finally{initializing=false;}})();return ready;
+   await refresh({force:true});connectionError=null;fileStatus('');return true;
+  }catch(error){enabled=false;connectionError=error;ready=null;fileStatus(error.message);return false;}finally{initializing=false;}})();return ready;
  }
- async function task(label,action){if(busy)return;busy=true;fileStatus(label);try{await initialize();if(!enabled)throw Error('本机文件服务尚未就绪，请重新启动知星后重试。');if(!canEdit())throw Error('知识库已停用。');return await action();}catch(error){toast(error.message);throw error;}finally{busy=false;fileStatus('');}}
+ async function requireAvailable(){if(!await initialize())throw connectionError;}
+ async function task(label,action){if(busy)return;busy=true;fileStatus(label);try{await requireAvailable();if(!canEdit())throw Error('知识库已停用。');return await action();}catch(error){toast(error.message);throw error;}finally{busy=false;fileStatus('');}}
  async function importNative(kind){return task('正在打开系统选择窗口…',async()=>{const selected=await request('import/pick',{kind});if(selected.cancelled)return;fileStatus('请选择导入方式');const mode=await chooseKnowledgeImport(selected);if(!mode)return;fileStatus('正在导入'+(kind==='folder'?'文件夹':'文件')+'…');const result=await request('import/commit',{selectionId:selected.selectionId,mode,target:rootLocator(),expectedRoot:status.rootPath});await refresh({force:true});if(result.locators?.[0])await selectLocation(result.locators[0]);toast('已导入'+(kind==='folder'?'文件夹':'文件'));return result;});}
  async function selectLocation(loc){const d=docs.find(d=>d.nativeLocation&&nodeKey(d.nativeLocation)===nodeKey(loc)&&d.nativeRoot===basePath(loc)&&!d.nativeHidden);if(d)await select(d.id);}
  async function chooseRoot(){return task('正在打开目录选择窗口…',async()=>{const previous=status?.rootPath,result=await request('root/choose');if(result.cancelled)return result;status=result;await refresh({force:true});if(current()?.nativeHidden){const next=docs.find(d=>!d.deleted&&!d.nativeHidden&&!d.welcome);if(next)await select(next.id);}if(previous!==status.rootPath)toast('已切换知识库目录，原目录中的文件保持不变。');return result;});}
- async function load(d){if(!d?.nativeLocation||d.nativeLoaded&&d.type==='note')return;const entry=entries.find(e=>nodeKey(e.locator)===nodeKey(d.nativeLocation));if(entry)await hydrate(d,entry,{force:!d.nativeLoaded});}
+ async function load(d){if(!d?.nativeLocation||d.nativeLoaded&&d.type==='note')return;await requireAvailable();const entry=entries.find(e=>nodeKey(e.locator)===nodeKey(d.nativeLocation));if(entry)await hydrate(d,entry,{force:!d.nativeLoaded});}
  async function open(id,reveal=false){return task(reveal?'正在打开所在文件夹…':'正在打开文件…',async()=>{const d=docs.find(d=>d.id===id);if(d&&!d.nativeLocation){await ensure(d);await refresh({force:true});}const loc=locator(id);if(!loc)throw Error('该目录尚未关联真实位置，请重新导入。');if(d?.nativeRoot!==undefined&&loc.mountId==='root'&&d.nativeRoot!==status.rootPath)throw Error('请切回此文件所属的知识库目录。');return request(reveal?'node/reveal':d?'file/open':'folder/open',payload(loc));});}
  async function createFolder(folder){await initialize();if(!enabled)throw Error('无法连接本机目录，请重试。');const parent=target(folder.parentId);if(!parent)throw Error('请先将原有目录导入知识库。');const loc={mountId:parent.mountId,relativePath:[parent.relativePath,folder.name].filter(Boolean).join('/')};await request('folder/create',payload(loc));await refresh({force:true});return {id:nodeKey(loc),nativeLocation:loc};}
  async function createNote(name,parentId){await initialize();if(!enabled)return null;const parent=target(parentId);if(!parent)throw Error('请先选择知识库内的目录。');const loc={mountId:parent.mountId,relativePath:[parent.relativePath,name].filter(Boolean).join('/')};const result=await request('file/save',{...payload(loc),text:''});const d={id:crypto.randomUUID(),name,type:'note',text:'',baseText:'',saved:true,dirty:false,nativeLocation:loc,nativePath:loc.relativePath,nativeRoot:basePath(loc),nativeParentId:parentId||null,nativeLoaded:true,nativeFingerprint:result.fingerprint};docs.push(d);try{await persist(d);await refresh({force:true});return d;}catch(error){error.documentId=d.id;throw error;}}
@@ -103,6 +108,20 @@ export function initializeNativeKnowledgeFiles({docs,current,tree,persist,loadFi
    if(item.handle)await copyHandle(item.handle,'',true);else await knowledgeNativeUpload(item.file,{expectedRoot:status.rootPath});
   }await refresh({force:true});
  });}
- return {initialize,refresh,load,ensure,save,createFolder,createNote,rename,move,remove,chooseRoot,open,importNative,importDropped,get folders(){return folders;},get available(){return enabled;},get busy(){return busy||initializing;},get status(){return status;},locator,
+ async function importCapture(d,file,parentId){
+  if(busy)throw Error('知识库正在整理文件，请稍后重试。');
+  await task('正在保存到知识库…',async()=>{
+   if(refreshing)await refreshing;
+   const parent=target(parentId);
+   if(!parent)throw Error('文件夹已变更，请重新选择。');
+   const result=await knowledgeNativeUpload(file,{...parent,expectedRoot:status.rootPath});
+   binding(d,{name:result.name,locator:result.locator,parentId});
+   Object.assign(d,{nativeFingerprint:result.fingerprint,nativeLoaded:true});
+   docs.push(d);
+   // The file is already committed. A later inventory scan can rebuild its index.
+   try{await persist(d);}catch{fileStatus('文件已写入目录。可重新打开知识库以刷新索引。');}
+  });
+ }
+ return {initialize,requireAvailable,refresh,load,ensure,save,createFolder,createNote,rename,move,remove,chooseRoot,open,importNative,importDropped,importCapture,get folders(){return folders;},get available(){return enabled;},get busy(){return busy||initializing;},get status(){return status;},locator,
   menu(anchor){showKnowledgeImportMenu(anchor,kind=>importNative(kind).catch(()=>{}));},actualPath(id){const loc=locator(id);return loc?basePath(loc)?.replace(/[\/]+$/,'')+'/'+loc.relativePath:undefined;}};
 }

@@ -1,4 +1,5 @@
 import {getVisibleHistory,HISTORY_RETENTION_OPTIONS} from "./reminders-history.mjs";
+import {dismissInteractionLayer} from './interaction-motion.mjs';
 import {normalizePresentation,patchSelectedRules} from "./reminders-selection.mjs";
 import { experienceIcon } from "./experience-ui.mjs";
 import { normalizeReminders } from "./reminders-domain.mjs";
@@ -111,7 +112,7 @@ function createReminderUI(api, actions) {
     for(const [key,draft] of eventDrafts)if(draft.isNew&&!rows.some(row=>row.key===key))rows.push({key,item:draft});
     const rowMarkup=({key,item,index})=>{
       const draft=eventDrafts.get(key);
-      if(draft)return `<article class="reminder-important-row is-editing" data-important-row="${E(key)}"><form data-important-form="${E(key)}"><div class="reminder-important-inputs"><label>名称${input('label','text',draft.label,'required maxlength="120" placeholder="事件名称"')}</label><label>日期${input('date','date',draft.date,'required')}</label></div><div class="reminder-important-actions"><button class="reminder-icon-button reminder-primary" data-important-save aria-label="保存重要事件" title="保存">${icon('save')}</button><button type="button" class="reminder-icon-button" data-important-cancel aria-label="取消编辑重要事件" title="取消">${icon('close')}</button></div><p data-important-error role="alert" class="reminder-error">${E(draft.error || '')}</p></form></article>`;
+      if(draft)return `<article class="reminder-important-row is-editing" data-important-row="${E(key)}"><form data-important-form="${E(key)}"><div class="reminder-important-inputs"><label>名称${input('label','text',draft.label,'required maxlength="120" placeholder="事件名称"')}</label><label>日期${input('date','date',draft.date)}</label></div><div class="reminder-important-actions"><button class="reminder-icon-button reminder-primary" data-important-save aria-label="保存重要事件" title="保存">${icon('save')}</button><button type="button" class="reminder-icon-button" data-important-cancel aria-label="取消编辑重要事件" title="取消">${icon('close')}</button></div><p data-important-error role="alert" class="reminder-error">${E(draft.error || '')}</p></form></article>`;
       return `<article class="reminder-important-row" data-important-row="${E(key)}"><span class="reminder-source-icon">${icon('calendar')}</span><div class="reminder-card-body"><strong>${E(item.label || '未命名事件')}</strong><span class="reminder-muted">${E(item.date || '未设置日期')}</span></div><div class="reminder-important-actions"><button class="reminder-icon-button" data-important-remind="${E(key)}" ${item.date&&item.id!==undefined?'':'disabled'} aria-label="设置 ${E(item.label)} 提醒" title="${item.date?'设置提醒':'请先设置日期'}">${icon('bell')}</button><button class="reminder-icon-button" data-important-edit="${E(key)}" aria-label="编辑 ${E(item.label)}" title="编辑重要事件">${icon('edit')}</button><button class="reminder-icon-button reminder-delete" data-important-delete="${E(key)}" aria-label="删除 ${E(item.label)}" title="删除重要事件">${icon('trash')}</button></div></article>`;
     };
     container.innerHTML=rows.map(rowMarkup).join('') || '<p class="reminder-muted reminder-important-empty">点击右上角 + 添加考试、生日或纪念日。</p>';
@@ -133,7 +134,7 @@ function createReminderUI(api, actions) {
       form.onsubmit=async event=>{
         event.preventDefault();if(draft.saving)return;
         draft.label=form.elements.label.value.trim();draft.date=form.elements.date.value;
-        if(!draft.label || !parseDate(draft.date)){draft.error='请填写事件名称并选择有效日期';form.querySelector('[data-important-error]').textContent=draft.error;return;}
+        if(!draft.label || (draft.date!==''&&!parseDate(draft.date))){draft.error=!draft.label?'请填写事件名称':'日期无效，请重新选择有效日期，或清空日期设为待定';form.querySelector('[data-important-error]').textContent=draft.error;return;}
         draft.saving=true;form.querySelector('[data-important-save]').disabled=true;
         try{
           await actions.mutate(state=>{
@@ -167,7 +168,13 @@ function createReminderUI(api, actions) {
     const s = data.settings;
     const permission=typeof Notification==='undefined'?'浏览器不支持':({granted:'已允许',denied:'已拒绝，请在浏览器站点设置中开启',default:'尚未授权'}[Notification.permission] || '未知');
     el.innerHTML = `<form class="reminder-settings"><section class="reminder-settings-section"><h3>${icon('clock')}默认提醒</h3><div class="reminder-grid"><label>${icon('calendar')}仅有日期时的提醒时间${input('defaultTime','time',s.defaultTime,'required')}</label></div><div class="reminder-delivery-tiles">${[['banner','横幅','file'],['system','系统通知','bell'],['sound','声音','volume'],['vibration','振动','activity'],['speech','语音播报','volume']].map(([name,label,glyph])=>check(name,icon(glyph)+label,s[name])).join('')}</div><div class="reminder-permission-row"><span class="reminder-muted">${icon('bell')}系统通知：${E(permission)}</span><button type="button" class="reminder-icon-button" data-permission aria-label="请求通知权限" title="请求通知权限">${icon('bell')}</button></div></section><section class="reminder-settings-section"><h3>${icon('moon')}勿扰时段</h3>${check('quietEnabled','启用勿扰',s.quietEnabled)}<div class="reminder-grid"><label>开始${input('quietStart','time',s.quietStart,'required')}</label><label>结束${input('quietEnd','time',s.quietEnd,'required')}</label></div><p class="reminder-muted">勿扰期间不发出提醒，记录按历史保留设置处理。</p></section><section class="reminder-settings-section"><h3>${icon('history')}历史记录</h3><label>保留时长${select('historyRetention',Object.fromEntries(HISTORY_RETENTION_OPTIONS.map(({value,label})=>[value,label])),s.historyRetention || '7d')}</label><p class="reminder-muted">保存后立即清理超期记录。1 个月按 30 天计算；不保存历史也不会取消已设置的稍后提醒。</p></section><details class="reminder-help"><summary>${icon('info')}设备说明</summary><p class="reminder-muted">网页完全关闭时无法投递提醒。声音、振动和语音受设备能力及权限限制。</p></details><footer class="reminder-settings-footer"><button class="reminder-primary reminder-icon-button" data-settings-save aria-label="保存高级选项" title="保存高级选项">${icon('save')}</button></footer></form>`;
+    const native=globalThis.__mindstellarPermissions;
+    if(native){
+      const indicator=el.querySelector('.reminder-permission-row span');
+      native.status().then(result=>{if(indicator?.isConnected)indicator.textContent='系统通知：'+({granted:'已允许',denied:'已关闭',managed:'由 Windows 管理',unsupported:'不支持'}[result.state]||'尚未授权');}).catch(()=>{if(indicator?.isConnected)indicator.textContent='系统通知：状态暂不可用';});
+    }
     el.querySelector("[data-permission]").onclick = safe(async () => {
+      if(native?.platform==='windows'){await native.open();return;}
       const permission = await actions.requestPermission();
       api.toast?.(permission === "granted" ? "系统通知已允许" : "未获得通知权限，仍可使用应用内提醒");
       refresh();
@@ -185,6 +192,7 @@ function createReminderUI(api, actions) {
     return "reminder-" + (globalThis.crypto?.randomUUID?.() || clock() + "-" + Math.random().toString(36).slice(2));
   }
   function mount(markup) {
+    document.querySelectorAll('dialog[data-motion-exit]').forEach(node=>node.remove());
     dialog?.remove();
     installReminderStyles();
     dialog = document.createElement("dialog");
@@ -193,12 +201,11 @@ function createReminderUI(api, actions) {
     dialog.innerHTML = markup;
     document.body.append(dialog);
     dialog.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => {
-      dialog.close();
-      dialog.remove();
+      dismissInteractionLayer(dialog);
       dialog = null;
     });
-    dialog.addEventListener("cancel", () => {
-      dialog.remove();
+    dialog.addEventListener("cancel", event => {
+      event.preventDefault();dismissInteractionLayer(dialog);
       dialog = null;
     });
     dialog.showModal();
@@ -307,8 +314,7 @@ function createReminderUI(api, actions) {
       if (f.repeatPreset.value === "custom" && f.count.value) value.repeat.count = Number(f.count.value);
       value.presentation = normalizePresentation(Object.fromEntries(["silent", "banner", "system", "sound", "vibration", "speech"].map((n) => [n, f[n].checked])));
       await actions.saveRule(value);
-      modal.close();
-      modal.remove();
+      dismissInteractionLayer(modal);
       dialog = null;
       api.toast?.("提醒已保存");
     });
@@ -326,7 +332,7 @@ function createReminderUI(api, actions) {
       for(const name of ['location','note','timezone','paused'])if(f['apply-'+name].checked)patch[name]=name==='paused'?f[name].value==='true':f[name].value.trim();
       if(f['apply-presentation'].checked)patch.presentation=normalizePresentation(Object.fromEntries(Object.keys(channels).map(n=>[n,f[n].checked])));
       if(!Object.keys(patch).length)throw Error('请勾选至少一个需要修改的字段');
-      await actions.mutate(state=>patchSelectedRules(state,ids,patch));modal.close();modal.remove();dialog=null;refresh();api.toast?.('已更新所选提醒');
+      await actions.mutate(state=>patchSelectedRules(state,ids,patch));dismissInteractionLayer(modal);dialog=null;refresh();api.toast?.('已更新所选提醒');
     });
   }
   function refresh() {
