@@ -1,0 +1,55 @@
+{
+  "retrievedAt": "2026-11-17T14:12:18.779Z",
+  "files": [
+    {
+      "name": "moe.html",
+      "url": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/t20260618_1441074.html",
+      "sha256": "93159d034c262679d11044144c5af3ec74308c8d4dc3c5b067b4bc4c2b5c0e40"
+    },
+    {
+      "name": "regular.xls",
+      "url": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618416094865984.xls",
+      "sha256": "29c40f083b639888e429cf40b68f9a75782d1ce81131c99aabca65b65b36eaea"
+    },
+    {
+      "name": "adult.xls",
+      "url": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/W020260618307096079727.xls",
+      "sha256": "34765edba0ceda935ca7d4455bc2eb105b94eee8d8d4d7c9150fba327cf11bbf"
+    },
+    {
+      "name": "courseschedule-academic_school_directory.json",
+      "url": "https://github.com/cakeni/CourseSchedule/blob/ae1432dbc57807f66480141332db37acd9e861e9/app/src/main/assets/academic_school_directory.json",
+      "sha256": "8bc893a6cfec2d9af111c4f8186974a6f32793c8a75c1610bd94495bc5439494",
+      "commit": "ae1432dbc57807f66480141332db37acd9e861e9",
+      "license": "MIT"
+    },
+    {
+      "name": "courseschedule-academic_school_directory_NOTICE.txt",
+      "url": "https://github.com/cakeni/CourseSchedule/blob/ae1432dbc57807f66480141332db37acd9e861e9/app/src/main/assets/academic_school_directory_NOTICE.txt",
+      "sha256": "7d9aad416fd6031f4a186827981dae3640b6d16f7674cb227c921a11ef342915",
+      "commit": "ae1432dbc57807f66480141332db37acd9e861e9",
+      "license": "MIT"
+    },
+    {
+      "name": "courseschedule-LICENSE",
+      "url": "https://github.com/cakeni/CourseSchedule/blob/ae1432dbc57807f66480141332db37acd9e861e9/LICENSE",
+      "sha256": "916ec10873213b1cecb91e7da972f1c90f4906f36b52bb47668c8f57ea3d6b00",
+      "commit": "ae1432dbc57807f66480141332db37acd9e861e9",
+      "license": "MIT"
+    },
+    {
+      "name": "timetable-schools.json",
+      "url": "https://github.com/baoozak/timetable/blob/e4b57dfa63359320ad0642aaf8c1f703e9236101/utils/schools.json",
+      "sha256": "1ca2b4d5f0d9c216721d9a00031863a319ba801d63c276a7ed766f2878ad2e99",
+      "commit": "e4b57dfa63359320ad0642aaf8c1f703e9236101",
+      "license": "MIT"
+    },
+    {
+      "name": "timetable-LICENSE",
+      "url": "https://github.com/baoozak/timetable/blob/e4b57dfa63359320ad0642aaf8c1f703e9236101/LICENSE",
+      "sha256": "abbbc6de03e50a8789b589d280dfbb475b02764dbfff629d1778b794a0d02859",
+      "commit": "e4b57dfa63359320ad0642aaf8c1f703e9236101",
+      "license": "MIT"
+    }
+  ]
+}

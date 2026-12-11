@@ -1,0 +1,2486 @@
+{
+  "scope": "First 12 schools with edu.cn source hosts per province; HTTPS public official navigation only",
+  "attempts": [
+    {
+      "code": "4111010008",
+      "url": "https://www.ustb.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:11.474Z"
+    },
+    {
+      "code": "4111010005",
+      "url": "https://www.bjut.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:11.465Z"
+    },
+    {
+      "code": "4111010002",
+      "url": "https://www.ruc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:11.457Z"
+    },
+    {
+      "code": "4111010001",
+      "url": "https://www.pku.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:11.363Z"
+    },
+    {
+      "code": "4111010013",
+      "url": "https://www.bupt.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:11.486Z"
+    },
+    {
+      "code": "4111010003",
+      "url": "https://www.tsinghua.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:11.460Z"
+    },
+    {
+      "code": "4111010012",
+      "url": "https://www.bift.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:11.484Z"
+    },
+    {
+      "code": "4111010004",
+      "url": "https://www.bjtu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:11.462Z"
+    },
+    {
+      "code": "4111010007",
+      "url": "https://www.bit.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:11.471Z"
+    },
+    {
+      "code": "4111010006",
+      "url": "https://www.buaa.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:11.469Z"
+    },
+    {
+      "code": "4111010010",
+      "url": "https://www.buct.edu.cn/main.htm",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:11.481Z"
+    },
+    {
+      "code": "4112010055",
+      "url": "https://www.nankai.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:11.836Z"
+    },
+    {
+      "code": "4111010009",
+      "url": "https://www.ncut.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:11.476Z"
+    },
+    {
+      "code": "4112010061",
+      "url": "https://www.tjau.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:12.011Z"
+    },
+    {
+      "code": "4112010062",
+      "url": "https://www.tmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:12.017Z"
+    },
+    {
+      "code": "4112010058",
+      "url": "https://www.tiangong.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:11.942Z"
+    },
+    {
+      "code": "4112010056",
+      "url": "https://www.tju.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:11.894Z"
+    },
+    {
+      "code": "4112010069",
+      "url": "https://www.tjcu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:12.523Z"
+    },
+    {
+      "code": "4112010057",
+      "url": "https://www.tust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:11.916Z"
+    },
+    {
+      "code": "4112010060",
+      "url": "https://www.tjut.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:12.003Z"
+    },
+    {
+      "code": "4112010063",
+      "url": "https://www.tjutcm.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:12.138Z"
+    },
+    {
+      "code": "4112010070",
+      "url": "https://www.tjufe.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:12.580Z"
+    },
+    {
+      "code": "4113010076",
+      "url": "https://www.hebeu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:12.623Z"
+    },
+    {
+      "code": "4112010066",
+      "url": "https://www.tute.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:12.153Z"
+    },
+    {
+      "code": "4112010059",
+      "url": "https://www.cauc.edu.cn/zhv5/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:11.989Z"
+    },
+    {
+      "code": "4113010082",
+      "url": "https://www.hebust.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:12.898Z"
+    },
+    {
+      "code": "4113010075",
+      "url": "https://www.hbu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:12.615Z"
+    },
+    {
+      "code": "4113010080",
+      "url": "https://www.hebut.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:12.765Z"
+    },
+    {
+      "code": "4113010089",
+      "url": "https://www.hebmu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:12.983Z"
+    },
+    {
+      "code": "4113010077",
+      "url": "https://www.hgu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:12.745Z"
+    },
+    {
+      "code": "4113010085",
+      "url": "https://www.hbwe.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:12.960Z"
+    },
+    {
+      "code": "4113010081",
+      "url": "https://www.ncst.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:12.830Z"
+    },
+    {
+      "code": "4114010108",
+      "url": "https://www.sxu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:13.257Z"
+    },
+    {
+      "code": "4113010086",
+      "url": "https://www.hebau.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:12.979Z"
+    },
+    {
+      "code": "4113010092",
+      "url": "https://www.hebeinu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:12.988Z"
+    },
+    {
+      "code": "4114010110",
+      "url": "https://www.nuc.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:13.269Z"
+    },
+    {
+      "code": "4114010123",
+      "url": "https://www.ycu.edu.cn/index.html",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:13.515Z"
+    },
+    {
+      "code": "4114010109",
+      "url": "https://www.tyust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:13.266Z"
+    },
+    {
+      "code": "4113010093",
+      "url": "https://www.cdmc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:13.252Z"
+    },
+    {
+      "code": "4114010113",
+      "url": "https://www.sxau.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:13.335Z"
+    },
+    {
+      "code": "4114010119",
+      "url": "https://www.tynu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:13.443Z"
+    },
+    {
+      "code": "4114010118",
+      "url": "https://www.sxnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:13.439Z"
+    },
+    {
+      "code": "4115010127",
+      "url": "https://www.imust.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.043Z"
+    },
+    {
+      "code": "4114010125",
+      "url": "https://www.sxufe.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:13.766Z"
+    },
+    {
+      "code": "4115010126",
+      "url": "https://www.imu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:14.039Z"
+    },
+    {
+      "code": "4114010812",
+      "url": "https://www.llu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:13.938Z"
+    },
+    {
+      "code": "4115010135",
+      "url": "https://www.imnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:14.155Z"
+    },
+    {
+      "code": "4114010809",
+      "url": "https://www.sxtcm.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:13.783Z"
+    },
+    {
+      "code": "4115010819",
+      "url": "https://www.hlbec.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.624Z"
+    },
+    {
+      "code": "4115010139",
+      "url": "https://www.imufe.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.442Z"
+    },
+    {
+      "code": "4115010129",
+      "url": "https://www.imau.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.149Z"
+    },
+    {
+      "code": "4114010121",
+      "url": "https://www.jzxy.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:13.506Z"
+    },
+    {
+      "code": "4115012670",
+      "url": "https://www.hhvc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.826Z"
+    },
+    {
+      "code": "4115014532",
+      "url": "https://www.oit.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.712Z"
+    },
+    {
+      "code": "4115014531",
+      "url": "https://www.imac.edu.cn/",
+      "status": "official_links_found",
+      "links": 4,
+      "checkedAt": "2026-11-17T14:20:14.629Z"
+    },
+    {
+      "code": "4115012671",
+      "url": "https://www.btqy.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.901Z"
+    },
+    {
+      "code": "4115010132",
+      "url": "https://www.immu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.152Z"
+    },
+    {
+      "code": "4121010142",
+      "url": "https://www.sut.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:15.284Z"
+    },
+    {
+      "code": "4121010141",
+      "url": "https://www.dlut.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:15.128Z"
+    },
+    {
+      "code": "4121010140",
+      "url": "https://www.lnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:15.125Z"
+    },
+    {
+      "code": "4115012674",
+      "url": "https://www.imtcme.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:14.989Z"
+    },
+    {
+      "code": "4121010143",
+      "url": "https://www.sau.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:15.398Z"
+    },
+    {
+      "code": "4121010144",
+      "url": "https://www.sylu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:15.408Z"
+    },
+    {
+      "code": "4121010147",
+      "url": "https://www.lntu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:15.410Z"
+    },
+    {
+      "code": "4121010150",
+      "url": "https://www.djtu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:15.758Z"
+    },
+    {
+      "code": "4122010188",
+      "url": "https://www.neepu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:15.974Z"
+    },
+    {
+      "code": "4121010149",
+      "url": "https://www.syuct.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:15.589Z"
+    },
+    {
+      "code": "4122010184",
+      "url": "https://www.ybu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:15.873Z"
+    },
+    {
+      "code": "4121010154",
+      "url": "https://www.lnut.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:15.867Z"
+    },
+    {
+      "code": "4122010191",
+      "url": "https://www.jlju.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:16.037Z"
+    },
+    {
+      "code": "4121010148",
+      "url": "https://www.lnpu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:15.580Z"
+    },
+    {
+      "code": "4122010192",
+      "url": "https://www.jlict.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:16.307Z"
+    },
+    {
+      "code": "4122010183",
+      "url": "https://www.jlu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:15.870Z"
+    },
+    {
+      "code": "4121010152",
+      "url": "https://www.dlpu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:15.837Z"
+    },
+    {
+      "code": "4122010190",
+      "url": "https://www.ccut.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:15.981Z"
+    },
+    {
+      "code": "4121010157",
+      "url": "https://www.syau.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:15.869Z"
+    },
+    {
+      "code": "4122010204",
+      "url": "https://www.jlenu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:16.676Z"
+    },
+    {
+      "code": "4122010200",
+      "url": "https://www.nenu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:16.394Z"
+    },
+    {
+      "code": "4122010202",
+      "url": "https://www.thnu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_429",
+      "checkedAt": "2026-11-17T14:20:16.449Z"
+    },
+    {
+      "code": "4123010214",
+      "url": "https://www.hrbust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:16.801Z"
+    },
+    {
+      "code": "4123010220",
+      "url": "https://www.nepu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:17.178Z"
+    },
+    {
+      "code": "4123010219",
+      "url": "https://www.usth.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:17.173Z"
+    },
+    {
+      "code": "4123010217",
+      "url": "https://www.hrbeu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:17.069Z"
+    },
+    {
+      "code": "4123010212",
+      "url": "https://www.hlju.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:16.743Z"
+    },
+    {
+      "code": "4123010223",
+      "url": "https://www.byau.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:17.340Z"
+    },
+    {
+      "code": "4123010226",
+      "url": "https://www.hrbmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:17.717Z"
+    },
+    {
+      "code": "4122010205",
+      "url": "https://www.ccsfu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:16.740Z"
+    },
+    {
+      "code": "4123010225",
+      "url": "https://www.nefu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:17.658Z"
+    },
+    {
+      "code": "4123010213",
+      "url": "https://www.hit.edu.cn/",
+      "status": "official_links_found",
+      "links": 5,
+      "checkedAt": "2026-11-17T14:20:16.798Z"
+    },
+    {
+      "code": "4123010224",
+      "url": "https://www.neau.edu.cn/",
+      "status": "official_links_found",
+      "links": 5,
+      "checkedAt": "2026-11-17T14:20:17.627Z"
+    },
+    {
+      "code": "4122010203",
+      "url": "https://www.jlnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:16.666Z"
+    },
+    {
+      "code": "4131010247",
+      "url": "https://www.tongji.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:18.299Z"
+    },
+    {
+      "code": "4131010248",
+      "url": "https://www.sjtu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:18.305Z"
+    },
+    {
+      "code": "4131010246",
+      "url": "https://www.fudan.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:18.041Z"
+    },
+    {
+      "code": "4113010084",
+      "url": "https://www.hebiace.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:12.949Z"
+    },
+    {
+      "code": "4131010255",
+      "url": "https://www.dhu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:18.743Z"
+    },
+    {
+      "code": "4131010254",
+      "url": "https://www.shmtu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:18.546Z"
+    },
+    {
+      "code": "4131010259",
+      "url": "https://www.sit.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:18.753Z"
+    },
+    {
+      "code": "4131010256",
+      "url": "https://www.shiep.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:18.747Z"
+    },
+    {
+      "code": "4131010251",
+      "url": "https://www.ecust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:18.309Z"
+    },
+    {
+      "code": "4132010286",
+      "url": "https://www.seu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:19.256Z"
+    },
+    {
+      "code": "4131010268",
+      "url": "https://www.shutcm.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:19.071Z"
+    },
+    {
+      "code": "4131010262",
+      "url": "https://www.sumhs.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:18.758Z"
+    },
+    {
+      "code": "4132010284",
+      "url": "https://www.nju.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:19.185Z"
+    },
+    {
+      "code": "4131010264",
+      "url": "https://www.shou.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:18.952Z"
+    },
+    {
+      "code": "4132010287",
+      "url": "https://www.nuaa.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:19.342Z"
+    },
+    {
+      "code": "4132010285",
+      "url": "https://www.suda.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:19.253Z"
+    },
+    {
+      "code": "4114013534",
+      "url": "https://www.sxct.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:14.037Z"
+    },
+    {
+      "code": "4132010289",
+      "url": "https://www.just.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:19.598Z"
+    },
+    {
+      "code": "4132010291",
+      "url": "https://www.njtech.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:19.664Z"
+    },
+    {
+      "code": "4132010295",
+      "url": "https://www.jiangnan.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:19.846Z"
+    },
+    {
+      "code": "4132010290",
+      "url": "https://www.cumt.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:19.658Z"
+    },
+    {
+      "code": "4132010294",
+      "url": "https://www.hhu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:19.838Z"
+    },
+    {
+      "code": "4132010293",
+      "url": "https://www.njupt.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:19.771Z"
+    },
+    {
+      "code": "4133010335",
+      "url": "https://www.zju.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:20.085Z"
+    },
+    {
+      "code": "4131010252",
+      "url": "https://www.usst.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:18.501Z"
+    },
+    {
+      "code": "4132010299",
+      "url": "https://www.ujs.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:20.038Z"
+    },
+    {
+      "code": "4133010336",
+      "url": "https://www.hdu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:20.087Z"
+    },
+    {
+      "code": "4132010298",
+      "url": "https://www.njfu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:19.909Z"
+    },
+    {
+      "code": "4133010341",
+      "url": "https://www.zafu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:20.468Z"
+    },
+    {
+      "code": "4133010337",
+      "url": "https://www.zjut.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:20.379Z"
+    },
+    {
+      "code": "4133010338",
+      "url": "https://www.zstu.edu.cn/",
+      "status": "official_links_found",
+      "links": 5,
+      "checkedAt": "2026-11-17T14:20:20.384Z"
+    },
+    {
+      "code": "4133010343",
+      "url": "https://www.wmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:20.507Z"
+    },
+    {
+      "code": "4133010340",
+      "url": "https://www.zstu.edu.cn/",
+      "status": "identity_not_confirmed",
+      "checkedAt": "2026-11-17T14:20:20.435Z"
+    },
+    {
+      "code": "4133010345",
+      "url": "https://www.zjnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:20.547Z"
+    },
+    {
+      "code": "4133010351",
+      "url": "https://www.wzu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:20.699Z"
+    },
+    {
+      "code": "4134010358",
+      "url": "https://www.ustc.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:21.004Z"
+    },
+    {
+      "code": "4134010357",
+      "url": "https://www.ahu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:20.783Z"
+    },
+    {
+      "code": "4133010350",
+      "url": "https://www.tzc.edu.cn/",
+      "status": "official_links_found",
+      "links": 5,
+      "checkedAt": "2026-11-17T14:20:20.657Z"
+    },
+    {
+      "code": "4134010367",
+      "url": "https://www.bbmc.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:21.336Z"
+    },
+    {
+      "code": "4134010359",
+      "url": "https://www.hfut.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:21.085Z"
+    },
+    {
+      "code": "4134010361",
+      "url": "https://www.aust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:21.124Z"
+    },
+    {
+      "code": "4134010360",
+      "url": "https://www.ahut.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:21.119Z"
+    },
+    {
+      "code": "4134010363",
+      "url": "https://www.ahpu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:21.235Z"
+    },
+    {
+      "code": "4134010372",
+      "url": "https://www.aqnu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:21.523Z"
+    },
+    {
+      "code": "4134010370",
+      "url": "https://www.ahnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:21.416Z"
+    },
+    {
+      "code": "4134010369",
+      "url": "https://www.ahtcm.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:21.339Z"
+    },
+    {
+      "code": "4134010366",
+      "url": "https://www.ahmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:21.332Z"
+    },
+    {
+      "code": "4135010384",
+      "url": "https://www.xmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:21.526Z"
+    },
+    {
+      "code": "4134010371",
+      "url": "https://www.fynu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:21.520Z"
+    },
+    {
+      "code": "4122010201",
+      "url": "https://www.beihua.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:16.396Z"
+    },
+    {
+      "code": "4135010386",
+      "url": "https://www.fzu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:21.813Z"
+    },
+    {
+      "code": "4135010388",
+      "url": "https://www.fjut.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:21.820Z"
+    },
+    {
+      "code": "4135010390",
+      "url": "https://www.jmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:21.831Z"
+    },
+    {
+      "code": "4135010392",
+      "url": "https://www.fjmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:21.867Z"
+    },
+    {
+      "code": "4135010389",
+      "url": "https://www.fafu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:21.826Z"
+    },
+    {
+      "code": "4133010344",
+      "url": "https://www.zcmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:20.539Z"
+    },
+    {
+      "code": "4135010402",
+      "url": "https://www.mnnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:22.557Z"
+    },
+    {
+      "code": "4135010399",
+      "url": "https://www.qztc.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:22.555Z"
+    },
+    {
+      "code": "4135010398",
+      "url": "https://www.ndnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:22.405Z"
+    },
+    {
+      "code": "4135010397",
+      "url": "https://www.wuyiu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:22.401Z"
+    },
+    {
+      "code": "4123010222",
+      "url": "https://www.jmsu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:17.327Z"
+    },
+    {
+      "code": "4135010394",
+      "url": "https://www.fjnu.edu.cn/main.htm",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:22.158Z"
+    },
+    {
+      "code": "4136010403",
+      "url": "https://www.ncu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:22.757Z"
+    },
+    {
+      "code": "4135010385",
+      "url": "https://www.hqu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:21.806Z"
+    },
+    {
+      "code": "4136010408",
+      "url": "https://www.jcu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:23.190Z"
+    },
+    {
+      "code": "4136010404",
+      "url": "https://www.ecjtu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:22.760Z"
+    },
+    {
+      "code": "4136010406",
+      "url": "https://www.nchu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:22.941Z"
+    },
+    {
+      "code": "4136010412",
+      "url": "https://www.jxutcm.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:23.271Z"
+    },
+    {
+      "code": "4136010414",
+      "url": "https://www.jxnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:23.329Z"
+    },
+    {
+      "code": "4123010231",
+      "url": "https://www.hrbnu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:18.034Z"
+    },
+    {
+      "code": "4136010407",
+      "url": "https://www.jxust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:23.164Z"
+    },
+    {
+      "code": "4136010417",
+      "url": "https://www.jxycu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:23.379Z"
+    },
+    {
+      "code": "4136010418",
+      "url": "https://www.gnnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:23.404Z"
+    },
+    {
+      "code": "4136010416",
+      "url": "https://www.sru.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:23.358Z"
+    },
+    {
+      "code": "4137010423",
+      "url": "https://www.ouc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:23.749Z"
+    },
+    {
+      "code": "4137010422",
+      "url": "https://www.sdu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:23.584Z"
+    },
+    {
+      "code": "4137010425",
+      "url": "https://www.upc.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:23.928Z"
+    },
+    {
+      "code": "4137010424",
+      "url": "https://www.sdust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:23.921Z"
+    },
+    {
+      "code": "4137010429",
+      "url": "https://www.qut.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:24.390Z"
+    },
+    {
+      "code": "4137010426",
+      "url": "https://www.qust.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:24.040Z"
+    },
+    {
+      "code": "4137010427",
+      "url": "https://www.ujn.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:24.204Z"
+    },
+    {
+      "code": "4137010431",
+      "url": "https://www.qlu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:24.394Z"
+    },
+    {
+      "code": "4137010435",
+      "url": "https://www.qau.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:24.402Z"
+    },
+    {
+      "code": "4137010434",
+      "url": "https://www.sdau.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:24.398Z"
+    },
+    {
+      "code": "4141010078",
+      "url": "https://www.ncwu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:24.939Z"
+    },
+    {
+      "code": "4141010460",
+      "url": "https://www.hpu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:25.073Z"
+    },
+    {
+      "code": "4137010438",
+      "url": "https://www.sdsmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:24.502Z"
+    },
+    {
+      "code": "4141010459",
+      "url": "https://www.zzu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:24.962Z"
+    },
+    {
+      "code": "4141010462",
+      "url": "https://www.zzuli.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:25.408Z"
+    },
+    {
+      "code": "4141010466",
+      "url": "https://www.henau.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:25.537Z"
+    },
+    {
+      "code": "4141010463",
+      "url": "https://www.haut.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:25.424Z"
+    },
+    {
+      "code": "4141010465",
+      "url": "https://www.zut.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:25.524Z"
+    },
+    {
+      "code": "4141010467",
+      "url": "https://www.hist.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:25.621Z"
+    },
+    {
+      "code": "4141010464",
+      "url": "https://www.haust.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:25.435Z"
+    },
+    {
+      "code": "4141010475",
+      "url": "https://www.henu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:25.808Z"
+    },
+    {
+      "code": "4142010486",
+      "url": "https://www.whu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:25.883Z"
+    },
+    {
+      "code": "4137010439",
+      "url": "https://www.sdfmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:24.647Z"
+    },
+    {
+      "code": "4141010469",
+      "url": "https://www.hnuahe.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:25.725Z"
+    },
+    {
+      "code": "4141010472",
+      "url": "https://www.xxmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:25.796Z"
+    },
+    {
+      "code": "4142010487",
+      "url": "https://www.hust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:26.029Z"
+    },
+    {
+      "code": "4133010346",
+      "url": "https://www.hznu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:20.620Z"
+    },
+    {
+      "code": "4142010497",
+      "url": "https://www.whut.edu.cn/",
+      "status": "official_links_found",
+      "links": 4,
+      "checkedAt": "2026-11-17T14:20:26.232Z"
+    },
+    {
+      "code": "4142010495",
+      "url": "https://www.wtu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:26.216Z"
+    },
+    {
+      "code": "4142010507",
+      "url": "https://www.hbtcm.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:26.591Z"
+    },
+    {
+      "code": "4142010491",
+      "url": "https://www.cug.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:26.135Z"
+    },
+    {
+      "code": "4142010496",
+      "url": "https://www.whpu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:26.222Z"
+    },
+    {
+      "code": "4142010500",
+      "url": "https://www.hbut.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:26.323Z"
+    },
+    {
+      "code": "4142010490",
+      "url": "https://www.wit.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:26.059Z"
+    },
+    {
+      "code": "4142010504",
+      "url": "https://www.hzau.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:26.331Z"
+    },
+    {
+      "code": "4143010530",
+      "url": "https://www.xtu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:26.652Z"
+    },
+    {
+      "code": "4142010488",
+      "url": "https://www.wust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:26.040Z"
+    },
+    {
+      "code": "4143010532",
+      "url": "https://www.hnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:26.751Z"
+    },
+    {
+      "code": "4142010511",
+      "url": "https://www.ccnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:26.636Z"
+    },
+    {
+      "code": "4143010534",
+      "url": "https://www.hnust.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:26.763Z"
+    },
+    {
+      "code": "4143010531",
+      "url": "https://www.jsu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:26.742Z"
+    },
+    {
+      "code": "4143010538",
+      "url": "https://www.csuft.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:27.274Z"
+    },
+    {
+      "code": "4143010537",
+      "url": "https://www.hunau.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:27.269Z"
+    },
+    {
+      "code": "4143010533",
+      "url": "https://www.csu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:26.761Z"
+    },
+    {
+      "code": "4143010536",
+      "url": "https://www.csust.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:27.185Z"
+    },
+    {
+      "code": "4143010542",
+      "url": "https://www.hunnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:27.763Z"
+    },
+    {
+      "code": "4143010541",
+      "url": "https://www.hnucm.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:27.742Z"
+    },
+    {
+      "code": "4144010559",
+      "url": "https://www.jnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:28.112Z"
+    },
+    {
+      "code": "4144010561",
+      "url": "https://www.scut.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:28.169Z"
+    },
+    {
+      "code": "4144010560",
+      "url": "https://www.stu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:28.117Z"
+    },
+    {
+      "code": "4144010564",
+      "url": "https://www.scau.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:28.177Z"
+    },
+    {
+      "code": "4144010570",
+      "url": "https://www.gzhmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:28.441Z"
+    },
+    {
+      "code": "4144010558",
+      "url": "https://www.sysu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:27.875Z"
+    },
+    {
+      "code": "4144010571",
+      "url": "https://www.gdmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:28.443Z"
+    },
+    {
+      "code": "4143010547",
+      "url": "https://www.hnsyu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:27.860Z"
+    },
+    {
+      "code": "4143010545",
+      "url": "https://www.xnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:27.858Z"
+    },
+    {
+      "code": "4136010410",
+      "url": "https://www.jxau.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:23.267Z"
+    },
+    {
+      "code": "4144010574",
+      "url": "https://www.scnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:28.828Z"
+    },
+    {
+      "code": "4145010593",
+      "url": "https://www.gxu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:28.922Z"
+    },
+    {
+      "code": "4145010599",
+      "url": "https://www.ymun.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:29.282Z"
+    },
+    {
+      "code": "4145010596",
+      "url": "https://www.glut.edu.cn/",
+      "status": "official_links_found",
+      "links": 4,
+      "checkedAt": "2026-11-17T14:20:28.985Z"
+    },
+    {
+      "code": "4136010419",
+      "url": "https://www.jgsu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:23.580Z"
+    },
+    {
+      "code": "4145010594",
+      "url": "https://www.gxust.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:28.924Z"
+    },
+    {
+      "code": "4144010566",
+      "url": "https://www.gdou.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:28.178Z"
+    },
+    {
+      "code": "4145010595",
+      "url": "https://www.guet.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:28.978Z"
+    },
+    {
+      "code": "4144010576",
+      "url": "https://www.sgu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:28.916Z"
+    },
+    {
+      "code": "4144010573",
+      "url": "https://www.gdpu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:28.826Z"
+    },
+    {
+      "code": "4145010598",
+      "url": "https://www.gxmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:29.122Z"
+    },
+    {
+      "code": "4145010602",
+      "url": "https://www.gxnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:29.539Z"
+    },
+    {
+      "code": "4146012308",
+      "url": "https://www.hkc.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:29.706Z"
+    },
+    {
+      "code": "4146010589",
+      "url": "https://www.hainanu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:29.688Z"
+    },
+    {
+      "code": "4146011100",
+      "url": "https://www.hntou.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:29.700Z"
+    },
+    {
+      "code": "4145010605",
+      "url": "https://www.hcnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:29.581Z"
+    },
+    {
+      "code": "4146011810",
+      "url": "https://www.muhn.edu.cn/",
+      "status": "official_links_found",
+      "links": 4,
+      "checkedAt": "2026-11-17T14:20:29.703Z"
+    },
+    {
+      "code": "4145010603",
+      "url": "https://www.nnnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:29.542Z"
+    },
+    {
+      "code": "4146013575",
+      "url": "https://www.hncst.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:30.251Z"
+    },
+    {
+      "code": "4145010607",
+      "url": "https://www.gxau.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:29.683Z"
+    },
+    {
+      "code": "4146013931",
+      "url": "https://www.hnasatc.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:30.369Z"
+    },
+    {
+      "code": "4145010604",
+      "url": "https://www.gxnun.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:29.549Z"
+    },
+    {
+      "code": "4146013892",
+      "url": "https://www.sanyau.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:30.107Z"
+    },
+    {
+      "code": "4150010611",
+      "url": "https://www.cqu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:30.534Z"
+    },
+    {
+      "code": "4146014724",
+      "url": "https://www.hnhvc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:30.431Z"
+    },
+    {
+      "code": "4150010637",
+      "url": "https://www.cqnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:30.829Z"
+    },
+    {
+      "code": "4150010631",
+      "url": "https://www.cqmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:30.825Z"
+    },
+    {
+      "code": "4144010572",
+      "url": "https://www.gzucm.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:28.646Z"
+    },
+    {
+      "code": "4146014891",
+      "url": "https://www.hnys.edu.cn/",
+      "status": "identity_not_confirmed",
+      "checkedAt": "2026-11-17T14:20:30.515Z"
+    },
+    {
+      "code": "4150010655",
+      "url": "https://www.scfai.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:31.058Z"
+    },
+    {
+      "code": "4150010642",
+      "url": "https://www.cqwu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:30.845Z"
+    },
+    {
+      "code": "4150010650",
+      "url": "https://www.sisu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:30.981Z"
+    },
+    {
+      "code": "4150010652",
+      "url": "https://www.swupl.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:31.056Z"
+    },
+    {
+      "code": "4145010601",
+      "url": "https://www.glmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:29.441Z"
+    },
+    {
+      "code": "4150012608",
+      "url": "https://www.cqie.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:31.163Z"
+    },
+    {
+      "code": "4151010616",
+      "url": "https://www.cdut.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:31.516Z"
+    },
+    {
+      "code": "4151010613",
+      "url": "https://www.swjtu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:31.403Z"
+    },
+    {
+      "code": "4151010610",
+      "url": "https://www.scu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:31.399Z"
+    },
+    {
+      "code": "4150012757",
+      "url": "https://www.cqpc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:31.174Z"
+    },
+    {
+      "code": "4151010619",
+      "url": "https://www.swust.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:31.750Z"
+    },
+    {
+      "code": "4151010623",
+      "url": "https://www.xhu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:31.867Z"
+    },
+    {
+      "code": "4151010615",
+      "url": "https://www.swpu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:31.506Z"
+    },
+    {
+      "code": "4150011799",
+      "url": "https://www.ctbu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:31.160Z"
+    },
+    {
+      "code": "4150013548",
+      "url": "https://www.cqrk.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:31.232Z"
+    },
+    {
+      "code": "4151010622",
+      "url": "https://www.suse.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:31.774Z"
+    },
+    {
+      "code": "4151010624",
+      "url": "https://www.cafuc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:31.873Z"
+    },
+    {
+      "code": "4151010626",
+      "url": "https://www.sicau.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:31.877Z"
+    },
+    {
+      "code": "4151010628",
+      "url": "https://www.xcc.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:31.967Z"
+    },
+    {
+      "code": "4152010660",
+      "url": "https://www.gmc.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:32.321Z"
+    },
+    {
+      "code": "4152010661",
+      "url": "https://www.zmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:32.323Z"
+    },
+    {
+      "code": "4151010633",
+      "url": "https://www.cdutcm.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:32.223Z"
+    },
+    {
+      "code": "4146013811",
+      "url": "https://www.qtnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:30.010Z"
+    },
+    {
+      "code": "4152010664",
+      "url": "https://www.zync.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:32.728Z"
+    },
+    {
+      "code": "4152010666",
+      "url": "https://www.xynun.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:32.866Z"
+    },
+    {
+      "code": "4152010657",
+      "url": "https://www.gzu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:32.319Z"
+    },
+    {
+      "code": "4152010662",
+      "url": "https://www.gzy.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:32.625Z"
+    },
+    {
+      "code": "4152010663",
+      "url": "https://www.gznu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:32.699Z"
+    },
+    {
+      "code": "4150010617",
+      "url": "https://www.cqupt.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:30.592Z"
+    },
+    {
+      "code": "4152010670",
+      "url": "https://www.sgmtu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:33.035Z"
+    },
+    {
+      "code": "4146014639",
+      "url": "https://www.hainhmc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:30.376Z"
+    },
+    {
+      "code": "4153010676",
+      "url": "https://www.ynau.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:33.370Z"
+    },
+    {
+      "code": "4152010671",
+      "url": "https://www.gufe.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:33.112Z"
+    },
+    {
+      "code": "4153010673",
+      "url": "https://www.ynu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:33.359Z"
+    },
+    {
+      "code": "4152010665",
+      "url": "https://www.gztrc.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:32.809Z"
+    },
+    {
+      "code": "4153010677",
+      "url": "https://www.swfu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:33.533Z"
+    },
+    {
+      "code": "4152010672",
+      "url": "https://www.gzmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:33.190Z"
+    },
+    {
+      "code": "4152010669",
+      "url": "https://www.kluniv.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:32.894Z"
+    },
+    {
+      "code": "4153010680",
+      "url": "https://www.ynucm.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:33.687Z"
+    },
+    {
+      "code": "4153010681",
+      "url": "https://www.ynnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:33.946Z"
+    },
+    {
+      "code": "4153010683",
+      "url": "https://www.ztu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:34.020Z"
+    },
+    {
+      "code": "4153010690",
+      "url": "https://www.ynart.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:34.329Z"
+    },
+    {
+      "code": "4153010687",
+      "url": "https://www.uoh.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:34.171Z"
+    },
+    {
+      "code": "4153010685",
+      "url": "https://www.peu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:34.162Z"
+    },
+    {
+      "code": "4161010699",
+      "url": "https://www.nwpu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_403",
+      "checkedAt": "2026-11-17T14:20:34.831Z"
+    },
+    {
+      "code": "4161010697",
+      "url": "https://www.nwu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:34.720Z"
+    },
+    {
+      "code": "4153011390",
+      "url": "https://www.yxnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:34.373Z"
+    },
+    {
+      "code": "4161010698",
+      "url": "https://www.xjtu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:34.825Z"
+    },
+    {
+      "code": "4153010689",
+      "url": "https://www.ynufe.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:34.251Z"
+    },
+    {
+      "code": "4154010696",
+      "url": "https://www.ttmc.edu.cn/",
+      "status": "official_links_found",
+      "links": 5,
+      "checkedAt": "2026-11-17T14:20:34.717Z"
+    },
+    {
+      "code": "4153010684",
+      "url": "https://www.qjnu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:34.158Z"
+    },
+    {
+      "code": "4161010702",
+      "url": "https://www.xatu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:35.178Z"
+    },
+    {
+      "code": "4161010700",
+      "url": "https://www.xaut.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:35.135Z"
+    },
+    {
+      "code": "4161010703",
+      "url": "https://www.xauat.edu.cn/",
+      "status": "official_links_found",
+      "links": 4,
+      "checkedAt": "2026-11-17T14:20:35.251Z"
+    },
+    {
+      "code": "4161010708",
+      "url": "https://www.sust.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_403",
+      "checkedAt": "2026-11-17T14:20:35.594Z"
+    },
+    {
+      "code": "4161010704",
+      "url": "https://www.xust.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:35.342Z"
+    },
+    {
+      "code": "4162010730",
+      "url": "https://www.lzu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:35.838Z"
+    },
+    {
+      "code": "4161010705",
+      "url": "https://www.xsyu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:35.440Z"
+    },
+    {
+      "code": "4162010731",
+      "url": "https://www.lut.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:35.949Z"
+    },
+    {
+      "code": "4162010733",
+      "url": "https://www.gsau.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:36.040Z"
+    },
+    {
+      "code": "4154010695",
+      "url": "https://www.xzmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:34.706Z"
+    },
+    {
+      "code": "4162010736",
+      "url": "https://www.nwnu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:36.219Z"
+    },
+    {
+      "code": "4161010709",
+      "url": "https://www.xpu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:35.599Z"
+    },
+    {
+      "code": "4161010712",
+      "url": "https://www.nwafu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:35.603Z"
+    },
+    {
+      "code": "4162010732",
+      "url": "https://www.lzjtu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:36.024Z"
+    },
+    {
+      "code": "4162010737",
+      "url": "https://www.lzcu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:36.266Z"
+    },
+    {
+      "code": "4162010738",
+      "url": "https://www.ldxy.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:36.279Z"
+    },
+    {
+      "code": "4161010701",
+      "url": "https://www.xidian.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:35.141Z"
+    },
+    {
+      "code": "4163012973",
+      "url": "https://www.qhctc.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:36.919Z"
+    },
+    {
+      "code": "4162010742",
+      "url": "https://www.xbmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:36.341Z"
+    },
+    {
+      "code": "4162010741",
+      "url": "https://www.lzufe.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:36.324Z"
+    },
+    {
+      "code": "4162011406",
+      "url": "https://www.gsupl.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:36.379Z"
+    },
+    {
+      "code": "4162010735",
+      "url": "https://www.gszy.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:20:36.179Z"
+    },
+    {
+      "code": "4151010632",
+      "url": "https://www.swmu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:32.104Z"
+    },
+    {
+      "code": "4162011561",
+      "url": "https://www.gnun.edu.cn/",
+      "status": "identity_not_confirmed",
+      "checkedAt": "2026-11-17T14:20:36.590Z"
+    },
+    {
+      "code": "4163010748",
+      "url": "https://www.qhmu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:36.727Z"
+    },
+    {
+      "code": "4163010743",
+      "url": "https://www.qhu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:36.598Z"
+    },
+    {
+      "code": "4163014519",
+      "url": "https://www.xncy.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:36.980Z"
+    },
+    {
+      "code": "4163014881",
+      "url": "https://www.qhit.edu.cn/",
+      "status": "official_links_found",
+      "links": 4,
+      "checkedAt": "2026-11-17T14:20:36.916Z"
+    },
+    {
+      "code": "4163013674",
+      "url": "https://www.qhu.edu.cn/",
+      "status": "identity_not_confirmed",
+      "checkedAt": "2026-11-17T14:20:36.912Z"
+    },
+    {
+      "code": "4164010752",
+      "url": "https://www.nxmu.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:37.371Z"
+    },
+    {
+      "code": "4164010749",
+      "url": "https://www.nxu.edu.cn/",
+      "status": "official_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:20:37.360Z"
+    },
+    {
+      "code": "4164013086",
+      "url": "https://www.nxtc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:38.107Z"
+    },
+    {
+      "code": "4163010746",
+      "url": "https://www.qhnu.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:36.602Z"
+    },
+    {
+      "code": "4163012974",
+      "url": "https://www.qhavtc.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "fetch failed",
+      "checkedAt": "2026-11-17T14:20:36.977Z"
+    },
+    {
+      "code": "4163014520",
+      "url": "https://www.qhvtc.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:37.045Z"
+    },
+    {
+      "code": "4164012837",
+      "url": "https://www.qhvtc.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:38.457Z"
+    },
+    {
+      "code": "4164013088",
+      "url": "https://www.nxcy.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:38.636Z"
+    },
+    {
+      "code": "4164013151",
+      "url": "https://www.nxjy.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:38.750Z"
+    },
+    {
+      "code": "4164014498",
+      "url": "https://www.nxpec.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:38.755Z"
+    },
+    {
+      "code": "4165010755",
+      "url": "https://www.xju.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:38.758Z"
+    },
+    {
+      "code": "4165010757",
+      "url": "https://www.taru.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:38.904Z"
+    },
+    {
+      "code": "4165010758",
+      "url": "https://www.xjau.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:38.934Z"
+    },
+    {
+      "code": "4165010759",
+      "url": "https://www.shzu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:39.011Z"
+    },
+    {
+      "code": "4165010760",
+      "url": "https://www.xjmu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:39.138Z"
+    },
+    {
+      "code": "4165010762",
+      "url": "https://www.xjnu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:39.148Z"
+    },
+    {
+      "code": "4165010763",
+      "url": "https://www.ksu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:40.371Z"
+    },
+    {
+      "code": "4165010764",
+      "url": "https://www.ylnu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:20:43.058Z"
+    },
+    {
+      "code": "4165010766",
+      "url": "https://www.xjufe.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:44.470Z"
+    },
+    {
+      "code": "4263051382",
+      "url": "https://www.qhou.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:44.769Z"
+    },
+    {
+      "code": "4165010997",
+      "url": "https://www.cjc.edu.cn/",
+      "status": "official_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:20:44.767Z"
+    },
+    {
+      "code": "4165010768",
+      "url": "https://www.xjart.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:44.640Z"
+    },
+    {
+      "code": "4264051383",
+      "url": "https://www.nxtc.edu.cn/",
+      "status": "no_direct_office_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:20:44.909Z"
+    },
+    {
+      "code": "4165010994",
+      "url": "https://www.xjie.edu.cn/",
+      "status": "official_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:20:44.751Z"
+    }
+  ]
+}

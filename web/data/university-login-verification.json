@@ -1,0 +1,1376 @@
+{
+  "attempts": [
+    {
+      "code": "4111010007",
+      "url": "http://jwc.bit.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "identity_not_confirmed",
+      "checkedAt": "2026-11-17T14:23:19.503Z"
+    },
+    {
+      "code": "4111010003",
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:19.418Z"
+    },
+    {
+      "code": "4112010056",
+      "url": "http://oaa.tju.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:19.511Z"
+    },
+    {
+      "code": "4111010006",
+      "url": "https://www.buaa.edu.cn/jyjx/bksjy1.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:19.500Z"
+    },
+    {
+      "code": "4111010008",
+      "url": "https://jwc.ustb.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:19.506Z"
+    },
+    {
+      "code": "4111010005",
+      "url": "https://www.bjut.edu.cn/jyjx/bksjy1.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:19.496Z"
+    },
+    {
+      "code": "4112010059",
+      "url": "https://www.cauc.edu.cn/jwc/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:19.517Z"
+    },
+    {
+      "code": "4111010012",
+      "url": "https://jwc.bift.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:19.509Z"
+    },
+    {
+      "code": "4112010063",
+      "url": "https://jiaowuchu.tjutcm.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:19.837Z"
+    },
+    {
+      "code": "4112010060",
+      "url": "https://jw.tjut.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:19.521Z"
+    },
+    {
+      "code": "4111010010",
+      "url": "https://jiaowuchu.buct.edu.cn/main.htm",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:19.508Z"
+    },
+    {
+      "code": "4112010069",
+      "url": "https://jwc.tjcu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.090Z"
+    },
+    {
+      "code": "4113010075",
+      "url": "https://www.hbu.edu.cn/jyjx1/bksjy1.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.171Z"
+    },
+    {
+      "code": "4112010062",
+      "url": "https://www.tmu.edu.cn/jwc/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:19.810Z"
+    },
+    {
+      "code": "4112010061",
+      "url": "https://jw.tjau.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:19.523Z"
+    },
+    {
+      "code": "4113010080",
+      "url": "https://ugs.hebut.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:20.287Z"
+    },
+    {
+      "code": "4112010070",
+      "url": "https://jiaowuchu.tjufe.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.121Z"
+    },
+    {
+      "code": "4113010077",
+      "url": "https://jwc.hgu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.270Z"
+    },
+    {
+      "code": "4112010057",
+      "url": "http://jw.tust.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_302",
+      "checkedAt": "2026-11-17T14:23:19.513Z"
+    },
+    {
+      "code": "4113010085",
+      "url": "https://jiaowu.hbwe.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:20.376Z"
+    },
+    {
+      "code": "4114010108",
+      "url": "https://www.sxu.edu.cn/zty/jyjx/index.html",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.466Z"
+    },
+    {
+      "code": "4113010086",
+      "url": "https://jiaowu.hebau.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:20.443Z"
+    },
+    {
+      "code": "4114010110",
+      "url": "http://jwc.nuc.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.559Z"
+    },
+    {
+      "code": "4121010141",
+      "url": "http://xsc.dlut.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.896Z"
+    },
+    {
+      "code": "4115010126",
+      "url": "https://uaa.imu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.738Z"
+    },
+    {
+      "code": "4113010092",
+      "url": "https://jwc.hebeinu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.462Z"
+    },
+    {
+      "code": "4115010135",
+      "url": "https://jwc.imnu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.740Z"
+    },
+    {
+      "code": "4114010809",
+      "url": "https://jwc.sxtcm.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.725Z"
+    },
+    {
+      "code": "4114010125",
+      "url": "https://jwc.sxufe.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:20.696Z"
+    },
+    {
+      "code": "4121010142",
+      "url": "https://jwzx.sut.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.923Z"
+    },
+    {
+      "code": "4114010109",
+      "url": "https://jwc.tyust.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:20.528Z"
+    },
+    {
+      "code": "4121010143",
+      "url": "https://jwc.sau.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.930Z"
+    },
+    {
+      "code": "4115014531",
+      "url": "https://jwc.imac.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:20.893Z"
+    },
+    {
+      "code": "4121010148",
+      "url": "https://www.lnpu.edu.cn/rcpy/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:21.170Z"
+    },
+    {
+      "code": "4122010191",
+      "url": "https://jwc.jlju.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:21.579Z"
+    },
+    {
+      "code": "4122010184",
+      "url": "https://jiaowu.ybu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:21.575Z"
+    },
+    {
+      "code": "4121010154",
+      "url": "https://jwc.lnut.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:21.397Z"
+    },
+    {
+      "code": "4122010200",
+      "url": "https://www.nenu.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:21.684Z"
+    },
+    {
+      "code": "4114010113",
+      "url": "https://jwc.sxau.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:20.674Z"
+    },
+    {
+      "code": "4122010191",
+      "url": "https://jwc.jlju.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:21.677Z"
+    },
+    {
+      "code": "4123010213",
+      "url": "http://hituc.hit.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:21.801Z"
+    },
+    {
+      "code": "4121010157",
+      "url": "https://jwc.syau.edu.cn/index.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:21.472Z"
+    },
+    {
+      "code": "4123010219",
+      "url": "https://jwc.usth.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:21.973Z"
+    },
+    {
+      "code": "4122010201",
+      "url": "https://dean.beihua.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:21.767Z"
+    },
+    {
+      "code": "4123010217",
+      "url": "https://ugs.hrbeu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:21.880Z"
+    },
+    {
+      "code": "4122010203",
+      "url": "https://www.jlnu.edu.cn/rcpy/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:21.771Z"
+    },
+    {
+      "code": "4123010225",
+      "url": "https://bksy.nefu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:22.147Z"
+    },
+    {
+      "code": "4131010246",
+      "url": "https://www.fudan.edu.cn/515/list.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.152Z"
+    },
+    {
+      "code": "4123010224",
+      "url": "https://jwc.neau.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.144Z"
+    },
+    {
+      "code": "4131010251",
+      "url": "https://jwc.ecust.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.206Z"
+    },
+    {
+      "code": "4131010247",
+      "url": "https://jwc.tongji.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.203Z"
+    },
+    {
+      "code": "4123010220",
+      "url": "https://jwc.nepu.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:22.055Z"
+    },
+    {
+      "code": "4131010252",
+      "url": "http://jwc.usst.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:22.439Z"
+    },
+    {
+      "code": "4131010255",
+      "url": "https://jw.dhu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.473Z"
+    },
+    {
+      "code": "4131010259",
+      "url": "https://tao.sit.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.562Z"
+    },
+    {
+      "code": "4131010254",
+      "url": "https://jwc.shmtu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:22.446Z"
+    },
+    {
+      "code": "4132010289",
+      "url": "https://jwc.just.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.768Z"
+    },
+    {
+      "code": "4133010336",
+      "url": "http://jwc.hdu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.946Z"
+    },
+    {
+      "code": "4132010299",
+      "url": "https://jwc.ujs.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:22.901Z"
+    },
+    {
+      "code": "4131010268",
+      "url": "https://jwc.shutcm.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.766Z"
+    },
+    {
+      "code": "4132010291",
+      "url": "https://jwc.njtech.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.855Z"
+    },
+    {
+      "code": "4132010290",
+      "url": "https://jwb.cumt.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 4,
+      "checkedAt": "2026-11-17T14:23:22.776Z"
+    },
+    {
+      "code": "4133010338",
+      "url": "https://www.zstu.edu.cn/kjdt/bksjy.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:22.975Z"
+    },
+    {
+      "code": "4133010344",
+      "url": "https://jwc.zcmu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:23.167Z"
+    },
+    {
+      "code": "4133010338",
+      "url": "https://jwc.zstu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_483",
+      "checkedAt": "2026-11-17T14:23:22.962Z"
+    },
+    {
+      "code": "4133010350",
+      "url": "https://jwc.tzc.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:23:23.371Z"
+    },
+    {
+      "code": "4131010264",
+      "url": "https://jwc.shou.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:22.613Z"
+    },
+    {
+      "code": "4134010357",
+      "url": "http://jwc.ahu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:23:23.496Z"
+    },
+    {
+      "code": "4133010338",
+      "url": "https://jwc.zstu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_483",
+      "checkedAt": "2026-11-17T14:23:22.973Z"
+    },
+    {
+      "code": "4134010358",
+      "url": "https://www.teach.ustc.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_403",
+      "checkedAt": "2026-11-17T14:23:23.575Z"
+    },
+    {
+      "code": "4134010359",
+      "url": "https://jwc.hfut.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:23.614Z"
+    },
+    {
+      "code": "4133010350",
+      "url": "https://zs.tzc.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:23.470Z"
+    },
+    {
+      "code": "4133010345",
+      "url": "https://jwc.zjnu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:23.226Z"
+    },
+    {
+      "code": "4134010360",
+      "url": "https://jwc.ahut.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:23.639Z"
+    },
+    {
+      "code": "4134010366",
+      "url": "https://jwc.ahmu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:23.848Z"
+    },
+    {
+      "code": "4133010341",
+      "url": "https://jwc.zafu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:22.996Z"
+    },
+    {
+      "code": "4134010371",
+      "url": "https://www.fynu.edu.cn/jwc/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:23.980Z"
+    },
+    {
+      "code": "4134010370",
+      "url": "https://tao.ahnu.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:23.867Z"
+    },
+    {
+      "code": "4134010369",
+      "url": "https://jwc.ahtcm.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:23.866Z"
+    },
+    {
+      "code": "4134010361",
+      "url": "https://jwc.aust.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:23.814Z"
+    },
+    {
+      "code": "4135010385",
+      "url": "https://www.hqu.edu.cn/rcpy/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:24.139Z"
+    },
+    {
+      "code": "4135010384",
+      "url": "https://jwc.xmu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:24.061Z"
+    },
+    {
+      "code": "4133010351",
+      "url": "https://jwc.wzu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:23.487Z"
+    },
+    {
+      "code": "4135010390",
+      "url": "https://jwc.jmu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:24.208Z"
+    },
+    {
+      "code": "4136010403",
+      "url": "https://www.ncu.edu.cn/rcpy/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:24.353Z"
+    },
+    {
+      "code": "4136010404",
+      "url": "http://jwc1.ecjtu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:24.470Z"
+    },
+    {
+      "code": "4136010414",
+      "url": "https://jwc.jxnu.edu.cn/Portal/Index.aspx",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:24.830Z"
+    },
+    {
+      "code": "4135010402",
+      "url": "https://jwc.mnnu.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 6,
+      "checkedAt": "2026-11-17T14:23:24.325Z"
+    },
+    {
+      "code": "4136010406",
+      "url": "https://jwc.nchu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:24.502Z"
+    },
+    {
+      "code": "4137010425",
+      "url": "http://jwc.upc.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:24.912Z"
+    },
+    {
+      "code": "4136010406",
+      "url": "https://www.nchu.edu.cn/rcpy/bksjy",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:24.506Z"
+    },
+    {
+      "code": "4136010412",
+      "url": "https://jwc.jxutcm.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:24.734Z"
+    },
+    {
+      "code": "4135010394",
+      "url": "https://jwc.fjnu.edu.cn/main.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:24.270Z"
+    },
+    {
+      "code": "4135010399",
+      "url": "https://www.qztc.edu.cn/jwc/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:24.298Z"
+    },
+    {
+      "code": "4136010407",
+      "url": "https://jwc.jxust.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:24.563Z"
+    },
+    {
+      "code": "4137010422",
+      "url": "https://www.bkjx.sdu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:24.886Z"
+    },
+    {
+      "code": "4137010424",
+      "url": "https://jwc.sdust.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:24.908Z"
+    },
+    {
+      "code": "4141010078",
+      "url": "https://www.ncwu.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.274Z"
+    },
+    {
+      "code": "4141010462",
+      "url": "https://www.zzuli.edu.cn/277/list.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.359Z"
+    },
+    {
+      "code": "4137010438",
+      "url": "http://jwch.sdsmu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:25.263Z"
+    },
+    {
+      "code": "4141010078",
+      "url": "https://www2.ncwu.edu.cn/jiaowu/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:25.277Z"
+    },
+    {
+      "code": "4141010460",
+      "url": "http://jwc.hpu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:25.348Z"
+    },
+    {
+      "code": "4142010487",
+      "url": "https://www.hust.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.420Z"
+    },
+    {
+      "code": "4141010475",
+      "url": "https://jwc.henu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:25.412Z"
+    },
+    {
+      "code": "4137010427",
+      "url": "https://jwc.ujn.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.202Z"
+    },
+    {
+      "code": "4137010435",
+      "url": "https://www.qau.edu.cn/channel/benkejiaoyu",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.204Z"
+    },
+    {
+      "code": "4142010496",
+      "url": "https://www.whpu.edu.cn/rcpy/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.729Z"
+    },
+    {
+      "code": "4142010497",
+      "url": "http://jwc.whut.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:25.761Z"
+    },
+    {
+      "code": "4142010497",
+      "url": "https://www.whut.edu.cn/rencaipeiyang/bksjy/",
+      "status": "fetch_failed",
+      "reason": "identity_not_confirmed",
+      "checkedAt": "2026-11-17T14:23:25.754Z"
+    },
+    {
+      "code": "4142010504",
+      "url": "https://www.hzau.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.887Z"
+    },
+    {
+      "code": "4142010511",
+      "url": "https://www.ccnu.edu.cn/rcpy/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.903Z"
+    },
+    {
+      "code": "4143010531",
+      "url": "https://www.jsu.edu.cn/jyjx/bksjy/index.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.934Z"
+    },
+    {
+      "code": "4142010491",
+      "url": "https://bksy.cug.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:25.699Z"
+    },
+    {
+      "code": "4142010488",
+      "url": "https://jwc.wust.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.615Z"
+    },
+    {
+      "code": "4142010500",
+      "url": "https://dean.hbut.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.885Z"
+    },
+    {
+      "code": "4142010490",
+      "url": "https://jwc.wit.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:25.650Z"
+    },
+    {
+      "code": "4143010533",
+      "url": "https://bksy.csu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:26.025Z"
+    },
+    {
+      "code": "4143010534",
+      "url": "https://jwc.hnust.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.138Z"
+    },
+    {
+      "code": "4143010537",
+      "url": "https://jwc.hunau.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.151Z"
+    },
+    {
+      "code": "4143010542",
+      "url": "https://jwc.hunnu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:26.289Z"
+    },
+    {
+      "code": "4143010538",
+      "url": "https://bksy.csuft.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.221Z"
+    },
+    {
+      "code": "4141010464",
+      "url": "https://jwc.haust.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:25.408Z"
+    },
+    {
+      "code": "4143010547",
+      "url": "https://www.hnsyu.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.337Z"
+    },
+    {
+      "code": "4143010537",
+      "url": "https://jwc.hunau.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.154Z"
+    },
+    {
+      "code": "4144010570",
+      "url": "https://jwc.gzhmu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_483",
+      "checkedAt": "2026-11-17T14:23:26.450Z"
+    },
+    {
+      "code": "4144010559",
+      "url": "https://jwc.jnu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 6,
+      "checkedAt": "2026-11-17T14:23:26.339Z"
+    },
+    {
+      "code": "4145010593",
+      "url": "https://www.gxu.edu.cn/jyjx1/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.766Z"
+    },
+    {
+      "code": "4144010574",
+      "url": "https://www.scnu.edu.cn/a/20150907/13.html",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.632Z"
+    },
+    {
+      "code": "4145010596",
+      "url": "https://jwc.glut.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.774Z"
+    },
+    {
+      "code": "4146010589",
+      "url": "https://ugs.hainanu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:26.953Z"
+    },
+    {
+      "code": "4145010604",
+      "url": "https://jwc.gxnun.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:26.870Z"
+    },
+    {
+      "code": "4146011810",
+      "url": "https://www.muhn.edu.cn/jwb/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:27.073Z"
+    },
+    {
+      "code": "4144010576",
+      "url": "https://www.sgu.edu.cn/jwb/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:26.651Z"
+    },
+    {
+      "code": "4146011100",
+      "url": "https://jwc.hntou.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:23:27.045Z"
+    },
+    {
+      "code": "4146011810",
+      "url": "https://www.muhn.edu.cn/jwb/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:27.247Z"
+    },
+    {
+      "code": "4144010566",
+      "url": "http://jwc.gdou.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.367Z"
+    },
+    {
+      "code": "4145010607",
+      "url": "https://www.gxau.edu.cn/jyjx/bksjy",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.923Z"
+    },
+    {
+      "code": "4123010214",
+      "url": "http://jwzx.hrbust.edu.cn/homepage/index.do",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:23:21.825Z"
+    },
+    {
+      "code": "4143010545",
+      "url": "https://jwc.xnu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:26.293Z"
+    },
+    {
+      "code": "4150010611",
+      "url": "http://jwc.cqu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:23:27.542Z"
+    },
+    {
+      "code": "4146013811",
+      "url": "https://jwc.qtnu.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:27.437Z"
+    },
+    {
+      "code": "4150010637",
+      "url": "https://jwc.cqnu.edu.cn/V2023.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:27.787Z"
+    },
+    {
+      "code": "4150010631",
+      "url": "https://jwc.cqmu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:27.578Z"
+    },
+    {
+      "code": "4150010655",
+      "url": "https://www.scfai.edu.cn/jwc/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:27.829Z"
+    },
+    {
+      "code": "4150010652",
+      "url": "https://jwc.swupl.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_412",
+      "checkedAt": "2026-11-17T14:23:27.818Z"
+    },
+    {
+      "code": "4150010655",
+      "url": "https://www.scfai.edu.cn/jwc/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:27.892Z"
+    },
+    {
+      "code": "4151010613",
+      "url": "https://bksy.swjtu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:28.114Z"
+    },
+    {
+      "code": "4150011799",
+      "url": "https://www.ctbu.edu.cn/jyjx/bksjy1.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:27.896Z"
+    },
+    {
+      "code": "4151010628",
+      "url": "https://www.xcc.edu.cn/jwc/sy47/index.html",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:28.405Z"
+    },
+    {
+      "code": "4151010615",
+      "url": "https://www.swpu.edu.cn/dean/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:28.268Z"
+    },
+    {
+      "code": "4151010619",
+      "url": "https://jwc.swust.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 7,
+      "checkedAt": "2026-11-17T14:23:28.277Z"
+    },
+    {
+      "code": "4144010572",
+      "url": "https://www.gzucm.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:26.514Z"
+    },
+    {
+      "code": "4152010660",
+      "url": "https://jwc.gmc.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:28.529Z"
+    },
+    {
+      "code": "4152010661",
+      "url": "https://www.zmu.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:28.580Z"
+    },
+    {
+      "code": "4152010671",
+      "url": "https://www.gufe.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:28.775Z"
+    },
+    {
+      "code": "4152010662",
+      "url": "https://www.gzy.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:28.765Z"
+    },
+    {
+      "code": "4151010622",
+      "url": "https://jwc.suse.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:28.287Z"
+    },
+    {
+      "code": "4153010677",
+      "url": "https://jwc.swfu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 3,
+      "checkedAt": "2026-11-17T14:23:28.913Z"
+    },
+    {
+      "code": "4150010617",
+      "url": "https://jw.cqupt.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:27.545Z"
+    },
+    {
+      "code": "4153010680",
+      "url": "https://jwc.ynucm.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:28.974Z"
+    },
+    {
+      "code": "4153010681",
+      "url": "https://jwc.ynnu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:29.150Z"
+    },
+    {
+      "code": "4153010690",
+      "url": "https://www.ynart.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:29.622Z"
+    },
+    {
+      "code": "4153010689",
+      "url": "http://www.ynufe.edu.cn/jwcgb/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:29.596Z"
+    },
+    {
+      "code": "4153010687",
+      "url": "https://jxgz.uoh.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:29.546Z"
+    },
+    {
+      "code": "4153011390",
+      "url": "http://jw.yxnu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:29.643Z"
+    },
+    {
+      "code": "4153010685",
+      "url": "http://jwc.peu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "http_400",
+      "checkedAt": "2026-11-17T14:23:29.359Z"
+    },
+    {
+      "code": "4161010700",
+      "url": "https://www.xaut.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.091Z"
+    },
+    {
+      "code": "4153010684",
+      "url": "https://jwc.qjnu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:29.278Z"
+    },
+    {
+      "code": "4161010698",
+      "url": "https://www.xjtu.edu.cn/rcpy/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.072Z"
+    },
+    {
+      "code": "4161010697",
+      "url": "https://jwc.nwu.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:30.070Z"
+    },
+    {
+      "code": "4161010702",
+      "url": "https://jwc.xatu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.114Z"
+    },
+    {
+      "code": "4154010696",
+      "url": "https://jwc.ttmc.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:29.979Z"
+    },
+    {
+      "code": "4161010703",
+      "url": "https://www.xauat.edu.cn/rcpy/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.476Z"
+    },
+    {
+      "code": "4154010695",
+      "url": "https://www3.xzmu.edu.cn/jwc/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:29.780Z"
+    },
+    {
+      "code": "4162010742",
+      "url": "https://www.xbmu.edu.cn/#",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.599Z"
+    },
+    {
+      "code": "4150010642",
+      "url": "https://jxb.cqwu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:27.803Z"
+    },
+    {
+      "code": "4162010738",
+      "url": "https://www.ldxy.edu.cn/jwc/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:30.527Z"
+    },
+    {
+      "code": "4164010749",
+      "url": "https://bksy.nxu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.796Z"
+    },
+    {
+      "code": "4161010704",
+      "url": "https://jwc.xust.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 2,
+      "checkedAt": "2026-11-17T14:23:30.477Z"
+    },
+    {
+      "code": "4161010709",
+      "url": "https://jw.xpu.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.478Z"
+    },
+    {
+      "code": "4164010752",
+      "url": "https://www.nxmu.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.995Z"
+    },
+    {
+      "code": "4165010762",
+      "url": "http://jwc.xjnu.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:31.330Z"
+    },
+    {
+      "code": "4165010755",
+      "url": "https://www.xju.edu.cn/rcpy1/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:31.111Z"
+    },
+    {
+      "code": "4165010760",
+      "url": "https://www.xjmu.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:31.322Z"
+    },
+    {
+      "code": "4165010766",
+      "url": "https://www.xjufe.edu.cn/rcpy/bksjy/index.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:31.399Z"
+    },
+    {
+      "code": "4163014881",
+      "url": "https://www.qhit.edu.cn/jwc/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:30.700Z"
+    },
+    {
+      "code": "4144010573",
+      "url": "http://branch3.gdpu.edu.cn/jwc/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:23:26.534Z"
+    },
+    {
+      "code": "4263051382",
+      "url": "https://jwc.qhou.edu.cn/",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:31.884Z"
+    },
+    {
+      "code": "4165010997",
+      "url": "https://www.cjc.edu.cn/jyjx/bksjy.htm",
+      "status": "no_direct_login_link",
+      "links": 0,
+      "checkedAt": "2026-11-17T14:23:31.762Z"
+    },
+    {
+      "code": "4165010768",
+      "url": "https://jwc.xjart.edu.cn/",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:31.429Z"
+    },
+    {
+      "code": "4165010994",
+      "url": "https://jwc.xjie.edu.cn/index.htm",
+      "status": "official_login_links_found",
+      "links": 1,
+      "checkedAt": "2026-11-17T14:23:31.696Z"
+    },
+    {
+      "code": "4146013931",
+      "url": "https://jwxt.hnasatc.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:23:27.510Z"
+    },
+    {
+      "code": "4151010626",
+      "url": "https://jiaowu.sicau.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:23:28.318Z"
+    },
+    {
+      "code": "4152010665",
+      "url": "https://www.gztrc.edu.cn/jwc/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:23:28.769Z"
+    },
+    {
+      "code": "4164014498",
+      "url": "http://www.nxpec.edu.cn/jwc",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:23:31.094Z"
+    },
+    {
+      "code": "4165010759",
+      "url": "http://jwc.shzu.edu.cn/",
+      "status": "fetch_failed",
+      "reason": "The operation was aborted due to timeout",
+      "checkedAt": "2026-11-17T14:23:31.230Z"
+    }
+  ]
+}
