@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: origin cancellation: send after first
+ok 1 - origin cancellation: send after first
+  ---
+  duration_ms: 56.064
+  type: 'test'
+  ...
+# Subtest: origin cancellation: send durable second wait
+ok 2 - origin cancellation: send durable second wait
+  ---
+  duration_ms: 34.8192
+  type: 'test'
+  ...
+# Subtest: origin cancellation: background after first
+ok 3 - origin cancellation: background after first
+  ---
+  duration_ms: 14.3054
+  type: 'test'
+  ...
+# Subtest: origin cancellation: background durable second wait
+ok 4 - origin cancellation: background durable second wait
+  ---
+  duration_ms: 21.5315
+  type: 'test'
+  ...
+# Subtest: recover link failure through instructed existing selection after recreation
+ok 5 - recover link failure through instructed existing selection after recreation
+  ---
+  duration_ms: 2.6779
+  type: 'test'
+  ...
+# Subtest: recover partial native create through instructed existing selection after recreation
+ok 6 - recover partial native create through instructed existing selection after recreation
+  ---
+  duration_ms: 0.6453
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 442.9938

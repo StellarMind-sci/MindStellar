@@ -1,0 +1,9 @@
+file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:134
+      throw new Error('Timed out waiting for '+description);
+            ^
+
+Error: Timed out waiting for !!window.pdfjsLib && !!window.MindStellarExperience?.learning
+    at Object.waitFor (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:134:13)
+    at async file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/.superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic.mjs:12:115
+
+Node.js v22.23.2

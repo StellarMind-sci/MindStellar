@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: previews show only changed business entity with readable fields and icon actions
+ok 1 - previews show only changed business entity with readable fields and icon actions
+  ---
+  duration_ms: 5879.2885
+  type: 'test'
+  ...
+# Subtest: schema editor saves typed nested and array inputs without approving
+ok 2 - schema editor saves typed nested and array inputs without approving
+  ---
+  duration_ms: 559.5429
+  type: 'test'
+  ...
+# Subtest: present_card accepts limited interactive fields and treats model markup as text
+ok 3 - present_card accepts limited interactive fields and treats model markup as text
+  ---
+  duration_ms: 322.8797
+  type: 'test'
+  ...
+# Subtest: processed cards retain result and disable actions
+ok 4 - processed cards retain result and disable actions
+  ---
+  duration_ms: 328.1612
+  type: 'test'
+  ...
+# Subtest: update and delete previews select requested record, never neighboring records
+ok 5 - update and delete previews select requested record, never neighboring records
+  ---
+  duration_ms: 497.922
+  type: 'test'
+  ...
+# Subtest: array additions and checkbox edits survive saving; narrow actions do not overflow
+ok 6 - array additions and checkbox edits survive saving; narrow actions do not overflow
+  ---
+  duration_ms: 389.7655
+  type: 'test'
+  ...
+# Subtest: invalid number never reaches save callback
+ok 7 - invalid number never reaches save callback
+  ---
+  duration_ms: 393.0084
+  type: 'test'
+  ...
+# Subtest: required, maximum and integer step constraints block save
+ok 8 - required, maximum and integer step constraints block save
+  ---
+  duration_ms: 763.7222
+  type: 'test'
+  ...
+# Subtest: real timetable schema preserves absent optional objects until explicitly enabled
+ok 9 - real timetable schema preserves absent optional objects until explicitly enabled
+  ---
+  duration_ms: 243.4989
+  type: 'test'
+  ...
+# Subtest: real jobs schema allows explicitly enabling optional schedule
+ok 10 - real jobs schema allows explicitly enabling optional schedule
+  ---
+  duration_ms: 299.7521
+  type: 'test'
+  ...
+# Subtest: rich card values use safe Markdown including summaries, items and business details
+ok 11 - rich card values use safe Markdown including summaries, items and business details
+  ---
+  duration_ms: 516.7469
+  type: 'test'
+  ...
+# Subtest: interactive numeric, date, multiline and multichoice fields preserve their value types
+ok 12 - interactive numeric, date, multiline and multichoice fields preserve their value types
+  ---
+  duration_ms: 466.5962
+  type: 'test'
+  ...
+# Subtest: inline choices save typed values before confirmation without entering editor
+ok 13 - inline choices save typed values before confirmation without entering editor
+  ---
+  duration_ms: 201.5157
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59759.9393

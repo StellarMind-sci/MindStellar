@@ -1,0 +1,27 @@
+[
+  {
+    "source": "web/scripts/timetable-management-runtime.js",
+    "sourceSha256": "90c5a8e11ace0a0421a855e5f186ec88529b15e1b0c16858a1392055f028892f",
+    "destination": "mobile/public/scripts/timetable-management-runtime.js",
+    "destinationSha256": "90c5a8e11ace0a0421a855e5f186ec88529b15e1b0c16858a1392055f028892f",
+    "sourceBaseline": null
+  },
+  {
+    "source": "web/scripts/timetable-import-runtime.js",
+    "sourceSha256": "76192831f46375518c1499860ab940fe704d4e5dcce68e0609bf537dd3fe391c",
+    "destination": "mobile/public/scripts/timetable-import-runtime.js",
+    "destinationSha256": "76192831f46375518c1499860ab940fe704d4e5dcce68e0609bf537dd3fe391c",
+    "sourceBaseline": null
+  },
+  {
+    "source": "web/knowledge-base.html",
+    "sourceSha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b",
+    "destination": "mobile/public/knowledge-base.html",
+    "destinationSha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b",
+    "sourceBaseline": {
+      "path": "web/knowledge-base.html",
+      "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-6-base\\web__knowledge-base.html",
+      "sha256": "204b7ce31049e1cb251468ccab4f690b4d3de6a7da535b5509c696ab4c7c766c"
+    }
+  }
+]

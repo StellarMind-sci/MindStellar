@@ -1,0 +1,858 @@
+[
+  {
+    "source": "web/\u77e5\u661fMindStellar-v1.0.html",
+    "destination": "mobile/src/index.html",
+    "exists": true,
+    "sourceHash": "85304fabcb223ca20d85b6f439e1eee3a6f7fea6ed0ebb6afd69d28fbc41afc4",
+    "beforeHash": "64ccc8c526932c60b360fbc736ecae6201b12489f4a032d68136147d2fcdcc04"
+  },
+  {
+    "source": "web/knowledge-base.html",
+    "destination": "mobile/public/knowledge-base.html",
+    "exists": true,
+    "sourceHash": "204b7ce31049e1cb251468ccab4f690b4d3de6a7da535b5509c696ab4c7c766c",
+    "beforeHash": "e307abfcebd3a9aa5cb414fa01361de070811becb7014c1df89e607ef018702f"
+  },
+  {
+    "source": "web/modules/ai-advisor-attachments.mjs",
+    "destination": "mobile/src/modules/ai-advisor-attachments.mjs",
+    "exists": false,
+    "sourceHash": "5ec1489e80b13d51fdc5b3360dec1406a308650ae5fe9e116a08696a2f787760"
+  },
+  {
+    "source": "web/modules/ai-advisor-background.mjs",
+    "destination": "mobile/src/modules/ai-advisor-background.mjs",
+    "exists": true,
+    "sourceHash": "12a566329d3be02366dbd9087aef43b76033e2c9c1908a87d1f5f7a3f420c255",
+    "beforeHash": "0677081caa87c7e6afbba91f65d7f2845d3b4034cddc51ed3e7dd5e98205359b"
+  },
+  {
+    "source": "web/modules/ai-advisor-cards.mjs",
+    "destination": "mobile/src/modules/ai-advisor-cards.mjs",
+    "exists": false,
+    "sourceHash": "9a1ad205f1d8f8dbb58b984356040ee447cd7922efc09434d53e45bda46cb062"
+  },
+  {
+    "source": "web/modules/ai-advisor-connection.mjs",
+    "destination": "mobile/src/modules/ai-advisor-connection.mjs",
+    "exists": true,
+    "sourceHash": "2ab10cc645ca43f71b517b82eb3842a9d91ba18694e950cda0b0e8c7e150a248",
+    "beforeHash": "37547dd5ac5b8e73d070bb10e3448e01343ccc252c258ec5ee2de24648afcd05"
+  },
+  {
+    "source": "web/modules/ai-advisor-document-parser.mjs",
+    "destination": "mobile/src/modules/ai-advisor-document-parser.mjs",
+    "exists": false,
+    "sourceHash": "6b271279520eef822ab0a444c8b397e8600f488cb2e5fa9431e8ba60382ce495"
+  },
+  {
+    "source": "web/modules/ai-advisor-domain.mjs",
+    "destination": "mobile/src/modules/ai-advisor-domain.mjs",
+    "exists": true,
+    "sourceHash": "b4bd4c950d99abec7135d7636cab5d00bc2655e0c39c21f332a947aad5e7de77",
+    "beforeHash": "62b8418bca57a8dc9cc9a33887eddcf152b6fc2ed05a889a0ff713053524ccb3"
+  },
+  {
+    "source": "web/modules/ai-advisor-errors.mjs",
+    "destination": "mobile/src/modules/ai-advisor-errors.mjs",
+    "exists": true,
+    "sourceHash": "03411a0a1c3d31f248aa6f038418dd8bdd7e3d3d8061504db1094a1bf4b97935",
+    "beforeHash": "7c41d96fe07ca0add92d40f8fa84f0e0da59c840873adc4d24a7f4f4a1a64871"
+  },
+  {
+    "source": "web/modules/ai-advisor-file-tools.mjs",
+    "destination": "mobile/src/modules/ai-advisor-file-tools.mjs",
+    "exists": false,
+    "sourceHash": "7d4ce29a7813a739fcd026ce58893c77ac43517561fbc89429017ce53208b192"
+  },
+  {
+    "source": "web/modules/ai-advisor-interaction-contract.mjs",
+    "destination": "mobile/src/modules/ai-advisor-interaction-contract.mjs",
+    "exists": false,
+    "sourceHash": "10b104e0ae77d4db3b465437eca3b3a6373977433342bd0e86da16e14b6ca903"
+  },
+  {
+    "source": "web/modules/ai-advisor-markdown.mjs",
+    "destination": "mobile/src/modules/ai-advisor-markdown.mjs",
+    "exists": false,
+    "sourceHash": "93bcfbcce6077ec2af5d401ca683601005b6ce9e645ce53184efc6b005288008"
+  },
+  {
+    "source": "web/modules/ai-advisor-pdf-font.mjs",
+    "destination": "mobile/src/modules/ai-advisor-pdf-font.mjs",
+    "exists": false,
+    "sourceHash": "1959ed910e51d29a23b8d6cd9148a9adb5d031f694b44d0e0f3046e66f1cbb34"
+  },
+  {
+    "source": "web/modules/ai-advisor-prompts.mjs",
+    "destination": "mobile/src/modules/ai-advisor-prompts.mjs",
+    "exists": false,
+    "sourceHash": "ebf63c30b562c6487d8dc1b4ebaa46bfa1e12726ce0d1752924d138aed11632b"
+  },
+  {
+    "source": "web/modules/ai-advisor-runtime.mjs",
+    "destination": "mobile/src/modules/ai-advisor-runtime.mjs",
+    "exists": true,
+    "sourceHash": "67e88c1fd64a99f19fa16e9080e0c422dc33819c14b1a2a43a989410eb515983",
+    "beforeHash": "352e3e820b09b2145fc5b6343a7a2421b13023558b953d21277be17b6b746e98"
+  },
+  {
+    "source": "web/modules/ai-advisor-service.mjs",
+    "destination": "mobile/src/modules/ai-advisor-service.mjs",
+    "exists": true,
+    "sourceHash": "b9c22e3480d894adf1827fb80e8fb3950919f4f59fc0fc29dbd376011b38f921",
+    "beforeHash": "9afad7121674f945067af148e265d6cff7854e22d50bfd188039429bff8c22b0"
+  },
+  {
+    "source": "web/modules/ai-advisor-settings.mjs",
+    "destination": "mobile/src/modules/ai-advisor-settings.mjs",
+    "exists": true,
+    "sourceHash": "9733a06bb177266a637b3a42ce956357ebaf8f98026170a1d32d99566e1cf7b2",
+    "beforeHash": "0694e3cdb8e8920bd879f68a41654f22ab638f508a378f539070814171546767"
+  },
+  {
+    "source": "web/modules/ai-advisor-speech.mjs",
+    "destination": "mobile/src/modules/ai-advisor-speech.mjs",
+    "exists": false,
+    "sourceHash": "40aa46d25a8df8493a0f82c46068baaaf892bea6bd54d7a03468c491ae0a0289"
+  },
+  {
+    "source": "web/modules/ai-advisor-transport.mjs",
+    "destination": "mobile/src/modules/ai-advisor-transport.mjs",
+    "exists": true,
+    "sourceHash": "889af9044fdbb84fc59facf3d18b11d33add822cdef5038618cf1a5d24856f13",
+    "beforeHash": "b0ea4a27e7a65512f815069ee1f850a9c20954fafadd8c445c107f9eaabca381"
+  },
+  {
+    "source": "web/modules/ai-advisor-ui.mjs",
+    "destination": "mobile/src/modules/ai-advisor-ui.mjs",
+    "exists": true,
+    "sourceHash": "908c265a67f30cc08da8fb9bbcba4d47d6cc37145f5573cd893680030ae427e8",
+    "beforeHash": "8a85e87a2f23f72d68fb180af85c86bd151c7f559421b03c9464aff682db88b2"
+  },
+  {
+    "source": "web/modules/ai-advisor-usage-view.mjs",
+    "destination": "mobile/src/modules/ai-advisor-usage-view.mjs",
+    "exists": false,
+    "sourceHash": "817371be925192dcc67a1c433362136132fbe8686677a0acff6ce6e41f099db2"
+  },
+  {
+    "source": "web/modules/ai-advisor-window-styles.mjs",
+    "destination": "mobile/src/modules/ai-advisor-window-styles.mjs",
+    "exists": true,
+    "sourceHash": "22e47704d5b40077f9a25b5cb43c1fd7a1c54def6027d267bdefe1fa96c0ab5d",
+    "beforeHash": "df1ae863e7991edc5fba51b372a81f3813b90b49fa816dfdbd607ba457208dbf"
+  },
+  {
+    "source": "web/modules/ai-advisor-window.mjs",
+    "destination": "mobile/src/modules/ai-advisor-window.mjs",
+    "exists": true,
+    "sourceHash": "e9873cf22579a2b4c84da975d7a88ffeb0b32c240e7403462312e5f0c68b9055",
+    "beforeHash": "a9b22f36c7e6cb3c8b655bf20494e8c6a958742552229a6111843726b2a69549"
+  },
+  {
+    "source": "web/modules/ai-attachment-opener.mjs",
+    "destination": "mobile/src/modules/ai-attachment-opener.mjs",
+    "exists": false,
+    "sourceHash": "9e09c22d443bf4a96bf50738ffee91e466fdd7528d461a5a6268cf9e098e52bb"
+  },
+  {
+    "source": "web/modules/ai-connection-registry.mjs",
+    "destination": "mobile/src/modules/ai-connection-registry.mjs",
+    "exists": true,
+    "sourceHash": "c3a0a231687f05b4ab4099e4f09f9045455076f55311415880965ca657983e8b",
+    "beforeHash": "186533bea1c445fd96a527dc1cea184a5c693ad13b5688a0e0c3232b51d69eb2"
+  },
+  {
+    "source": "web/modules/ai-desktop-bridge.mjs",
+    "destination": "mobile/src/modules/ai-desktop-bridge.mjs",
+    "exists": true,
+    "sourceHash": "7722848d8df6966c7901acf55385b182a6ac363297abee13c78cfd509f0e5147",
+    "beforeHash": "7722848d8df6966c7901acf55385b182a6ac363297abee13c78cfd509f0e5147"
+  },
+  {
+    "source": "web/modules/ai-provider-catalog.mjs",
+    "destination": "mobile/src/modules/ai-provider-catalog.mjs",
+    "exists": true,
+    "sourceHash": "9df8f450dd49c925d6481d76a682ed409c5ea6d9054187315ffd6b2c4b8516ae",
+    "beforeHash": "710e2d061d07fc2b9dd6f775b3fd7e446f00c9edee94d55eb9166825d35382f6"
+  },
+  {
+    "source": "web/modules/ai-provider-client.mjs",
+    "destination": "mobile/src/modules/ai-provider-client.mjs",
+    "exists": true,
+    "sourceHash": "3e5f0242044f3a07aa544288a6fa74d0ae306d9893f568e4754f0adb329e02dc",
+    "beforeHash": "24bd52403060fc711c388f5614131ec91aa9e9c5e3c7dba3a9d3b286e27a4fbc"
+  },
+  {
+    "source": "web/modules/ai-provider-diagnostics.mjs",
+    "destination": "mobile/src/modules/ai-provider-diagnostics.mjs",
+    "exists": false,
+    "sourceHash": "ad5c41655597e7accba4d2417b3800b077fa41278a3caf34172aa21a40b16d62"
+  },
+  {
+    "source": "web/modules/appearance-fonts.mjs",
+    "destination": "mobile/src/modules/appearance-fonts.mjs",
+    "exists": false,
+    "sourceHash": "c018a713982ce932f203273d8a86c22a34bbb680b56df1a8c7135563c77912ef"
+  },
+  {
+    "source": "web/modules/appearance-model.mjs",
+    "destination": "mobile/src/modules/appearance-model.mjs",
+    "exists": false,
+    "sourceHash": "51da6d31badcef52fabcf775e1aa9b11c3392fe8aac63bd529f79805389fc094"
+  },
+  {
+    "source": "web/modules/appearance-settings.mjs",
+    "destination": "mobile/src/modules/appearance-settings.mjs",
+    "exists": false,
+    "sourceHash": "ae54251163316e232526da3fda899939dc19f0ed922bfe69419c4500e6e02fc6"
+  },
+  {
+    "source": "web/modules/appearance-styles.mjs",
+    "destination": "mobile/src/modules/appearance-styles.mjs",
+    "exists": false,
+    "sourceHash": "2840845cccdfed38f96e40ba72aa76d2905152e264d7d2e7569967bc4e6de842"
+  },
+  {
+    "source": "web/modules/data-management.mjs",
+    "destination": "mobile/src/modules/data-management.mjs",
+    "exists": true,
+    "sourceHash": "13a02a07499e28f4d1a7ba4ea82a6fd19ebe5210e22fe1537e7cfee5767db7b7",
+    "beforeHash": "cabbbe412890191f48cc698c37ccf04037959c9a9c52fdcc4dc91e2ca0e8e718"
+  },
+  {
+    "source": "web/modules/experience-ui.mjs",
+    "destination": "mobile/src/modules/experience-ui.mjs",
+    "exists": true,
+    "sourceHash": "30b04f3de048b802b4be3e583e2470b09ac6cc15a610c2b127df569ff11f4fa5",
+    "beforeHash": "4d8f4cf47a3bec37fe96deee6d86bb705995993646ef5faefcd8e7231b4c9810"
+  },
+  {
+    "source": "web/modules/health-experience.mjs",
+    "destination": "mobile/src/modules/health-experience.mjs",
+    "exists": true,
+    "sourceHash": "266064f05043cfc89381589e71b2856b24d738a8bb1fd56bc07603d55f61ec5f",
+    "beforeHash": "1fe8ec9412246b2e9e082859a371a1d00dd79bbd99cde2c44351ad32286c8c19"
+  },
+  {
+    "source": "web/modules/import-policy.mjs",
+    "destination": "mobile/src/modules/import-policy.mjs",
+    "exists": true,
+    "sourceHash": "83eafd8f61ea42cbc0a42babb4c3b8e6e6ebcd33e03afa332f69f6c3e4b3bd15",
+    "beforeHash": "83eafd8f61ea42cbc0a42babb4c3b8e6e6ebcd33e03afa332f69f6c3e4b3bd15"
+  },
+  {
+    "source": "web/modules/knowledge-advisor-ui.mjs",
+    "destination": "mobile/src/modules/knowledge-advisor-ui.mjs",
+    "exists": false,
+    "sourceHash": "50b6b64b86e24732578353f17228258726491c041c5c8f03b079c4c024e961b5"
+  },
+  {
+    "source": "web/modules/knowledge-advisor.mjs",
+    "destination": "mobile/src/modules/knowledge-advisor.mjs",
+    "exists": false,
+    "sourceHash": "d8c2e7785031571607a107b611e8c88571bb0ed86546cf2dc5dca770203cfb9d"
+  },
+  {
+    "source": "web/modules/knowledge-backup-ui.mjs",
+    "destination": "mobile/src/modules/knowledge-backup-ui.mjs",
+    "exists": false,
+    "sourceHash": "be297be0a55b2c2a72e864116bbdadb71022d3c3429ea23ad915014fde0694d0"
+  },
+  {
+    "source": "web/modules/knowledge-backup.mjs",
+    "destination": "mobile/src/modules/knowledge-backup.mjs",
+    "exists": false,
+    "sourceHash": "9ebd094a58678199bff5f79f9d23dd76744fa76bc10b1c42af6359a095ad0a32"
+  },
+  {
+    "source": "web/modules/knowledge-composer.mjs",
+    "destination": "mobile/src/modules/knowledge-composer.mjs",
+    "exists": false,
+    "sourceHash": "097d35fa907274c9f63ef60a6c2e5190335d3c20acda7737eb5dfc319c6bf63c"
+  },
+  {
+    "source": "web/modules/knowledge-document-runtime-entry.mjs",
+    "destination": "mobile/src/modules/knowledge-document-runtime-entry.mjs",
+    "exists": false,
+    "sourceHash": "e3767a629bd8a4dc16f0ba8a3fba0658a6f1821921a2873a9d7ba66c96174dd4"
+  },
+  {
+    "source": "web/modules/knowledge-extract.mjs",
+    "destination": "mobile/src/modules/knowledge-extract.mjs",
+    "exists": false,
+    "sourceHash": "7f50cef567ad68e3415f7e42ffaa658de57a4efb3154b1a7d86e9de0989805df"
+  },
+  {
+    "source": "web/modules/knowledge-file-access.mjs",
+    "destination": "mobile/src/modules/knowledge-file-access.mjs",
+    "exists": false,
+    "sourceHash": "1d8703dcb71a337d0c85c0f1bb23cc21edb921d03eb3a4f4d522f2c45fad5361"
+  },
+  {
+    "source": "web/modules/knowledge-file-tree.mjs",
+    "destination": "mobile/src/modules/knowledge-file-tree.mjs",
+    "exists": false,
+    "sourceHash": "35c908e68dacd62539e871baf86856af48f0dce1479111bc4b3392f0328f1d6f"
+  },
+  {
+    "source": "web/modules/knowledge-formats-runtime-entry.mjs",
+    "destination": "mobile/src/modules/knowledge-formats-runtime-entry.mjs",
+    "exists": false,
+    "sourceHash": "4309771ce20bd99f442282d7c3038a52513d66a040c452e5149065f2f50adbce"
+  },
+  {
+    "source": "web/modules/knowledge-formats.mjs",
+    "destination": "mobile/src/modules/knowledge-formats.mjs",
+    "exists": false,
+    "sourceHash": "ba85c88a8f81fff2a1ca7669956586123355d5c4a1d16a0ccbff9e3a6f55f938"
+  },
+  {
+    "source": "web/modules/knowledge-import-ui.mjs",
+    "destination": "mobile/src/modules/knowledge-import-ui.mjs",
+    "exists": false,
+    "sourceHash": "9a55c51942e23436c875f7cc46d4648876ea971d3b4aa23ae37ed3aa872a3ff3"
+  },
+  {
+    "source": "web/modules/knowledge-layout.mjs",
+    "destination": "mobile/src/modules/knowledge-layout.mjs",
+    "exists": false,
+    "sourceHash": "2a20433cb60ad45a1fb73dce927dbabe369ff60c71dc16479e972e1ad7ede627"
+  },
+  {
+    "source": "web/modules/knowledge-library-tools.mjs",
+    "destination": "mobile/src/modules/knowledge-library-tools.mjs",
+    "exists": false,
+    "sourceHash": "97aaa541124de3b8953d972d5714d99df1575f28372050c482e56e3dc2d6dd47"
+  },
+  {
+    "source": "web/modules/knowledge-library.mjs",
+    "destination": "mobile/src/modules/knowledge-library.mjs",
+    "exists": false,
+    "sourceHash": "a8930d3bc0a34c9c2942b44a4cd95ab4f221409c58de5d14aac07e2216f3c8cf"
+  },
+  {
+    "source": "web/modules/knowledge-markup.mjs",
+    "destination": "mobile/src/modules/knowledge-markup.mjs",
+    "exists": false,
+    "sourceHash": "a7e71aa991c6df2edb9991f2f8d406d0a1936d62443383840c96890dd7413d03"
+  },
+  {
+    "source": "web/modules/knowledge-media.mjs",
+    "destination": "mobile/src/modules/knowledge-media.mjs",
+    "exists": false,
+    "sourceHash": "ab630e7da7c011e215b62e1dcab350bb2f96c803c6897fa2c5ef4e7a06a34c34"
+  },
+  {
+    "source": "web/modules/knowledge-native-workspace.mjs",
+    "destination": "mobile/src/modules/knowledge-native-workspace.mjs",
+    "exists": false,
+    "sourceHash": "8a4f9d58dd885446eae1656d513387b06998a2609f3b5a981a4e16a0c2e43fb7"
+  },
+  {
+    "source": "web/modules/knowledge-native.mjs",
+    "destination": "mobile/src/modules/knowledge-native.mjs",
+    "exists": false,
+    "sourceHash": "eee730277278c065e3f47a56d8a674a617c41309ea28e036d1145563bfdad74b"
+  },
+  {
+    "source": "web/modules/knowledge-picker.mjs",
+    "destination": "mobile/src/modules/knowledge-picker.mjs",
+    "exists": false,
+    "sourceHash": "096ed48956d74ba758beafe090635cb1daa59fe41d8721b63e6a7e3197e67e06"
+  },
+  {
+    "source": "web/modules/knowledge-proposals-ui.mjs",
+    "destination": "mobile/src/modules/knowledge-proposals-ui.mjs",
+    "exists": false,
+    "sourceHash": "847d26a16db05db7a8831265805bca6078c495ef46591c65236f3ff7452e5d48"
+  },
+  {
+    "source": "web/modules/knowledge-proposals.mjs",
+    "destination": "mobile/src/modules/knowledge-proposals.mjs",
+    "exists": false,
+    "sourceHash": "7bfce1f3c5fe34a2ff86e23a1a6ca9e1f1fac7d1e37222d0794a7589df7aebc1"
+  },
+  {
+    "source": "web/modules/knowledge-retrieval.mjs",
+    "destination": "mobile/src/modules/knowledge-retrieval.mjs",
+    "exists": false,
+    "sourceHash": "7ec9e8dbc5bfcd724984b288e8c8cfec034ea4e068184742726823af19b2feba"
+  },
+  {
+    "source": "web/modules/knowledge-search.mjs",
+    "destination": "mobile/src/modules/knowledge-search.mjs",
+    "exists": false,
+    "sourceHash": "216f8adaffeff6c99b02de4cd10fab9874bb714e234032a38ec21edbed2031e8"
+  },
+  {
+    "source": "web/modules/knowledge-source-editor.mjs",
+    "destination": "mobile/src/modules/knowledge-source-editor.mjs",
+    "exists": false,
+    "sourceHash": "daa51fe8b7386e087990617da0c7113ed169eb8a38eb3634e99a0b627f8a51a0"
+  },
+  {
+    "source": "web/modules/knowledge-text.mjs",
+    "destination": "mobile/src/modules/knowledge-text.mjs",
+    "exists": false,
+    "sourceHash": "c6bcdf18dc4dd225ef1309b5edb18b24f7e1278de4bec0794acd97bb727778e2"
+  },
+  {
+    "source": "web/modules/knowledge-workspace-actions.mjs",
+    "destination": "mobile/src/modules/knowledge-workspace-actions.mjs",
+    "exists": false,
+    "sourceHash": "45d91af09aeea60f6c844d09c274133dc895aa2b5cb4adf1586ff9dced1a5233"
+  },
+  {
+    "source": "web/modules/knowledge-workspace-store.mjs",
+    "destination": "mobile/src/modules/knowledge-workspace-store.mjs",
+    "exists": false,
+    "sourceHash": "c3cd0d6beb455d8df3a319064afed67c4443c02f8e46f7910c28524cded2d092"
+  },
+  {
+    "source": "web/modules/knowledge-workspace.mjs",
+    "destination": "mobile/src/modules/knowledge-workspace.mjs",
+    "exists": false,
+    "sourceHash": "0feb9294c53592d7eee58e8f561933fc847468b0323a1df3d8654c4cbce18289"
+  },
+  {
+    "source": "web/modules/learning-experience-styles.mjs",
+    "destination": "mobile/src/modules/learning-experience-styles.mjs",
+    "exists": true,
+    "sourceHash": "44730ad3facd1b3811e2397004842f2b46c1467d1109497d8b37fce9d31e0da9",
+    "beforeHash": "b2262f2f50b18e443189c48a94d0eeb6e47e8b19d41c44b04b212b0bc9dbe12f"
+  },
+  {
+    "source": "web/modules/learning-experience.mjs",
+    "destination": "mobile/src/modules/learning-experience.mjs",
+    "exists": true,
+    "sourceHash": "22851db3d98d7634c94c6c2cf6a01e002ba86206e16b0ea31996a0774fd4de26",
+    "beforeHash": "be7f6c259976fdbee903ab8a0feeca2ba9532c091dcb1c99ef831dd0f75794de"
+  },
+  {
+    "source": "web/modules/learning-workspace-runtime-entry.mjs",
+    "destination": "mobile/src/modules/learning-workspace-runtime-entry.mjs",
+    "exists": true,
+    "sourceHash": "e77b7b068764f9cf850b630958459be2638e94d544eb63ead0fcb744d4766be7",
+    "beforeHash": "fcb85acb60f917d80fd14b42f2610e7fa37e7fabea3e15294f8263e2eece0e44"
+  },
+  {
+    "source": "web/modules/pdf-timetable-adapter.mjs",
+    "destination": "mobile/src/modules/pdf-timetable-adapter.mjs",
+    "exists": true,
+    "sourceHash": "30194c97629fe7ad03c01566ce72b8bb4beda7a7e11f0a517f000bfbac92e54c",
+    "beforeHash": "30194c97629fe7ad03c01566ce72b8bb4beda7a7e11f0a517f000bfbac92e54c"
+  },
+  {
+    "source": "web/modules/plugin-registry.mjs",
+    "destination": "mobile/src/modules/plugin-registry.mjs",
+    "exists": true,
+    "sourceHash": "212326957778abe02d537a07c377f36f9577d7e41b43d2237c2e02fab51daeff",
+    "beforeHash": "212326957778abe02d537a07c377f36f9577d7e41b43d2237c2e02fab51daeff"
+  },
+  {
+    "source": "web/modules/reminders-app-adapter.mjs",
+    "destination": "mobile/src/modules/reminders-app-adapter.mjs",
+    "exists": false,
+    "sourceHash": "6a132a645ba5ba95f13c7a7a839d845e4cf407620f7a9d78a319a6f4b41ae55b"
+  },
+  {
+    "source": "web/modules/reminders-backup.mjs",
+    "destination": "mobile/src/modules/reminders-backup.mjs",
+    "exists": false,
+    "sourceHash": "5ed9fe34360751672220e89795cf34e2514e7b0d58b10c3c1faf49704a4ba624"
+  },
+  {
+    "source": "web/modules/reminders-domain.mjs",
+    "destination": "mobile/src/modules/reminders-domain.mjs",
+    "exists": false,
+    "sourceHash": "c8b1d9819a6aa2b5b5323c87d1a0caeb32216daa4ff32c4f35c96f4cfbe1086d"
+  },
+  {
+    "source": "web/modules/reminders-history.mjs",
+    "destination": "mobile/src/modules/reminders-history.mjs",
+    "exists": false,
+    "sourceHash": "120dba49aeb377bc9b5618aaa6acb48c4ae4370a8d8febfbaba8fb536b404415"
+  },
+  {
+    "source": "web/modules/reminders-runtime.mjs",
+    "destination": "mobile/src/modules/reminders-runtime.mjs",
+    "exists": false,
+    "sourceHash": "9f681fdc9993d0acb2861ed95b2bfb701fff1ecc84221e219cdeff3a86f79c64"
+  },
+  {
+    "source": "web/modules/reminders-schedule.mjs",
+    "destination": "mobile/src/modules/reminders-schedule.mjs",
+    "exists": false,
+    "sourceHash": "35b423d1c1b64710df51fd0fde8940a8cce6a85483b1163773c02269beac9067"
+  },
+  {
+    "source": "web/modules/reminders-selection.mjs",
+    "destination": "mobile/src/modules/reminders-selection.mjs",
+    "exists": false,
+    "sourceHash": "460ed0eb9dc276c35c4760dac5625bec9d6e0f88857c3b31d306752df0c2350d"
+  },
+  {
+    "source": "web/modules/reminders-sources.mjs",
+    "destination": "mobile/src/modules/reminders-sources.mjs",
+    "exists": false,
+    "sourceHash": "9c1775294605f03165d1c1e234a10368d1f805e930133e9f5a964b89e45f4857"
+  },
+  {
+    "source": "web/modules/reminders-styles.mjs",
+    "destination": "mobile/src/modules/reminders-styles.mjs",
+    "exists": false,
+    "sourceHash": "1b682675bba7aef337f75664edbb51e9371733f18c29331f0ee5330ca260b220"
+  },
+  {
+    "source": "web/modules/reminders-ui-model.mjs",
+    "destination": "mobile/src/modules/reminders-ui-model.mjs",
+    "exists": false,
+    "sourceHash": "0e61b2a7cc5a3ae76a1d09a7faa1de422ec1e993e297cc7a7bfc47395c838de9"
+  },
+  {
+    "source": "web/modules/reminders-ui.mjs",
+    "destination": "mobile/src/modules/reminders-ui.mjs",
+    "exists": false,
+    "sourceHash": "a5f95f9d27f88066f8843a19f9832740b4587b31a5d07ecc4f71d8178c3da084"
+  },
+  {
+    "source": "web/modules/report-experience.mjs",
+    "destination": "mobile/src/modules/report-experience.mjs",
+    "exists": true,
+    "sourceHash": "f48d2fb3376a925aa2bf6c81c7b997aed37fc75421af029b9d9b077bba8b6ac0",
+    "beforeHash": "dc7f8aa78af992d65154b0486575b145f83e74ede6255cce0852d55ede0f6782"
+  },
+  {
+    "source": "web/modules/session-policy.mjs",
+    "destination": "mobile/src/modules/session-policy.mjs",
+    "exists": true,
+    "sourceHash": "d209f11cb2cf1e514ede3c6a66691d6af2c12079b66f628b0114adb80bf6a666",
+    "beforeHash": "d209f11cb2cf1e514ede3c6a66691d6af2c12079b66f628b0114adb80bf6a666"
+  },
+  {
+    "source": "web/modules/settings-state.mjs",
+    "destination": "mobile/src/modules/settings-state.mjs",
+    "exists": true,
+    "sourceHash": "50ea0192700331f5113bd404e6a2b6ab0eac5c20b648df26f35664ce9a55577a",
+    "beforeHash": "160a78bb0f912d259c006c46a78f277901c9ab0481d0d3303f60cb776e24da6f"
+  },
+  {
+    "source": "web/modules/skill-tree-advisor.mjs",
+    "destination": "mobile/src/modules/skill-tree-advisor.mjs",
+    "exists": false,
+    "sourceHash": "4613886827aa20f46c23b6a6d95c77b9602e8b4adfb9007639c71e99f2f7534d"
+  },
+  {
+    "source": "web/modules/skill-tree-domain.mjs",
+    "destination": "mobile/src/modules/skill-tree-domain.mjs",
+    "exists": false,
+    "sourceHash": "4061dc18aa72c304c5790077471760f0dfa6d4db21c634cef171c39115a3029f"
+  },
+  {
+    "source": "web/modules/skill-tree-graph.mjs",
+    "destination": "mobile/src/modules/skill-tree-graph.mjs",
+    "exists": false,
+    "sourceHash": "58ba0016382b773f52baa2dee8d5c3bd15cc5a0366f4187a6759c20120f54326"
+  },
+  {
+    "source": "web/modules/skill-tree-host.mjs",
+    "destination": "mobile/src/modules/skill-tree-host.mjs",
+    "exists": false,
+    "sourceHash": "95ff3906349f12a0193fd329b6be50b3ded4ae82ac189911e9d49a58857f39d4"
+  },
+  {
+    "source": "web/modules/skill-tree-runtime.mjs",
+    "destination": "mobile/src/modules/skill-tree-runtime.mjs",
+    "exists": false,
+    "sourceHash": "c1163094f92df1042512dc097eb6b3a9bf53e3639dbfe6a1fbcb9990b3a81608"
+  },
+  {
+    "source": "web/modules/skill-tree-service.mjs",
+    "destination": "mobile/src/modules/skill-tree-service.mjs",
+    "exists": false,
+    "sourceHash": "28fcd9dda53375c86576e6c88b6f7666bea3d219de4658b10d7ab02aecdce6b4"
+  },
+  {
+    "source": "web/modules/skill-tree-styles.mjs",
+    "destination": "mobile/src/modules/skill-tree-styles.mjs",
+    "exists": false,
+    "sourceHash": "b092133f50b9c0efa566cf5eaee2d0f88886c6ca93b80ed8c8d48666d3bf50a7"
+  },
+  {
+    "source": "web/modules/skill-tree-templates.mjs",
+    "destination": "mobile/src/modules/skill-tree-templates.mjs",
+    "exists": false,
+    "sourceHash": "17ea693fbf9d287cce7b3e5bb5cebb8b616a89f912184c5c7ce6a0dcb01acbe9"
+  },
+  {
+    "source": "web/modules/skill-tree-ui.mjs",
+    "destination": "mobile/src/modules/skill-tree-ui.mjs",
+    "exists": false,
+    "sourceHash": "b30ec7095acffc69e8d5454d3d229222e3fcb961f674ae9d39e11d89336ab8bd"
+  },
+  {
+    "source": "web/modules/timetable-brand-icons.mjs",
+    "destination": "mobile/src/modules/timetable-brand-icons.mjs",
+    "exists": true,
+    "sourceHash": "dbabfb3b4890ef594f104dcc1d933fd5b173a49ea8d1ae327aad756833aaef9e",
+    "beforeHash": "dbabfb3b4890ef594f104dcc1d933fd5b173a49ea8d1ae327aad756833aaef9e"
+  },
+  {
+    "source": "web/modules/timetable-card-display.mjs",
+    "destination": "mobile/src/modules/timetable-card-display.mjs",
+    "exists": true,
+    "sourceHash": "fb2317c0ef6f646c1f0177ff73466bef443797a7618ff8c99fbedc9377730d88",
+    "beforeHash": "fb2317c0ef6f646c1f0177ff73466bef443797a7618ff8c99fbedc9377730d88"
+  },
+  {
+    "source": "web/modules/timetable-codec.mjs",
+    "destination": "mobile/src/modules/timetable-codec.mjs",
+    "exists": true,
+    "sourceHash": "6f92abfbbb15280087783d32b2632a92ee64168c9c3fd0fa5bbcf75eb93df25c",
+    "beforeHash": "6f92abfbbb15280087783d32b2632a92ee64168c9c3fd0fa5bbcf75eb93df25c"
+  },
+  {
+    "source": "web/modules/timetable-control-center.mjs",
+    "destination": "mobile/src/modules/timetable-control-center.mjs",
+    "exists": true,
+    "sourceHash": "af7f637fc3df681442610822ccb184697a7a58b8a137ddf8c9dfc94aa13f0035",
+    "beforeHash": "af7f637fc3df681442610822ccb184697a7a58b8a137ddf8c9dfc94aa13f0035"
+  },
+  {
+    "source": "web/modules/timetable-editor-views.mjs",
+    "destination": "mobile/src/modules/timetable-editor-views.mjs",
+    "exists": true,
+    "sourceHash": "31e054a4967dfc7e174a32d9c0039169c04baef0349aca09d6e3a339301f72e0",
+    "beforeHash": "31e054a4967dfc7e174a32d9c0039169c04baef0349aca09d6e3a339301f72e0"
+  },
+  {
+    "source": "web/modules/timetable-export-runtime-entry.mjs",
+    "destination": "mobile/src/modules/timetable-export-runtime-entry.mjs",
+    "exists": true,
+    "sourceHash": "898977c52005a0186b94ad45e8a3a7368b7627a1f514db27b782631a833ce2a4",
+    "beforeHash": "898977c52005a0186b94ad45e8a3a7368b7627a1f514db27b782631a833ce2a4"
+  },
+  {
+    "source": "web/modules/timetable-exports.mjs",
+    "destination": "mobile/src/modules/timetable-exports.mjs",
+    "exists": true,
+    "sourceHash": "79f8dc52ea250eb419162f89d0e5bd670c76170fd597375838347f0d33f71489",
+    "beforeHash": "79f8dc52ea250eb419162f89d0e5bd670c76170fd597375838347f0d33f71489"
+  },
+  {
+    "source": "web/modules/timetable-file-save.mjs",
+    "destination": "mobile/src/modules/timetable-file-save.mjs",
+    "exists": true,
+    "sourceHash": "db45e643df4396fb42cba824425b0ffac385ecd5a4bf499687b39177b9ce95c0",
+    "beforeHash": "db45e643df4396fb42cba824425b0ffac385ecd5a4bf499687b39177b9ce95c0"
+  },
+  {
+    "source": "web/modules/timetable-image.mjs",
+    "destination": "mobile/src/modules/timetable-image.mjs",
+    "exists": true,
+    "sourceHash": "de045f758f933b1e8ae1447e8a5389560598f16212548e163c9224aa98017b14",
+    "beforeHash": "de045f758f933b1e8ae1447e8a5389560598f16212548e163c9224aa98017b14"
+  },
+  {
+    "source": "web/modules/timetable-import-center.mjs",
+    "destination": "mobile/src/modules/timetable-import-center.mjs",
+    "exists": true,
+    "sourceHash": "96bcd39a7e0739fa416c2bb03908852aefb67b3683e4ac4d9d5090b65fa42bc7",
+    "beforeHash": "8cc2c2a4f011a820a21eb80b12e4580abe83f501009340f714a63682290a4c2d"
+  },
+  {
+    "source": "web/modules/timetable-import-runtime-entry.mjs",
+    "destination": "mobile/src/modules/timetable-import-runtime-entry.mjs",
+    "exists": true,
+    "sourceHash": "1b30b4e635afac00f0662e3eaeb551cf86dab868b0cceaadadb41d773d1184e1",
+    "beforeHash": "1b30b4e635afac00f0662e3eaeb551cf86dab868b0cceaadadb41d773d1184e1"
+  },
+  {
+    "source": "web/modules/timetable-importers.mjs",
+    "destination": "mobile/src/modules/timetable-importers.mjs",
+    "exists": true,
+    "sourceHash": "05a88e2383e77b812705f2b76b9966c743fa58fda5ec3c788d2f37e8adf0a2d2",
+    "beforeHash": "552c050e2d7386c6a00832d7a24bdebc9edf8f97b323664b7f7677d50bf9ea35"
+  },
+  {
+    "source": "web/modules/timetable-layout.mjs",
+    "destination": "mobile/src/modules/timetable-layout.mjs",
+    "exists": true,
+    "sourceHash": "90732b140df4c62487277e3d8b04dfd9a2a30f333deccf40cbeda52b49014623",
+    "beforeHash": "90732b140df4c62487277e3d8b04dfd9a2a30f333deccf40cbeda52b49014623"
+  },
+  {
+    "source": "web/modules/timetable-management-runtime-entry.mjs",
+    "destination": "mobile/src/modules/timetable-management-runtime-entry.mjs",
+    "exists": true,
+    "sourceHash": "03f68a676bf4cb64710e2f153ff46ac6ea1eaa37106c7278e9f5a34bd5fbd2e0",
+    "beforeHash": "03f68a676bf4cb64710e2f153ff46ac6ea1eaa37106c7278e9f5a34bd5fbd2e0"
+  },
+  {
+    "source": "web/modules/timetable-management-ui.mjs",
+    "destination": "mobile/src/modules/timetable-management-ui.mjs",
+    "exists": true,
+    "sourceHash": "8e4111953e666aeb03479ca73ce43fadce32a25379a274eae2d4b863df02513c",
+    "beforeHash": "92824b51295a302b1f2041ed34cc8406af572c70c3214c08da64beee238ce536"
+  },
+  {
+    "source": "web/modules/timetable-presentation.mjs",
+    "destination": "mobile/src/modules/timetable-presentation.mjs",
+    "exists": true,
+    "sourceHash": "c17994d71988a3fff72893784e6576f09b91d1b778165afe1ecf80a4afabaa29",
+    "beforeHash": "c17994d71988a3fff72893784e6576f09b91d1b778165afe1ecf80a4afabaa29"
+  },
+  {
+    "source": "web/modules/timetable-share.mjs",
+    "destination": "mobile/src/modules/timetable-share.mjs",
+    "exists": true,
+    "sourceHash": "748186faf48feac7474f946e8063b78333b95776de8a9014760e7837a91894ea",
+    "beforeHash": "748186faf48feac7474f946e8063b78333b95776de8a9014760e7837a91894ea"
+  },
+  {
+    "source": "web/modules/timetable-styles.mjs",
+    "destination": "mobile/src/modules/timetable-styles.mjs",
+    "exists": true,
+    "sourceHash": "7d59c79922875d06864f747315d3a3bc048f28db7affeeb491d97f8a7613e092",
+    "beforeHash": "08d44e65b34cd991e5326c96d9407a2fbfa0903714062f1fd3b72b91477a27bc"
+  },
+  {
+    "source": "web/modules/timetable-workspace.mjs",
+    "destination": "mobile/src/modules/timetable-workspace.mjs",
+    "exists": true,
+    "sourceHash": "1f4b679d85e7ea38308ff6d0eb67a28db9e402175e2b6e0a562800e72e739ab4",
+    "beforeHash": "1f4b679d85e7ea38308ff6d0eb67a28db9e402175e2b6e0a562800e72e739ab4"
+  },
+  {
+    "source": "web/scripts/knowledge-document-runtime.js",
+    "destination": "mobile/public/scripts/knowledge-document-runtime.js",
+    "exists": false,
+    "sourceHash": "b6ac027af4f9c92c067f7ed7465053f48c44482151338867517340438558ee0d"
+  },
+  {
+    "source": "web/scripts/knowledge-formats-runtime.js",
+    "destination": "mobile/public/scripts/knowledge-formats-runtime.js",
+    "exists": false,
+    "sourceHash": "0345bcd4c1050be1fa4380d90312d918778a3e4b91ad44524450914cbd864218"
+  },
+  {
+    "source": "web/scripts/knowledge-pdf-runtime.js",
+    "destination": "mobile/public/scripts/knowledge-pdf-runtime.js",
+    "exists": false,
+    "sourceHash": "72251ce4547c26f9b9c5815b2053010cbef874a5bb5506ca62eeb8a6d184b9aa"
+  },
+  {
+    "source": "web/scripts/learning-workspace-runtime.js",
+    "destination": "mobile/public/scripts/learning-workspace-runtime.js",
+    "exists": true,
+    "sourceHash": "da6d2bb0e9e7bb1fa228d44c61996d505f0b58c58b590a68360bf7de887723ea",
+    "beforeHash": "51a029c0ebfa904e6f15151b887fea8ff78d7909a08c37ce2d7edbe387d3b832"
+  },
+  {
+    "source": "web/scripts/page-settings-runtime.js",
+    "destination": "mobile/public/scripts/page-settings-runtime.js",
+    "exists": true,
+    "sourceHash": "a23ea2bce192ecb4ded813e203445d42daab397d383f4ae4ef728d48c1b364af",
+    "beforeHash": "50885488c90d1822b631b27475ff433fbf5662ecfe5287556bfd07144a07e23a"
+  },
+  {
+    "source": "web/scripts/soft-ui-runtime.js",
+    "destination": "mobile/public/scripts/soft-ui-runtime.js",
+    "exists": true,
+    "sourceHash": "3a598cb1658e038e0d967671b259392c46dbd9b00d2783a947e779c4e445305e",
+    "beforeHash": "bbe575fe86b2a2b659b3751d11429370fd025d118ceff9f45abe27ffc916e58d"
+  },
+  {
+    "source": "web/scripts/timetable-export-runtime.js",
+    "destination": "mobile/public/scripts/timetable-export-runtime.js",
+    "exists": true,
+    "sourceHash": "aa993768e8b75894a85c9acd3567a0aa38bf9f9607edb03edef8ab0be0360850",
+    "beforeHash": "aa993768e8b75894a85c9acd3567a0aa38bf9f9607edb03edef8ab0be0360850"
+  },
+  {
+    "source": "web/scripts/timetable-import-runtime.js",
+    "destination": "mobile/public/scripts/timetable-import-runtime.js",
+    "exists": true,
+    "sourceHash": "d33dc8ef89de85b1a60c3fd6e9738b8933d06fcae5df96a15e54d0e1c82759fc",
+    "beforeHash": "8065dae6ce105b5977c1c5019d7e1f98f369623a4cf5e4e35a35846e43d59157"
+  },
+  {
+    "source": "web/scripts/timetable-management-runtime.js",
+    "destination": "mobile/public/scripts/timetable-management-runtime.js",
+    "exists": true,
+    "sourceHash": "e280f5c688e9e3e32495c487c38a908884fe969535d8bf9a6c13e1b8e8afd6cd",
+    "beforeHash": "0e6001751cd171860b8657d50dc9deaab6507e531b9ae015583a9a80dd026eef"
+  },
+  {
+    "source": "web/assets/vendor/anthropic.png",
+    "destination": "mobile/public/assets/vendor/anthropic.png",
+    "exists": true,
+    "sourceHash": "c91922918edeef31af5e969413c0eecf583707d14588de3fecc1d649b4303bf7",
+    "beforeHash": "c91922918edeef31af5e969413c0eecf583707d14588de3fecc1d649b4303bf7"
+  },
+  {
+    "source": "web/assets/vendor/deepseek-dark.svg",
+    "destination": "mobile/public/assets/vendor/deepseek-dark.svg",
+    "exists": true,
+    "sourceHash": "357e144b8f2a169a0edb8eb4ef6472c9a6d4b5b8aa945561a61b09bed133e38d",
+    "beforeHash": "357e144b8f2a169a0edb8eb4ef6472c9a6d4b5b8aa945561a61b09bed133e38d"
+  },
+  {
+    "source": "web/assets/vendor/deepseek.svg",
+    "destination": "mobile/public/assets/vendor/deepseek.svg",
+    "exists": true,
+    "sourceHash": "1baca650464894bf16560ee7959495b6bccb822c9bd3bb206b5aa35c200acffe",
+    "beforeHash": "1baca650464894bf16560ee7959495b6bccb822c9bd3bb206b5aa35c200acffe"
+  },
+  {
+    "source": "web/assets/vendor/google.png",
+    "destination": "mobile/public/assets/vendor/google.png",
+    "exists": true,
+    "sourceHash": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
+    "beforeHash": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1"
+  },
+  {
+    "source": "web/assets/vendor/openai.svg",
+    "destination": "mobile/public/assets/vendor/openai.svg",
+    "exists": true,
+    "sourceHash": "1162b393a523a4f0b9c8abc728b0eab9014c21bca50eeeafd56740de287f54cd",
+    "beforeHash": "1162b393a523a4f0b9c8abc728b0eab9014c21bca50eeeafd56740de287f54cd"
+  },
+  {
+    "source": "web/assets/vendor/openrouter-dark.svg",
+    "destination": "mobile/public/assets/vendor/openrouter-dark.svg",
+    "exists": true,
+    "sourceHash": "385bbf00cd5718ad652fdfc05b4b4e7d0ea3a834cfd807e1133d3bee2b9a7c81",
+    "beforeHash": "385bbf00cd5718ad652fdfc05b4b4e7d0ea3a834cfd807e1133d3bee2b9a7c81"
+  },
+  {
+    "source": "web/assets/vendor/openrouter.svg",
+    "destination": "mobile/public/assets/vendor/openrouter.svg",
+    "exists": true,
+    "sourceHash": "91be6b8a91745f089bfe42b89a5cbcd4b666fca6473610f9a6c11a31bd7523bc",
+    "beforeHash": "91be6b8a91745f089bfe42b89a5cbcd4b666fca6473610f9a6c11a31bd7523bc"
+  },
+  {
+    "source": "web/assets/vendor/sources.json",
+    "destination": "mobile/public/assets/vendor/sources.json",
+    "exists": true,
+    "sourceHash": "ff0b93f0ab53358d431cbdd6e98a5660fbbe2153fe336d91ad0363b84b0bf9dc",
+    "beforeHash": "ff0b93f0ab53358d431cbdd6e98a5660fbbe2153fe336d91ad0363b84b0bf9dc"
+  },
+  {
+    "source": "web/assets/vendor/zai-dark.png",
+    "destination": "mobile/public/assets/vendor/zai-dark.png",
+    "exists": true,
+    "sourceHash": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d",
+    "beforeHash": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d"
+  },
+  {
+    "source": "web/assets/vendor/zai.png",
+    "destination": "mobile/public/assets/vendor/zai.png",
+    "exists": true,
+    "sourceHash": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d",
+    "beforeHash": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d"
+  }
+]

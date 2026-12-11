@@ -1,0 +1,34 @@
+[
+  {
+    "case": "launcher",
+    "beforeFeature": {
+      "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/integration-base/web__modules__ai-advisor-window-styles.mjs",
+      "sha256": "22e47704d5b40077f9a25b5cb43c1fd7a1c54def6027d267bdefe1fa96c0ab5d",
+      "line": 105,
+      "relatedLineSha256": "d7a3e1a0cd04b15fcf2f77311a58d5fbc1568b25a06db3b913f295bf7c33eabb"
+    },
+    "current": {
+      "path": "web/modules/ai-advisor-window-styles.mjs",
+      "sha256": "22e47704d5b40077f9a25b5cb43c1fd7a1c54def6027d267bdefe1fa96c0ab5d",
+      "line": 105,
+      "relatedLineSha256": "d7a3e1a0cd04b15fcf2f77311a58d5fbc1568b25a06db3b913f295bf7c33eabb"
+    },
+    "relatedCSSUnchanged": true
+  },
+  {
+    "case": "report ink",
+    "beforeFeature": {
+      "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-base/report-experience.mjs",
+      "sha256": "14aa734250eb88469a3992cfb1baa95989e82f0fd88d43a5f4be275e8f211f9a",
+      "line": 254,
+      "relatedLineSha256": "4d2aaf6156ec1e91db356d3b9bec23a08fbcf7f236fb1f1258fad023c2228334"
+    },
+    "current": {
+      "path": "web/modules/report-experience.mjs",
+      "sha256": "f48d2fb3376a925aa2bf6c81c7b997aed37fc75421af029b9d9b077bba8b6ac0",
+      "line": 255,
+      "relatedLineSha256": "4d2aaf6156ec1e91db356d3b9bec23a08fbcf7f236fb1f1258fad023c2228334"
+    },
+    "relatedCSSUnchanged": true
+  }
+]

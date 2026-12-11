@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: final actual host UI matrix: themes, narrow touch, large font, keyboard and reduced motion
+ok 1 - final actual host UI matrix: themes, narrow touch, large font, keyboard and reduced motion
+  ---
+  duration_ms: 25803.5548
+  type: 'test'
+  ...
+# actual host six rendered variants, keyboard return/Enter, touch supplement, SP and reload completed
+# Subtest: large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates
+not ok 2 - large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates
+  ---
+  duration_ms: 20680.0944
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-graph-layout-browser.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: 'Timed out waiting for host.getState().skillTree.nodes.find(n=>n.id==="x_minecraft").position.x===20'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.waitFor (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:133:13)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-graph-layout-browser.test.mjs:19:338)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# {"position":{"x":44,"y":264},"font":"21px","transform":"translate(117.748px, 17.236px) scale(0.689441)","editing":"完成编辑"}
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47499.7733

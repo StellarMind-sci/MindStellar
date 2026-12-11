@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-08",
+  "intendedUse": "Provider identification in MindStellar AI settings, not product branding, sponsorship, partnership or endorsement.",
+  "attribution": "All names and marks belong to their respective owners. Display identifies the selected provider only and does not imply endorsement of MindStellar.",
+  "scope": "Bundled assets and provenance only. The parent task owns catalog, UI and display decisions.",
+  "permissionNote": "Asset authenticity and published usage requirements are separate facts. Downloading an official mark does not establish permission. This record is not legal advice and does not assert that any project-specific permission is present or absent.",
+  "providers": {
+    "openai": {
+      "name": "OpenAI",
+      "file": "openai.svg",
+      "actualLogo": true,
+      "bundled": true,
+      "sourceUrl": "https://openai.com/brand/",
+      "sourcePageUrl": "https://openai.com/brand/",
+      "origin": "Byte-for-byte copy of the existing user-confirmed official web/companion/assets/vendor/openai.svg; the old file is not a runtime dependency.",
+      "sourceVerification": "Official brand page reviewed live. Raw HTML requests were blocked by HTTP 403; no new direct SVG download URL is asserted.",
+      "displayGuidance": "Preserve the supplied currentColor SVG. External img does not inherit the page foreground color: use a light neutral badge in either theme, or inline the unchanged SVG with a neutral foreground. Preserve spacing and do not add brand colors.",
+      "attribution": "OpenAI mark belongs to OpenAI; provider identification only, no endorsement.",
+      "usageRequirements": {
+        "sourceUrl": "https://openai.com/brand/",
+        "status": "published_guidelines_apply",
+        "evidence": "The brand page permits use subject to its terms, only in direct relation to OpenAI services, exactly as supplied, without implying endorsement or making the mark primary app branding."
+      },
+      "sha256": "1162b393a523a4f0b9c8abc728b0eab9014c21bca50eeeafd56740de287f54cd",
+      "bytes": 4414
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "file": "anthropic.png",
+      "actualLogo": true,
+      "bundled": true,
+      "sourceUrl": "https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/67d31dd7aa394792257596c5_webclip.png",
+      "sourcePageUrl": "https://www.anthropic.com/",
+      "origin": "Unmodified 256x256 official apple-touch-icon linked by the Anthropic homepage; its A-and-slash mark is also present in the official header.",
+      "displayGuidance": "Use the supplied black mark on its original light tile in both themes. Do not recolor or remove the tile.",
+      "attribution": "Anthropic mark belongs to Anthropic; provider identification only, no endorsement.",
+      "usageRequirements": {
+        "sourceUrl": "https://www.anthropic.com/legal/trademark-guidelines",
+        "status": "explicit_permission_and_material_approval_requirement",
+        "evidence": "Anthropic Trademark Guidelines require specifically permitted use in materials approved beforehand and prohibit alterations. The Claude Code compliance page separately states that other name/logo uses require written permission.",
+        "additionalSourceUrl": "https://code.claude.com/docs/en/legal-and-compliance",
+        "parentAction": "Resolve project-specific approval before enabling display; retain this authentic bundled asset if the UI uses a text fallback."
+      },
+      "sha256": "c91922918edeef31af5e969413c0eecf583707d14588de3fecc1d649b4303bf7",
+      "bytes": 3175
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "file": "deepseek.svg",
+      "actualLogo": true,
+      "bundled": true,
+      "sourceUrl": "https://api-docs.deepseek.com/img/favicon.svg",
+      "sourcePageUrl": "https://api-docs.deepseek.com/",
+      "origin": "Official API documentation favicon: original blue whale vector, with no path, viewBox or color edits. apply_patch may supply a terminal newline.",
+      "displayGuidance": "Keep the official blue mark, with a neutral badge if needed. The additional original light-on-dark documentation mark is available for dark backgrounds.",
+      "darkAsset": {
+        "file": "deepseek-dark.svg",
+        "sourceUrl": "https://api-docs.deepseek.com/img/logo-mark-dark.svg",
+        "origin": "Unmodified official dark-theme API documentation logo mark; only terminal newline normalization may occur.",
+        "sha256": "357e144b8f2a169a0edb8eb4ef6472c9a6d4b5b8aa945561a61b09bed133e38d",
+        "bytes": 3629
+      },
+      "attribution": "DeepSeek mark belongs to DeepSeek; provider identification only, no endorsement.",
+      "usageRequirements": {
+        "sourceUrl": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-terms-of-service.html",
+        "status": "explicit_permission_requirement",
+        "section": "5.2 and 5.3",
+        "evidence": "Section 5.2 requires permission to use or display DeepSeek brand identifiers, including logos. Section 5.3 prohibits misleading special relationships and brand endorsement.",
+        "parentAction": "Resolve applicable permission before enabling display; retain the real assets if the UI uses a text fallback."
+      },
+      "sha256": "1baca650464894bf16560ee7959495b6bccb822c9bd3bb206b5aa35c200acffe",
+      "bytes": 3653
+    },
+    "zai": {
+      "name": "Z.ai / 智谱 (GLM)",
+      "file": "zai.png",
+      "actualLogo": true,
+      "bundled": true,
+      "sourceUrl": "https://docs.z.ai/mintlify-assets/_mintlify/favicons/zhipu-32152247/ksfquWFAc8TQf_Hb/_generated/favicon/android-chrome-192x192.png",
+      "sourcePageUrl": "https://docs.z.ai/guides/overview/quick-start",
+      "origin": "Unmodified official 192x192 favicon linked by Z.ai developer documentation; white Z mark on its original dark rounded badge.",
+      "displayGuidance": "Preserve the supplied dark badge and white outline in both themes. The official light/dark favicon endpoints currently return byte-identical PNGs.",
+      "darkAsset": {
+        "file": "zai-dark.png",
+        "sourceUrl": "https://docs.z.ai/mintlify-assets/_mintlify/favicons/zhipu-32152247/ksfquWFAc8TQf_Hb/_generated/favicon-dark/android-chrome-192x192.png",
+        "origin": "Unmodified official dark-theme favicon; currently byte-identical to zai.png.",
+        "sha256": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d",
+        "bytes": 2034
+      },
+      "attribution": "Z.ai / 智谱 mark belongs to its owner; provider identification only, no endorsement.",
+      "usageRequirements": {
+        "sourceUrl": "https://chat.z.ai/legal-agreement/terms-of-service",
+        "status": "explicit_prior_written_consent_requirement",
+        "section": "V.2",
+        "evidence": "The intellectual-property section expressly requires prior written consent for use, copying, reference or display of the owner's names, marks and logos. This is a published restriction, not an inference from a missing license.",
+        "parentAction": "Confirm applicable consent and terms before enabling display; retain this authentic asset if the UI uses a text fallback."
+      },
+      "sha256": "15ea1bc8d39cfd373ee9774c59c4163df7f4f0e4028a25e06021906102462d8d",
+      "bytes": 2034
+    },
+    "google": {
+      "name": "Google Gemini",
+      "file": "google.png",
+      "actualLogo": true,
+      "bundled": true,
+      "sourceUrl": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+      "sourcePageUrl": "https://gemini.google.com/",
+      "origin": "Unmodified 512x512 full-color Gemini sparkle PNG linked as the official Gemini homepage favicon and apple-touch icon. The standalone site SVG embeds a bitmap and extensive metadata, so the official compact PNG is bundled instead.",
+      "displayGuidance": "Keep the original transparent full-color sparkle in both themes. Use a simple neutral background and pair it with the provider name; do not turn it into a monochrome imitation.",
+      "attribution": "Google Gemini mark belongs to Google; provider identification only, no endorsement.",
+      "usageRequirements": {
+        "sourceUrl": "https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/",
+        "status": "published_product_icon_approval_requirement_and_context_review",
+        "section": "Product icons",
+        "evidence": "The current product-icon guidance directs users to request permission through Partner Marketing Hub. Product-compatibility guidance separately describes contextual use of icons where necessary and plain-text API references; it does not establish project-specific approval here.",
+        "additionalSourceUrl": "https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/",
+        "parentAction": "Confirm applicable icon approval or integration-specific guidance before enabling display. Keep the real downloaded icon even if presentation falls back to text."
+      },
+      "sha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
+      "bytes": 61823
+    },
+    "openrouter": {
+      "name": "OpenRouter",
+      "file": "openrouter.svg",
+      "actualLogo": true,
+      "bundled": true,
+      "sourceUrl": "https://openrouter.ai/brand/logos/transparent/glyph/svg/glyph-ink.svg",
+      "sourcePageUrl": "https://openrouter.ai/brand",
+      "origin": "Byte-for-byte copy of the existing official Ink glyph. A fresh official download has the same SHA-256. The old companion file is not a runtime dependency.",
+      "displayGuidance": "Use the original Ink glyph on light backgrounds and the original Cloud glyph on dark backgrounds. Do not recolor, stretch or remix.",
+      "darkAsset": {
+        "file": "openrouter-dark.svg",
+        "sourceUrl": "https://openrouter.ai/brand/logos/transparent/glyph/svg/glyph-cloud.svg",
+        "origin": "Unmodified official Cloud glyph provided specifically for dark backgrounds.",
+        "sha256": "385bbf00cd5718ad652fdfc05b4b4e7d0ea3a834cfd807e1133d3bee2b9a7c81",
+        "bytes": 563
+      },
+      "attribution": "OpenRouter mark belongs to OpenRouter; provider identification only, no endorsement.",
+      "usageRequirements": {
+        "sourceUrl": "https://openrouter.ai/brand",
+        "status": "published_guidelines_apply",
+        "evidence": "The official brand page supplies glyphs for small icons and provides separate Ink/light and Cloud/dark variants, with instructions against stretching, recoloring or remixing."
+      },
+      "sha256": "91be6b8a91745f089bfe42b89a5cbcd4b666fca6473610f9a6c11a31bd7523bc",
+      "bytes": 563
+    }
+  }
+}

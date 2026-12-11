@@ -1,0 +1,19 @@
+{
+  "initial": {
+    "url": "http://127.0.0.1:18765/",
+    "ready": true,
+    "nodes": 92,
+    "active": "page-tree",
+    "empty": false
+  },
+  "final": {
+    "nodes": 92,
+    "overflow": false,
+    "oldShell": false,
+    "ready": true
+  },
+  "exceptions": 0,
+  "installedByUI": true,
+  "createdTemplateByUI": false,
+  "reloadPreserved": true
+}

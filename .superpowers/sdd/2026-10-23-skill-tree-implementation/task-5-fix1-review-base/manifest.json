@@ -1,0 +1,52 @@
+[
+  {
+    "path": "web/modules/ai-advisor-service.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__modules__ai-advisor-service.mjs",
+    "sha256": "d68a3a7fd1698516d4a3882e80eec696325fdcbf4f8cdbc00de79690a6331fac"
+  },
+  {
+    "path": "web/modules/knowledge-native-workspace.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__modules__knowledge-native-workspace.mjs",
+    "sha256": "916fda5c0c04ec2f6c47a738dec972add12a5415f211932e8a188f73a390c383"
+  },
+  {
+    "path": "web/modules/knowledge-workspace.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__modules__knowledge-workspace.mjs",
+    "sha256": "0e80b121cfa64060b578fbfcb18a0d4f775be42fd9d7808c8f153618d0657423"
+  },
+  {
+    "path": "web/modules/skill-tree-advisor.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__modules__skill-tree-advisor.mjs",
+    "sha256": "5e64e61246ee1bcb8ab2a67f831bd016092a9f0aee5c0b7b09cdeaffbbb171c0"
+  },
+  {
+    "path": "web/modules/skill-tree-knowledge.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__modules__skill-tree-knowledge.mjs",
+    "sha256": "2b235d04831cd10da2797c1cdbfcc5834d771364f281889792641b8afac2d3d4"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__scripts__learning-workspace-runtime.js",
+    "sha256": "29732777e4a4fccc97c48d18588bd9d8cf0f738e17dba741cc1ed59fd6099c1d"
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__tests__skill-tree-knowledge-browser.test.mjs",
+    "sha256": "e3f7cf59921e62b4d2e677e32ea50dc415ec36a2ee498e9c4a49560de6cae7f4"
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__tests__skill-tree-knowledge.test.mjs",
+    "sha256": "fb445e7b3128935a6320f8d8c463666b0fb84cb04bb939b06dfae5aa25bd5def"
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-lifecycle.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__tests__skill-tree-knowledge-lifecycle.test.mjs",
+    "sha256": "86b7cbcf3c19c0eda08abc71b5dcf62e7132ec131ea9ca0df3e461cba4251327"
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-native.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-5-fix1-review-base\\web__tests__skill-tree-knowledge-native.test.mjs",
+    "sha256": "08cfd669ce1a4d025092265fa446b532604b1650c1c7bfb7f80f1fb3d9a37b31"
+  }
+]

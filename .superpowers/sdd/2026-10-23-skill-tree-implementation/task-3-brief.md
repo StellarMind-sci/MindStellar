@@ -1,0 +1,40 @@
+## Task 3: 宿主学习
+
+- [ ] web/tests/skill-tree-host-browser.test.mjs 先验证无任务专注、既有计时保护、保存重试、多能力分配、中途归档保留记录。
+- [ ] 修改HTML和learning-workspace-runtime-entry.mjs作桥接；统一技能选择器/任务/报告目录；关闭旧addSkillHours双写。
+- [ ] recordSession及调用方等持久化成功才重置；会话和分配同次commit，无效关联保留待处理意图。
+- [ ] npm run build:workspace；验证插件停用重开、导航、专注、日志、设置回归。
+
+
+
+## Host integration facts for Task 3
+- __mindstellarExperienceApi.commit calls guard() WITHOUT argument and expects it to THROW; mutator is sync. Never use a boolean-only guard.
+- runtime entry initializes learning then advisor then remaining modules synchronously; add skill service initialization/ready behavior deliberately, and expose late binding if UI depends on advisor/KB.
+- renderPomoTask currently clears all capability labels on no selectedTaskId, blocking node-only focus. Fix labels independently of task selection.
+- setMode blocks only running timers. Preserve running AND paused unfinished session when opening another skill. Reuse current flow, never reset silently.
+- recordSession uses new uuid each call and mutates state then old addSkillHours per node. Replace with stable pending session ID and same host commit for session allocation and base focus SP; saveLog/skipLog must await before reset/clear.
+- editing existing logs (openSessionEditModal/saveEditedSession around line6653) currently edits task/log/focus only. Add reallocations/correction UI without duplicating original hours. Recover invalid pending allocation intents.
+- all legacy SKILL_TREE_DATA.nodes consumers (task pills, selectors, logs, drawers, reports) must read current catalog or read-only compatibility projection; never dual writable authority.
+- no task selected must work. Existing 15-minute base focus SP policy preserved independently from skill milestone rewards.
+- Browser helper uses Get-CimInstance for own Chrome cleanup; run browser commands with require_escalated. Navigation baseline passed 1/1.
+
+Atomic learning API dependency discovered: existing core dispatch(command,revision,actor) does not accept a session/base-SP draft mutation and subscribe has no external publish. Task3 should add the smallest tested service entry for trusted host atomic recording (e.g. recordLearning transaction with synchronous draft mutator) while preserving serial queue, throwing guards, isolated subscriptions, idempotent source ID and rollback. Do not bypass the service with source.commit + raw domain mutation that leaves subscribers stale. All AI inputs remain schema-constrained and cannot supply callbacks. Include focused service tests with host browser tests. Invalid archived/changed association must save real session plus pending intended allocation, not throw away elapsed time; ordinary locked attempts remain refused.
+Task3 may also edit skill-tree-service.mjs and skill-tree-service.test.mjs for that entry; domain changes require explicit report/review. UI callback onRecordLearning({sourceId,totalMinutes,allocations,startNodeId,startAt,log}) supplied here.
+
+Host risk cases to preserve: capture phase IDs when focus starts, not just at save, so a stage changed during focus is marked pending rather than silently moved to the new stage. Existing selectedTask.skillNodes and direct-node focus need the same behavior. Log edit explicitly resolves pending intent; session/base-SP must not be duplicated on retry. Manual supplement is user-entered real learning, mark manual provenance and include it in logs/report duration without awarding a new automatic focus-base reward solely from supplement; stage milestones remain applicable. Preserve old timer focus reward pricing. Starting focus from node while a paused unfinished timer exists must ask/reuse existing flow, never erase elapsed time.
+
+Event wiring: HTML v1NotifyAdvisorWrites(previous,next) around6918 already emits session.completed for newly committed session IDs and task.completed; after moving recordSession into commit, remove its separate notifyEvent to avoid duplicates. Add skill milestone completion detection here using new claim IDs/phase ID after successful commit (exclude migrated claims), rather than graph render observers. Task4 can then reuse that stable event type in existing autonomy configuration; coordinate exact name and payload in Task3 report. Do not emit past milestones during plain initialization/restore.
+
+Current startPomo resets startedAt on every resume. When adding phase/source capture, preserve first startedAt/source ID across pause/resume; capture once per session and clear only after durable save or explicit existing abandon behavior. stopPomo may open log modal before save; an open unsaved log counts as an unfinished session for node-start protection. Keep existing wall-clock timing and flow-mode restrictions.
+
+Task3 may create skill-tree-host.mjs and skill-tree-runtime.mjs to keep learning/session transaction logic and installation out of the already-large HTML. HTML should expose only the necessary lexical timer/catalog bridge. Existing modules learning-experience.mjs and report-experience.mjs may be updated only for skill-name/association presentation. Skill initialization failure must remain local to the plugin; do not prevent advisor/learning/health runtime initialization or falsely expose ready UI before data migration completes. Preserve existing source.install naming where possible and report public skillTree API for next adapters.
+
+Host browser tests can inject __mindstellarPageBridge.save throwing once to prove browser durable failure restores state and leaves log/timer inputs intact, then retry with same pending sourceId. For native save rejection/conflict, use temporary __mindstellarNativeStorage fixture without writing real personal SQLite; validate source.commit rollback/guard and pending UI. Tests must reset these fixtures in isolated browser only. Existing source.replace and attachNativeStorage paths also need skill snapshot/UI refresh after imported state changes.
+
+Keep SKILL_TREE_DATA as read-only legacy migration input. Prefer a new catalog projection/helper for consumers, rather than rewriting that constant's nodes in place. Redirect old callable growth/notes entry points or remove their active use so no normal UI/Advisor path can still write skillProgress or reward twice. Existing read-only legacy UI status adapters may preserve old function names but must derive current values from state.skillTree after migration. Preserve original task/log/report behavior outside these capability associations.
+
+Test isolation requirement from Task2 approval: real host commit tests must launch helper-owned mkdtemp Chrome --user-data-dir, use isolated static/mock auth/vault server, and explicitly assert no real native storage/bridge connected before seeding state. All persistent writes confined to that temporary browser profile or injected in-memory native fixture. State this evidence in any require_escalated request so approval does not mistake fixture SP/skill setup for personal state mutation. Never use existing personal browser profile or actual SQLite.
+
+Final Task2 callback details are in task-2-report.md, section Exact integration contract (read this section before wiring). UI render installs #page-tree; openNode centers without recent-learning mutation; renderSettings only growth settings+optional permissions, host keeps existing plugin enable and Functions entry. onRecordLearning resolves only after durable host transaction; manual source/time IDs remain stable through retry. UI dynamic adapters may be provided as stable mutable proxies with subscribe; Task4/5 fill actual implementations. Core may change only through service's reviewed host transaction extension. Report any required UI changes to parent rather than silently duplicating node forms.
+
+Generated build ownership: web/scripts/learning-workspace-runtime.js is generated by npm run build:workspace and belongs to this task when rebuilt; its pre-task copy is in task-3-base. Review primary module source, report build command/results and generated bundle update. Do not hand-edit bundle or other generated outputs. No commit/push/cleanup.

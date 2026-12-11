@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: web sync copies vendor assets recursively and preserves provenance bytes on repeated sync
+ok 1 - web sync copies vendor assets recursively and preserves provenance bytes on repeated sync
+  ---
+  duration_ms: 4823.8505
+  type: 'test'
+  ...
+# Subtest: web sync rejects a source hash mismatch before writing vendor assets
+ok 2 - web sync rejects a source hash mismatch before writing vendor assets
+  ---
+  duration_ms: 2269.7876
+  type: 'test'
+  ...
+# Subtest: web sync current knowledge page returns home through its rendered module action
+not ok 3 - web sync current knowledge page returns home through its rendered module action
+  ---
+  duration_ms: 11049.0635
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\mobile\\tests\\ai-web-sync.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: '{"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":67,"scriptId":"65","stackTrace":{"callFrames":[{"functionName":"","scriptId":"65","url":"","lineNumber":0,"columnNumber":73},{"functionName":"","scriptId":"65","url":"","lineNumber":0,"columnNumber":138}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: Missing selector: [data-action=home]\\n    at <anonymous>:1:74\\n    at <anonymous>:1:139","objectId":"8223839577710915153.2.2"}}'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    run (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:123:178)
+    async Object.click (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:131:29)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/tests/ai-web-sync.test.mjs:113:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: final actual host UI matrix: themes, narrow touch, large font, keyboard and reduced motion
+not ok 4 - final actual host UI matrix: themes, narrow touch, large font, keyboard and reduced motion
+  ---
+  duration_ms: 16413.6177
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-acceptance-browser.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: 'actual font grows'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-acceptance-browser.test.mjs:23:91)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18498.4053

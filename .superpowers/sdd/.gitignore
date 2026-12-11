@@ -1,0 +1,11 @@
+# Keep review reports, result metadata and screenshots; source snapshots stay local.
+*
+!.gitignore
+!*/
+!*.md
+!*.txt
+!*.json
+!*.png
+
+# One-off generated backup input is not source history.
+**/*-backup-input.json

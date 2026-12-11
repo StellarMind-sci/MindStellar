@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: normal real Chrome closes and removes its own profile while keeping screenshots
+ok 1 - normal real Chrome closes and removes its own profile while keeping screenshots
+  ---
+  duration_ms: 8150.6958
+  type: 'test'
+  ...
+# Subtest: spawn error reclaims only the profile it created
+ok 2 - spawn error reclaims only the profile it created
+  ---
+  duration_ms: 27.3467
+  type: 'test'
+  ...
+# Subtest: synchronous spawn failure reclaims only the profile it created
+ok 3 - synchronous spawn failure reclaims only the profile it created
+  ---
+  duration_ms: 2.9623
+  type: 'test'
+  ...
+# Subtest: missing debugging port reclaims only the profile it created
+ok 4 - missing debugging port reclaims only the profile it created
+  ---
+  duration_ms: 231.1694
+  type: 'test'
+  ...
+# Subtest: DevTools HTTP failure reclaims only the profile it created
+ok 5 - DevTools HTTP failure reclaims only the profile it created
+  ---
+  duration_ms: 220.8087
+  type: 'test'
+  ...
+# Subtest: WebSocket failure reclaims only the profile it created
+ok 6 - WebSocket failure reclaims only the profile it created
+  ---
+  duration_ms: 5.6236
+  type: 'test'
+  ...
+# Subtest: CDP initialization failure reclaims only the profile it created
+ok 7 - CDP initialization failure reclaims only the profile it created
+  ---
+  duration_ms: 5.861
+  type: 'test'
+  ...
+# Subtest: unresponsive Browser.close is bounded and cleanup is idempotent
+ok 8 - unresponsive Browser.close is bounded and cleanup is idempotent
+  ---
+  duration_ms: 240.4867
+  type: 'test'
+  ...
+# Subtest: three real test failures in a row leave no profiles or owned Chrome processes
+ok 9 - three real test failures in a row leave no profiles or owned Chrome processes
+  ---
+  duration_ms: 24696.7208
+  type: 'test'
+  ...
+# Subtest: real Chrome initialization failure terminates the process tree and removes profile
+ok 10 - real Chrome initialization failure terminates the process tree and removes profile
+  ---
+  duration_ms: 16406.6754
+  type: 'test'
+  ...
+# Subtest: failed shutdown is bounded and keeps the profile until its process can exit
+ok 11 - failed shutdown is bounded and keeps the profile until its process can exit
+  ---
+  duration_ms: 3399.2956
+  type: 'test'
+  ...
+# Subtest: immutable startup errors preserve both the original failure and cleanup failure
+ok 12 - immutable startup errors preserve both the original failure and cleanup failure
+  ---
+  duration_ms: 3340.9098
+  type: 'test'
+  ...
+# Subtest: Windows descendants are reclaimed even when their root exits first
+ok 13 - Windows descendants are reclaimed even when their root exits first
+  ---
+  duration_ms: 22736.5317
+  type: 'test'
+  ...
+# Subtest: early startup root exit still reclaims its real Windows descendant
+ok 14 - early startup root exit still reclaims its real Windows descendant
+  ---
+  duration_ms: 19682.2803
+  type: 'test'
+  ...
+# Subtest: Windows process snapshot tolerates slow shell startup while keeping a bounded deadline
+ok 15 - Windows process snapshot tolerates slow shell startup while keeping a bounded deadline
+  ---
+  duration_ms: 3146.6171
+  type: 'test'
+  ...
+# Subtest: Windows verified owned tree exit reclaims profile despite delayed Node exit event
+ok 16 - Windows verified owned tree exit reclaims profile despite delayed Node exit event
+  ---
+  duration_ms: 288.2456
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102862.8514

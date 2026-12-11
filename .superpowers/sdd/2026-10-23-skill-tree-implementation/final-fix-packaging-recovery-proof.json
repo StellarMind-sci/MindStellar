@@ -1,0 +1,23 @@
+[
+  {
+    "path": "mobile/src/modules/skill-tree-ui.mjs",
+    "old": "00F21D4609E14A8788209069F9F440E32AE878A2F16E4195F61B4568755EF08E",
+    "current": "04baee625507308f6400597ddb4ab944a8378d9a9cedc2909b5b35cd1576628a",
+    "source": "web/modules/skill-tree-ui.mjs",
+    "indexTransformationVerified": false
+  },
+  {
+    "path": "mobile/src/index.html",
+    "old": "E8B85A6682D660CFDD5EB54CA2D948FA3704541006873F898D9A7C823D9ED223",
+    "current": "bd453352bb27cb81ad246470550605f13d9bda5d0e387275c7dd00c22d0b3cf8",
+    "source": "mobile/src/index.html",
+    "indexTransformationVerified": true
+  },
+  {
+    "path": "mobile/public/scripts/learning-workspace-runtime.js",
+    "old": "C09BF924E55156FE60E50F79C41FD767F9C651CF9415DB709A915DB4663C04E9",
+    "current": "45b6a7ae6ef75d5bd2f2d9ffb1b388e2ec2d599ba962b91ce6048855abc1ea01",
+    "source": "web/scripts/learning-workspace-runtime.js",
+    "indexTransformationVerified": false
+  }
+]

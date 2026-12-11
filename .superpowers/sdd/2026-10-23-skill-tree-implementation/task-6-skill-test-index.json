@@ -1,0 +1,677 @@
+[
+  {
+    "path": "web/tests/skill-tree-acceptance-browser.test.mjs",
+    "staticTestNames": 1,
+    "observed": 1,
+    "tests": [
+      {
+        "name": "final actual host UI matrix: themes, narrow touch, large font, keyboard and reduced motion",
+        "statuses": [
+          "ok 891 - final actual host UI matrix: themes, narrow touch, large font, keyboard and reduced motion"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-advisor-browser.test.mjs",
+    "staticTestNames": 1,
+    "observed": 1,
+    "tests": [
+      {
+        "name": "actual skill advisor entry, controlled transport confirmation and shared permission surfaces",
+        "statuses": [
+          "ok 892 - actual skill advisor entry, controlled transport confirmation and shared permission surfaces"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-advisor.test.mjs",
+    "staticTestNames": 18,
+    "observed": 18,
+    "tests": [
+      {
+        "name": "skill CRUD is strict and atomic with status, permission race and stale refusal",
+        "statuses": [
+          "ok 893 - skill CRUD is strict and atomic with status, permission race and stale refusal"
+        ]
+      },
+      {
+        "name": "controlled transport calibration binds evidence, requires approval, rejects later learning and revoke",
+        "statuses": [
+          "ok 894 - controlled transport calibration binds evidence, requires approval, rejects later learning and revoke"
+        ]
+      },
+      {
+        "name": "background authorized structure applies once, cancelled jobs and accumulated targets never auto apply",
+        "statuses": [
+          "ok 895 - background authorized structure applies once, cancelled jobs and accumulated targets never auto apply"
+        ]
+      },
+      {
+        "name": "read capability limits information context and growth injection is refused",
+        "statuses": [
+          "ok 896 - read capability limits information context and growth injection is refused"
+        ]
+      },
+      {
+        "name": "all four object categories CRUD enforce independent permissions and recover original IDs",
+        "statuses": [
+          "ok 897 - all four object categories CRUD enforce independent permissions and recover original IDs"
+        ]
+      },
+      {
+        "name": "concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal",
+        "statuses": [
+          "ok 898 - concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal"
+        ]
+      },
+      {
+        "name": "background projection contains only readable static/current information, no migration or evidence history",
+        "statuses": [
+          "ok 899 - background projection contains only readable static/current information, no migration or evidence history"
+        ]
+      },
+      {
+        "name": "archive preview lists affected routes and successors without removing constraints",
+        "statuses": [
+          "ok 900 - archive preview lists affected routes and successors without removing constraints"
+        ]
+      },
+      {
+        "name": "atomic trusted guard rechecks permission at durable commit and never publishes a rejected write",
+        "statuses": [
+          "ok 901 - atomic trusted guard rechecks permission at durable commit and never publishes a rejected write"
+        ]
+      },
+      {
+        "name": "explicit knowledge evidence freezes selected version and never resolves an existing quote again",
+        "statuses": [
+          "ok 902 - explicit knowledge evidence freezes selected version and never resolves an existing quote again"
+        ]
+      },
+      {
+        "name": "confirmed advisor calibration works on locked nodes without fabricating learning time",
+        "statuses": [
+          "ok 903 - confirmed advisor calibration works on locked nodes without fabricating learning time"
+        ]
+      },
+      {
+        "name": "stable milestone events share existing background trigger dedup",
+        "statuses": [
+          "ok 904 - stable milestone events share existing background trigger dedup"
+        ]
+      },
+      {
+        "name": "model archive impact respects independent read capabilities",
+        "statuses": [
+          "ok 905 - model archive impact respects independent read capabilities"
+        ]
+      },
+      {
+        "name": "R1 calibration rejects learning or target changes during the actual model request",
+        "statuses": [
+          "ok 906 - R1 calibration rejects learning or target changes during the actual model request"
+        ]
+      },
+      {
+        "name": "R1 selected node binding rejects a different target and stale proposal editing",
+        "statuses": [
+          "ok 907 - R1 selected node binding rejects a different target and stale proposal editing"
+        ]
+      },
+      {
+        "name": "R2 pending task proposals retain origin through edits and reject later cancellation or pause",
+        "statuses": [
+          "ok 908 - R2 pending task proposals retain origin through edits and reject later cancellation or pause"
+        ]
+      },
+      {
+        "name": "R2 origin is rechecked at durable commit while a normally completed once job can confirm once",
+        "statuses": [
+          "ok 909 - R2 origin is rechecked at durable commit while a normally completed once job can confirm once"
+        ]
+      },
+      {
+        "name": "R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots",
+        "statuses": [
+          "ok 910 - R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-backup.test.mjs",
+    "staticTestNames": 2,
+    "observed": 2,
+    "tests": [
+      {
+        "name": "malformed authority and allocations rejected before overwrite in web restore and native codec",
+        "statuses": [
+          "ok 911 - malformed authority and allocations rejected before overwrite in web restore and native codec"
+        ]
+      },
+      {
+        "name": "complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once",
+        "statuses": [
+          "ok 912 - complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-domain.test.mjs",
+    "staticTestNames": 31,
+    "observed": 31,
+    "tests": [
+      {
+        "name": "source retries retain original phase and corrections retain removed revisions",
+        "statuses": [
+          "ok 913 - source retries retain original phase and corrections retain removed revisions"
+        ]
+      },
+      {
+        "name": "calibration exception never grants own ordinary access; downstream persists",
+        "statuses": [
+          "ok 914 - calibration exception never grants own ordinary access; downstream persists"
+        ]
+      },
+      {
+        "name": "archived entities cannot calibrate or earn unrelated rewards",
+        "statuses": [
+          "ok 915 - archived entities cannot calibrate or earn unrelated rewards"
+        ]
+      },
+      {
+        "name": "growth commands are user only and nested structural injection is rejected",
+        "statuses": [
+          "ok 916 - growth commands are user only and nested structural injection is rejected"
+        ]
+      },
+      {
+        "name": "target confirmation settles immediately, history and operation identifiers remain stable",
+        "statuses": [
+          "ok 917 - target confirmation settles immediately, history and operation identifiers remain stable"
+        ]
+      },
+      {
+        "name": "templates strip all personal state and share route node references",
+        "statuses": [
+          "ok 918 - templates strip all personal state and share route node references"
+        ]
+      },
+      {
+        "name": "strict backup validation rejects broken references, phase fields and duplicate claims",
+        "statuses": [
+          "ok 919 - strict backup validation rejects broken references, phase fields and duplicate claims"
+        ]
+      },
+      {
+        "name": "real legacy definition migrates branches, prerequisites, resources, 50 percent eligibility and snapshot without rewards",
+        "statuses": [
+          "ok 920 - real legacy definition migrates branches, prerequisites, resources, 50 percent eligibility and snapshot without rewards"
+        ]
+      },
+      {
+        "name": "allocation conserves minutes, retries and milestones",
+        "statuses": [
+          "ok 921 - allocation conserves minutes, retries and milestones"
+        ]
+      },
+      {
+        "name": "SP conversion cap and next phase preserve history",
+        "statuses": [
+          "ok 922 - SP conversion cap and next phase preserve history"
+        ]
+      },
+      {
+        "name": "cycle and archived prerequisite do not unlock",
+        "statuses": [
+          "ok 923 - cycle and archived prerequisite do not unlock"
+        ]
+      },
+      {
+        "name": "legacy progress below 50 blocks children, explicit challenge unlock survives",
+        "statuses": [
+          "ok 924 - legacy progress below 50 blocks children, explicit challenge unlock survives"
+        ]
+      },
+      {
+        "name": "node goal is editable without growth confirmation or target change",
+        "statuses": [
+          "ok 925 - node goal is editable without growth confirmation or target change"
+        ]
+      },
+      {
+        "name": "tree and domain archive preserve full history and restore original identities",
+        "statuses": [
+          "ok 926 - tree and domain archive preserve full history and restore original identities"
+        ]
+      },
+      {
+        "name": "history qualifies newly created successors after next stage starts at zero",
+        "statuses": [
+          "ok 927 - history qualifies newly created successors after next stage starts at zero"
+        ]
+      },
+      {
+        "name": "removed allocations retain history and reintroduction keeps original phase",
+        "statuses": [
+          "ok 928 - removed allocations retain history and reintroduction keeps original phase"
+        ]
+      },
+      {
+        "name": "calibration stale versions reject, retry is idempotent and later learning accumulates",
+        "statuses": [
+          "ok 929 - calibration stale versions reject, retry is idempotent and later learning accumulates"
+        ]
+      },
+      {
+        "name": "SP cannot borrow reward, lowered cap preserves earlier rate and rejects new spend",
+        "statuses": [
+          "ok 930 - SP cannot borrow reward, lowered cap preserves earlier rate and rejects new spend"
+        ]
+      },
+      {
+        "name": "invalid references, cross tree routes and fields fail without modifying state",
+        "statuses": [
+          "ok 931 - invalid references, cross tree routes and fields fail without modifying state"
+        ]
+      },
+      {
+        "name": "backup rejects invalid view references, booleans, polluted templates and malformed events",
+        "statuses": [
+          "ok 932 - backup rejects invalid view references, booleans, polluted templates and malformed events"
+        ]
+      },
+      {
+        "name": "user confirmed calibration always binds a data revision",
+        "statuses": [
+          "ok 933 - user confirmed calibration always binds a data revision"
+        ]
+      },
+      {
+        "name": "knowledge references map existing stable docId and retain versioned snapshots independently",
+        "statuses": [
+          "ok 934 - knowledge references map existing stable docId and retain versioned snapshots independently"
+        ]
+      },
+      {
+        "name": "review 1 damaged legacy relations require explicit validated repair before restore",
+        "statuses": [
+          "ok 935 - review 1 damaged legacy relations require explicit validated repair before restore"
+        ]
+      },
+      {
+        "name": "review 2 missing original prerequisite never produces a migrated access grant",
+        "statuses": [
+          "ok 936 - review 2 missing original prerequisite never produces a migrated access grant"
+        ]
+      },
+      {
+        "name": "review 3 all skill associations can be removed while source duration is retained",
+        "statuses": [
+          "ok 937 - review 3 all skill associations can be removed while source duration is retained"
+        ]
+      },
+      {
+        "name": "review 4 reduce and remove archived history, but increasing or new archived growth fails",
+        "statuses": [
+          "ok 938 - review 4 reduce and remove archived history, but increasing or new archived growth fails"
+        ]
+      },
+      {
+        "name": "review 5 template extraction has closed effectively available scope",
+        "statuses": [
+          "ok 939 - review 5 template extraction has closed effectively available scope"
+        ]
+      },
+      {
+        "name": "review 6 completed zero-target retired phase is rejected by restore validation",
+        "statuses": [
+          "ok 940 - review 6 completed zero-target retired phase is rejected by restore validation"
+        ]
+      },
+      {
+        "name": "review 7 correcting an old source cannot replace more recent actual learning location",
+        "statuses": [
+          "ok 941 - review 7 correcting an old source cannot replace more recent actual learning location"
+        ]
+      },
+      {
+        "name": "review 8 template domain layout survives save and apply",
+        "statuses": [
+          "ok 942 - review 8 template domain layout survives save and apply"
+        ]
+      },
+      {
+        "name": "review round 2 unrelated legacy cycle quarantine preserves verified healthy branch access",
+        "statuses": [
+          "ok 943 - review round 2 unrelated legacy cycle quarantine preserves verified healthy branch access"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-graph-layout-browser.test.mjs",
+    "staticTestNames": 1,
+    "observed": 1,
+    "tests": [
+      {
+        "name": "large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates",
+        "statuses": [
+          "ok 944 - large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-host-browser.test.mjs",
+    "staticTestNames": 5,
+    "observed": 5,
+    "tests": [
+      {
+        "name": "review regressions: disabled edits, legacy associations and direct current-phase recovery",
+        "statuses": [
+          "ok 945 - review regressions: disabled edits, legacy associations and direct current-phase recovery"
+        ]
+      },
+      {
+        "name": "disabled allocation removal refuses while unchanged metadata saves",
+        "statuses": [
+          "ok 1 - disabled allocation removal refuses while unchanged metadata saves"
+        ]
+      },
+      {
+        "name": "legacy text-only correction preserves associations and never recounts historical minutes",
+        "statuses": [
+          "ok 2 - legacy text-only correction preserves associations and never recounts historical minutes"
+        ]
+      },
+      {
+        "name": "obsolete pending phase explicitly reassigns same node in one save",
+        "statuses": [
+          "ok 3 - obsolete pending phase explicitly reassigns same node in one save"
+        ]
+      },
+      {
+        "name": "actual host focus saves atomically, retries, reallocates and preserves invalid associations",
+        "statuses": [
+          "ok 946 - actual host focus saves atomically, retries, reallocates and preserves invalid associations"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-host.test.mjs",
+    "staticTestNames": 2,
+    "observed": 2,
+    "tests": [
+      {
+        "name": "review1 disabled allocation removal rejects; metadata edit preserves exact authority and pending intent",
+        "statuses": [
+          "ok 947 - review1 disabled allocation removal rejects; metadata edit preserves exact authority and pending intent"
+        ]
+      },
+      {
+        "name": "review2 legacy metadata edits retain skillNodes without inventing minute allocation or growth",
+        "statuses": [
+          "ok 948 - review2 legacy metadata edits retain skillNodes without inventing minute allocation or growth"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-browser.test.mjs",
+    "staticTestNames": 1,
+    "observed": 1,
+    "tests": [
+      {
+        "name": "actual workspace durable create/location, existing selection, immutable evidence and desktop/narrow dialogs",
+        "statuses": [
+          "ok 949 - actual workspace durable create/location, existing selection, immutable evidence and desktop/narrow dialogs"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-lifecycle.test.mjs",
+    "staticTestNames": 5,
+    "observed": 5,
+    "tests": [
+      {
+        "name": "I2 revocation after final commit prevents conversation-title transport",
+        "statuses": [
+          "ok 954 - I2 revocation after final commit prevents conversation-title transport"
+        ]
+      },
+      {
+        "name": "I2 revocation after sixth tool commit prevents final-summary transport",
+        "statuses": [
+          "ok 955 - I2 revocation after sixth tool commit prevents final-summary transport"
+        ]
+      },
+      {
+        "name": "I2 quote-only send refuses disabled KB without refreshing immutable quote",
+        "statuses": [
+          "ok 956 - I2 quote-only send refuses disabled KB without refreshing immutable quote"
+        ]
+      },
+      {
+        "name": "I2 whole read revocation rejects resolver result and actual send",
+        "statuses": [
+          "ok 957 - I2 whole read revocation rejects resolver result and actual send"
+        ]
+      },
+      {
+        "name": "I2 original knowledge permission remains checked during actual send durable wait",
+        "statuses": [
+          "ok 958 - I2 original knowledge permission remains checked during actual send durable wait"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge-native.test.mjs",
+    "staticTestNames": 0,
+    "observed": 3,
+    "tests": [
+      {
+        "name": "I3 native post-create persist retains stable ID for link retry",
+        "statuses": [
+          "ok 959 - I3 native post-create persist retains stable ID for link retry"
+        ]
+      },
+      {
+        "name": "I3 native post-create refresh retains stable ID for link retry",
+        "statuses": [
+          "ok 960 - I3 native post-create refresh retains stable ID for link retry"
+        ]
+      },
+      {
+        "name": "I3 native post-create render retains stable ID for link retry",
+        "statuses": [
+          "ok 961 - I3 native post-create render retains stable ID for link retry"
+        ]
+      }
+    ],
+    "dynamicTestNames": 3
+  },
+  {
+    "path": "web/tests/skill-tree-knowledge.test.mjs",
+    "staticTestNames": 7,
+    "observed": 7,
+    "tests": [
+      {
+        "name": "optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source",
+        "statuses": [
+          "ok 962 - optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source"
+        ]
+      },
+      {
+        "name": "workspace durability failure returns created ID and retry does not create again",
+        "statuses": [
+          "ok 963 - workspace durability failure returns created ID and retry does not create again"
+        ]
+      },
+      {
+        "name": "double activation shares one create and one link",
+        "statuses": [
+          "ok 964 - double activation shares one create and one link"
+        ]
+      },
+      {
+        "name": "knowledge revocation at durable commit refuses link and retry retains document",
+        "statuses": [
+          "ok 965 - knowledge revocation at durable commit refuses link and retry retains document"
+        ]
+      },
+      {
+        "name": "selection cannot apply after node revision changes during picker",
+        "statuses": [
+          "ok 966 - selection cannot apply after node revision changes during picker"
+        ]
+      },
+      {
+        "name": "explicit evidence preserves quote snapshot and captures whole current revision without library scan",
+        "statuses": [
+          "ok 967 - explicit evidence preserves quote snapshot and captures whole current revision without library scan"
+        ]
+      },
+      {
+        "name": "runtime sender freezes selected references only and never refreshes captured skill revision",
+        "statuses": [
+          "ok 968 - runtime sender freezes selected references only and never refreshes captured skill revision"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-service.test.mjs",
+    "staticTestNames": 9,
+    "observed": 9,
+    "tests": [
+      {
+        "name": "review1 disabled existing learning cannot clear authority; trusted metadata-only keeps all associations",
+        "statuses": [
+          "ok 969 - review1 disabled existing learning cannot clear authority; trusted metadata-only keeps all associations"
+        ]
+      },
+      {
+        "name": "trusted learning transaction atomically records host reward, allocation, retry and pending intent",
+        "statuses": [
+          "ok 970 - trusted learning transaction atomically records host reward, allocation, retry and pending intent"
+        ]
+      },
+      {
+        "name": "trusted learning refuses locked/malformed allocations, stale revisions and plugin races without host writes",
+        "statuses": [
+          "ok 971 - trusted learning refuses locked/malformed allocations, stale revisions and plugin races without host writes"
+        ]
+      },
+      {
+        "name": "ordinary unassociated host learning remains available when corrupt skill initialization fails",
+        "statuses": [
+          "ok 972 - ordinary unassociated host learning remains available when corrupt skill initialization fails"
+        ]
+      },
+      {
+        "name": "commit failure preserves state and retry works",
+        "statuses": [
+          "ok 973 - commit failure preserves state and retry works"
+        ]
+      },
+      {
+        "name": "serial dispatch uses fresh state and rejects explicit stale revisions",
+        "statuses": [
+          "ok 974 - serial dispatch uses fresh state and rejects explicit stale revisions"
+        ]
+      },
+      {
+        "name": "guard rejects disable or revision races before synchronous mutation",
+        "statuses": [
+          "ok 975 - guard rejects disable or revision races before synchronous mutation"
+        ]
+      },
+      {
+        "name": "SP persistence failure rolls back wallet, claims, histories and notifications; retry once",
+        "statuses": [
+          "ok 976 - SP persistence failure rolls back wallet, claims, histories and notifications; retry once"
+        ]
+      },
+      {
+        "name": "initialize rejects corrupt restored state and snapshots are isolated between subscribers",
+        "statuses": [
+          "ok 977 - initialize rejects corrupt restored state and snapshots are isolated between subscribers"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "web/tests/skill-tree-ui-browser.test.mjs",
+    "staticTestNames": 10,
+    "observed": 10,
+    "tests": [
+      {
+        "name": "skill graph edits persist, cycles reject, recoverable archives, templates, study and viewport remain usable",
+        "statuses": [
+          "ok 978 - skill graph edits persist, cycles reject, recoverable archives, templates, study and viewport remain usable"
+        ]
+      },
+      {
+        "name": "review regressions: archived relations, explicit conflict recovery and continuous keyboard focus",
+        "statuses": [
+          "ok 979 - review regressions: archived relations, explicit conflict recovery and continuous keyboard focus"
+        ]
+      },
+      {
+        "name": "archived prerequisite survives unrelated notes edit and restore without access grant",
+        "statuses": [
+          "ok 1 - archived prerequisite survives unrelated notes edit and restore without access grant"
+        ]
+      },
+      {
+        "name": "renaming a route retains archived members in original order",
+        "statuses": [
+          "ok 2 - renaming a route retains archived members in original order"
+        ]
+      },
+      {
+        "name": "editing a member of an archived domain retains its owner",
+        "statuses": [
+          "ok 3 - editing a member of an archived domain retains its owner"
+        ]
+      },
+      {
+        "name": "conflict reread retains draft and explicitly merges only edited fields",
+        "statuses": [
+          "ok 4 - conflict reread retains draft and explicitly merges only edited fields"
+        ]
+      },
+      {
+        "name": "target form conflict preserves input and regenerates preview from latest learning",
+        "statuses": [
+          "ok 5 - target form conflict preserves input and regenerates preview from latest learning"
+        ]
+      },
+      {
+        "name": "target confirmation conflict recomputes latest growth, rewards and eligibility",
+        "statuses": [
+          "ok 6 - target confirmation conflict recomputes latest growth, rewards and eligibility"
+        ]
+      },
+      {
+        "name": "settings conflict recovers explicitly and keeps the other concurrent setting",
+        "statuses": [
+          "ok 7 - settings conflict recovers explicitly and keeps the other concurrent setting"
+        ]
+      },
+      {
+        "name": "two arrow moves retain focus, detail Tab and return preserve a keyboard path",
+        "statuses": [
+          "ok 8 - two arrow moves retain focus, detail Tab and return preserve a keyboard path"
+        ]
+      }
+    ]
+  }
+]

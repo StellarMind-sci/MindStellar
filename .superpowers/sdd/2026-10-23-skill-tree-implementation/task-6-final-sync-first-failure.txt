@@ -1,0 +1,1 @@
+Session93221 exit1. web build completed exit0. Source sync stopped before copies: Get-Content task-6-source-sync.ps1:6 cannot find task-6-mobile-generated.json. Initial historical generation manifest absent; recovery is based on Task5Fix1 131 exact hashes + 3 current-source-equal generated outputs, see task-6-sync-manifest-recovery.json.

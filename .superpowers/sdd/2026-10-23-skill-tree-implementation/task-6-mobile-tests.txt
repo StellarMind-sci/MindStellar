@@ -1,0 +1,640 @@
+
+> mindstellar-mobile@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Java harness runs real snippets without loading shared user preferences
+ok 1 - Java harness runs real snippets without loading shared user preferences
+  ---
+  duration_ms: 7386.023
+  type: 'test'
+  ...
+# Subtest: Java harness concurrent invocations keep retained settings invocation-local
+ok 2 - Java harness concurrent invocations keep retained settings invocation-local
+  ---
+  duration_ms: 11286.1562
+  type: 'test'
+  ...
+# Subtest: native model test normalizes connected into the canonical verified ok result
+ok 3 - native model test normalizes connected into the canonical verified ok result
+  ---
+  duration_ms: 5.5112
+  type: 'test'
+  ...
+# Subtest: all transport actions keep their serializable payload and request identity
+ok 4 - all transport actions keep their serializable payload and request identity
+  ---
+  duration_ms: 18.6791
+  type: 'test'
+  ...
+# Subtest: unknown actions and embedded credentials never reach the native transport
+ok 5 - unknown actions and embedded credentials never reach the native transport
+  ---
+  duration_ms: 5.2962
+  type: 'test'
+  ...
+# Subtest: configure sends a transient credential, not a secret inside persistent config
+ok 6 - configure sends a transient credential, not a secret inside persistent config
+  ---
+  duration_ms: 1.6601
+  type: 'test'
+  ...
+# Subtest: audioBlob is converted into base64 bytes with audio metadata only
+ok 7 - audioBlob is converted into base64 bytes with audio metadata only
+  ---
+  duration_ms: 1.2501
+  type: 'test'
+  ...
+# Subtest: malformed, oversized or header-injecting audio is rejected before transport
+ok 8 - malformed, oversized or header-injecting audio is rejected before transport
+  ---
+  duration_ms: 14.3173
+  type: 'test'
+  ...
+# Subtest: aborted signals send no request or cancel precisely the pending native request
+ok 9 - aborted signals send no request or cancel precisely the pending native request
+  ---
+  duration_ms: 22.109
+  type: 'test'
+  ...
+# Subtest: native error messages and causes cannot disclose credentials
+ok 10 - native error messages and causes cannot disclose credentials
+  ---
+  duration_ms: 1.9562
+  type: 'test'
+  ...
+# Subtest: jobs stay independent from disabled autonomy and proposals remain pending
+ok 11 - jobs stay independent from disabled autonomy and proposals remain pending
+  ---
+  duration_ms: 7.3746
+  type: 'test'
+  ...
+# Subtest: bridge also accepts the exact request({action,payload}) transport envelope
+ok 12 - bridge also accepts the exact request({action,payload}) transport envelope
+  ---
+  duration_ms: 0.4916
+  type: 'test'
+  ...
+# Subtest: native replies are JSON-only and nested secret-bearing fields are omitted
+ok 13 - native replies are JSON-only and nested secret-bearing fields are omitted
+  ---
+  duration_ms: 0.5221
+  type: 'test'
+  ...
+# Subtest: Capacitor model object is unwrapped into the shared id/name array contract
+ok 14 - Capacitor model object is unwrapped into the shared id/name array contract
+  ---
+  duration_ms: 0.392
+  type: 'test'
+  ...
+# Subtest: real Java vault cipher randomizes IVs and rejects tampered ciphertext
+ok 15 - real Java vault cipher randomizes IVs and rejects tampered ciphertext
+  ---
+  duration_ms: 7983.984
+  type: 'test'
+  ...
+# Subtest: real Java endpoint policy forbids credential-bearing plaintext and URL auth
+ok 16 - real Java endpoint policy forbids credential-bearing plaintext and URL auth
+  ---
+  duration_ms: 6486.5687
+  type: 'test'
+  ...
+# Subtest: real Java schedule policy declares minimum interval and handles overnight windows
+ok 17 - real Java schedule policy declares minimum interval and handles overnight windows
+  ---
+  duration_ms: 10764.1966
+  type: 'test'
+  ...
+# Subtest: real Java multipart policy rejects filename/header injection and identifies secrets
+ok 18 - real Java multipart policy rejects filename/header injection and identifies secrets
+  ---
+  duration_ms: 11360.4494
+  type: 'test'
+  ...
+# Subtest: background snapshot excludes denied categories and unrelated browser state
+ok 19 - background snapshot excludes denied categories and unrelated browser state
+  ---
+  duration_ms: 4.9346
+  type: 'test'
+  ...
+# Subtest: real Java budgets and learning conditions do not introduce an implicit daily cap
+ok 20 - real Java budgets and learning conditions do not introduce an implicit daily cap
+  ---
+  duration_ms: 9807.203
+  type: 'test'
+  ...
+# Subtest: real Java credential retention preserves blanks only for the same authorized destination
+ok 21 - real Java credential retention preserves blanks only for the same authorized destination
+  ---
+  duration_ms: 9174.2478
+  type: 'test'
+  ...
+# Subtest: Java harness never accepts an actual failed assertion or compiler diagnostics
+ok 22 - Java harness never accepts an actual failed assertion or compiler diagnostics
+  ---
+  duration_ms: 25251.5236
+  type: 'test'
+  ...
+# Subtest: notification permission is an explicit native action, never a configure side effect
+ok 23 - notification permission is an explicit native action, never a configure side effect
+  ---
+  duration_ms: 0.6875
+  type: 'test'
+  ...
+# Subtest: real Java notification policy defaults off and suppresses NO_ACTION
+ok 24 - real Java notification policy defaults off and suppresses NO_ACTION
+  ---
+  duration_ms: 8518.4045
+  type: 'test'
+  ...
+# Subtest: AbortSignal remains a control-only field in the exact envelope and malformed controls are rejected
+ok 25 - AbortSignal remains a control-only field in the exact envelope and malformed controls are rejected
+  ---
+  duration_ms: 1.3699
+  type: 'test'
+  ...
+# Subtest: Java timestamp parsing preserves fractional seconds and rejects invalid calendar dates
+ok 26 - Java timestamp parsing preserves fractional seconds and rejects invalid calendar dates
+  ---
+  duration_ms: 11003.1256
+  type: 'test'
+  ...
+# Subtest: secret field variants never escape through the JS boundary
+ok 27 - secret field variants never escape through the JS boundary
+  ---
+  duration_ms: 1.2275
+  type: 'test'
+  ...
+# Subtest: Java redaction removes literal and encoded credential echoes
+ok 28 - Java redaction removes literal and encoded credential echoes
+  ---
+  duration_ms: 8270.5167
+  type: 'test'
+  ...
+# Subtest: real native wire mapping preserves Google/Anthropic multi-tool return turns
+ok 29 - real native wire mapping preserves Google/Anthropic multi-tool return turns
+  ---
+  duration_ms: 10340.8478
+  type: 'test'
+  ...
+# Subtest: real native wire mapping uses official OpenAI token bound and structured Responses tool output
+ok 30 - real native wire mapping uses official OpenAI token bound and structured Responses tool output
+  ---
+  duration_ms: 10767.3127
+  type: 'test'
+  ...
+# Subtest: real native usage mapping keeps shared entries and unknown counts are not zero facts
+ok 31 - real native usage mapping keeps shared entries and unknown counts are not zero facts
+  ---
+  duration_ms: 10022.1765
+  type: 'test'
+  ...
+# Subtest: native wire tool arguments are JSON strings for OpenAI and Responses, objects for Google
+ok 32 - native wire tool arguments are JSON strings for OpenAI and Responses, objects for Google
+  ---
+  duration_ms: 9144.1339
+  type: 'test'
+  ...
+# Subtest: Q10 native job completion emits a stable event only for independent jobs
+ok 33 - Q10 native job completion emits a stable event only for independent jobs
+  ---
+  duration_ms: 7532.4492
+  type: 'test'
+  ...
+# Subtest: Q10 stable native event has shared domain parity and no replay after seen
+ok 34 - Q10 stable native event has shared domain parity and no replay after seen
+  ---
+  duration_ms: 8.9063
+  type: 'test'
+  ...
+# Subtest: Q10 static Android wiring persists the event before scheduling and sync retains native pending events
+ok 35 - Q10 static Android wiring persists the event before scheduling and sync retains native pending events
+  ---
+  duration_ms: 86.7462
+  type: 'test'
+  ...
+# Subtest: real transport forwards both audio Blob aliases through the native base64 boundary
+ok 36 - real transport forwards both audio Blob aliases through the native base64 boundary
+  ---
+  duration_ms: 2.8244
+  type: 'test'
+  ...
+# Subtest: review normalized secret names reject punctuation variants without erasing metadata flags
+ok 37 - review normalized secret names reject punctuation variants without erasing metadata flags
+  ---
+  duration_ms: 0.9571
+  type: 'test'
+  ...
+# Subtest: review real Java config whitelist and punctuation normalization preserve only public provider fields
+ok 38 - review real Java config whitelist and punctuation normalization preserve only public provider fields
+  ---
+  duration_ms: 6537.8251
+  type: 'test'
+  ...
+# Subtest: review real Java credential identity includes protocol and region, not only provider/base
+ok 39 - review real Java credential identity includes protocol and region, not only provider/base
+  ---
+  duration_ms: 6516.7848
+  type: 'test'
+  ...
+# Subtest: review real Java foreground connection ignores the separate background switch
+ok 40 - review real Java foreground connection ignores the separate background switch
+  ---
+  duration_ms: 6464.6785
+  type: 'test'
+  ...
+# Subtest: review static lifecycle clears sensitive pending results and never overwrites connection with background enabled
+ok 41 - review static lifecycle clears sensitive pending results and never overwrites connection with background enabled
+  ---
+  duration_ms: 0.9341
+  type: 'test'
+  ...
+# Subtest: review real Java blocks HTTPS private/metadata hosts and any private DNS answer
+ok 42 - review real Java blocks HTTPS private/metadata hosts and any private DNS answer
+  ---
+  duration_ms: 6306.0118
+  type: 'test'
+  ...
+# Subtest: review real Java event merge retains all stable pending types and drops done replays
+ok 43 - review real Java event merge retains all stable pending types and drops done replays
+  ---
+  duration_ms: 8846.8725
+  type: 'test'
+  ...
+# Subtest: review real Java tool whitelist intersects global and autonomous capabilities
+ok 44 - review real Java tool whitelist intersects global and autonomous capabilities
+  ---
+  duration_ms: 6851.4227
+  type: 'test'
+  ...
+# Subtest: review real Java failure result is main-readable and NO_ACTION stays out of the queue
+ok 45 - review real Java failure result is main-readable and NO_ACTION stays out of the queue
+  ---
+  duration_ms: 15724.7231
+  type: 'test'
+  ...
+# Subtest: review static worker enforces policies before committing and uses DNS precheck before native connection
+ok 46 - review static worker enforces policies before committing and uses DNS precheck before native connection
+  ---
+  duration_ms: 38.4173
+  type: 'test'
+  ...
+# Subtest: review real Java background persona includes twelve safe messages and non-overridable safety instructions
+ok 47 - review real Java background persona includes twelve safe messages and non-overridable safety instructions
+  ---
+  duration_ms: 10048.3711
+  type: 'test'
+  ...
+# Subtest: native snapshot uses the real worker minimal persona and permission-safe twelve-message projection
+ok 48 - native snapshot uses the real worker minimal persona and permission-safe twelve-message projection
+  ---
+  duration_ms: 6.7928
+  type: 'test'
+  ...
+# Subtest: static Android network XML permits only exact device loopback and never global cleartext
+ok 49 - static Android network XML permits only exact device loopback and never global cleartext
+  ---
+  duration_ms: 51.7213
+  type: 'test'
+  ...
+# Subtest: real Java TLS pinning routes every supported overload to vetted IP and retains the original TLS host
+ok 50 - real Java TLS pinning routes every supported overload to vetted IP and retains the original TLS host
+  ---
+  duration_ms: 8685.499
+  type: 'test'
+  ...
+# Subtest: real Java TLS pinning rejects every mixed private DNS answer before connecting and cleans failed sockets
+ok 51 - real Java TLS pinning rejects every mixed private DNS answer before connecting and cleans failed sockets
+  ---
+  duration_ms: 10302.6788
+  type: 'test'
+  ...
+# Subtest: real Java TLS pinning installs a unique request factory without replacing system trust or hostname verification
+ok 52 - real Java TLS pinning installs a unique request factory without replacing system trust or hostname verification
+  ---
+  duration_ms: 9290.4425
+  type: 'test'
+  ...
+# Subtest: static native TLS pinning is installed before credentials and closed on cancellation and completion
+ok 53 - static native TLS pinning is installed before credentials and closed on cancellation and completion
+  ---
+  duration_ms: 0.824
+  type: 'test'
+  ...
+# Subtest: real Java TLS pinning rejects unsupported routes before I/O and closes sockets returned after cancellation
+ok 54 - real Java TLS pinning rejects unsupported routes before I/O and closes sockets returned after cancellation
+  ---
+  duration_ms: 8634.0189
+  type: 'test'
+  ...
+# Subtest: skill real Java whitelist includes all CRUD and keeps permission/autonomy intersections
+ok 55 - skill real Java whitelist includes all CRUD and keeps permission/autonomy intersections
+  ---
+  duration_ms: 6312.6849
+  type: 'test'
+  ...
+# Subtest: web sync copies vendor assets recursively and preserves provenance bytes on repeated sync
+ok 56 - web sync copies vendor assets recursively and preserves provenance bytes on repeated sync
+  ---
+  duration_ms: 10652.4856
+  type: 'test'
+  ...
+# Subtest: web sync rejects a source hash mismatch before writing vendor assets
+ok 57 - web sync rejects a source hash mismatch before writing vendor assets
+  ---
+  duration_ms: 4096.1449
+  type: 'test'
+  ...
+# Subtest: web sync current knowledge page returns home through its rendered module action
+not ok 58 - web sync current knowledge page returns home through its rendered module action
+  ---
+  duration_ms: 39514.6004
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\mobile\\tests\\ai-web-sync.test.mjs:92:1'
+  failureType: 'hookFailed'
+  error: |-
+    Command failed: pwsh.exe -NoProfile -NonInteractive -EncodedCommand CgAkAEUAcgByAG8AcgBBAGMAdABpAG8AbgBQAHIAZQBmAGUAcgBlAG4AYwBlAD0AJwBTAHQAbwBwACcACgAkAHAAcgBvAGYAaQBsAGUAPQAnAEMAOgBcAFUAcwBlAHIAcwBcAEEARABNAEkATgBJAH4AMQBcAEEAcABwAEQAYQB0AGEAXABMAG8AYwBhAGwAXABUAGUAbQBwAFwAbQBpAG4AZABzAHQAZQBsAGwAYQByAC0AZgBvAHIAbQBhAGwALQBxAGEALQBOAEIANwBjAEcAcQAnAAoAJAByAG8AbwB0AEkAZAA9ADIAMAA1ADQAMAAKACQAcgBvAG8AdABTAHQAYQByAHQAZQBkAD0AWwBEAGEAdABlAFQAaQBtAGUAXQA6ADoAUABhAHIAcwBlACgAJwAyADAAMgA2AC0AMQAwAC0AMgAzAFQAMAA4ADoANQAxADoANAAyAC4AMQA1ADAAWgAnACkALgBUAG8AVQBuAGkAdgBlAHIAcwBhAGwAVABpAG0AZQAoACkALgBUAGkAYwBrAHMACgAkAHIAbwBvAHQARQBuAGQAZQBkAD0AJwAnAAoAJABrAG4AbwB3AG4APQBAACgAQwBvAG4AdgBlAHIAdABGAHIAbwBtAC0ASgBzAG8AbgAgAC0ASQBuAHAAdQB0AE8AYgBqAGUAYwB0ACAAJwBbAHsAIgBpAGQAIgA6ADQAMgA3ADIALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAAzADQAMgA2ADAANwA3ADAAIgB9ACwAewAiAGkAZAAiADoANAAzADMAMgAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAwADMAMgA3ADgAMwA5ADIAMAAiAH0ALAB7ACIAaQBkACIAOgA0ADQAMwA2ACwAIgBiAG8AcgBuACIAOgAiADYAMwA5ADIAOAAzADQAMgAzADEANgAxADcAOAA2ADMANwAwACIAfQAsAHsAIgBpAGQAIgA6ADQANQAyADAALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAAzADQAOAAzADcANgAxADAAIgB9ACwAewAiAGkAZAAiADoANgA5ADAANAAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAxADQANQAzADcANAAxADkAMAAiAH0ALAB7ACIAaQBkACIAOgAxADEAOAA0ADQALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAAzADEANwAxADgAMgA4ADAAIgB9ACwAewAiAGkAZAAiADoAMQAyADgANAA4ACwAIgBiAG8AcgBuACIAOgAiADYAMwA5ADIAOAAzADQAMgAzADEANAA1ADMAOQA0ADYAMAAwACIAfQAsAHsAIgBpAGQAIgA6ADEAMwAwADQANAAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAwADMAMwA4ADQAOAA3ADIAMAAiAH0ALAB7ACIAaQBkACIAOgAxADMAOQAzADYALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAAzADIANwA4ADYAMQA4ADAAIgB9ACwAewAiAGkAZAAiADoAMQA3ADMANgAwACwAIgBiAG8AcgBuACIAOgAiADYAMwA5ADIAOAAzADQAMgAzADEANQA1ADgAMwAwADYANAAwACIAfQAsAHsAIgBpAGQAIgA6ADEANwA4ADkAMgAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAxADQAOAAyADIANQA4ADUAMAAiAH0ALAB7ACIAaQBkACIAOgAyADAANQA0ADAALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAAyADEANQAzADgAOQA5ADAAIgB9ACwAewAiAGkAZAAiADoAMgAwADYAMAA0ACwAIgBiAG8AcgBuACIAOgAiADYAMwA5ADIAOAAzADQAMgAzADAAMwA0ADIANQA2ADYAMwAwACIAfQAsAHsAIgBpAGQAIgA6ADIAMgA4ADcANgAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAxADQAMwAxADQAOQA2ADQAMAAiAH0ALAB7ACIAaQBkACIAOgAyADQANQAyADAALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAAyADIAMQAwADAAMAAwADAAIgB9ACwAewAiAGkAZAAiADoAMgA0ADcAMgAwACwAIgBiAG8AcgBuACIAOgAiADYAMwA5ADIAOAAzADQAMgAzADAAMwAxADcAMQA4ADMAMAAwACIAfQAsAHsAIgBpAGQAIgA6ADIAOAA5ADIAOAAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAxADUAMAA1ADAAOQAyADQAMAAiAH0AXQAnACkACgAkAGkAdABlAG0AcwA9AEAAKABHAGUAdAAtAEMAaQBtAEkAbgBzAHQAYQBuAGMAZQAgAFcAaQBuADMAMgBfAFAAcgBvAGMAZQBzAHMAIAAtAFAAcgBvAHAAZQByAHQAeQAgAFAAcgBvAGMAZQBzAHMASQBkACwAUABhAHIAZQBuAHQAUAByAG8AYwBlAHMAcwBJAGQALABDAHIAZQBhAHQAaQBvAG4ARABhAHQAZQAsAEMAbwBtAG0AYQBuAGQATABpAG4AZQAsAE4AYQBtAGUAKQAKACQAbwB3AG4AZQBkAD0AQAAoACQAaQB0AGUAbQBzACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAgACQAXwAuAEMAbwBtAG0AYQBuAGQATABpAG4AZQAgAC0AYQBuAGQAIAAkAF8ALgBDAG8AbQBtAGEAbgBkAEwAaQBuAGUALgBDAG8AbgB0AGEAaQBuAHMAKAAkAHAAcgBvAGYAaQBsAGUAKQAgAC0AYQBuAGQAIAAoACQAXwAuAFAAcgBvAGMAZQBzAHMASQBkACAALQBlAHEAIAAkAHIAbwBvAHQASQBkACAALQBvAHIAIAAkAF8ALgBOAGEAbQBlACAALQBpAG4AIABAACgAJwBjAGgAcgBvAG0AZQAuAGUAeABlACcALAAnAGMAaAByAG8AbQBpAHUAbQAuAGUAeABlACcALAAnAGMAaAByAG8AbQBlAF8AYwByAGEAcwBoAHAAYQBkAF8AaABhAG4AZABsAGUAcgAuAGUAeABlACcAKQApACAAfQApAAoAIwAgAEEAIABwAGEAcgBlAG4AdAAgAG0AYQB5ACAAZQB4AGkAdAAgAGIAZQBmAG8AcgBlACAAaQB0AHMAIABmAGkAcgBzAHQAIABzAG4AYQBwAHMAaABvAHQAIABvAHIAIABiAGUAZgBvAHIAZQAgAHcAcgBpAHQAaQBuAGcAIABEAGUAdgBUAG8AbwBsAHMAQQBjAHQAaQB2AGUAUABvAHIAdAAuAAoAIwAgAE8AbgBsAHkAIAB1AHMAZQAgAGkAdABzACAAbwBiAHMAZQByAHYAZQBkACAAbABpAGYAZQB0AGkAbQBlACAAdwBoAGUAbgAgAHQAaABlACAAUABJAEQAIABuAG8AIABsAG8AbgBnAGUAcgAgAGkAZABlAG4AdABpAGYAaQBlAHMAIABhACAAbABpAHYAZQAgAHAAcgBvAGMAZQBzAHMALgAKAGkAZgAoACQAcgBvAG8AdABFAG4AZABlAGQAIAAtAGEAbgBkACAAQAAoACQAaQB0AGUAbQBzACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAgACQAXwAuAFAAcgBvAGMAZQBzAHMASQBkACAALQBlAHEAIAAkAHIAbwBvAHQASQBkACAAfQApAC4AQwBvAHUAbgB0ACAALQBlAHEAIAAwACkAewAKACAAIAAkAGUAbgBkAD0AWwBEAGEAdABlAFQAaQBtAGUAXQA6ADoAUABhAHIAcwBlACgAJAByAG8AbwB0AEUAbgBkAGUAZAApAC4AVABvAFUAbgBpAHYAZQByAHMAYQBsAFQAaQBtAGUAKAApAC4AVABpAGMAawBzACsAWwBUAGkAbQBlAFMAcABhAG4AXQA6ADoAVABpAGMAawBzAFAAZQByAE0AaQBsAGwAaQBzAGUAYwBvAG4AZAAKACAAIAAkAG8AdwBuAGUAZAArAD0AQAAoACQAaQB0AGUAbQBzACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAgACQAXwAuAFAAYQByAGUAbgB0AFAAcgBvAGMAZQBzAHMASQBkACAALQBlAHEAIAAkAHIAbwBvAHQASQBkACAALQBhAG4AZAAgACQAXwAuAEMAcgBlAGEAdABpAG8AbgBEAGEAdABlAC4AVABvAFUAbgBpAHYAZQByAHMAYQBsAFQAaQBtAGUAKAApAC4AVABpAGMAawBzACAALQBnAGUAIAAkAHIAbwBvAHQAUwB0AGEAcgB0AGUAZAAgAC0AYQBuAGQAIAAkAF8ALgBDAHIAZQBhAHQAaQBvAG4ARABhAHQAZQAuAFQAbwBVAG4AaQB2AGUAcgBzAGEAbABUAGkAbQBlACgAKQAuAFQAaQBjAGsAcwAgAC0AbABlACAAJABlAG4AZAAgAH0AKQAKAH0ACgBmAG8AcgBlAGEAYwBoACgAJABlAG4AdAByAHkAIABpAG4AIAAkAGsAbgBvAHcAbgApAHsAJABvAHcAbgBlAGQAKwA9AEAAKAAkAGkAdABlAG0AcwAgAHwAIABXAGgAZQByAGUALQBPAGIAagBlAGMAdAAgAHsAIAAkAF8ALgBQAHIAbwBjAGUAcwBzAEkAZAAgAC0AZQBxACAAJABlAG4AdAByAHkALgBpAGQAIAAtAGEAbgBkACAAJABfAC4AQwByAGUAYQB0AGkAbwBuAEQAYQB0AGUALgBUAG8AVQBuAGkAdgBlAHIAcwBhAGwAVABpAG0AZQAoACkALgBUAGkAYwBrAHMALgBUAG8AUwB0AHIAaQBuAGcAKAApACAALQBlAHEAIAAkAGUAbgB0AHIAeQAuAGIAbwByAG4AIAB9ACkAfQAKAGQAbwAgAHsACgAgACAAJABiAGUAZgBvAHIAZQA9ACQAbwB3AG4AZQBkAC4AQwBvAHUAbgB0AAoAIAAgACQAaQBkAHMAPQBAACgAJABvAHcAbgBlAGQAIAB8ACAARgBvAHIARQBhAGMAaAAtAE8AYgBqAGUAYwB0ACAAUAByAG8AYwBlAHMAcwBJAGQAKQAKACAAIAAkAG8AdwBuAGUAZAA9AEAAKAAkAG8AdwBuAGUAZAArAEAAKAAkAGkAdABlAG0AcwAgAHwAIABXAGgAZQByAGUALQBPAGIAagBlAGMAdAAgAHsAIAAkAGkAZABzACAALQBjAG8AbgB0AGEAaQBuAHMAIAAkAF8ALgBQAGEAcgBlAG4AdABQAHIAbwBjAGUAcwBzAEkAZAAgAH0AKQAgAHwAIABTAG8AcgB0AC0ATwBiAGoAZQBjAHQAIABQAHIAbwBjAGUAcwBzAEkAZAAgAC0AVQBuAGkAcQB1AGUAKQAKAH0AIAB3AGgAaQBsAGUAKAAkAGIAZQBmAG8AcgBlACAALQBuAGUAIAAkAG8AdwBuAGUAZAAuAEMAbwB1AG4AdAApAAoAIwAgAEMASQBNACAAYwBhAG4AIAByAGUAdABhAGkAbgAgAGEAIAB0AGUAcgBtAGkAbgBhAHQAZQBkACAAcAByAG8AYwBlAHMAcwAgAHcAaABpAGwAZQAgAFcAaQBuAGQAbwB3AHMAIABoAGEAcwAgAGEAbAByAGUAYQBkAHkAIABzAGkAZwBuAGEAbABsAGUAZAAgAGkAdABzACAAaABhAG4AZABsAGUALgAKACMAIABLAGUAZQBwACAAdABoAGUAIABDAEkATQAgAFAASQBEAC8AYgBpAHIAdABoACAAbwB3AG4AZQByAHMAaABpAHAAIABnAHUAYQByAGQALAAgAHQAaABlAG4AIABjAG8AbgBzAHUAbAB0ACAAdABoAGUAIABPAFMAIABmAG8AcgAgAGwAaQB2AGUAbgBlAHMAcwAuAAoAZgB1AG4AYwB0AGkAbwBuACAAVABlAHMAdAAtAE8AdwBuAGUAZABBAGwAaQB2AGUAKAAkAGUAbgB0AHIAeQAsACQAcwBuAGEAcABzAGgAbwB0ACkAewAKACAAIABpAGYAKABAACgAJABzAG4AYQBwAHMAaABvAHQAIAB8ACAAVwBoAGUAcgBlAC0ATwBiAGoAZQBjAHQAIAB7ACAAJABfAC4AUAByAG8AYwBlAHMAcwBJAGQAIAAtAGUAcQAgACQAZQBuAHQAcgB5AC4AaQBkACAALQBhAG4AZAAgACQAXwAuAEMAcgBlAGEAdABpAG8AbgBEAGEAdABlAC4AVABvAFUAbgBpAHYAZQByAHMAYQBsAFQAaQBtAGUAKAApAC4AVABpAGMAawBzAC4AVABvAFMAdAByAGkAbgBnACgAKQAgAC0AZQBxACAAJABlAG4AdAByAHkALgBiAG8AcgBuACAAfQApAC4AQwBvAHUAbgB0ACAALQBlAHEAIAAwACkAewByAGUAdAB1AHIAbgAgACQAZgBhAGwAcwBlAH0ACgAgACAAJABoAGEAbgBkAGwAZQA9ACQAbgB1AGwAbAAKACAAIAB0AHIAeQB7ACQAaABhAG4AZABsAGUAPQBbAFMAeQBzAHQAZQBtAC4ARABpAGEAZwBuAG8AcwB0AGkAYwBzAC4AUAByAG8AYwBlAHMAcwBdADoAOgBHAGUAdABQAHIAbwBjAGUAcwBzAEIAeQBJAGQAKABbAGkAbgB0AF0AJABlAG4AdAByAHkALgBpAGQAKQA7AHIAZQB0AHUAcgBuACAAIQAkAGgAYQBuAGQAbABlAC4ASABhAHMARQB4AGkAdABlAGQAfQAKACAAIABjAGEAdABjAGgAIABbAFMAeQBzAHQAZQBtAC4AQQByAGcAdQBtAGUAbgB0AEUAeABjAGUAcAB0AGkAbwBuAF0AewByAGUAdAB1AHIAbgAgACQAZgBhAGwAcwBlAH0ACgAgACAAZgBpAG4AYQBsAGwAeQB7AGkAZgAoACQAaABhAG4AZABsAGUAKQB7ACQAaABhAG4AZABsAGUALgBEAGkAcwBwAG8AcwBlACgAKQB9AH0ACgB9AAoAJABpAGQAZQBuAHQAaQB0AGkAZQBzAD0AQAAoACQAbwB3AG4AZQBkACAAfAAgAEYAbwByAEUAYQBjAGgALQBPAGIAagBlAGMAdAAgAHsAIABAAHsAaQBkAD0AJABfAC4AUAByAG8AYwBlAHMAcwBJAGQAOwBiAG8AcgBuAD0AJABfAC4AQwByAGUAYQB0AGkAbwBuAEQAYQB0AGUALgBUAG8AVQBuAGkAdgBlAHIAcwBhAGwAVABpAG0AZQAoACkALgBUAGkAYwBrAHMALgBUAG8AUwB0AHIAaQBuAGcAKAApAH0AIAB9ACkACgBpAGYAKAAkAHQAcgB1AGUAIAAtAGEAbgBkACAAJABpAGQAZQBuAHQAaQB0AGkAZQBzAC4AQwBvAHUAbgB0ACAALQBnAHQAIAAwACkAewAKACAAIABmAG8AcgBlAGEAYwBoACgAJABlAG4AdAByAHkAIABpAG4AIAAoACQAaQBkAGUAbgB0AGkAdABpAGUAcwAgAHwAIABTAG8AcgB0AC0ATwBiAGoAZQBjAHQAIABiAG8AcgBuACAALQBEAGUAcwBjAGUAbgBkAGkAbgBnACkAKQB7AAoAIAAgACAAIAAkAGwAaQB2AGUAPQBHAGUAdAAtAEMAaQBtAEkAbgBzAHQAYQBuAGMAZQAgAFcAaQBuADMAMgBfAFAAcgBvAGMAZQBzAHMAIAAtAEYAaQBsAHQAZQByACAAKAAnAFAAcgBvAGMAZQBzAHMASQBkAD0AJwArACQAZQBuAHQAcgB5AC4AaQBkACkACgAgACAAIAAgAGkAZgAoACQAbABpAHYAZQAgAC0AYQBuAGQAIAAkAGwAaQB2AGUALgBDAHIAZQBhAHQAaQBvAG4ARABhAHQAZQAuAFQAbwBVAG4AaQB2AGUAcgBzAGEAbABUAGkAbQBlACgAKQAuAFQAaQBjAGsAcwAuAFQAbwBTAHQAcgBpAG4AZwAoACkAIAAtAGUAcQAgACQAZQBuAHQAcgB5AC4AYgBvAHIAbgApAHsAdAByAHkAewAkAG4AdQBsAGwAPQBJAG4AdgBvAGsAZQAtAEMAaQBtAE0AZQB0AGgAbwBkACAALQBJAG4AcAB1AHQATwBiAGoAZQBjAHQAIAAkAGwAaQB2AGUAIAAtAE0AZQB0AGgAbwBkAE4AYQBtAGUAIABUAGUAcgBtAGkAbgBhAHQAZQB9AGMAYQB0AGMAaAB7AH0AfQAKACAAIAB9AAoAIAAgACQAZABlAGEAZABsAGkAbgBlAD0AWwBEAGEAdABlAFQAaQBtAGUAXQA6ADoAVQB0AGMATgBvAHcALgBBAGQAZABTAGUAYwBvAG4AZABzACgAMQApAAoAIAAgAGQAbwAgAHsACgAgACAAIAAgACQAaQB0AGUAbQBzAD0AQAAoAEcAZQB0AC0AQwBpAG0ASQBuAHMAdABhAG4AYwBlACAAVwBpAG4AMwAyAF8AUAByAG8AYwBlAHMAcwAgAC0AUAByAG8AcABlAHIAdAB5ACAAUAByAG8AYwBlAHMAcwBJAGQALABQAGEAcgBlAG4AdABQAHIAbwBjAGUAcwBzAEkAZAAsAEMAcgBlAGEAdABpAG8AbgBEAGEAdABlACwAQwBvAG0AbQBhAG4AZABMAGkAbgBlACwATgBhAG0AZQApAAoAIAAgACAAIAAkAHIAZQBtAGEAaQBuAGkAbgBnAD0AQAAoACQAaQBkAGUAbgB0AGkAdABpAGUAcwAgAHwAIABXAGgAZQByAGUALQBPAGIAagBlAGMAdAAgAHsAIABUAGUAcwB0AC0ATwB3AG4AZQBkAEEAbABpAHYAZQAgACQAXwAgACQAaQB0AGUAbQBzACAAfQApAAoAIAAgACAAIABpAGYAKAAkAHIAZQBtAGEAaQBuAGkAbgBnAC4AQwBvAHUAbgB0ACAALQBlAHEAIAAwACkAewBiAHIAZQBhAGsAfQAKACAAIAAgACAAUwB0AGEAcgB0AC0AUwBsAGUAZQBwACAALQBNAGkAbABsAGkAcwBlAGMAbwBuAGQAcwAgADUAMAAKACAAIAB9ACAAdwBoAGkAbABlACgAWwBEAGEAdABlAFQAaQBtAGUAXQA6ADoAVQB0AGMATgBvAHcAIAAtAGwAdAAgACQAZABlAGEAZABsAGkAbgBlACkACgAgACAAJABpAGQAZQBuAHQAaQB0AGkAZQBzAD0AJAByAGUAbQBhAGkAbgBpAG4AZwAKAH0ACgBDAG8AbgB2AGUAcgB0AFQAbwAtAEoAcwBvAG4AIAAtAEMAbwBtAHAAcgBlAHMAcwAgAC0ASQBuAHAAdQB0AE8AYgBqAGUAYwB0ACAAQAAoACQAaQBkAGUAbgB0AGkAdABpAGUAcwApAAoA
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    ChildProcess.exithandler (node:child_process:417:12)
+    ChildProcess.emit (node:events:519:28)
+    maybeClose (node:internal/child_process:1101:16)
+    ChildProcess._handle.onexit (node:internal/child_process:304:5)
+  ...
+# Subtest: native back detects all dialog classes, stable collision-free IDs and preserves legacy drawer/page order
+ok 59 - native back detects all dialog classes, stable collision-free IDs and preserves legacy drawer/page order
+  ---
+  duration_ms: 22610.8549
+  type: 'test'
+  ...
+# Subtest: native back closes the focused top-layer dialog even when opened in reverse DOM order
+not ok 60 - native back closes the focused top-layer dialog even when opened in reverse DOM order
+  ---
+  duration_ms: 31516.8556
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\mobile\\tests\\back-navigation.test.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: pwsh.exe -NoProfile -NonInteractive -EncodedCommand CgAkAEUAcgByAG8AcgBBAGMAdABpAG8AbgBQAHIAZQBmAGUAcgBlAG4AYwBlAD0AJwBTAHQAbwBwACcACgAkAHAAcgBvAGYAaQBsAGUAPQAnAEMAOgBcAFUAcwBlAHIAcwBcAEEARABNAEkATgBJAH4AMQBcAEEAcABwAEQAYQB0AGEAXABMAG8AYwBhAGwAXABUAGUAbQBwAFwAbQBpAG4AZABzAHQAZQBsAGwAYQByAC0AZgBvAHIAbQBhAGwALQBxAGEALQBpAGkAawAzAHYASQAnAAoAJAByAG8AbwB0AEkAZAA9ADEAOAA4ADMAMgAKACQAcgBvAG8AdABTAHQAYQByAHQAZQBkAD0AWwBEAGEAdABlAFQAaQBtAGUAXQA6ADoAUABhAHIAcwBlACgAJwAyADAAMgA2AC0AMQAwAC0AMgAzAFQAMAA4ADoANQAxADoANAA1AC4ANQA1ADEAWgAnACkALgBUAG8AVQBuAGkAdgBlAHIAcwBhAGwAVABpAG0AZQAoACkALgBUAGkAYwBrAHMACgAkAHIAbwBvAHQARQBuAGQAZQBkAD0AJwAnAAoAJABrAG4AbwB3AG4APQBAACgAQwBvAG4AdgBlAHIAdABGAHIAbwBtAC0ASgBzAG8AbgAgAC0ASQBuAHAAdQB0AE8AYgBqAGUAYwB0ACAAJwBbAHsAIgBpAGQAIgA6ADYANAA2ADQALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAA3ADQANAAzADAAMwAzADAAIgB9ACwAewAiAGkAZAAiADoANgA5ADEAMgAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAwADYAOQA0ADAAMQA2ADkAMAAiAH0ALAB7ACIAaQBkACIAOgAxADEAOQA1ADIALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAA1ADcAMQA0ADYAOAA1ADAAIgB9ACwAewAiAGkAZAAiADoAMQAzADEAMQAyACwAIgBiAG8AcgBuACIAOgAiADYAMwA5ADIAOAAzADQAMgAzADAANwAzADUAMQAyADYAOQAwACIAfQAsAHsAIgBpAGQAIgA6ADEANwA3ADQAOAAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAwADcAMAAxADAANAAyADEAMAAiAH0ALAB7ACIAaQBkACIAOgAxADgAOAAzADIALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAA1ADUANQA0ADkANwAxADAAIgB9ACwAewAiAGkAZAAiADoAMgAzADkANQA2ACwAIgBiAG8AcgBuACIAOgAiADYAMwA5ADIAOAAzADQAMgAzADAANwAzADkANQA0ADcAMAAwACIAfQAsAHsAIgBpAGQAIgA6ADIANQAxADAAMAAsACIAYgBvAHIAbgAiADoAIgA2ADMAOQAyADgAMwA0ADIAMwAwADcAMwA4ADgAMwA0ADAAMAAiAH0ALAB7ACIAaQBkACIAOgAyADcAOQA4ADgALAAiAGIAbwByAG4AIgA6ACIANgAzADkAMgA4ADMANAAyADMAMAA3ADEANQA4ADQANQAyADAAIgB9ACwAewAiAGkAZAAiADoAMgA4ADAAMgA4ACwAIgBiAG8AcgBuACIAOgAiADYAMwA5ADIAOAAzADQAMgAzADAANgA5ADMAMgA0ADYAOAAwACIAfQBdACcAKQAKACQAaQB0AGUAbQBzAD0AQAAoAEcAZQB0AC0AQwBpAG0ASQBuAHMAdABhAG4AYwBlACAAVwBpAG4AMwAyAF8AUAByAG8AYwBlAHMAcwAgAC0AUAByAG8AcABlAHIAdAB5ACAAUAByAG8AYwBlAHMAcwBJAGQALABQAGEAcgBlAG4AdABQAHIAbwBjAGUAcwBzAEkAZAAsAEMAcgBlAGEAdABpAG8AbgBEAGEAdABlACwAQwBvAG0AbQBhAG4AZABMAGkAbgBlACwATgBhAG0AZQApAAoAJABvAHcAbgBlAGQAPQBAACgAJABpAHQAZQBtAHMAIAB8ACAAVwBoAGUAcgBlAC0ATwBiAGoAZQBjAHQAIAB7ACAAJABfAC4AQwBvAG0AbQBhAG4AZABMAGkAbgBlACAALQBhAG4AZAAgACQAXwAuAEMAbwBtAG0AYQBuAGQATABpAG4AZQAuAEMAbwBuAHQAYQBpAG4AcwAoACQAcAByAG8AZgBpAGwAZQApACAALQBhAG4AZAAgACgAJABfAC4AUAByAG8AYwBlAHMAcwBJAGQAIAAtAGUAcQAgACQAcgBvAG8AdABJAGQAIAAtAG8AcgAgACQAXwAuAE4AYQBtAGUAIAAtAGkAbgAgAEAAKAAnAGMAaAByAG8AbQBlAC4AZQB4AGUAJwAsACcAYwBoAHIAbwBtAGkAdQBtAC4AZQB4AGUAJwAsACcAYwBoAHIAbwBtAGUAXwBjAHIAYQBzAGgAcABhAGQAXwBoAGEAbgBkAGwAZQByAC4AZQB4AGUAJwApACkAIAB9ACkACgAjACAAQQAgAHAAYQByAGUAbgB0ACAAbQBhAHkAIABlAHgAaQB0ACAAYgBlAGYAbwByAGUAIABpAHQAcwAgAGYAaQByAHMAdAAgAHMAbgBhAHAAcwBoAG8AdAAgAG8AcgAgAGIAZQBmAG8AcgBlACAAdwByAGkAdABpAG4AZwAgAEQAZQB2AFQAbwBvAGwAcwBBAGMAdABpAHYAZQBQAG8AcgB0AC4ACgAjACAATwBuAGwAeQAgAHUAcwBlACAAaQB0AHMAIABvAGIAcwBlAHIAdgBlAGQAIABsAGkAZgBlAHQAaQBtAGUAIAB3AGgAZQBuACAAdABoAGUAIABQAEkARAAgAG4AbwAgAGwAbwBuAGcAZQByACAAaQBkAGUAbgB0AGkAZgBpAGUAcwAgAGEAIABsAGkAdgBlACAAcAByAG8AYwBlAHMAcwAuAAoAaQBmACgAJAByAG8AbwB0AEUAbgBkAGUAZAAgAC0AYQBuAGQAIABAACgAJABpAHQAZQBtAHMAIAB8ACAAVwBoAGUAcgBlAC0ATwBiAGoAZQBjAHQAIAB7ACAAJABfAC4AUAByAG8AYwBlAHMAcwBJAGQAIAAtAGUAcQAgACQAcgBvAG8AdABJAGQAIAB9ACkALgBDAG8AdQBuAHQAIAAtAGUAcQAgADAAKQB7AAoAIAAgACQAZQBuAGQAPQBbAEQAYQB0AGUAVABpAG0AZQBdADoAOgBQAGEAcgBzAGUAKAAkAHIAbwBvAHQARQBuAGQAZQBkACkALgBUAG8AVQBuAGkAdgBlAHIAcwBhAGwAVABpAG0AZQAoACkALgBUAGkAYwBrAHMAKwBbAFQAaQBtAGUAUwBwAGEAbgBdADoAOgBUAGkAYwBrAHMAUABlAHIATQBpAGwAbABpAHMAZQBjAG8AbgBkAAoAIAAgACQAbwB3AG4AZQBkACsAPQBAACgAJABpAHQAZQBtAHMAIAB8ACAAVwBoAGUAcgBlAC0ATwBiAGoAZQBjAHQAIAB7ACAAJABfAC4AUABhAHIAZQBuAHQAUAByAG8AYwBlAHMAcwBJAGQAIAAtAGUAcQAgACQAcgBvAG8AdABJAGQAIAAtAGEAbgBkACAAJABfAC4AQwByAGUAYQB0AGkAbwBuAEQAYQB0AGUALgBUAG8AVQBuAGkAdgBlAHIAcwBhAGwAVABpAG0AZQAoACkALgBUAGkAYwBrAHMAIAAtAGcAZQAgACQAcgBvAG8AdABTAHQAYQByAHQAZQBkACAALQBhAG4AZAAgACQAXwAuAEMAcgBlAGEAdABpAG8AbgBEAGEAdABlAC4AVABvAFUAbgBpAHYAZQByAHMAYQBsAFQAaQBtAGUAKAApAC4AVABpAGMAawBzACAALQBsAGUAIAAkAGUAbgBkACAAfQApAAoAfQAKAGYAbwByAGUAYQBjAGgAKAAkAGUAbgB0AHIAeQAgAGkAbgAgACQAawBuAG8AdwBuACkAewAkAG8AdwBuAGUAZAArAD0AQAAoACQAaQB0AGUAbQBzACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAgACQAXwAuAFAAcgBvAGMAZQBzAHMASQBkACAALQBlAHEAIAAkAGUAbgB0AHIAeQAuAGkAZAAgAC0AYQBuAGQAIAAkAF8ALgBDAHIAZQBhAHQAaQBvAG4ARABhAHQAZQAuAFQAbwBVAG4AaQB2AGUAcgBzAGEAbABUAGkAbQBlACgAKQAuAFQAaQBjAGsAcwAuAFQAbwBTAHQAcgBpAG4AZwAoACkAIAAtAGUAcQAgACQAZQBuAHQAcgB5AC4AYgBvAHIAbgAgAH0AKQB9AAoAZABvACAAewAKACAAIAAkAGIAZQBmAG8AcgBlAD0AJABvAHcAbgBlAGQALgBDAG8AdQBuAHQACgAgACAAJABpAGQAcwA9AEAAKAAkAG8AdwBuAGUAZAAgAHwAIABGAG8AcgBFAGEAYwBoAC0ATwBiAGoAZQBjAHQAIABQAHIAbwBjAGUAcwBzAEkAZAApAAoAIAAgACQAbwB3AG4AZQBkAD0AQAAoACQAbwB3AG4AZQBkACsAQAAoACQAaQB0AGUAbQBzACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAgACQAaQBkAHMAIAAtAGMAbwBuAHQAYQBpAG4AcwAgACQAXwAuAFAAYQByAGUAbgB0AFAAcgBvAGMAZQBzAHMASQBkACAAfQApACAAfAAgAFMAbwByAHQALQBPAGIAagBlAGMAdAAgAFAAcgBvAGMAZQBzAHMASQBkACAALQBVAG4AaQBxAHUAZQApAAoAfQAgAHcAaABpAGwAZQAoACQAYgBlAGYAbwByAGUAIAAtAG4AZQAgACQAbwB3AG4AZQBkAC4AQwBvAHUAbgB0ACkACgAjACAAQwBJAE0AIABjAGEAbgAgAHIAZQB0AGEAaQBuACAAYQAgAHQAZQByAG0AaQBuAGEAdABlAGQAIABwAHIAbwBjAGUAcwBzACAAdwBoAGkAbABlACAAVwBpAG4AZABvAHcAcwAgAGgAYQBzACAAYQBsAHIAZQBhAGQAeQAgAHMAaQBnAG4AYQBsAGwAZQBkACAAaQB0AHMAIABoAGEAbgBkAGwAZQAuAAoAIwAgAEsAZQBlAHAAIAB0AGgAZQAgAEMASQBNACAAUABJAEQALwBiAGkAcgB0AGgAIABvAHcAbgBlAHIAcwBoAGkAcAAgAGcAdQBhAHIAZAAsACAAdABoAGUAbgAgAGMAbwBuAHMAdQBsAHQAIAB0AGgAZQAgAE8AUwAgAGYAbwByACAAbABpAHYAZQBuAGUAcwBzAC4ACgBmAHUAbgBjAHQAaQBvAG4AIABUAGUAcwB0AC0ATwB3AG4AZQBkAEEAbABpAHYAZQAoACQAZQBuAHQAcgB5ACwAJABzAG4AYQBwAHMAaABvAHQAKQB7AAoAIAAgAGkAZgAoAEAAKAAkAHMAbgBhAHAAcwBoAG8AdAAgAHwAIABXAGgAZQByAGUALQBPAGIAagBlAGMAdAAgAHsAIAAkAF8ALgBQAHIAbwBjAGUAcwBzAEkAZAAgAC0AZQBxACAAJABlAG4AdAByAHkALgBpAGQAIAAtAGEAbgBkACAAJABfAC4AQwByAGUAYQB0AGkAbwBuAEQAYQB0AGUALgBUAG8AVQBuAGkAdgBlAHIAcwBhAGwAVABpAG0AZQAoACkALgBUAGkAYwBrAHMALgBUAG8AUwB0AHIAaQBuAGcAKAApACAALQBlAHEAIAAkAGUAbgB0AHIAeQAuAGIAbwByAG4AIAB9ACkALgBDAG8AdQBuAHQAIAAtAGUAcQAgADAAKQB7AHIAZQB0AHUAcgBuACAAJABmAGEAbABzAGUAfQAKACAAIAAkAGgAYQBuAGQAbABlAD0AJABuAHUAbABsAAoAIAAgAHQAcgB5AHsAJABoAGEAbgBkAGwAZQA9AFsAUwB5AHMAdABlAG0ALgBEAGkAYQBnAG4AbwBzAHQAaQBjAHMALgBQAHIAbwBjAGUAcwBzAF0AOgA6AEcAZQB0AFAAcgBvAGMAZQBzAHMAQgB5AEkAZAAoAFsAaQBuAHQAXQAkAGUAbgB0AHIAeQAuAGkAZAApADsAcgBlAHQAdQByAG4AIAAhACQAaABhAG4AZABsAGUALgBIAGEAcwBFAHgAaQB0AGUAZAB9AAoAIAAgAGMAYQB0AGMAaAAgAFsAUwB5AHMAdABlAG0ALgBBAHIAZwB1AG0AZQBuAHQARQB4AGMAZQBwAHQAaQBvAG4AXQB7AHIAZQB0AHUAcgBuACAAJABmAGEAbABzAGUAfQAKACAAIABmAGkAbgBhAGwAbAB5AHsAaQBmACgAJABoAGEAbgBkAGwAZQApAHsAJABoAGEAbgBkAGwAZQAuAEQAaQBzAHAAbwBzAGUAKAApAH0AfQAKAH0ACgAkAGkAZABlAG4AdABpAHQAaQBlAHMAPQBAACgAJABvAHcAbgBlAGQAIAB8ACAARgBvAHIARQBhAGMAaAAtAE8AYgBqAGUAYwB0ACAAewAgAEAAewBpAGQAPQAkAF8ALgBQAHIAbwBjAGUAcwBzAEkAZAA7AGIAbwByAG4APQAkAF8ALgBDAHIAZQBhAHQAaQBvAG4ARABhAHQAZQAuAFQAbwBVAG4AaQB2AGUAcgBzAGEAbABUAGkAbQBlACgAKQAuAFQAaQBjAGsAcwAuAFQAbwBTAHQAcgBpAG4AZwAoACkAfQAgAH0AKQAKAGkAZgAoACQAdAByAHUAZQAgAC0AYQBuAGQAIAAkAGkAZABlAG4AdABpAHQAaQBlAHMALgBDAG8AdQBuAHQAIAAtAGcAdAAgADAAKQB7AAoAIAAgAGYAbwByAGUAYQBjAGgAKAAkAGUAbgB0AHIAeQAgAGkAbgAgACgAJABpAGQAZQBuAHQAaQB0AGkAZQBzACAAfAAgAFMAbwByAHQALQBPAGIAagBlAGMAdAAgAGIAbwByAG4AIAAtAEQAZQBzAGMAZQBuAGQAaQBuAGcAKQApAHsACgAgACAAIAAgACQAbABpAHYAZQA9AEcAZQB0AC0AQwBpAG0ASQBuAHMAdABhAG4AYwBlACAAVwBpAG4AMwAyAF8AUAByAG8AYwBlAHMAcwAgAC0ARgBpAGwAdABlAHIAIAAoACcAUAByAG8AYwBlAHMAcwBJAGQAPQAnACsAJABlAG4AdAByAHkALgBpAGQAKQAKACAAIAAgACAAaQBmACgAJABsAGkAdgBlACAALQBhAG4AZAAgACQAbABpAHYAZQAuAEMAcgBlAGEAdABpAG8AbgBEAGEAdABlAC4AVABvAFUAbgBpAHYAZQByAHMAYQBsAFQAaQBtAGUAKAApAC4AVABpAGMAawBzAC4AVABvAFMAdAByAGkAbgBnACgAKQAgAC0AZQBxACAAJABlAG4AdAByAHkALgBiAG8AcgBuACkAewB0AHIAeQB7ACQAbgB1AGwAbAA9AEkAbgB2AG8AawBlAC0AQwBpAG0ATQBlAHQAaABvAGQAIAAtAEkAbgBwAHUAdABPAGIAagBlAGMAdAAgACQAbABpAHYAZQAgAC0ATQBlAHQAaABvAGQATgBhAG0AZQAgAFQAZQByAG0AaQBuAGEAdABlAH0AYwBhAHQAYwBoAHsAfQB9AAoAIAAgAH0ACgAgACAAJABkAGUAYQBkAGwAaQBuAGUAPQBbAEQAYQB0AGUAVABpAG0AZQBdADoAOgBVAHQAYwBOAG8AdwAuAEEAZABkAFMAZQBjAG8AbgBkAHMAKAAxACkACgAgACAAZABvACAAewAKACAAIAAgACAAJABpAHQAZQBtAHMAPQBAACgARwBlAHQALQBDAGkAbQBJAG4AcwB0AGEAbgBjAGUAIABXAGkAbgAzADIAXwBQAHIAbwBjAGUAcwBzACAALQBQAHIAbwBwAGUAcgB0AHkAIABQAHIAbwBjAGUAcwBzAEkAZAAsAFAAYQByAGUAbgB0AFAAcgBvAGMAZQBzAHMASQBkACwAQwByAGUAYQB0AGkAbwBuAEQAYQB0AGUALABDAG8AbQBtAGEAbgBkAEwAaQBuAGUALABOAGEAbQBlACkACgAgACAAIAAgACQAcgBlAG0AYQBpAG4AaQBuAGcAPQBAACgAJABpAGQAZQBuAHQAaQB0AGkAZQBzACAAfAAgAFcAaABlAHIAZQAtAE8AYgBqAGUAYwB0ACAAewAgAFQAZQBzAHQALQBPAHcAbgBlAGQAQQBsAGkAdgBlACAAJABfACAAJABpAHQAZQBtAHMAIAB9ACkACgAgACAAIAAgAGkAZgAoACQAcgBlAG0AYQBpAG4AaQBuAGcALgBDAG8AdQBuAHQAIAAtAGUAcQAgADAAKQB7AGIAcgBlAGEAawB9AAoAIAAgACAAIABTAHQAYQByAHQALQBTAGwAZQBlAHAAIAAtAE0AaQBsAGwAaQBzAGUAYwBvAG4AZABzACAANQAwAAoAIAAgAH0AIAB3AGgAaQBsAGUAKABbAEQAYQB0AGUAVABpAG0AZQBdADoAOgBVAHQAYwBOAG8AdwAgAC0AbAB0ACAAJABkAGUAYQBkAGwAaQBuAGUAKQAKACAAIAAkAGkAZABlAG4AdABpAHQAaQBlAHMAPQAkAHIAZQBtAGEAaQBuAGkAbgBnAAoAfQAKAEMAbwBuAHYAZQByAHQAVABvAC0ASgBzAG8AbgAgAC0AQwBvAG0AcAByAGUAcwBzACAALQBJAG4AcAB1AHQATwBiAGoAZQBjAHQAIABAACgAJABpAGQAZQBuAHQAaQB0AGkAZQBzACkACgA=
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    ChildProcess.exithandler (node:child_process:417:12)
+    ChildProcess.emit (node:events:519:28)
+    maybeClose (node:internal/child_process:1101:16)
+    ChildProcess._handle.onexit (node:internal/child_process:304:5)
+  ...
+# Subtest: pending dialog cancel.preventDefault consumes repeated back without closing, navigating or exiting
+not ok 61 - pending dialog cancel.preventDefault consumes repeated back without closing, navigating or exiting
+  ---
+  duration_ms: 32607.454
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\mobile\\tests\\back-navigation.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated Chrome process did not exit'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:92:41
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/tests/back-navigation.test.mjs:98:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: timetable cleanup runs once through native cancel, with fallback hook and cancellation guard
+not ok 62 - timetable cleanup runs once through native cancel, with fallback hook and cancellation guard
+  ---
+  duration_ms: 32996.7598
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\mobile\\tests\\back-navigation.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: 'Isolated Chrome process did not exit'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:92:41
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/tests/back-navigation.test.mjs:117:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: back closes the topmost modal before changing page
+ok 63 - back closes the topmost modal before changing page
+  ---
+  duration_ms: 1.8463
+  type: 'test'
+  ...
+# Subtest: back returns to the configured default page when away from it
+ok 64 - back returns to the configured default page when away from it
+  ---
+  duration_ms: 0.5693
+  type: 'test'
+  ...
+# Subtest: back exits the app on the configured default page
+ok 65 - back exits the app on the configured default page
+  ---
+  duration_ms: 0.543
+  type: 'test'
+  ...
+# Subtest: creates and validates an application backup document
+ok 66 - creates and validates an application backup document
+  ---
+  duration_ms: 2.3783
+  type: 'test'
+  ...
+# Subtest: rejects malformed backups without accepting partial state
+ok 67 - rejects malformed backups without accepting partial state
+  ---
+  duration_ms: 0.3994
+  type: 'test'
+  ...
+# Subtest: creates one automatic backup per local calendar date
+ok 68 - creates one automatic backup per local calendar date
+  ---
+  duration_ms: 0.3696
+  type: 'test'
+  ...
+# Subtest: creates at most one daily backup for the same date
+ok 69 - creates at most one daily backup for the same date
+  ---
+  duration_ms: 3.5004
+  type: 'test'
+  ...
+# Subtest: exports current state through filesystem and share
+ok 70 - exports current state through filesystem and share
+  ---
+  duration_ms: 2.7639
+  type: 'test'
+  ...
+# Subtest: rejects malformed import before touching current data
+ok 71 - rejects malformed import before touching current data
+  ---
+  duration_ms: 1.5464
+  type: 'test'
+  ...
+# Subtest: creates a current backup before replacing data on valid import
+ok 72 - creates a current backup before replacing data on valid import
+  ---
+  duration_ms: 0.7622
+  type: 'test'
+  ...
+# Subtest: mobile entry preserves the original UI and adds native bootstrap
+ok 73 - mobile entry preserves the original UI and adds native bootstrap
+  ---
+  duration_ms: 6.2914
+  type: 'test'
+  ...
+# Subtest: mobile entry is offline-ready and has touch-safe narrow layout rules
+ok 74 - mobile entry is offline-ready and has touch-safe narrow layout rules
+  ---
+  duration_ms: 5.4869
+  type: 'test'
+  ...
+# Subtest: mobile source ships the classic settings runtime referenced by its synced HTML
+ok 75 - mobile source ships the classic settings runtime referenced by its synced HTML
+  ---
+  duration_ms: 5.5032
+  type: 'test'
+  ...
+# Subtest: initializes SQLite schema and returns default state when empty
+ok 76 - initializes SQLite schema and returns default state when empty
+  ---
+  duration_ms: 4.8522
+  type: 'test'
+  ...
+# Subtest: serializes immediate saves and writes each snapshot in order
+ok 77 - serializes immediate saves and writes each snapshot in order
+  ---
+  duration_ms: 8.7698
+  type: 'test'
+  ...
+# Subtest: replaces the database inside one transaction
+ok 78 - replaces the database inside one transaction
+  ---
+  duration_ms: 3.2153
+  type: 'test'
+  ...
+# Subtest: normalizes every persisted record with stable id and timestamps
+ok 79 - normalizes every persisted record with stable id and timestamps
+  ---
+  duration_ms: 4.4304
+  type: 'test'
+  ...
+# Subtest: round trips the existing front-end state shape through entity rows
+ok 80 - round trips the existing front-end state shape through entity rows
+  ---
+  duration_ms: 10.1701
+  type: 'test'
+  ...
+# Subtest: stamps changed records while preserving createdAt and removes deleted rows
+ok 81 - stamps changed records while preserving createdAt and removes deleted rows
+  ---
+  duration_ms: 5.4425
+  type: 'test'
+  ...
+# Subtest: mobile SQLite rows preserve timetable semester and course records
+ok 82 - mobile SQLite rows preserve timetable semester and course records
+  ---
+  duration_ms: 47.2364
+  type: 'test'
+  ...
+# Subtest: normalizing legacy mobile state adds an empty timetable without dropping existing data
+ok 83 - normalizing legacy mobile state adds an empty timetable without dropping existing data
+  ---
+  duration_ms: 0.9835
+  type: 'test'
+  ...
+# Subtest: mobile SQLite rows preserve editable timetable plans and their selected state
+ok 84 - mobile SQLite rows preserve editable timetable plans and their selected state
+  ---
+  duration_ms: 2.8786
+  type: 'test'
+  ...
+# Subtest: writes a JSON timetable into cache then invokes the native share sheet
+ok 85 - writes a JSON timetable into cache then invokes the native share sheet
+  ---
+  duration_ms: 7.9445
+  type: 'test'
+  ...
+# Subtest: shares generated PNG from cache as binary without UTF8 encoding
+ok 86 - shares generated PNG from cache as binary without UTF8 encoding
+  ---
+  duration_ms: 24.1054
+  type: 'test'
+  ...
+# Subtest: image sharing refuses invalid base64 before touching the filesystem
+ok 87 - image sharing refuses invalid base64 before touching the filesystem
+  ---
+  duration_ms: 1.052
+  type: 'test'
+  ...
+# Subtest: generic share preserves base64 bytes and uses Share.files for image/png
+ok 88 - generic share preserves base64 bytes and uses Share.files for image/png
+  ---
+  duration_ms: 1.7768
+  type: 'test'
+  ...
+# Subtest: generic share preserves base64 bytes and uses Share.files for text/plain
+ok 89 - generic share preserves base64 bytes and uses Share.files for text/plain
+  ---
+  duration_ms: 0.8897
+  type: 'test'
+  ...
+# Subtest: generic share preserves base64 bytes and uses Share.files for application/json
+ok 90 - generic share preserves base64 bytes and uses Share.files for application/json
+  ---
+  duration_ms: 0.4561
+  type: 'test'
+  ...
+# Subtest: generic filenames are path-safe with exactly one MIME-selected extension
+ok 91 - generic filenames are path-safe with exactly one MIME-selected extension
+  ---
+  duration_ms: 1.8376
+  type: 'test'
+  ...
+# Subtest: generic PNG validation accepts multi-megabyte exports without regexp stack overflow
+ok 92 - generic PNG validation accepts multi-megabyte exports without regexp stack overflow
+  ---
+  duration_ms: 124.6658
+  type: 'test'
+  ...
+# Subtest: generic sharing rejects nonallowlisted MIME and malformed base64 before cache or share calls
+ok 93 - generic sharing rejects nonallowlisted MIME and malformed base64 before cache or share calls
+  ---
+  duration_ms: 24.2053
+  type: 'test'
+  ...
+# Subtest: generic sharing waits for cache write and then native share completion
+ok 94 - generic sharing waits for cache write and then native share completion
+  ---
+  duration_ms: 51.8497
+  type: 'test'
+  ...
+# Subtest: generic cache failure or missing URI never invokes share
+ok 95 - generic cache failure or missing URI never invokes share
+  ---
+  duration_ms: 1.3823
+  type: 'test'
+  ...
+# Subtest: generic share cancellation and errors propagate without a fake success result
+ok 96 - generic share cancellation and errors propagate without a fake success result
+  ---
+  duration_ms: 0.8033
+  type: 'test'
+  ...
+# Subtest: native storage facade exposes shareTimetableFile forwarding the payload and native result
+ok 97 - native storage facade exposes shareTimetableFile forwarding the payload and native result
+  ---
+  duration_ms: 146.9466
+  type: 'test'
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 93
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 287184.9995

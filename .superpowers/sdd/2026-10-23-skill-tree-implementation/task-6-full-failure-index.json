@@ -1,0 +1,232 @@
+[
+  {
+    "tapNumber": 184,
+    "name": "save-voice only acknowledges the submitted snapshot, never edits made while awaiting",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-settings-review.test.mjs:27:3",
+    "error": "'Windows owned-process snapshot failed: {\"code\":null,\"killed\":true,\"signal\":\"SIGTERM\",\"durationMs\":15273,\"stderr\":\"\"}'",
+    "classification": "Windows process shell failure"
+  },
+  {
+    "tapNumber": 200,
+    "name": "page embedded icon stays hit-testable at desktop mobile and zoom without viewport anchoring",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-settings-ui.test.mjs:54:1",
+    "error": "'Windows owned-process termination failed: {\"code\":null,\"killed\":true,\"signal\":\"SIGTERM\",\"durationMs\":15306,\"stderr\":\"\"}'",
+    "classification": "Windows process shell failure"
+  },
+  {
+    "tapNumber": 229,
+    "name": "requested preferences support style rename/delete, preset restore and a soft rectangular apply control",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-settings-ui.test.mjs:296:1",
+    "error": "|-",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 272,
+    "name": "star launcher keeps its icon with a muted lavender slate palette in both schemes",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-window.test.mjs:107:1",
+    "error": "|-",
+    "classification": "pre-feature color contract mismatch"
+  },
+  {
+    "tapNumber": 299,
+    "name": "real service browser voice contract fills recognized text without remote STT or implicit send",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-window.test.mjs:461:1",
+    "error": "'{\"exceptionId\":1,\"text\":\"Uncaught (in promise) TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"objectId\":\"227027412632514456.35.1\"}}'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 300,
+    "name": "real service selector refuses unconfigured model when saved STT is off without requesting microphone",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-window.test.mjs:472:1",
+    "error": "'{\"exceptionId\":2,\"text\":\"Uncaught (in promise) TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"objectId\":\"227027412632514456.36.1\"}}'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 301,
+    "name": "real service selector permits explicitly consented browser choice while saved STT is off",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-window.test.mjs:487:1",
+    "error": "'{\"exceptionId\":3,\"text\":\"Uncaught (in promise) TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"objectId\":\"227027412632514456.37.1\"}}'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 302,
+    "name": "real service model voice contract receives endpoint-bound one-time consent and never persists it",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-window.test.mjs:501:1",
+    "error": "'{\"exceptionId\":4,\"text\":\"Uncaught (in promise) TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"objectId\":\"227027412632514456.38.1\"}}'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 303,
+    "name": "voice settings revocation cancels fully recorded real service STT and ignores late transcript",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-window.test.mjs:524:1",
+    "error": "'{\"exceptionId\":5,\"text\":\"Uncaught (in promise) TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"objectId\":\"227027412632514456.39.1\"}}'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 350,
+    "name": "browser recognition end preserves final segments and discards unfinished interim text",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-advisor-window.test.mjs:1007:1",
+    "error": "'{\"exceptionId\":6,\"text\":\"Uncaught (in promise) TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"lineNumber\":0,\"columnNumber\":0,\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:60118/ai-advisor-service.mjs\",\"objectId\":\"227027412632514456.91.1\"}}'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 513,
+    "name": "each report block shows only latest approved red ink for that range; summary preserves complete immutable history",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\ai-report-analysis.test.mjs:140:1",
+    "error": "|-",
+    "classification": "pre-feature color contract mismatch"
+  },
+  {
+    "tapNumber": 647,
+    "name": "real XLSX with formatted time cells, AI and backup import reach persisted plan",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\import-center-browser.test.mjs:36:1",
+    "error": "'Timed out waiting for !!document.querySelector(\"[data-backup-plan]\")'",
+    "classification": "unresolved behavior",
+    "diagnosticAttribution": "Existing appearance change listener clears the same connected file input. Eight readiness controls plus actual preTask3 no-skill host reproduce; memory-only removal restores PDF selection/parsing. Original business assertion remains failed."
+  },
+  {
+    "tapNumber": 648,
+    "name": "real local text PDF parses offline, including a single period",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\import-center-browser.test.mjs:44:1",
+    "error": "'请先选择文件'",
+    "classification": "unresolved behavior",
+    "diagnosticAttribution": "Existing appearance change listener clears the same connected file input. Eight readiness controls plus actual preTask3 no-skill host reproduce; memory-only removal restores PDF selection/parsing. Original business assertion remains failed."
+  },
+  {
+    "tapNumber": 650,
+    "name": "text PDF column table imports course rows",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\import-center-browser.test.mjs:47:1",
+    "error": "'请先选择文件'",
+    "classification": "unresolved behavior",
+    "diagnosticAttribution": "Existing appearance change listener clears the same connected file input. Eight readiness controls plus actual preTask3 no-skill host reproduce; memory-only removal restores PDF selection/parsing. Original business assertion remains failed."
+  },
+  {
+    "tapNumber": 651,
+    "name": "full backup restoration saves recovery copy and malformed backup never overwrites",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\import-center-browser.test.mjs:49:1",
+    "error": "'Timed out waiting for !!document.querySelector(\"[data-import-action=backup-restore]\")'",
+    "classification": "unresolved behavior",
+    "diagnosticAttribution": "Existing appearance change listener clears the same connected file input. Eight readiness controls plus actual preTask3 no-skill host reproduce; memory-only removal restores PDF selection/parsing. Original business assertion remains failed."
+  },
+  {
+    "tapNumber": 657,
+    "name": "backup accepts actual version 1 format while rejecting corrupt time cards",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\import-center.test.mjs:35:1",
+    "error": "'备份提醒：重要日子格式无效'",
+    "classification": "unresolved behavior",
+    "diagnosticAttribution": "Current and saved integration importer both reject the same empty-date legacy keyDates using shared unchanged-by-feature reminder validator; old backup remains incompatible."
+  },
+  {
+    "tapNumber": 681,
+    "name": "workspace backup UI preserves live drafts, additive restore, binary, citations and transactional rollback",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-backup-browser.test.mjs:6:1",
+    "error": "\"ENOENT: no such file or directory, open 'E:\\\\Projects\\\\知星MindStellar\\\\web\\\\docs\\\\qa\\\\2026-10-17-knowledge-backup-desktop.png'\"",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 692,
+    "name": "integrated preview, selected replacement, AI draft apply, annotations and save",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-editing-integration-browser.test.mjs:2:1",
+    "error": "\"ENOENT: no such file or directory, open 'E:\\\\Projects\\\\知星MindStellar\\\\web\\\\docs\\\\qa\\\\2026-10-18-knowledge-preview-desktop.png'\"",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 693,
+    "name": "comments 1-3: core plugin sidebar, separated actions and in-app knowledge navigation",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-embedded-shell.test.mjs:2:1",
+    "error": "\"ENOENT: no such file or directory, open 'E:\\\\Projects\\\\知星MindStellar\\\\web\\\\docs\\\\qa\\\\knowledge-plugins-desktop.png'\"",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 716,
+    "name": "official local server serves workspace styles, legacy route and sends using the shared configured provider",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-formal-server.test.mjs:7:1",
+    "error": "\"ENOENT: no such file or directory, open 'E:\\\\Projects\\\\知星MindStellar\\\\web\\\\docs\\\\qa\\\\2026-10-17-knowledge-ai-desktop.png'\"",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 717,
+    "name": "CSV, code, math and EPUB render, retrieve, export and reopen in the integrated workspace",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-formats-browser.test.mjs:3:1",
+    "error": "\"ENOENT: no such file or directory, open 'E:\\\\Projects\\\\知星MindStellar\\\\web\\\\docs\\\\qa\\\\knowledge-formats-desktop.png'\"",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 722,
+    "name": "comments 1,2,4-8: compact controls, search/replace, selected passage and file references",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-integration-ui.test.mjs:2:1",
+    "error": "\"ENOENT: no such file or directory, open 'E:\\\\Projects\\\\知星MindStellar\\\\web\\\\docs\\\\qa\\\\2026-10-17-knowledge-integration-desktop.png'\"",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 723,
+    "name": "embedded dock, resizing, composer placement, tool result navigation and themes",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-layout-browser.test.mjs:2:1",
+    "error": "\"ENOENT: no such file or directory, open 'E:\\\\Projects\\\\知星MindStellar\\\\web\\\\docs\\\\qa\\\\2026-10-18-knowledge-main-dock.png'\"",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 749,
+    "name": "empty and heading-only Markdown previews are faithful, live preview includes all chapters",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-preview-fidelity-browser.test.mjs:9:1",
+    "error": "\"ENOENT: no such file or directory, open 'E:\\\\Projects\\\\知星MindStellar\\\\web\\\\docs\\\\qa\\\\2026-10-18-preview-fidelity.png'\"",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 766,
+    "name": "blocked v1 upgrade explains recovery and never presents an empty writable workspace",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-storage-browser.test.mjs:2:1",
+    "error": "'Timed out waiting for document.querySelector(\"#toast\")?.hidden===false'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 767,
+    "name": "formal workspace saves notes and media across reload, preserves legacy data and fits small screens",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\knowledge-workspace-browser.test.mjs:8:1",
+    "error": "'Timed out waiting for !!window.knowledgeWorkspace'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 101,
+    "name": "tests\\\\reminders-actions-browser.test.mjs",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\reminders-actions-browser.test.mjs:1:1",
+    "error": "'test failed'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 105,
+    "name": "tests\\\\reminders-browser.test.mjs",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\reminders-browser.test.mjs:1:1",
+    "error": "'test failed'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 110,
+    "name": "tests\\\\reminders-important-inline-browser.test.mjs",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\reminders-important-inline-browser.test.mjs:1:1",
+    "error": "'test failed'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 114,
+    "name": "tests\\\\reminders-none-browser.test.mjs",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\reminders-none-browser.test.mjs:1:1",
+    "error": "'test failed'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 116,
+    "name": "tests\\\\reminders-redesign.test.mjs",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\reminders-redesign.test.mjs:1:1",
+    "error": "'test failed'",
+    "classification": "fixture corrected; targeted verification recorded separately"
+  },
+  {
+    "tapNumber": 1060,
+    "name": "report image can be copied from local runtime with network blocked",
+    "location": "E:\\\\Projects\\\\知星MindStellar\\\\web\\\\tests\\\\workspace-refresh-browser.test.mjs:75:1",
+    "error": "|-",
+    "classification": "unresolved behavior",
+    "diagnosticAttribution": "Current and saved preTask3 full runtime hosts both await export and catch unsupported CSS color function before Canvas/Blob; clipboard never called. Existing renderer compatibility failure."
+  }
+]

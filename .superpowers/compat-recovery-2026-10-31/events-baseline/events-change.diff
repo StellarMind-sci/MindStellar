@@ -1,0 +1,52 @@
+diff --git "a/.superpowers\\compat-recovery-2026-10-31\\events-baseline\\reminders-backup.mjs" b/web/modules/reminders-backup.mjs
+index 8b6d20a..612f1de 100644
+--- "a/.superpowers\\compat-recovery-2026-10-31\\events-baseline\\reminders-backup.mjs"
++++ b/web/modules/reminders-backup.mjs
+@@ -12,7 +12,7 @@ function prefs(value){if(!object(value))fail('偏好须为对象');for(const nam
+ export function validateReminderBackup(data){
+  if(!object(data))fail('数据须为对象');
+  for(const [key,fields] of [['tasks',['deadlineTime']],['events',['startTime','endTime']]])for(const item of data[key]||[])for(const field of fields)if(item[field]!==undefined&&item[field]!==''&&!clock(item[field]))fail(field+' 钟点无效');
+- for(const day of data.keyDates||[]){if(!object(day)||typeof day.label!=='string'||!parseDate(day.date))fail('重要日子格式无效');if(day.id!==undefined&&!id(day.id))fail('重要日子标识无效');}
++ for(const day of data.keyDates||[]){if(!object(day)||typeof day.label!=='string')fail('重要事件格式无效，请检查事件名称');if(day.date!==''&&(typeof day.date!=='string'||!parseDate(day.date)))fail('重要事件日期无效，请重新选择有效日期，或清空日期设为待定');if(day.id!==undefined&&!id(day.id))fail('重要事件标识无效，请检查事件记录');}
+  if(data.reminders===undefined)return data;
+  const r=data.reminders;if(!object(r)||r.version!==1)fail('不支持的版本');
+  if(!Array.isArray(r.rules)||!Array.isArray(r.history))fail('规则和历史须为数组');
+diff --git "a/.superpowers\\compat-recovery-2026-10-31\\events-baseline\\reminders-ui.mjs" b/web/modules/reminders-ui.mjs
+index 98bc5ec..dbf9e39 100644
+--- "a/.superpowers\\compat-recovery-2026-10-31\\events-baseline\\reminders-ui.mjs"
++++ b/web/modules/reminders-ui.mjs
+@@ -111,7 +111,7 @@ function createReminderUI(api, actions) {
+     for(const [key,draft] of eventDrafts)if(draft.isNew&&!rows.some(row=>row.key===key))rows.push({key,item:draft});
+     const rowMarkup=({key,item,index})=>{
+       const draft=eventDrafts.get(key);
+-      if(draft)return `<article class="reminder-important-row is-editing" data-important-row="${E(key)}"><form data-important-form="${E(key)}"><div class="reminder-important-inputs"><label>名称${input('label','text',draft.label,'required maxlength="120" placeholder="事件名称"')}</label><label>日期${input('date','date',draft.date,'required')}</label></div><div class="reminder-important-actions"><button class="reminder-icon-button reminder-primary" data-important-save aria-label="保存重要事件" title="保存">${icon('save')}</button><button type="button" class="reminder-icon-button" data-important-cancel aria-label="取消编辑重要事件" title="取消">${icon('close')}</button></div><p data-important-error role="alert" class="reminder-error">${E(draft.error || '')}</p></form></article>`;
++      if(draft)return `<article class="reminder-important-row is-editing" data-important-row="${E(key)}"><form data-important-form="${E(key)}"><div class="reminder-important-inputs"><label>名称${input('label','text',draft.label,'required maxlength="120" placeholder="事件名称"')}</label><label>日期${input('date','date',draft.date)}</label></div><div class="reminder-important-actions"><button class="reminder-icon-button reminder-primary" data-important-save aria-label="保存重要事件" title="保存">${icon('save')}</button><button type="button" class="reminder-icon-button" data-important-cancel aria-label="取消编辑重要事件" title="取消">${icon('close')}</button></div><p data-important-error role="alert" class="reminder-error">${E(draft.error || '')}</p></form></article>`;
+       return `<article class="reminder-important-row" data-important-row="${E(key)}"><span class="reminder-source-icon">${icon('calendar')}</span><div class="reminder-card-body"><strong>${E(item.label || '未命名事件')}</strong><span class="reminder-muted">${E(item.date || '未设置日期')}</span></div><div class="reminder-important-actions"><button class="reminder-icon-button" data-important-remind="${E(key)}" ${item.date&&item.id!==undefined?'':'disabled'} aria-label="设置 ${E(item.label)} 提醒" title="${item.date?'设置提醒':'请先设置日期'}">${icon('bell')}</button><button class="reminder-icon-button" data-important-edit="${E(key)}" aria-label="编辑 ${E(item.label)}" title="编辑重要事件">${icon('edit')}</button><button class="reminder-icon-button reminder-delete" data-important-delete="${E(key)}" aria-label="删除 ${E(item.label)}" title="删除重要事件">${icon('trash')}</button></div></article>`;
+     };
+     container.innerHTML=rows.map(rowMarkup).join('') || '<p class="reminder-muted reminder-important-empty">点击右上角 + 添加考试、生日或纪念日。</p>';
+@@ -133,7 +133,7 @@ function createReminderUI(api, actions) {
+       form.onsubmit=async event=>{
+         event.preventDefault();if(draft.saving)return;
+         draft.label=form.elements.label.value.trim();draft.date=form.elements.date.value;
+-        if(!draft.label || !parseDate(draft.date)){draft.error='请填写事件名称并选择有效日期';form.querySelector('[data-important-error]').textContent=draft.error;return;}
++        if(!draft.label || (draft.date!==''&&!parseDate(draft.date))){draft.error=!draft.label?'请填写事件名称':'日期无效，请重新选择有效日期，或清空日期设为待定';form.querySelector('[data-important-error]').textContent=draft.error;return;}
+         draft.saving=true;form.querySelector('[data-important-save]').disabled=true;
+         try{
+           await actions.mutate(state=>{
+diff --git "a/.superpowers\\compat-recovery-2026-10-31\\events-baseline\\\347\237\245\346\230\237MindStellar-v1.0.html" "b/web/\347\237\245\346\230\237MindStellar-v1.0.html"
+index 2cf0b78..e592f71 100644
+--- "a/.superpowers\\compat-recovery-2026-10-31\\events-baseline\\\347\237\245\346\230\237MindStellar-v1.0.html"
++++ "b/web/\347\237\245\346\230\237MindStellar-v1.0.html"
+@@ -3773,6 +3773,12 @@ async function saveKeyDates() {
+   captureKeyDatesDraft();
+   const next=v1KeyDatesDraft.filter(item=>item.label||item.date);
+   if(next.some(item=>!item.label)){toast('请填写事件名称，或删除空白事件。');return false;}
++  if(next.some(item=>{
++    if(item.date==='')return false;
++    if(typeof item.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date))return true;
++    const [year,month,day]=item.date.split('-').map(Number),date=new Date(year,month-1,day,12);
++    return date.getFullYear()!==year||date.getMonth()!==month-1||date.getDate()!==day;
++  })){toast('重要事件日期无效，请重新选择有效日期，或清空日期设为待定。');return false;}
+   try{
+     await window.__mindstellarExperienceApi.commit(draft=>{draft.keyDates=structuredClone(next);});
+     v1KeyDatesDraft=null;renderCountdownBar();renderImportantEvents();closeModal('key-dates-modal');toast('重要事件已更新');return true;

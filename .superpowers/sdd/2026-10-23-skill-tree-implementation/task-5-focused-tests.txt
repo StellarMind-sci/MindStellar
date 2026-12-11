@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: chunks carry stable source offsets and physical pages without splitting surrogate pairs
+ok 1 - chunks carry stable source offsets and physical pages without splitting surrogate pairs
+  ---
+  duration_ms: 2.5887
+  type: 'test'
+  ...
+# Subtest: local cosine vectors select relevant Chinese/English chunks and enforce result budget
+ok 2 - local cosine vectors select relevant Chinese/English chunks and enforce result budget
+  ---
+  duration_ms: 4.5483
+  type: 'test'
+  ...
+# Subtest: library edits compare revisions, preserve snapshots and soft-delete removes retrieval
+ok 3 - library edits compare revisions, preserve snapshots and soft-delete removes retrieval
+  ---
+  duration_ms: 10.1563
+  type: 'test'
+  ...
+# Subtest: explicit document references restrict retrieval, exact selection is frozen and invalid quotes rejected
+ok 4 - explicit document references restrict retrieval, exact selection is frozen and invalid quotes rejected
+  ---
+  duration_ms: 1.1798
+  type: 'test'
+  ...
+# Subtest: annotation and formatting validate supported values and survive readback
+ok 5 - annotation and formatting validate supported values and survive readback
+  ---
+  duration_ms: 2.3456
+  type: 'test'
+  ...
+# Subtest: cancelled retrieval never returns late content; indexing failure is visible without fabricating text
+ok 6 - cancelled retrieval never returns late content; indexing failure is visible without fabricating text
+  ---
+  duration_ms: 1.6644
+  type: 'test'
+  ...
+# Subtest: visible selections spanning bold and code can be referenced, annotated and formatted
+ok 7 - visible selections spanning bold and code can be referenced, annotated and formatted
+  ---
+  duration_ms: 1.5017
+  type: 'test'
+  ...
+# Subtest: malformed authority and allocations rejected before overwrite in web restore and native codec
+ok 8 - malformed authority and allocations rejected before overwrite in web restore and native codec
+  ---
+  duration_ms: 9.1318
+  type: 'test'
+  ...
+# Subtest: complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once
+ok 9 - complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once
+  ---
+  duration_ms: 26.6464
+  type: 'test'
+  ...
+# Subtest: optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source
+ok 10 - optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source
+  ---
+  duration_ms: 26.3016
+  type: 'test'
+  ...
+# Subtest: workspace durability failure returns created ID and retry does not create again
+ok 11 - workspace durability failure returns created ID and retry does not create again
+  ---
+  duration_ms: 3.5323
+  type: 'test'
+  ...
+# Subtest: double activation shares one create and one link
+ok 12 - double activation shares one create and one link
+  ---
+  duration_ms: 3.1948
+  type: 'test'
+  ...
+# Subtest: knowledge revocation at durable commit refuses link and retry retains document
+ok 13 - knowledge revocation at durable commit refuses link and retry retains document
+  ---
+  duration_ms: 2.966
+  type: 'test'
+  ...
+# Subtest: selection cannot apply after node revision changes during picker
+ok 14 - selection cannot apply after node revision changes during picker
+  ---
+  duration_ms: 4.1867
+  type: 'test'
+  ...
+# Subtest: explicit evidence preserves quote snapshot and captures whole current revision without library scan
+ok 15 - explicit evidence preserves quote snapshot and captures whole current revision without library scan
+  ---
+  duration_ms: 4.9128
+  type: 'test'
+  ...
+# Subtest: runtime sender freezes selected references only and never refreshes captured skill revision
+ok 16 - runtime sender freezes selected references only and never refreshes captured skill revision
+  ---
+  duration_ms: 4.0108
+  type: 'test'
+  ...
+# Subtest: parseHtmlTimetable normalizes copied table rows into standard courses
+ok 17 - parseHtmlTimetable normalizes copied table rows into standard courses
+  ---
+  duration_ms: 9.6388
+  type: 'test'
+  ...
+# Subtest: parseHtmlTimetable maps copied Chinese table headers into standard courses
+ok 18 - parseHtmlTimetable maps copied Chinese table headers into standard courses
+  ---
+  duration_ms: 5.0155
+  type: 'test'
+  ...
+# Subtest: parsePdfTimetableText parses text PDF lines into standard courses
+ok 19 - parsePdfTimetableText parses text PDF lines into standard courses
+  ---
+  duration_ms: 2.3698
+  type: 'test'
+  ...
+# Subtest: parsePdfTimetableText splits merged PDF text into separate course rows
+ok 20 - parsePdfTimetableText splits merged PDF text into separate course rows
+  ---
+  duration_ms: 0.5948
+  type: 'test'
+  ...
+# Subtest: extractPdfText preserves PDF.js line boundaries
+ok 21 - extractPdfText preserves PDF.js line boundaries
+  ---
+  duration_ms: 0.6694
+  type: 'test'
+  ...
+# Subtest: createTimetableImporter returns validated AI data and source-specific errors
+ok 22 - createTimetableImporter returns validated AI data and source-specific errors
+  ---
+  duration_ms: 1.5367
+  type: 'test'
+  ...
+# Subtest: createTimetableImporter reports PDF OCR boundary without overwriting data
+ok 23 - createTimetableImporter reports PDF OCR boundary without overwriting data
+  ---
+  duration_ms: 0.3669
+  type: 'test'
+  ...
+# Subtest: createTimetableImporter converts rejected PDF workers into a finite source error
+ok 24 - createTimetableImporter converts rejected PDF workers into a finite source error
+  ---
+  duration_ms: 0.6177
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 234.0758

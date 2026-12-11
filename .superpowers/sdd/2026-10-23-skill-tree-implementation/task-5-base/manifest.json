@@ -1,0 +1,407 @@
+[
+  {
+    "path": "mobile/src/state-codec.mjs",
+    "sha256": "F2718C2EA2F871C1F7346B56E61A8E23EBC4FF8DAC88B78DEB262B16D975C56A",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/mobile__src__state-codec.mjs"
+  },
+  {
+    "path": "mobile/tests/state-codec.test.mjs",
+    "sha256": "A2F1DB4B55D1842CF7FEFCD8753C867CF477A7BA23806A219CD3A51DC600DDE8",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/mobile__tests__state-codec.test.mjs"
+  },
+  {
+    "path": "web/知星MindStellar-v1.0.html",
+    "sha256": "85304FABCB223CA20D85B6F439E1EEE3A6F7FEA6ED0EBB6AFD69D28FBC41AFC4",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__知星MindStellar-v1.0.html"
+  },
+  {
+    "path": "web/knowledge-base.html",
+    "sha256": "204B7CE31049E1CB251468CCAB4F690B4D3DE6A7DA535B5509C696AB4C7C766C",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__knowledge-base.html"
+  },
+  {
+    "path": "web/modules/data-management.mjs",
+    "sha256": "13A02A07499E28F4D1A7BA4EA82A6FD19EBE5210E22FE1537E7CFEE5767DB7B7",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__data-management.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-advisor-ui.mjs",
+    "sha256": "50B6B64B86E24732578353F17228258726491C041C5C8F03B079C4C024E961B5",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-advisor-ui.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-advisor.mjs",
+    "sha256": "D8C2E7785031571607A107B611E8C88571BB0ED86546CF2DC5DCA770203CFB9D",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-advisor.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-backup-ui.mjs",
+    "sha256": "BE297BE0A55B2C2A72E864116BBDADB71022D3C3429EA23AD915014FDE0694D0",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-backup-ui.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-backup.mjs",
+    "sha256": "9EBD094A58678199BFF5F79F9D23DD76744FA76BC10B1C42AF6359A095AD0A32",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-backup.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-composer.mjs",
+    "sha256": "097D35FA907274C9F63EF60A6C2E5190335D3C20ACDA7737EB5DFC319C6BF63C",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-composer.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-document-runtime-entry.mjs",
+    "sha256": "E3767A629BD8A4DC16F0BA8A3FBA0658A6F1821921A2873A9D7BA66C96174DD4",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-document-runtime-entry.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-extract.mjs",
+    "sha256": "7F50CEF567AD68E3415F7E42FFAA658DE57A4EFB3154B1A7D86E9DE0989805DF",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-extract.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-file-access.mjs",
+    "sha256": "1D8703DCB71A337D0C85C0F1BB23CC21EDB921D03EB3A4F4D522F2C45FAD5361",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-file-access.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-file-tree.mjs",
+    "sha256": "35C908E68DACD62539E871BAF86856AF48F0DCE1479111BC4B3392F0328F1D6F",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-file-tree.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-formats-runtime-entry.mjs",
+    "sha256": "4309771CE20BD99F442282D7C3038A52513D66A040C452E5149065F2F50ADBCE",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-formats-runtime-entry.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-formats.mjs",
+    "sha256": "BA85C88A8F81FFF2A1CA7669956586123355D5C4A1D16A0CCBFF9E3A6F55F938",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-formats.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-import-ui.mjs",
+    "sha256": "9A55C51942E23436C875F7CC46D4648876EA971D3B4AA23AE37ED3AA872A3FF3",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-import-ui.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-layout.mjs",
+    "sha256": "2A20433CB60AD45A1FB73DCE927DBABE369FF60C71DC16479E972E1AD7EDE627",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-layout.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-library-tools.mjs",
+    "sha256": "97AAA541124DE3B8953D972D5714D99DF1575F28372050C482E56E3DC2D6DD47",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-library-tools.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-library.mjs",
+    "sha256": "A8930D3BC0A34C9C2942B44A4CD95AB4F221409C58DE5D14AAC07E2216F3C8CF",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-library.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-markup.mjs",
+    "sha256": "A7E71AA991C6DF2EDB9991F2F8D406D0A1936D62443383840C96890DD7413D03",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-markup.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-media.mjs",
+    "sha256": "AB630E7DA7C011E215B62E1DCAB350BB2F96C803C6897FA2C5EF4E7A06A34C34",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-media.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-native-workspace.mjs",
+    "sha256": "8A4F9D58DD885446EAE1656D513387B06998A2609F3B5A981A4E16A0C2E43FB7",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-native-workspace.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-native.mjs",
+    "sha256": "EEE730277278C065E3F47A56D8A674A617C41309EA28E036D1145563BFDAD74B",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-native.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-picker.mjs",
+    "sha256": "096ED48956D74BA758BEAFE090635CB1DAA59FE41D8721B63E6A7E3197E67E06",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-picker.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-proposals-ui.css",
+    "sha256": "9D745557BCE003B0A063F40FB0A3368A53D71ADAC18520D0F68844FA6ABECEC7",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-proposals-ui.css"
+  },
+  {
+    "path": "web/modules/knowledge-proposals-ui.mjs",
+    "sha256": "847D26A16DB05DB7A8831265805BCA6078C495EF46591C65236F3FF7452E5D48",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-proposals-ui.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-proposals.mjs",
+    "sha256": "7BFCE1F3C5FE34A2FF86E23A1A6CA9E1F1FAC7D1E37222D0794A7589DF7AEBC1",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-proposals.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-retrieval.mjs",
+    "sha256": "7EC9E8DBC5BFCD724984B288E8C8CFEC034EA4E068184742726823AF19B2FEBA",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-retrieval.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-search.mjs",
+    "sha256": "216F8ADAFFEFF6C99B02DE4CD10FAB9874BB714E234032A38EC21EDBED2031E8",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-search.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-source-editor.mjs",
+    "sha256": "DAA51FE8B7386E087990617DA0C7113ED169EB8A38EB3634E99A0B627F8A51A0",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-source-editor.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-text.mjs",
+    "sha256": "C6BCDF18DC4DD225EF1309B5EDB18B24F7E1278DE4BEC0794ACD97BB727778E2",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-text.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-workspace-actions.mjs",
+    "sha256": "45D91AF09AEEA60F6C844D09C274133DC895AA2B5CB4ADF1586FF9DCED1A5233",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-workspace-actions.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-workspace-store.mjs",
+    "sha256": "C3CD0D6BEB455D8DF3A319064AFED67C4443C02F8E46F7910C28524CDED2D092",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-workspace-store.mjs"
+  },
+  {
+    "path": "web/modules/knowledge-workspace.mjs",
+    "sha256": "0FEB9294C53592D7EEE58E8F561933FC847468B0323A1DF3D8654C4CBCE18289",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__knowledge-workspace.mjs"
+  },
+  {
+    "path": "web/modules/learning-workspace-runtime-entry.mjs",
+    "sha256": "E77B7B068764F9CF850B630958459BE2638E94D544EB63EAD0FCB744D4766BE7",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__learning-workspace-runtime-entry.mjs"
+  },
+  {
+    "path": "web/modules/skill-tree-advisor.mjs",
+    "sha256": "8D77CBE815374CEE6721B28A6C03D692EB71B3B48A18BA97067B504BAB545DED",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__skill-tree-advisor.mjs"
+  },
+  {
+    "path": "web/modules/skill-tree-runtime.mjs",
+    "sha256": "C1163094F92DF1042512DC097EB6B3A9BF53E3639DBFE6A1FBCB9990B3A81608",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__skill-tree-runtime.mjs"
+  },
+  {
+    "path": "web/modules/timetable-importers.mjs",
+    "sha256": "05A88E2383E77B812705F2B76B9966C743FA58FDA5EC3C788D2F37E8ADF0A2D2",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__timetable-importers.mjs"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "sha256": "212630F1D9FEDA6C7EC9BDE8182919585F7C7DC7F796714F285035217902D846",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__scripts__learning-workspace-runtime.js"
+  },
+  {
+    "path": "web/tests/data-management.test.mjs",
+    "sha256": "5C644AE2DAD6BE56CE208A3B40489EF87B940F5A8659420B4E8D2376B436FC5F",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__data-management.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-advisor-browser.test.mjs",
+    "sha256": "D28B4093D215D61BA0C162799A56A25AD99D0ABF24F21BB44D344168ED7D245A",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-advisor-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-advisor.test.mjs",
+    "sha256": "E35A3C47294F753A3CC44F8DA4527AF6B5FC8E4E11F3695E111F8F0FBAADD2CE",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-advisor.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-backup-browser.test.mjs",
+    "sha256": "978BF56430C28E28A2A1EC38BFD1ED682BC124B45E784E531E7EBDF89ED479D5",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-backup-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-backup.test.mjs",
+    "sha256": "20E6791B640497D7B5353B2D9CBDD73D255551C5C7691C71A6983F2D89893E54",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-backup.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-composer-browser.test.mjs",
+    "sha256": "C692A671F3A0CE9F33672ABE9ABF9691F433CE1D28158286EEF99C4DA0CD7C0A",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-composer-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-editing-conflicts-browser.test.mjs",
+    "sha256": "DEE44C474F2B705F3422DD08009A03BAFCD98C3ADB459F75A2981ABC80A6BE11",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-editing-conflicts-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-editing-integration-browser.test.mjs",
+    "sha256": "BCA5E80993A0AEF3783B64C472BD610B8440EB6A1A2CBF7E0587340A779E798D",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-editing-integration-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-embedded-shell.test.mjs",
+    "sha256": "09F75764F0751AEBF83BC8F000E33B779B706996B72C933B1D8B413312393D76",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-embedded-shell.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-extract.test.mjs",
+    "sha256": "D50F151FDA72B507973760C14169BEB1815387860E2A058BE44B8E454DAC9283",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-extract.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-file-access.test.mjs",
+    "sha256": "8F86CBAE3C1D6757518200A65A33B74BED35D209718BE48FFF25C0484DFED180",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-file-access.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-file-tree-browser.test.mjs",
+    "sha256": "A28524A1D66DAC292773444A509334BD3FBB89696AEC00830D5327F74E35080D",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-file-tree-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-file-tree.test.mjs",
+    "sha256": "6E6307131FB6C42585B8AE0998C56725F3A6BA9A7AFE302CB6C6E79DB139A2FE",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-file-tree.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-filesystem.test.mjs",
+    "sha256": "79C7A5A6796FE5F1DB117AD1A6CAAA0D3993E9C99C45AB5D09A425EA4C98CE01",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-filesystem.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-formal-server.test.mjs",
+    "sha256": "ABC3D0EE1DEA4214CFC0521E4543DB1BF33F5F145EA10369434A5641921BD5E3",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-formal-server.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-formats-browser.test.mjs",
+    "sha256": "BFD0618A2DCB0B1D5A6D6C0DA3FE4FA13FFFE9AD2992B02ED09D605D0206E665",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-formats-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-formats.test.mjs",
+    "sha256": "DC851CE8DBC19BA77B5BEBB425A45366FB9C4B79E9834FD0AB7210B36CF4FEB0",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-formats.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-import-browser.test.mjs",
+    "sha256": "D4C3F04676E5539BE8B857B0E48461759E70F1960E18589D97F2719124C2DC6D",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-import-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-integration-ui.test.mjs",
+    "sha256": "CF5FAB9107354FA098F9B46B323300DE07AF85959D595CCF7BF3F10E9523BF29",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-integration-ui.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-layout-browser.test.mjs",
+    "sha256": "4D39A51C0AC636537974F2C89A58BE5877165402BECF11396C4C63A2E18F6A05",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-layout-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-library-tools.test.mjs",
+    "sha256": "334D3600693929C170FC43D73597BBED7E202875598C49FA93B7FA1AEEF0EF9A",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-library-tools.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-library.test.mjs",
+    "sha256": "C7E8C50C6FC99464F4F82CC1DA7907B7A076F3EBE862059B3903EDD20AAB4F5B",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-library.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-main-advisor.test.mjs",
+    "sha256": "41A454B478519A5C75B74A970F0E88F46E3DAE42790322692AC08366F28D5A3B",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-main-advisor.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-main-browser.test.mjs",
+    "sha256": "26EACEF4FCE0433B040F8C2A63082813B2596D995912714B74C8678FBB9739D7",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-main-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-markup-browser.test.mjs",
+    "sha256": "1C981BEDC005094767C10977014A5CEB2F8716E009B89736826149E6A6D7D0BC",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-markup-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-media-save-browser.test.mjs",
+    "sha256": "AD806429843BE689D44F85F812C49B7086459D9E120EF941E899CCF3158F1366",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-media-save-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-media.test.mjs",
+    "sha256": "5B9FF917CBA3579588B21BF55F41C5A7B0B1E856F408919BB0AA2638525C0112",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-media.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-native-browser.test.mjs",
+    "sha256": "9A0887DD59DD32DD8674977D12FAFBE01B19A9ADA2A47230C98B5A2263BCF7F4",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-native-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-online-browser.test.mjs",
+    "sha256": "E239C2F2ACD094F280BECA91F18EE82737A65A0093141117F224550799B0F787",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-online-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-original-save-browser.test.mjs",
+    "sha256": "FC707AFB2A4D614CAD156619A801174EB9EDCA1BB2B74458BD49715803DA5D41",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-original-save-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-preview-fidelity-browser.test.mjs",
+    "sha256": "F8F2E623C34ED0C820919ADF2C58C078B414ECE29EDA06C218551DC63FF6F4D9",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-preview-fidelity-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-proposals-browser.test.mjs",
+    "sha256": "9EF8D688B32CC872E2037660AAB86C7FFA771BF6BE9E0652904B809A9067DD08",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-proposals-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-proposals.test.mjs",
+    "sha256": "5DBA7B95FD0DF071C923DCE5077013697923F7394DAB8107F136623EE1589B5C",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-proposals.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-public-documents.test.mjs",
+    "sha256": "7C75618FCF4601E8F00775455D4B271A285E6FBF049B9405AB763BD19583F7C6",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-public-documents.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-save-race-browser.test.mjs",
+    "sha256": "620101BDBCD43C2204B64EC90BF35AFDB2374ADC5592FCACAFBC67429D7BD4A3",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-save-race-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-search-browser.qa.mjs",
+    "sha256": "F2B98E5923D20B625948929ED4BDA53009F8AA5F6F16021D5616CCFC5D604F99",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-search-browser.qa.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-search.test.mjs",
+    "sha256": "7E0C01840FADDE132DFC4F6B56DF30C67064C9717EBEB49A309670F762AD55C0",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-search.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-storage-browser.test.mjs",
+    "sha256": "81B12A70186BC0221686FBE3B7EDDA31B96553785EB3E0B8CF3A631CB1A409F7",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-storage-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/knowledge-workspace-browser.test.mjs",
+    "sha256": "4C75096D06B9FC4702A08E3A67FADB8EA1CE742543C0ECB0FE9290C3C4C6E5FF",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__knowledge-workspace-browser.test.mjs"
+  },
+  {
+    "path": "web/tests/timetable-importers.test.mjs",
+    "sha256": "C444BF7EA6EAD941E6670BEDDB806CF1B35B760F49CD5B5EDAA966317B5D28B2",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__tests__timetable-importers.test.mjs"
+  },
+  {
+    "path": "web/modules/ai-advisor-runtime.mjs",
+    "sha256": "67E88C1FD64A99F19FA16E9080E0C422DC33819C14B1A2A43A989410EB515983",
+    "snapshot": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/web__modules__ai-advisor-runtime.mjs"
+  }
+]

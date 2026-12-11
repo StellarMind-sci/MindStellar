@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: real service browser voice contract fills recognized text without remote STT or implicit send
+ok 1 - real service browser voice contract fills recognized text without remote STT or implicit send
+  ---
+  duration_ms: 3999.6998
+  type: 'test'
+  ...
+# Subtest: real service selector refuses unconfigured model when saved STT is off without requesting microphone
+ok 2 - real service selector refuses unconfigured model when saved STT is off without requesting microphone
+  ---
+  duration_ms: 342.6245
+  type: 'test'
+  ...
+# Subtest: real service selector permits explicitly consented browser choice while saved STT is off
+ok 3 - real service selector permits explicitly consented browser choice while saved STT is off
+  ---
+  duration_ms: 542.4847
+  type: 'test'
+  ...
+# Subtest: real service model voice contract receives endpoint-bound one-time consent and never persists it
+ok 4 - real service model voice contract receives endpoint-bound one-time consent and never persists it
+  ---
+  duration_ms: 432.1389
+  type: 'test'
+  ...
+# Subtest: voice settings revocation cancels fully recorded real service STT and ignores late transcript
+ok 5 - voice settings revocation cancels fully recorded real service STT and ignores late transcript
+  ---
+  duration_ms: 257.1402
+  type: 'test'
+  ...
+# Subtest: browser recognition end preserves final segments and discards unfinished interim text
+ok 6 - browser recognition end preserves final segments and discards unfinished interim text
+  ---
+  duration_ms: 288.2687
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11445.3829

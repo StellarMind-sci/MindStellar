@@ -1,0 +1,42 @@
+[
+  {
+    "path": "web/modules/skill-tree-domain.mjs",
+    "sha256": "1B30E621F8C71E21D81E2827EC986CEA22F35CE5D783C7A2CF493D59952EA509"
+  },
+  {
+    "path": "web/modules/skill-tree-service.mjs",
+    "sha256": "4B924A445B2F83D7DB3A69211EB83CAD6D6545E911F9E872A1B3CE87F21504F6"
+  },
+  {
+    "path": "web/modules/skill-tree-backup.mjs",
+    "sha256": "5029A725FDDAC371877B27FCB8F5165DEBC749BCBC09D2D307A8B0C5F83902A7"
+  },
+  {
+    "path": "web/modules/reminders-backup.mjs",
+    "sha256": "6100236F0E32132948D57E281A97A5E035828C411C645C747695F27ED1947DCF"
+  },
+  {
+    "path": "web/modules/reminders-ui.mjs",
+    "sha256": "4A44075DA9BD09E1A6E717357C624BC48066CE46CF5595BC5295935495DCFB0D"
+  },
+  {
+    "path": "web/modules/timetable-importers.mjs",
+    "sha256": "B4785F427FBC752A3FA6CC1855A404D633AA7F1B0C634C3A7BF2B631031346B2"
+  },
+  {
+    "path": "web/modules/data-management.mjs",
+    "sha256": "BD76AE572847ED32034D043D592DB0ED9BC6EA5BC97BA0AB884BA1A25E2AEBCB"
+  },
+  {
+    "path": "web/知星MindStellar-v1.0.html",
+    "sha256": "C36222E13391FFDB28C5B328A64322990D909B42E67DBCCB369D97A5064AB2C3"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "sha256": "841886FB859D35EB636289100280F93084518E26A8346C09C277ED9B0FA1A9CB"
+  },
+  {
+    "path": "web/scripts/timetable-import-runtime.js",
+    "sha256": "35CE3229A71E2009067BBD8028BA0DCF317DE09876E85C22BF061980D57CC3A1"
+  }
+]

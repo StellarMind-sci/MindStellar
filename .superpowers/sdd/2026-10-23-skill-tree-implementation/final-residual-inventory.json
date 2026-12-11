@@ -1,0 +1,87 @@
+[
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-android-build.txt",
+    "size": 16989,
+    "sha256": "6622073749377817c4bb56f30c550cc4433a05e47d88c2e095b80aec59f3c216"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-artifact-hashes.json",
+    "size": 7554,
+    "sha256": "e01a26bbfc1dd8fd7f3386cb9feef1826f520a4732ce030bac692dfe41e870eb"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-cap-sync.txt",
+    "size": 2223,
+    "sha256": "1b1ef023957e8695aaaef0dbfc1920fb98ffe59aa2d830605b1fecbb81bb7a6f"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-changes.json",
+    "size": 1176,
+    "sha256": "16683e758b8913e2ec4ca73893e7dee465b416ac5b0a45e8fd82ed7d2a80a595"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-exits.json",
+    "size": 215,
+    "sha256": "5e34e8fdb702b3231ea6395e8a32bb3f32108e9c3247084a685da16b06838ac1"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-green-browser.txt",
+    "size": 373,
+    "sha256": "911dbc850be2b549cadb30626c2c8fee1f5e61fece0e9758a520814fb517f487"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-green-unit.txt",
+    "size": 3651,
+    "sha256": "bc651fab75fa41325cd940c81913b420bee1178883b9696bf1b8c2af0abcc0ad"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-hash-verification.txt",
+    "size": 433,
+    "sha256": "249516c5e438a309056e9993a03a3b47d22252bd399f5efd414595b146875710"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-mobile-generated.json",
+    "size": 69686,
+    "sha256": "d8acf8ccc56883e1052160b90ab6d3f062ba4199332f6d9fa0b3a977c6ab089a"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-red-browser.txt",
+    "size": 1297,
+    "sha256": "293edc37677ee04cfabe761a2fcfe6835473e9290a1b272dd280aada80ce9ae1"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-red-unit.txt",
+    "size": 2851,
+    "sha256": "b946c35dddc14bf6ea8c276f39945b15bd7cf1a13fc7754621a13486b2fcf5c1"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-report.md",
+    "size": 7127,
+    "sha256": "db1187a15333fd09cfb23e0c117c657d70fad8a58a52b5dbe9bd39c2477b239e"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-source-sync.ps1",
+    "size": 1751,
+    "sha256": "d94a0c931baff6f92821afee51a9fd4df5195ea096e614c76a98acb9f49baa86"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-source-sync.txt",
+    "size": 262,
+    "sha256": "d018bb83df94faf1503be12ade458681b8189dd3b2c3939f21c32e8a0bc5e420"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-verify-hashes.py",
+    "size": 2232,
+    "sha256": "04faa1d893d42f4520bd4aafb7a16e719ee9115f5f38ebec557685ab1e0fcd05"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-web-build.txt",
+    "size": 727,
+    "sha256": "f49f9ce26cf303c626d2d5dbec9152ff1a2b1bd37966fb44f79093c20613ee8c"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-write-report.py",
+    "size": 9601,
+    "sha256": "1bdcd98c9b332a6f0b2785448852f24ac97055ab817e2dbd931a220f3cb01eff"
+  }
+]

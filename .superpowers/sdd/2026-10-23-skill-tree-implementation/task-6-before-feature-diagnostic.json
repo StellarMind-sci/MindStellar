@@ -1,0 +1,290 @@
+[
+  {
+    "mode": "current",
+    "original": {
+      "same": true,
+      "connected": true,
+      "files": [],
+      "status": "请先选择文件",
+      "diag": {
+        "changes": [
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          }
+        ],
+        "clears": [
+          {
+            "id": "timetable-pdf-input",
+            "name": "import-course.pdf",
+            "size": 24195,
+            "stack": "Error\n    at HTMLInputElement.set [as value] (<anonymous>:1:610)\n    at HTMLDocument.<anonymous> (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:195317:42)"
+          }
+        ],
+        "errors": [],
+        "toasts": [],
+        "canvas": [],
+        "clipboard": []
+      },
+      "hasSkillRuntime": true,
+      "appearanceListenerSources": [
+        "async (e) => {\n      const el = e.target;\n      try {\n        if (el.matches(\"[data-appearance-size]\")) save({ fontSize: Number(el.value) });\n        else if (el.matches(\"[data-appearance-theme]\") && el.value !== \"\") save({ theme: [...THEME_PRESETS, ...prefs2.get().customThemes][Number(el.value)] });\n        else if (el.matches(\"[data-appearance-font]\") && el.value !== \"local\") save({ theme: { ...preview.theme, font: { kind: el.value } } });\n        else if (picker && el.matches(\".appearance-hue\")) commitColor();\n        else if (picker && el.matches(\".appearance-hex\")) {\n          if (!/^#[\\da-f]{6}$/i.test(el.value)) {\n            status(\"\\u8BF7\\u8F93\\u5165\\u516D\\u4F4D HEX \\u989C\\u8272\\uFF0C\\u4F8B\\u5982 #53B559\\u3002\");\n            el.value = preview.theme[scheme()][picker.key];\n            return;\n          }\n          picker.hsv = hexToHsv(el.value);\n          updateColor();\n          commitColor();\n        } else if (el.matches(\"[data-theme-file]\") && el.files[0]) {\n          if (el.files[0].size > 1e5) throw Error(\"\\u4E3B\\u9898\\u6587\\u4EF6\\u8FC7\\u5927\");\n          const theme = importTheme(await el.files[0].text());\n          save({ theme });\n        } else if (el.matches(\"[data-font-file]\") && el.files[0]) {\n          const file = el.files[0];\n          if (file.size > 25 * 1024 * 1024) throw Error(\"\\u5B57\\u4F53\\u4E0D\\u80FD\\u8D85\\u8FC7 25 MB\");\n          const bytes = await file.arrayBuffer();\n          validateFontBytes(bytes, file.name);\n          const id4 = crypto.randomUUID(), face = await new FontFace(\"MindStellarLocal_\" + id4, bytes).load();\n          await fonts.put({ id: id4, name: file.name, bytes });\n          document.fonts.add(face);\n          loadedFont = id4;\n          if (!save({ theme: { ...preview.theme, font: { kind: \"local\", id: id4, name: file.name } } })) await fonts.remove(id4);\n        }\n      } catch (error2) {\n        apply4(prefs2.get());\n        status(error2.message || \"\\u65E0\\u6CD5\\u8BFB\\u53D6\\u6587\\u4EF6\\uFF0C\\u5DF2\\u4FDD\\u7559\\u539F\\u8BBE\\u7F6E\\u3002\");\n      } finally {\n        if (el.type === \"file\") el.value = \"\";\n      }\n    }"
+      ]
+    },
+    "withoutGlobalClear": {
+      "removed": 1,
+      "files": [
+        {
+          "name": "import-course.pdf",
+          "size": 24195
+        }
+      ],
+      "status": "请核对课程、周次和时间；确认前不会修改数据。",
+      "preview": "预览 · 1 条课程目标：新计划学期名称第 1 周开始日期课程星期 / 节次周次教师 / 地点时间PDF测试课程周二 / 9-91,3,5,7张老师A101按下方节次映射节次与上课时间（请核对）优先使用文件中的时间；缺少时间时使用以下映射。空白项必须补全。第 1 节第 2 节第 3 节第 4 节第 5 节第 6 节第 7 节第 8 节第 9 节PDF测试课程：请补全第 9-9 节的时间追加到当前计划替换当前计划课程导入为新计划取消",
+      "diag": {
+        "changes": [
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          },
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          }
+        ],
+        "clears": [
+          {
+            "id": "timetable-pdf-input",
+            "name": "import-course.pdf",
+            "size": 24195,
+            "stack": "Error\n    at HTMLInputElement.set [as value] (<anonymous>:1:610)\n    at HTMLDocument.<anonymous> (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:195317:42)"
+          }
+        ],
+        "errors": [],
+        "toasts": [],
+        "canvas": [],
+        "clipboard": []
+      }
+    },
+    "clipboard": {
+      "diag": {
+        "changes": [
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          },
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          }
+        ],
+        "clears": [
+          {
+            "id": "timetable-pdf-input",
+            "name": "import-course.pdf",
+            "size": 24195,
+            "stack": "Error\n    at HTMLInputElement.set [as value] (<anonymous>:1:610)\n    at HTMLDocument.<anonymous> (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:195317:42)"
+          }
+        ],
+        "errors": [
+          [
+            {
+              "name": "Error",
+              "message": "Attempting to parse an unsupported color function \"color\"",
+              "stack": "Error: Attempting to parse an unsupported color function \"color\"\n    at Object.parse (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:1732:23)\n    at parse2 (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:3765:34)\n    at new CSSParsedDeclaration2 (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:3617:37)\n    at new ElementContainer2 (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:3815:29)\n    at createContainer (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4700:18)\n    at parseNodeTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4650:33)\n    at parseNodeTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4665:21)\n    at parseNodeTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4665:21)\n    at parseNodeTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4665:21)\n    at parseTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4705:11)"
+            }
+          ],
+          [
+            {
+              "name": "Error",
+              "message": "Attempting to parse an unsupported color function \"color\"",
+              "stack": "Error: Attempting to parse an unsupported color function \"color\"\n    at Object.parse (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:1732:23)\n    at parse2 (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:3765:34)\n    at new CSSParsedDeclaration2 (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:3617:37)\n    at new ElementContainer2 (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:3815:29)\n    at createContainer (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4700:18)\n    at parseNodeTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4650:33)\n    at parseNodeTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4665:21)\n    at parseNodeTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4665:21)\n    at parseNodeTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4665:21)\n    at parseTree (http://127.0.0.1:59685/current/scripts/learning-workspace-runtime.js:4705:11)"
+            }
+          ]
+        ],
+        "toasts": [
+          [
+            "正在生成图片...",
+            1500
+          ],
+          [
+            "复制失败，请稍后重试"
+          ]
+        ],
+        "canvas": [],
+        "clipboard": []
+      },
+      "secure": true
+    },
+    "exportAwaitedMs": 1594
+  },
+  {
+    "mode": "beforeFeature",
+    "original": {
+      "same": true,
+      "connected": true,
+      "files": [],
+      "status": "请先选择文件",
+      "diag": {
+        "changes": [
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          }
+        ],
+        "clears": [
+          {
+            "id": "timetable-pdf-input",
+            "name": "import-course.pdf",
+            "size": 24195,
+            "stack": "Error\n    at HTMLInputElement.set [as value] (<anonymous>:1:610)\n    at HTMLDocument.<anonymous> (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:194330:42)"
+          }
+        ],
+        "errors": [],
+        "toasts": [],
+        "canvas": [],
+        "clipboard": []
+      },
+      "hasSkillRuntime": false,
+      "appearanceListenerSources": [
+        "async (e) => {\n      const el = e.target;\n      try {\n        if (el.matches(\"[data-appearance-size]\")) save({ fontSize: Number(el.value) });\n        else if (el.matches(\"[data-appearance-theme]\") && el.value !== \"\") save({ theme: [...THEME_PRESETS, ...prefs2.get().customThemes][Number(el.value)] });\n        else if (el.matches(\"[data-appearance-font]\") && el.value !== \"local\") save({ theme: { ...preview.theme, font: { kind: el.value } } });\n        else if (picker && el.matches(\".appearance-hue\")) commitColor();\n        else if (picker && el.matches(\".appearance-hex\")) {\n          if (!/^#[\\da-f]{6}$/i.test(el.value)) {\n            status(\"\\u8BF7\\u8F93\\u5165\\u516D\\u4F4D HEX \\u989C\\u8272\\uFF0C\\u4F8B\\u5982 #53B559\\u3002\");\n            el.value = preview.theme[scheme()][picker.key];\n            return;\n          }\n          picker.hsv = hexToHsv(el.value);\n          updateColor();\n          commitColor();\n        } else if (el.matches(\"[data-theme-file]\") && el.files[0]) {\n          if (el.files[0].size > 1e5) throw Error(\"\\u4E3B\\u9898\\u6587\\u4EF6\\u8FC7\\u5927\");\n          const theme = importTheme(await el.files[0].text());\n          save({ theme });\n        } else if (el.matches(\"[data-font-file]\") && el.files[0]) {\n          const file = el.files[0];\n          if (file.size > 25 * 1024 * 1024) throw Error(\"\\u5B57\\u4F53\\u4E0D\\u80FD\\u8D85\\u8FC7 25 MB\");\n          const bytes = await file.arrayBuffer();\n          validateFontBytes(bytes, file.name);\n          const id3 = crypto.randomUUID(), face = await new FontFace(\"MindStellarLocal_\" + id3, bytes).load();\n          await fonts.put({ id: id3, name: file.name, bytes });\n          document.fonts.add(face);\n          loadedFont = id3;\n          if (!save({ theme: { ...preview.theme, font: { kind: \"local\", id: id3, name: file.name } } })) await fonts.remove(id3);\n        }\n      } catch (error2) {\n        apply3(prefs2.get());\n        status(error2.message || \"\\u65E0\\u6CD5\\u8BFB\\u53D6\\u6587\\u4EF6\\uFF0C\\u5DF2\\u4FDD\\u7559\\u539F\\u8BBE\\u7F6E\\u3002\");\n      } finally {\n        if (el.type === \"file\") el.value = \"\";\n      }\n    }"
+      ]
+    },
+    "withoutGlobalClear": {
+      "removed": 1,
+      "files": [
+        {
+          "name": "import-course.pdf",
+          "size": 24195
+        }
+      ],
+      "status": "请核对课程、周次和时间；确认前不会修改数据。",
+      "preview": "预览 · 1 条课程目标：新计划学期名称第 1 周开始日期课程星期 / 节次周次教师 / 地点时间PDF测试课程周二 / 9-91,3,5,7张老师A101按下方节次映射节次与上课时间（请核对）优先使用文件中的时间；缺少时间时使用以下映射。空白项必须补全。第 1 节第 2 节第 3 节第 4 节第 5 节第 6 节第 7 节第 8 节第 9 节PDF测试课程：请补全第 9-9 节的时间追加到当前计划替换当前计划课程导入为新计划取消",
+      "diag": {
+        "changes": [
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          },
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          }
+        ],
+        "clears": [
+          {
+            "id": "timetable-pdf-input",
+            "name": "import-course.pdf",
+            "size": 24195,
+            "stack": "Error\n    at HTMLInputElement.set [as value] (<anonymous>:1:610)\n    at HTMLDocument.<anonymous> (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:194330:42)"
+          }
+        ],
+        "errors": [],
+        "toasts": [],
+        "canvas": [],
+        "clipboard": []
+      }
+    },
+    "clipboard": {
+      "diag": {
+        "changes": [
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          },
+          {
+            "id": "timetable-pdf-input",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ]
+          }
+        ],
+        "clears": [
+          {
+            "id": "timetable-pdf-input",
+            "name": "import-course.pdf",
+            "size": 24195,
+            "stack": "Error\n    at HTMLInputElement.set [as value] (<anonymous>:1:610)\n    at HTMLDocument.<anonymous> (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:194330:42)"
+          }
+        ],
+        "errors": [
+          [
+            {
+              "name": "Error",
+              "message": "Attempting to parse an unsupported color function \"color\"",
+              "stack": "Error: Attempting to parse an unsupported color function \"color\"\n    at Object.parse (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:1732:23)\n    at parse2 (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:3765:34)\n    at new CSSParsedDeclaration2 (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:3617:37)\n    at new ElementContainer2 (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:3815:29)\n    at createContainer (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4700:18)\n    at parseNodeTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4650:33)\n    at parseNodeTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4665:21)\n    at parseNodeTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4665:21)\n    at parseNodeTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4665:21)\n    at parseTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4705:11)"
+            }
+          ],
+          [
+            {
+              "name": "Error",
+              "message": "Attempting to parse an unsupported color function \"color\"",
+              "stack": "Error: Attempting to parse an unsupported color function \"color\"\n    at Object.parse (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:1732:23)\n    at parse2 (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:3765:34)\n    at new CSSParsedDeclaration2 (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:3617:37)\n    at new ElementContainer2 (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:3815:29)\n    at createContainer (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4700:18)\n    at parseNodeTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4650:33)\n    at parseNodeTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4665:21)\n    at parseNodeTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4665:21)\n    at parseNodeTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4665:21)\n    at parseTree (http://127.0.0.1:59685/beforeFeature/scripts/learning-workspace-runtime.js:4705:11)"
+            }
+          ]
+        ],
+        "toasts": [
+          [
+            "正在生成图片...",
+            1500
+          ],
+          [
+            "复制失败，请稍后重试"
+          ]
+        ],
+        "canvas": [],
+        "clipboard": []
+      },
+      "secure": true
+    },
+    "exportAwaitedMs": 1478
+  }
+]

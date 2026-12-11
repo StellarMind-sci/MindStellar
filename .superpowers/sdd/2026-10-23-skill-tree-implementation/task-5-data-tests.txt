@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: initialization exposes render without touching application state
+ok 1 - initialization exposes render without touching application state
+  ---
+  duration_ms: 1.8945
+  type: 'test'
+  ...
+# Subtest: manual backup keeps the existing raw whole-state format and awaits save
+ok 2 - manual backup keeps the existing raw whole-state format and awaits save
+  ---
+  duration_ms: 4.995
+  type: 'test'
+  ...
+# Subtest: cancelled, failed and unconfirmed saves never claim success; sharing is generic
+ok 3 - cancelled, failed and unconfirmed saves never claim success; sharing is generic
+  ---
+  duration_ms: 1.3356
+  type: 'test'
+  ...
+# Subtest: preview validates legacy whole backups without mutating data and directs plans to timetable
+ok 4 - preview validates legacy whole backups without mutating data and directs plans to timetable
+  ---
+  duration_ms: 5.853
+  type: 'test'
+  ...
+# Subtest: restore writes guard from latest state first, fills missing defaults and awaits transactional replace
+ok 5 - restore writes guard from latest state first, fills missing defaults and awaits transactional replace
+  ---
+  duration_ms: 2.2927
+  type: 'test'
+  ...
+# Subtest: guard write failure aborts restore and transactional persist failure preserves old state and guard
+ok 6 - guard write failure aborts restore and transactional persist failure preserves old state and guard
+  ---
+  duration_ms: 1.1438
+  type: 'test'
+  ...
+# Subtest: concurrent restores cannot overwrite the guard while persistence is pending
+ok 7 - concurrent restores cannot overwrite the guard while persistence is pending
+  ---
+  duration_ms: 0.4783
+  type: 'test'
+  ...
+# Subtest: automatic snapshots are opt-in and only one per local day, including across service reloads
+ok 8 - automatic snapshots are opt-in and only one per local day, including across service reloads
+  ---
+  duration_ms: 17.3617
+  type: 'test'
+  ...
+# Subtest: retains latest seven with a single atomic write; quota failure never removes old good snapshots
+ok 9 - retains latest seven with a single atomic write; quota failure never removes old good snapshots
+  ---
+  duration_ms: 2.9483
+  type: 'test'
+  ...
+# Subtest: corrupted storage is reported without replacement or eviction; denied access is visible
+ok 10 - corrupted storage is reported without replacement or eviction; denied access is visible
+  ---
+  duration_ms: 0.9174
+  type: 'test'
+  ...
+# Subtest: native mode blocks browser auto snapshots without touching local storage or native state
+ok 11 - native mode blocks browser auto snapshots without touching local storage or native state
+  ---
+  duration_ms: 0.6052
+  type: 'test'
+  ...
+# Subtest: literal null archive is corruption, not permission to overwrite stored records
+ok 12 - literal null archive is corruption, not permission to overwrite stored records
+  ---
+  duration_ms: 0.3114
+  type: 'test'
+  ...
+# Subtest: backup file over 30 MB is rejected before text read; exactly 30 MB remains importable
+ok 13 - backup file over 30 MB is rejected before text read; exactly 30 MB remains importable
+  ---
+  duration_ms: 5431.5019
+  type: 'test'
+  ...
+# Subtest: real DOM panel: opt-in, preview, second confirmation, failed persistence, save, mobile layout
+ok 14 - real DOM panel: opt-in, preview, second confirmation, failed persistence, save, mobile layout
+  ---
+  duration_ms: 4798.8747
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10464.4578

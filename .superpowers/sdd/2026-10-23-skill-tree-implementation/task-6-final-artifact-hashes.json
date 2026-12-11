@@ -1,0 +1,88 @@
+{
+  "artifacts": [
+    {
+      "path": "web/scripts/learning-workspace-runtime.js",
+      "sha256": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0"
+    },
+    {
+      "path": "mobile/public/scripts/learning-workspace-runtime.js",
+      "sha256": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0"
+    },
+    {
+      "path": "mobile/www/scripts/learning-workspace-runtime.js",
+      "sha256": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0"
+    },
+    {
+      "path": "mobile/android/app/src/main/assets/public/scripts/learning-workspace-runtime.js",
+      "sha256": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0"
+    },
+    {
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk!/assets/public/scripts/learning-workspace-runtime.js",
+      "sha256": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0"
+    },
+    {
+      "path": "web/knowledge-base.html",
+      "sha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b"
+    },
+    {
+      "path": "mobile/public/knowledge-base.html",
+      "sha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b"
+    },
+    {
+      "path": "mobile/www/knowledge-base.html",
+      "sha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b"
+    },
+    {
+      "path": "mobile/android/app/src/main/assets/public/knowledge-base.html",
+      "sha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b"
+    },
+    {
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk!/assets/public/knowledge-base.html",
+      "sha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b"
+    },
+    {
+      "path": "web\\modules\\skill-tree-graph.mjs",
+      "sha256": "a3634772936befb5b764eeee12f6fde9adbae76c29ba682d535293d28e67f6ad"
+    },
+    {
+      "path": "mobile\\src\\modules\\skill-tree-graph.mjs",
+      "sha256": "a3634772936befb5b764eeee12f6fde9adbae76c29ba682d535293d28e67f6ad"
+    },
+    {
+      "path": "web\\modules\\skill-tree-styles.mjs",
+      "sha256": "a55c120161a662c84fc881fc7f7a9657badfce09ab3a20ed4c3acfb2274e1ac8"
+    },
+    {
+      "path": "mobile\\src\\modules\\skill-tree-styles.mjs",
+      "sha256": "a55c120161a662c84fc881fc7f7a9657badfce09ab3a20ed4c3acfb2274e1ac8"
+    },
+    {
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "a0126220498796e616bedc2e4e2b06c3ead6df472e811f53eee347a6537f45ed",
+      "bytes": 40149887
+    }
+  ],
+  "generatedManifest": {
+    "path": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-6-layout-mobile-generated.json",
+    "count": 134,
+    "sha256": "6a593d93e70f5ac6d169a12c5421a9eb48662bca44ea43a0511af4e4c131bee2",
+    "currentDestinationsVerified": true
+  },
+  "nativeUnchanged": [
+    {
+      "path": "mobile/src/state-codec.mjs",
+      "sha256": "d0f4ea2d61ee4a87731003e84b29f4060faab65eb8e474a74e117109f4cff313",
+      "baseline": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-6-base\\mobile__src__state-codec.mjs"
+    }
+  ],
+  "nativeNotGeneratorTargets": [
+    {
+      "path": "mobile/src/main.mjs",
+      "currentSha256": "132fdfef1813152680f029bf98d082623e2eec8f90afb83bede927f859218953"
+    },
+    {
+      "path": "mobile/src/native-bridge.mjs",
+      "currentSha256": "6aaa5af03157db4723f010c6e4a4c7f6ec7810929de7ec024d803af6bd05c121"
+    }
+  ]
+}

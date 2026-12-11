@@ -1,0 +1,34 @@
+[
+  {
+    "path": "mindstellar-backup-2026-08-01.json",
+    "sha256": "53d4eb15b74c339ad50a399289631bc3d4ae20b893286ad130368e09e8e4a0d2"
+  },
+  {
+    "path": "web/modules/appearance-settings.mjs",
+    "sha256": "ae54251163316e232526da3fda899939dc19f0ed922bfe69419c4500e6e02fc6"
+  },
+  {
+    "path": "web/modules/reminders-backup.mjs",
+    "sha256": "5ed9fe34360751672220e89795cf34e2514e7b0d58b10c3c1faf49704a4ba624"
+  },
+  {
+    "path": "web/知星MindStellar-v1.0.html",
+    "sha256": "85304fabcb223ca20d85b6f439e1eee3a6f7fea6ed0ebb6afd69d28fbc41afc4"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "sha256": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0"
+  },
+  {
+    "path": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-3-base\\知星MindStellar-v1.0.html",
+    "sha256": "724301630826cd1f0d443ba0845c628ee54c33d657d00fe88f125452ddbcc77e"
+  },
+  {
+    "path": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\task-3-base\\learning-workspace-runtime.js",
+    "sha256": "a0d422dacfcff02fd8b2ee78c80745d78e4c28ff90b42f57661647e2675132e5"
+  },
+  {
+    "path": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\integration-base\\web__modules__timetable-importers.mjs",
+    "sha256": "05a88e2383e77b812705f2b76b9966c743fa58fda5ec3c788d2f37e8adf0a2d2"
+  }
+]

@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: blocked v1 upgrade explains recovery and never presents an empty writable workspace
+ok 1 - blocked v1 upgrade explains recovery and never presents an empty writable workspace
+  ---
+  duration_ms: 5715.6447
+  type: 'test'
+  ...
+# Subtest: formal workspace saves notes and media across reload, preserves legacy data and fits small screens
+ok 2 - formal workspace saves notes and media across reload, preserves legacy data and fits small screens
+  ---
+  duration_ms: 8586.2787
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15118.9427

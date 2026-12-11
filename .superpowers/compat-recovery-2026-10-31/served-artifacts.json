@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-10-31T15:35:49.616Z",
+  "base": "http://127.0.0.1:18765",
+  "health": true,
+  "artifacts": [
+    {
+      "route": "/",
+      "sha256": "c36222e13391ffdb28c5b328a64322990d909b42e67dbccb369d97a5064ab2c3",
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "/scripts/learning-workspace-runtime.js",
+      "sha256": "841886fb859d35eb636289100280f93084518e26a8346c09c277ed9b0fa1a9cb",
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "/scripts/timetable-import-runtime.js",
+      "sha256": "35ce3229a71e2009067bbd8028ba0dcf317de09876e85c22bf061980d57cc3a1",
+      "cacheControl": "no-store"
+    }
+  ]
+}

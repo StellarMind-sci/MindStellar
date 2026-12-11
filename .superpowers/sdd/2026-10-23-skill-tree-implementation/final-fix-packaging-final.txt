@@ -1,0 +1,48 @@
+TAP version 13
+# Subtest: packaged knowledge dependencies exist; deferred bare parser imports remain explicitly classified
+not ok 1 - packaged knowledge dependencies exist; deferred bare parser imports remain explicitly classified
+  ---
+  duration_ms: 75.1188
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-final-fix-packaging-browser.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: 'bare dependency must not enter startup graph: docx'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    visit (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:25:12)
+    async visit (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:30:57)
+    async visit (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:30:57)
+    async visit (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:30:57)
+    async visit (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:30:57)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:33:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: offline packaged knowledge boots, saves, reloads and opens the same document
+not ok 2 - offline packaged knowledge boots, saves, reloads and opens the same document
+  ---
+  duration_ms: 4522.8065
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-final-fix-packaging-browser.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: '{"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":0,"scriptId":"72","stackTrace":{"callFrames":[{"functionName":"","scriptId":"72","url":"","lineNumber":0,"columnNumber":0}]},"exception":{"type":"object","subtype":"error","className":"ReferenceError","description":"ReferenceError: knowledgeWorkspace is not defined\\n    at <anonymous>:1:1","objectId":"-4537725508256137768.3.2"}}'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.run (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:131:178)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix-packaging-browser.test.mjs:41:134)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4858.5224

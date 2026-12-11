@@ -1,0 +1,74 @@
+[
+  {
+    "path": "docs/skill-tree-acceptance-2026-10-23.md",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "99983838d702f266735f970dd8de2329f0816a14f6a73a0e6eca74788a1ae50f",
+    "after": "d98ccea4f702d91b6c2be4eb7a91ea2090437a80209b9df4a24e545d8b1417e2"
+  },
+  {
+    "path": "web/modules/ai-advisor-cards.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "9a1ad205f1d8f8dbb58b984356040ee447cd7922efc09434d53e45bda46cb062",
+    "after": "f116339e597513418b8a843aca74565f8bc45d72a20c5f89d679cb7ccc7137b2"
+  },
+  {
+    "path": "web/modules/ai-advisor-service.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "d68a3a7fd1698516d4a3882e80eec696325fdcbf4f8cdbc00de79690a6331fac",
+    "after": "a6aaabcd212fefbd22ffdc3e040aa253f4bdaa57c72069d9756ffc4a0f7f2374"
+  },
+  {
+    "path": "web/modules/knowledge-workspace.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "0e80b121cfa64060b578fbfcb18a0d4f775be42fd9d7808c8f153618d0657423",
+    "after": "bc3f3a0b0eb6a6087d44cfc10f70641e3617a23bdb0c5d0cbb36c0bda8c88482"
+  },
+  {
+    "path": "web/modules/skill-tree-knowledge.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "2b235d04831cd10da2797c1cdbfcc5834d771364f281889792641b8afac2d3d4",
+    "after": "e7b08de0bcbd81167a1b498e999fc1b0fdc201627c0ab984ab711b6ee2ad4c26"
+  },
+  {
+    "path": "web/modules/skill-tree-ui.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "b30ec7095acffc69e8d5454d3d229222e3fcb961f674ae9d39e11d89336ab8bd",
+    "after": "04baee625507308f6400597ddb4ab944a8378d9a9cedc2909b5b35cd1576628a"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "11cff8c1e51d2d1bd896b94eca1fdb7fc9ef79fd4ac3794e42ebd1cb30a92aa0",
+    "after": "45b6a7ae6ef75d5bd2f2d9ffb1b388e2ec2d599ba962b91ce6048855abc1ea01"
+  },
+  {
+    "path": "web/tests/skill-tree-acceptance-browser.test.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "61063ca05ac9a2434313f15ae4fdfc7759c597e8074b21879e90d17cf7177b76",
+    "after": "4293c338bd6ca2f68218a59d271ef651b2967203bb5e7ca4f09872109bb4b0f6"
+  },
+  {
+    "path": "web/tests/skill-tree-graph-layout-browser.test.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "559eaf8d052b235cb8df11a1c099b76d6fc25100eb455f7d9e249749eb4cb836",
+    "after": "269a2de24caba49e56eedc1305de8b5060e5a1fba8b6e9533c7717c786ef8556"
+  },
+  {
+    "path": "web/tests/skill-tree-host-browser.test.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "38b64c676e5d0f92631ed7d3970370c04f8a7c0e8fb6dad282bdee8a503aabef",
+    "after": "db824209ca7919df07f89938a8d069bbe169071473ee5471098dda222fc89824"
+  },
+  {
+    "path": "web/tests/skill-tree-ui-browser.test.mjs",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-review-base\\manifest.json",
+    "before": "20e885483a005ba0c9e2f61a7bd99b8b8e3521ea315bd8eaaa5b81ac3bf4e578",
+    "after": "27d5504b71fe3a987f091b3d9b4e02f17f8594e934ffc88c817c1531d251dbe2"
+  },
+  {
+    "path": "mobile/scripts/sync-web-source.ps1",
+    "baselineManifest": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-fix-extra-base\\manifest.json",
+    "before": "C7C0B233A39FBC79E7EE269411720C655B2DF4083C310F124D962A7FADCF95C6",
+    "after": "c3a27fdf19cd7ecaf1c22ec5a9bd08b11db24cd30c3ebb32dcf8b6c774a2c955"
+  }
+]

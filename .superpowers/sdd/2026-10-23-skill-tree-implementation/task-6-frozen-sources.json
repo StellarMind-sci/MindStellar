@@ -1,0 +1,34 @@
+[
+  {
+    "path": "web/modules/skill-tree-graph.mjs",
+    "sha256": "a3634772936befb5b764eeee12f6fde9adbae76c29ba682d535293d28e67f6ad"
+  },
+  {
+    "path": "web/modules/skill-tree-styles.mjs",
+    "sha256": "a55c120161a662c84fc881fc7f7a9657badfce09ab3a20ed4c3acfb2274e1ac8"
+  },
+  {
+    "path": "web/knowledge-base.html",
+    "sha256": "8c6415c3cddbf1f45b227e4fff8ece2c6b580335bc4745ffd286fc8aa3aa224b"
+  },
+  {
+    "path": "web/tests/helpers/chrome-browser.mjs",
+    "sha256": "28062971985384a2f3211b49471ceeec57a97f33819ab6f3b0dcb8c52f20ffe2"
+  },
+  {
+    "path": "web/tests/chrome-browser-lifecycle.test.mjs",
+    "sha256": "9d77989f80949bbdcdbec77419ed546783fca4d2c20bb8fa5f0bd5e1d3ecfc52"
+  },
+  {
+    "path": "web/tests/skill-tree-acceptance-browser.test.mjs",
+    "sha256": "61063ca05ac9a2434313f15ae4fdfc7759c597e8074b21879e90d17cf7177b76"
+  },
+  {
+    "path": "web/tests/skill-tree-graph-layout-browser.test.mjs",
+    "sha256": "559eaf8d052b235cb8df11a1c099b76d6fc25100eb455f7d9e249749eb4cb836"
+  },
+  {
+    "path": "mobile/tests/ai-web-sync.test.mjs",
+    "sha256": "38f509014e43da71faef45b3b17ffe3431ada9cabdd90349db4cd2221299ea99"
+  }
+]

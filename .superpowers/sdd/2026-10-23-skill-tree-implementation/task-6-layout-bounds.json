@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Minecraft 模组开发",
+    "id": "x_minecraft",
+    "position": {
+      "x": 0,
+      "y": 220
+    },
+    "legacy": true,
+    "rect": {
+      "x": 357.5,
+      "y": 655.96875,
+      "width": 210,
+      "height": 147.1875,
+      "bottom": 803.15625
+    },
+    "font": "21px"
+  },
+  {
+    "name": "练字",
+    "id": "x_handwriting",
+    "position": {
+      "x": 0,
+      "y": 330
+    },
+    "legacy": true,
+    "rect": {
+      "x": 357.5,
+      "y": 765.96875,
+      "width": 210,
+      "height": 113.59375,
+      "bottom": 879.5625
+    },
+    "font": "21px"
+  }
+]

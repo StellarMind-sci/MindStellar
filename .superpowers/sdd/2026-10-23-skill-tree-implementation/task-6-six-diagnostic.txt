@@ -1,0 +1,431 @@
+{
+  "uploads": [
+    {
+      "kind": "excel-backup",
+      "ready": false,
+      "after": {
+        "stage": "settled",
+        "same": true,
+        "retainedConnected": true,
+        "currentConnected": true,
+        "files": [],
+        "retainedFiles": [],
+        "status": "请先选择文件",
+        "preview": "",
+        "toasts": [
+          [
+            "导入完成"
+          ],
+          [
+            "导入完成"
+          ]
+        ],
+        "errors": [],
+        "events": [
+          {
+            "id": "timetable-excel-file",
+            "type": "change",
+            "files": [
+              {
+                "name": "import-course.xlsx",
+                "size": 6648
+              }
+            ],
+            "connected": true
+          },
+          {
+            "id": "timetable-backup-file",
+            "type": "change",
+            "files": [
+              {
+                "name": "import-plan.json",
+                "size": 134
+              }
+            ],
+            "connected": true
+          }
+        ],
+        "skillReady": true,
+        "effectiveParse": "() => handle(\"pdf-parse\")"
+      }
+    },
+    {
+      "kind": "pdf-single",
+      "ready": false,
+      "after": {
+        "stage": "settled",
+        "same": true,
+        "retainedConnected": true,
+        "currentConnected": true,
+        "files": [],
+        "retainedFiles": [],
+        "status": "请先选择文件",
+        "preview": "",
+        "toasts": [],
+        "errors": [],
+        "events": [
+          {
+            "id": "timetable-pdf-input",
+            "type": "change",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ],
+            "connected": true
+          }
+        ],
+        "skillReady": true,
+        "effectiveParse": "() => handle(\"pdf-parse\")"
+      }
+    },
+    {
+      "kind": "pdf-table",
+      "ready": false,
+      "after": {
+        "stage": "settled",
+        "same": true,
+        "retainedConnected": true,
+        "currentConnected": true,
+        "files": [],
+        "retainedFiles": [],
+        "status": "请先选择文件",
+        "preview": "",
+        "toasts": [],
+        "errors": [],
+        "events": [
+          {
+            "id": "timetable-pdf-input",
+            "type": "change",
+            "files": [
+              {
+                "name": "import-table.pdf",
+                "size": 25665
+              }
+            ],
+            "connected": true
+          }
+        ],
+        "skillReady": true,
+        "effectiveParse": "() => handle(\"pdf-parse\")"
+      }
+    },
+    {
+      "kind": "full-backup",
+      "ready": false,
+      "after": {
+        "stage": "settled",
+        "same": true,
+        "retainedConnected": true,
+        "currentConnected": true,
+        "files": [],
+        "retainedFiles": [],
+        "status": "请先选择文件",
+        "preview": "",
+        "toasts": [],
+        "errors": [],
+        "events": [
+          {
+            "id": "timetable-backup-file",
+            "type": "change",
+            "files": [
+              {
+                "name": "task-6-full-backup-input.json",
+                "size": 664
+              }
+            ],
+            "connected": true
+          }
+        ],
+        "skillReady": true,
+        "effectiveParse": "() => handle(\"pdf-parse\")"
+      }
+    },
+    {
+      "kind": "excel-backup",
+      "ready": true,
+      "after": {
+        "stage": "settled",
+        "same": true,
+        "retainedConnected": true,
+        "currentConnected": true,
+        "files": [],
+        "retainedFiles": [],
+        "status": "请先选择文件",
+        "preview": "",
+        "toasts": [
+          [
+            "导入完成"
+          ],
+          [
+            "导入完成"
+          ]
+        ],
+        "errors": [],
+        "events": [
+          {
+            "id": "timetable-excel-file",
+            "type": "change",
+            "files": [
+              {
+                "name": "import-course.xlsx",
+                "size": 6648
+              }
+            ],
+            "connected": true
+          },
+          {
+            "id": "timetable-backup-file",
+            "type": "change",
+            "files": [
+              {
+                "name": "import-plan.json",
+                "size": 134
+              }
+            ],
+            "connected": true
+          }
+        ],
+        "skillReady": true,
+        "effectiveParse": "() => handle(\"pdf-parse\")"
+      }
+    },
+    {
+      "kind": "pdf-single",
+      "ready": true,
+      "after": {
+        "stage": "settled",
+        "same": true,
+        "retainedConnected": true,
+        "currentConnected": true,
+        "files": [],
+        "retainedFiles": [],
+        "status": "请先选择文件",
+        "preview": "",
+        "toasts": [],
+        "errors": [],
+        "events": [
+          {
+            "id": "timetable-pdf-input",
+            "type": "change",
+            "files": [
+              {
+                "name": "import-course.pdf",
+                "size": 24195
+              }
+            ],
+            "connected": true
+          }
+        ],
+        "skillReady": true,
+        "effectiveParse": "() => handle(\"pdf-parse\")"
+      }
+    },
+    {
+      "kind": "pdf-table",
+      "ready": true,
+      "after": {
+        "stage": "settled",
+        "same": true,
+        "retainedConnected": true,
+        "currentConnected": true,
+        "files": [],
+        "retainedFiles": [],
+        "status": "请先选择文件",
+        "preview": "",
+        "toasts": [],
+        "errors": [],
+        "events": [
+          {
+            "id": "timetable-pdf-input",
+            "type": "change",
+            "files": [
+              {
+                "name": "import-table.pdf",
+                "size": 25665
+              }
+            ],
+            "connected": true
+          }
+        ],
+        "skillReady": true,
+        "effectiveParse": "() => handle(\"pdf-parse\")"
+      }
+    },
+    {
+      "kind": "full-backup",
+      "ready": true,
+      "after": {
+        "stage": "settled",
+        "same": true,
+        "retainedConnected": true,
+        "currentConnected": true,
+        "files": [],
+        "retainedFiles": [],
+        "status": "请先选择文件",
+        "preview": "",
+        "toasts": [],
+        "errors": [],
+        "events": [
+          {
+            "id": "timetable-backup-file",
+            "type": "change",
+            "files": [
+              {
+                "name": "task-6-full-backup-input.json",
+                "size": 664
+              }
+            ],
+            "connected": true
+          }
+        ],
+        "skillReady": true,
+        "effectiveParse": "() => handle(\"pdf-parse\")"
+      }
+    }
+  ],
+  "backup": [
+    {
+      "name": "current",
+      "error": "备份提醒：重要日子格式无效",
+      "stack": [
+        "Error: 备份提醒：重要日子格式无效",
+        "    at fail (data:text/javascript;base64,Ly8gd2ViL21vZHVsZXMvdGltZXRhYmxlLXdvcmtzcGFjZS5tanMKdmFyIER [bundled data URL]",
+        "    at validateReminderBackup (data:text/javascript;base64,Ly8gd2ViL21vZHVsZXMvdGltZXRhYmxlLXdvcmtzc [bundled data URL]",
+        "    at Module.readImportBackup (data:text/javascript;base64,Ly8gd2ViL21vZHVsZXMvdGltZXRhYmxlLXdvcmtz [bundled data URL]"
+      ],
+      "keyDates": [
+        {
+          "label": "CET-4 / CET-6 考试",
+          "date": ""
+        },
+        {
+          "label": "期末考试季",
+          "date": ""
+        },
+        {
+          "label": "保研夏令营开放",
+          "date": "2027-06-01"
+        },
+        {
+          "label": "考研初试",
+          "date": "2027-12-25"
+        }
+      ],
+      "fixturePath": "mindstellar-backup-2026-08-01.json",
+      "sharedValidator": "current unchanged-by-feature reminders-backup.mjs; no saved original validator available"
+    },
+    {
+      "name": "beforeFeature",
+      "error": "备份提醒：重要日子格式无效",
+      "stack": [
+        "Error: 备份提醒：重要日子格式无效",
+        "    at fail (data:text/javascript;base64,Ly8gd2ViL21vZHVsZXMvdGltZXRhYmxlLXdvcmtzcGFjZS5tanMKdmFyIER [bundled data URL]",
+        "    at validateReminderBackup (data:text/javascript;base64,Ly8gd2ViL21vZHVsZXMvdGltZXRhYmxlLXdvcmtzc [bundled data URL]",
+        "    at Module.readImportBackup (data:text/javascript;base64,Ly8gd2ViL21vZHVsZXMvdGltZXRhYmxlLXdvcmtz [bundled data URL]"
+      ],
+      "keyDates": [
+        {
+          "label": "CET-4 / CET-6 考试",
+          "date": ""
+        },
+        {
+          "label": "期末考试季",
+          "date": ""
+        },
+        {
+          "label": "保研夏令营开放",
+          "date": "2027-06-01"
+        },
+        {
+          "label": "考研初试",
+          "date": "2027-12-25"
+        }
+      ],
+      "fixturePath": "mindstellar-backup-2026-08-01.json",
+      "sharedValidator": "current unchanged-by-feature reminders-backup.mjs; no saved original validator available"
+    }
+  ],
+  "clipboard": [
+    {
+      "mode": "current",
+      "before": {
+        "secure": true,
+        "area": true,
+        "rect": {
+          "x": 110.5,
+          "y": 346.59375,
+          "width": 1044,
+          "height": 1662.640625,
+          "top": 346.59375,
+          "right": 1154.5,
+          "bottom": 2009.234375,
+          "left": 110.5
+        },
+        "ready": true
+      },
+      "elapsedMs": 1325,
+      "returned": {
+        "trace": {
+          "events": [],
+          "toasts": [
+            [
+              "正在生成图片...",
+              1500
+            ],
+            [
+              "复制失败，请稍后重试"
+            ]
+          ],
+          "errors": [],
+          "input": null,
+          "canvas": [],
+          "clipboard": [],
+          "returned": true
+        }
+      },
+      "exceptions": []
+    },
+    {
+      "mode": "preTask3-export-block",
+      "before": {
+        "secure": true,
+        "area": true,
+        "rect": {
+          "x": 110.5,
+          "y": 346.59375,
+          "width": 1044,
+          "height": 1662.640625,
+          "top": 346.59375,
+          "right": 1154.5,
+          "bottom": 2009.234375,
+          "left": 110.5
+        },
+        "ready": true
+      },
+      "elapsedMs": 1328,
+      "returned": {
+        "trace": {
+          "events": [],
+          "toasts": [
+            [
+              "正在生成图片...",
+              1500
+            ],
+            [
+              "复制失败，请稍后重试"
+            ]
+          ],
+          "errors": [],
+          "input": null,
+          "canvas": [],
+          "clipboard": [],
+          "returned": true
+        }
+      },
+      "exceptions": []
+    }
+  ],
+  "cleanup": "safe-close success"
+}

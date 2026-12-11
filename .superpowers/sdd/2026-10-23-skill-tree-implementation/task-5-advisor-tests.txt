@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: skill CRUD is strict and atomic with status, permission race and stale refusal
+ok 1 - skill CRUD is strict and atomic with status, permission race and stale refusal
+  ---
+  duration_ms: 22.0682
+  type: 'test'
+  ...
+# Subtest: controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+ok 2 - controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+  ---
+  duration_ms: 116.002
+  type: 'test'
+  ...
+# Subtest: background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+ok 3 - background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+  ---
+  duration_ms: 32.683
+  type: 'test'
+  ...
+# Subtest: read capability limits information context and growth injection is refused
+ok 4 - read capability limits information context and growth injection is refused
+  ---
+  duration_ms: 2.6596
+  type: 'test'
+  ...
+# Subtest: all four object categories CRUD enforce independent permissions and recover original IDs
+ok 5 - all four object categories CRUD enforce independent permissions and recover original IDs
+  ---
+  duration_ms: 1778.6815
+  type: 'test'
+  ...
+# Subtest: concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+ok 6 - concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+  ---
+  duration_ms: 48.6155
+  type: 'test'
+  ...
+# Subtest: background projection contains only readable static/current information, no migration or evidence history
+ok 7 - background projection contains only readable static/current information, no migration or evidence history
+  ---
+  duration_ms: 6.9265
+  type: 'test'
+  ...
+# Subtest: archive preview lists affected routes and successors without removing constraints
+ok 8 - archive preview lists affected routes and successors without removing constraints
+  ---
+  duration_ms: 5.5737
+  type: 'test'
+  ...
+# Subtest: atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+ok 9 - atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+  ---
+  duration_ms: 7.6301
+  type: 'test'
+  ...
+# Subtest: explicit knowledge evidence freezes selected version and never resolves an existing quote again
+ok 10 - explicit knowledge evidence freezes selected version and never resolves an existing quote again
+  ---
+  duration_ms: 3.9912
+  type: 'test'
+  ...
+# Subtest: confirmed advisor calibration works on locked nodes without fabricating learning time
+ok 11 - confirmed advisor calibration works on locked nodes without fabricating learning time
+  ---
+  duration_ms: 31.9526
+  type: 'test'
+  ...
+# Subtest: stable milestone events share existing background trigger dedup
+ok 12 - stable milestone events share existing background trigger dedup
+  ---
+  duration_ms: 4.2244
+  type: 'test'
+  ...
+# Subtest: model archive impact respects independent read capabilities
+ok 13 - model archive impact respects independent read capabilities
+  ---
+  duration_ms: 3.9608
+  type: 'test'
+  ...
+# Subtest: R1 calibration rejects learning or target changes during the actual model request
+ok 14 - R1 calibration rejects learning or target changes during the actual model request
+  ---
+  duration_ms: 22.9688
+  type: 'test'
+  ...
+# Subtest: R1 selected node binding rejects a different target and stale proposal editing
+ok 15 - R1 selected node binding rejects a different target and stale proposal editing
+  ---
+  duration_ms: 29.5387
+  type: 'test'
+  ...
+# Subtest: R2 pending task proposals retain origin through edits and reject later cancellation or pause
+ok 16 - R2 pending task proposals retain origin through edits and reject later cancellation or pause
+  ---
+  duration_ms: 68.6409
+  type: 'test'
+  ...
+# Subtest: R2 origin is rechecked at durable commit while a normally completed once job can confirm once
+ok 17 - R2 origin is rechecked at durable commit while a normally completed once job can confirm once
+  ---
+  duration_ms: 41.7505
+  type: 'test'
+  ...
+# Subtest: R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots
+ok 18 - R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots
+  ---
+  duration_ms: 6.5763
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2529.4625

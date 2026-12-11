@@ -1,0 +1,8 @@
+
+> web@1.0.0 build:workspace
+> esbuild modules/learning-workspace-runtime-entry.mjs --bundle --format=iife --platform=browser --target=es2020 --outfile=scripts/learning-workspace-runtime.js
+
+
+  scripts\learning-workspace-runtime.js  12.0mb
+
+Done in 1590ms

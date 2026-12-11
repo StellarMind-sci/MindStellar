@@ -1,0 +1,27 @@
+[
+  {
+    "path": "docs/skill-tree-acceptance-2026-10-23.md",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-residual-review-base\\docs__skill-tree-acceptance-2026-10-23.md",
+    "sha256": "2f86b96c56413977b17e38e3203013abc7bbae3abd012f76d963c40de1bd37d2"
+  },
+  {
+    "path": "web/modules/skill-tree-knowledge.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-residual-review-base\\web__modules__skill-tree-knowledge.mjs",
+    "sha256": "44849b0605c9a3eeef525a7d38f1a91d38c78087f8a1a4d864f20db8038cf3fb"
+  },
+  {
+    "path": "web/scripts/learning-workspace-runtime.js",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-residual-review-base\\web__scripts__learning-workspace-runtime.js",
+    "sha256": "d70f80c14a7b8bb1543899a57f64ab723846ba8716c9a84643530c5f857c7ff3"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix-placement-browser.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-residual-review-base\\web__tests__skill-tree-final-fix-placement-browser.test.mjs",
+    "sha256": "63323e33c9ffe010285f7026f53c25da29bcaabf15ad7922f02e0acebf5dcafa"
+  },
+  {
+    "path": "web/tests/skill-tree-final-fix.test.mjs",
+    "snapshot": ".superpowers\\sdd\\2026-10-23-skill-tree-implementation\\final-residual-review-base\\web__tests__skill-tree-final-fix.test.mjs",
+    "sha256": "e24ef1b3e2be384287000f0b1d2b27eeab1e7b174b3b1c4320ce13ecfb5a2329"
+  }
+]

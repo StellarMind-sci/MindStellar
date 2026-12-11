@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: Windows snapshot failure preserves profile without an unverified fallback kill
+not ok 1 - Windows snapshot failure preserves profile without an unverified fallback kill
+  ---
+  duration_ms: 329.0437
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\chrome-browser-lifecycle.test.mjs:125:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    unknown Windows identity must not receive a fallback signal
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/chrome-browser-lifecycle.test.mjs:130:116)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates
+not ok 2 - large font scales graph geometry without rewriting layout; fit, links, touch and drag retain coordinates
+  ---
+  duration_ms: 36421.8466
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-graph-layout-browser.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: 'unedited legacy adjacent cards must not overlap at 150%'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-graph-layout-browser.test.mjs:11:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41369.2661

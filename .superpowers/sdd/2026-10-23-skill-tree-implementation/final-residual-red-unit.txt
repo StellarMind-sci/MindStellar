@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: unsaved recovery survives repeated ensure failures; later link failure false
+not ok 1 - unsaved recovery survives repeated ensure failures; later link failure false
+  ---
+  duration_ms: 5.9225
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-final-fix.test.mjs:36:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /保持此页面打开/. Input:
+    
+    '资料已保留，关联未完成。请用“选择已有资料”选择该资料恢复关联；新建会创建另一份资料。'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '资料已保留，关联未完成。请用“选择已有资料”选择该资料恢复关联；新建会创建另一份资料。'
+  operator: 'match'
+  stack: |-
+    Object.unsaved (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix.test.mjs:45:31)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix.test.mjs:47:40)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: unsaved recovery survives repeated ensure failures; later link failure true
+not ok 2 - unsaved recovery survives repeated ensure failures; later link failure true
+  ---
+  duration_ms: 0.8372
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\skill-tree-final-fix.test.mjs:36:51'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /保持此页面打开/. Input:
+    
+    '资料已保留，关联未完成。请用“选择已有资料”选择该资料恢复关联；新建会创建另一份资料。'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '资料已保留，关联未完成。请用“选择已有资料”选择该资料恢复关联；新建会创建另一份资料。'
+  operator: 'match'
+  stack: |-
+    Object.unsaved (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix.test.mjs:45:31)
+    expectedException (node:assert:576:17)
+    expectsError (node:assert:701:21)
+    Function.rejects (node:assert:767:3)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/skill-tree-final-fix.test.mjs:47:40)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238.4168
