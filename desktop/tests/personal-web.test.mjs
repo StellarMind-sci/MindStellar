@@ -24,7 +24,7 @@ test('full local webpage discovers backend, switches saved models, restores afte
  const base='http://127.0.0.1:'+provider.address().port+'/v1';
  const first=await b.run('window.MindStellarExperience.advisor.configure('+JSON.stringify({providerId:'custom-openai',baseUrl:base,authMode:'apiKey',model:'shared-model'})+',"fixture-web-one")');
  await b.run('window.MindStellarExperience.advisor.listModels()');
- const second=await b.run('window.MindStellarExperience.advisor.configure('+JSON.stringify({providerId:'custom-anthropic',baseUrl:base,authMode:'apiKey',model:'shared-model'})+',"fixture-web-two")');await b.run('window.MindStellarExperience.advisor.listModels()');
+ const second=await b.run('window.MindStellarExperience.advisor.configure('+JSON.stringify({providerId:'custom-anthropic',baseUrl:base,authMode:'apiKey',model:'shared-model',maxTokens:1024})+',"fixture-web-two")');await b.run('window.MindStellarExperience.advisor.listModels()');
  assert.equal((await b.run('window.MindStellarExperience.advisor.connections()')).connections.length,2);
  await b.run('openSettings();selectSettingsSection("advisor");document.querySelector("[data-as-tab=connection]").click()');
  await b.waitFor('document.querySelectorAll("[data-as-model-chooser] optgroup").length===2','grouped model catalog');
@@ -32,7 +32,7 @@ test('full local webpage discovers backend, switches saved models, restores afte
  await b.fill('[data-as-model-chooser]',value);await b.waitFor('!document.querySelector("[data-as-action=apply]").disabled');
  await b.run('window.MindStellarExperience.advisor.testConnection()');assert.equal(requests.at(-1).key,'Bearer fixture-web-one');
  assert.equal(await b.run('JSON.stringify(state).includes("fixture-web-one")||JSON.stringify(state).includes("fixture-web-two")'),false);
- await b.call('Page.reload');await b.waitFor('!!window.MindStellarExperience?.advisor');assert.equal((await b.run('window.MindStellarExperience.advisor.status()')).config.connectionId,first.config.connectionId);
+ await b.run('window.__reloadMarker=true');await b.call('Page.reload');await b.waitFor('!window.__reloadMarker&&typeof window.MindStellarExperience?.advisor?.status==="function"');assert.equal((await b.run('window.MindStellarExperience.advisor.status()')).config.connectionId,first.config.connectionId);
  await b.run('openSettings();selectSettingsSection("advisor");document.querySelector("[data-as-tab=connection]").click()');await b.waitFor('document.querySelectorAll("[data-as-model-chooser] optgroup").length===2');
  const directory=path.join(root,'web/demos');await mkdir(directory,{recursive:true});
  for(const [width,height] of [[907,676],[390,844]]){
