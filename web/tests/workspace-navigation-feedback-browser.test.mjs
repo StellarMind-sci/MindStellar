@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {startWebServer} from '../server/main.mjs';
+import {startChrome} from './helpers/chrome-browser.mjs';
+
+test('settings replace main sidebar with original controls, return, plugin state and responsive layouts',{timeout:120000},async t=>{
+ let saved=null;const server=await startWebServer({port:0,knowledgeFilesystem:false,auth:{status:async()=>({status:'disconnected',accounts:[]}),close:async()=>{}},vault:{load:async()=>saved,save:async v=>{saved=structuredClone(v);}}});t.after(()=>server.close());
+ const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});await b.call('Page.navigate',{url:server.entryUrl});
+ await b.waitFor('!!window.MindStellarExperience?.navigation');
+ // Exercise current source directly, independent of bundle build timing.
+ await b.run(`(async()=>{const {initializeWorkspaceNavigation}=await import('/modules/workspace-navigation.mjs');MindStellarExperience.navigation.dispose();MindStellarExperience.navigation=initializeWorkspaceNavigation(__mindstellarExperienceApi);})()`);
+ await b.waitFor('!!document.querySelector(".workspace-mobile-bar")');
+ assert.equal(await b.run('document.querySelectorAll(".topbar").length'),0);
+ await b.click('[data-nav-page="report"]');await b.click('[data-nav-page="settings"]');
+ await b.waitFor('document.querySelector("#workspace-sidebar").classList.contains("is-settings")');
+ assert.equal(await b.run('document.querySelectorAll("#page-settings .settings-sidebar").length'),0);
+ assert.equal(await b.run('document.querySelectorAll("#workspace-sidebar .settings-sidebar").length'),1);
+ await b.waitFor('Math.round(document.querySelector("#workspace-sidebar").getBoundingClientRect().width)===228');
+ assert.equal(await b.run('Math.round(document.querySelector("#workspace-sidebar").getBoundingClientRect().width)'),228);
+ assert.equal(await b.run('document.querySelector(".workspace-nav-main").getClientRects().length'),0);
+ await b.click('[data-settings-section="appearance"]');
+ assert.equal(await b.run('document.querySelector("[data-settings-section=appearance]").getAttribute("aria-current")'),'page');
+ assert.equal(await b.run('!!document.querySelector("#settings-workspace-content .settings-appearance-card")'),true);
+ await b.screenshot(new URL('../../tmp/feedback-settings-desktop.png',import.meta.url));
+ await b.click('.settings-back-button');await b.waitFor('document.querySelector("#page-report").classList.contains("active")');
+ await b.click('[data-nav-action="collapse"]');await b.waitFor('document.body.classList.contains("workspace-nav-collapsed")');
+ await b.click('[data-nav-page="settings"]');
+ await b.waitFor('Math.round(document.querySelector("#workspace-sidebar").getBoundingClientRect().width)===228');
+ assert.equal(await b.run('Math.round(document.querySelector("#workspace-sidebar").getBoundingClientRect().width)'),228);
+ assert.equal(await b.run('document.querySelector("[data-settings-section=appearance]").classList.contains("active")'),true);
+ await b.run(`__mindstellarExperienceApi.commit(draft=>{draft.settings.plugins['skill-tree']={status:'installed',enabled:true,visible:true,version:'1.0.0'};})`);
+ await b.run('renderSettingsWorkspace()');await b.waitFor('!document.querySelector("[data-settings-section=skills]").hidden');
+ await b.click('[data-settings-section="skills"]');assert.equal(await b.run('!!document.querySelector("[data-skills-settings]")'),true);
+ await b.run(`__mindstellarExperienceApi.commit(draft=>{draft.settings.plugins['skill-tree']={status:'not-installed',enabled:false,visible:false};})`);
+ await b.run('renderSettingsWorkspace()');await b.waitFor('document.querySelector("[data-settings-section=skills]").hidden');
+ assert.equal(await b.run('document.querySelector("[data-settings-section=plugins]").classList.contains("active")'),true);
+ await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ await b.run('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');await b.click('.workspace-mobile-menu');
+ await b.click('[data-settings-section="appearance"]');await b.waitFor('!document.querySelector("#workspace-sidebar").classList.contains("is-open")');
+ await b.run(`document.querySelector('.settings-appearance-card details').open=true;document.querySelector('[data-appearance-mode="dark"]').click()`);
+ await b.run(`document.documentElement.style.setProperty('--appearance-font-scale','1.3');document.documentElement.style.setProperty('--appearance-font-size','18px')`);
+ await b.click('.workspace-mobile-menu');
+ assert.equal(await b.run('document.querySelector(".settings-section-nav button[data-settings-section=appearance] span:last-child").getClientRects().length>0'),true);
+ assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth+1'),true);
+ await b.screenshot(new URL('../../tmp/feedback-settings-narrow-dark.png',import.meta.url));
+ await b.click('.settings-back-button');await b.click('[data-nav-page="learning-clock"]');await b.waitFor('!document.querySelector("#workspace-sidebar").classList.contains("is-open")');
+ assert.deepEqual(b.exceptions,[]);
+});

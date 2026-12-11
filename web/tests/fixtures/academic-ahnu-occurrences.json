@@ -1,0 +1,2498 @@
+[
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 5,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 6,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 7,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 8,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 9,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 10,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 11,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 12,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 13,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 14,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 15,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 16,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 16,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 2,
+    "week": 17,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 102,
+    "weekday": 4,
+    "week": 17,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 1,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 2,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 3,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 4,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 5,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 6,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 7,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 8,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 9,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 10,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 11,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 12,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 13,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 14,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 15,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 16,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 108,
+    "weekday": 5,
+    "week": 17,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼201"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 1,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 1,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 2,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 2,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 3,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 3,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 4,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 4,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 16,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 16,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 3,
+    "week": 17,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 105,
+    "weekday": 5,
+    "week": 17,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030202"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 1,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 2,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 3,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 4,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 5,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 6,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 7,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 8,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 9,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 10,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 11,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 12,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 13,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 14,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 15,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 16,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 114,
+    "weekday": 2,
+    "week": 17,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "1号楼2010506"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 1,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 1,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 2,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 2,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 3,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 3,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 4,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 1,
+    "week": 5,
+    "startTime": 1900,
+    "endTime": 2035,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 5,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 6,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 7,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 8,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 9,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 10,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼404"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼420"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼415"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼401"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼422"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 11,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼404"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼420"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼415"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼401"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼422"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 12,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼404"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼420"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼415"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼401"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼422"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 13,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼404"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼420"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼415"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼401"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼422"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 14,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼404"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼420"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼415"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼401"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼422"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 15,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼404"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼420"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼415"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼401"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "生态与环境学院实验楼422"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 16,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 16,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 3,
+    "week": 17,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 115,
+    "weekday": 4,
+    "week": 17,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 1,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 2,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 3,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 4,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 5,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 6,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 7,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 8,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 9,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 10,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 11,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 12,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 13,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 14,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 15,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 16,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 112,
+    "weekday": 4,
+    "week": 17,
+    "startTime": 1400,
+    "endTime": 1535,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 103,
+    "weekday": 1,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "2号楼2020505"
+  },
+  {
+    "lessonId": 100,
+    "weekday": 6,
+    "week": 1,
+    "startTime": 1900,
+    "endTime": 2035,
+    "room": ""
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 1,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 1,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 1,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 2,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 2,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 3,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 3,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 3,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 4,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 4,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 5,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 5,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 6,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 7,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 7,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 8,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 9,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 9,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 10,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 11,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 13,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 15,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 16,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 16,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 17,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "学苑南楼2号楼202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 1,
+    "week": 17,
+    "startTime": 950,
+    "endTime": 1215,
+    "room": "2号楼2020202"
+  },
+  {
+    "lessonId": 111,
+    "weekday": 4,
+    "week": 17,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030203"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 5,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 6,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 7,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 8,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 9,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 10,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 11,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 12,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 13,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 14,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 15,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 16,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 16,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 16,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "6号楼2060103"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 1,
+    "week": 17,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 104,
+    "weekday": 5,
+    "week": 17,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "3号楼2030505"
+  },
+  {
+    "lessonId": 110,
+    "weekday": 2,
+    "week": 7,
+    "startTime": 1640,
+    "endTime": 1815,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 110,
+    "weekday": 2,
+    "week": 8,
+    "startTime": 1640,
+    "endTime": 1815,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 110,
+    "weekday": 2,
+    "week": 9,
+    "startTime": 1640,
+    "endTime": 1815,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 1,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 2,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 3,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 4,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 5,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 6,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 7,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 8,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 9,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 10,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 11,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 12,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 13,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 14,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 15,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 16,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 107,
+    "weekday": 1,
+    "week": 17,
+    "startTime": 1400,
+    "endTime": 1625,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 1,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 2,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 3,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 4,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 5,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 6,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 7,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 8,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 9,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 10,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 11,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 12,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 13,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 14,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 15,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 16,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 109,
+    "weekday": 2,
+    "week": 17,
+    "startTime": 800,
+    "endTime": 935,
+    "room": "7号楼2070205"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 1,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 2,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 3,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 4,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 5,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 6,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 7,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 8,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 9,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 10,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 11,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 12,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 13,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 14,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 15,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 16,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 106,
+    "weekday": 2,
+    "week": 17,
+    "startTime": 950,
+    "endTime": 1125,
+    "room": "花津校区体育馆"
+  },
+  {
+    "lessonId": 113,
+    "weekday": 2,
+    "week": 1,
+    "startTime": 1640,
+    "endTime": 1815,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 113,
+    "weekday": 2,
+    "week": 2,
+    "startTime": 1640,
+    "endTime": 1815,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 113,
+    "weekday": 2,
+    "week": 3,
+    "startTime": 1640,
+    "endTime": 1815,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 113,
+    "weekday": 2,
+    "week": 4,
+    "startTime": 1640,
+    "endTime": 1815,
+    "room": "3号楼2030503"
+  },
+  {
+    "lessonId": 101,
+    "weekday": 7,
+    "week": 1,
+    "startTime": 800,
+    "endTime": 1725,
+    "room": ""
+  },
+  {
+    "lessonId": 101,
+    "weekday": 7,
+    "week": 2,
+    "startTime": 800,
+    "endTime": 1725,
+    "room": ""
+  },
+  {
+    "lessonId": 101,
+    "weekday": 7,
+    "week": 3,
+    "startTime": 800,
+    "endTime": 1725,
+    "room": ""
+  },
+  {
+    "lessonId": 101,
+    "weekday": 7,
+    "week": 4,
+    "startTime": 800,
+    "endTime": 1725,
+    "room": ""
+  }
+]

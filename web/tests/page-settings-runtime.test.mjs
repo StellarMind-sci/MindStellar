@@ -11,7 +11,7 @@ test('migrates legacy tabs into visible and hidden page zones', () => {
   });
 
   assert.deepEqual(runtime.getHomepageTabs(settings), ['report', 'learning-clock', 'timetable']);
-  assert.deepEqual(runtime.getHiddenPageOrder(settings), ['health', 'events']);
+  assert.deepEqual(runtime.getHiddenPageOrder(settings), ['health', 'events', 'reminders']);
   assert.equal(settings.defaultPage, 'report');
   assert.equal(settings.plugins['skill-tree'].status, 'not-installed');
 });
@@ -20,9 +20,9 @@ test('moves a page across zones and falls back when its default is hidden', () =
   const before = runtime.normalizeSettings();
   const moved = runtime.movePage(before, 'report', 'hidden', 0);
 
-  assert.deepEqual(runtime.getHomepageTabs(moved), ['timetable', 'learning-clock']);
+  assert.deepEqual(runtime.getHomepageTabs(moved), ['learning-clock', 'timetable']);
   assert.deepEqual(runtime.getHiddenPageOrder(moved).slice(0, 1), ['report']);
-  assert.equal(runtime.setDefaultPage(moved, 'report').defaultPage, 'timetable');
+  assert.equal(runtime.setDefaultPage(moved, 'report').defaultPage, 'learning-clock');
 });
 
 test('reorders homepage cards and refuses to remove its final page', () => {

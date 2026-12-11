@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {startChrome} from './helpers/chrome-browser.mjs';
+test('isolated skill UI searches, adds durably, references multiple repos and pulses transitive paths',{timeout:120000},async t=>{
+ const server=createServer(async(req,res)=>{try{if(req.url.startsWith('/modules/')){if(!/^\/modules\/[a-z0-9-]+\.mjs$/.test(req.url))throw Error();res.setHeader('content-type','text/javascript');return res.end(await readFile(new URL('..'+req.url,import.meta.url)));}res.setHeader('content-type','text/html');res.end('<!doctype html><html><style>:root{--accent:#7960ce;--border:#aaa}body{font-family:sans-serif}.experience-icon{width:20px;height:20px}</style><div id="page-tree"></div></html>');}catch{res.writeHead(404).end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>server.close());
+ const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});await b.call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}`});await b.waitFor('!!document.querySelector("#page-tree")');
+ await b.run(`(async()=>{const {createSkillTreeService}=await import('/modules/skill-tree-service.mjs');const {initializeSkillTreeUI}=await import('/modules/skill-tree-ui.mjs');window.state=JSON.parse(localStorage.getItem('fixture')||'{}');window.service=createSkillTreeService({getState:()=>state,commit:async fn=>{const d=structuredClone(state);fn(d);state=d;localStorage.setItem('fixture',JSON.stringify(d));}});await service.initialize();for(const [id,pre] of [['a',[]],['b',[{nodeId:'a'}]],['c',[{nodeId:'b'}]]])await service.dispatch({type:'node.create',data:{id,title:id,prerequisites:pre,targetMinutes:60}});window.advisor={isEnabled:()=>true,buildFromProjects:p=>window.selectedProjects=p};window.ui=initializeSkillTreeUI({}, {service,advisor});ui.render();window.fetch=async()=>new Response(JSON.stringify({items:[{fullName:'ossu/computer-science',description:'CS'},{fullName:'PKUFlyingPig/cs-self-learning',description:'学习'}]}));})()`);
+ await b.call('Emulation.setFocusEmulationEnabled',{enabled:true});await b.run(`new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))`);await b.run(`document.querySelector('[data-skill-node=c]').focus()`);
+ assert.equal(await b.run(`document.querySelectorAll('.skill-node.prerequisite-pulse').length`),3);
+ assert.equal(await b.run(`document.querySelectorAll('.skill-edges .prerequisite-pulse').length`),2);
+ await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});assert.equal(await b.run(`getComputedStyle(document.querySelector('[data-skill-node=c]')).animationName`),'none');
+ await b.click('[data-action=project-search]');await b.run(`document.querySelector('[name=query]').value='a'`);await b.click('[data-action=search-local]');assert.equal(await b.run(`document.querySelectorAll('[data-local-node]').length`),1);
+ await b.click('[data-action=search-github]');await b.waitFor(`document.querySelectorAll('[data-project-add]').length===2`);await b.click('[data-project-add="0"]');await b.waitFor(`state.skillTree.nodes.length===4`);
+ assert.equal(await b.run(`JSON.parse(localStorage.getItem('fixture')).skillTree.nodes.at(-1).externalLinks[0].url`),'https://github.com/ossu/computer-science');
+ await b.run(`document.querySelectorAll('[data-project-index]').forEach(c=>{c.checked=true;c.dispatchEvent(new Event('change'));})`);await b.click('[data-action=projects-advisor]');assert.equal(await b.run(`selectedProjects.projects.length`),2);
+ await b.call('Emulation.setDeviceMetricsOverride',{width:420,height:850,deviceScaleFactor:1,mobile:false});await b.run(`document.documentElement.style.fontSize='21px';document.body.style.background='#222';document.body.style.color='#eee'`);
+ await b.click('[data-action=project-search]');await b.run(`document.querySelector('[name=query]').value='cs';window.fetch=async()=>{throw Error('offline')}`);await b.click('[data-action=search-github]');await b.waitFor(`document.querySelector('dialog [role=alert]').textContent.includes('稍后重试')`);
+ await b.screenshot(fileURLToPath(new URL('../test-results/skill-tree-feedback-narrow.png',import.meta.url)));
+ assert.ok(await b.run(`document.querySelector('dialog').getBoundingClientRect().width<=420`));
+ assert.ok(await b.run(`document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth`));
+ await b.call('Page.reload');await b.waitFor('!!document.querySelector("#page-tree")');
+ assert.equal(await b.run(`(async()=>{const {createSkillTreeService}=await import('/modules/skill-tree-service.mjs');const saved=JSON.parse(localStorage.getItem('fixture'));const service=createSkillTreeService({getState:()=>saved,commit:fn=>fn(saved)});await service.initialize();return service.readSnapshot().data.nodes.filter(n=>n.externalLinks?.some(l=>l.url==='https://github.com/ossu/computer-science')).length;})()`),1);
+});

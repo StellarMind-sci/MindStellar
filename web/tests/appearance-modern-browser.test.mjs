@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+import {startChrome} from './helpers/chrome-browser.mjs';
+
+test('modern base theme works without plugins, switches and persists old themes, and supports both schemes',{timeout:90000},async t=>{
+ const code=(await build({stdin:{contents:`import {initializeAppearanceSettings,THEME_PRESETS} from './appearance-settings.mjs';window.themes=THEME_PRESETS;window.base=initializeAppearanceSettings();document.querySelector('#settings').innerHTML=base.render({expanded:true});`,resolveDir:fileURLToPath(new URL('../modules/',import.meta.url))},bundle:true,write:false,format:'iife',platform:'browser'})).outputFiles[0].text;
+ const source=await readFile(new URL('../知星MindStellar-v1.0.html',import.meta.url),'utf8'),css=[...source.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n');
+ const server=createServer((req,res)=>{if(req.url==='/fixture.js'){res.setHeader('content-type','text/javascript');res.end(code);return;}if(req.url.startsWith('/assets/')){res.statusCode=404;res.end();return;}res.setHeader('content-type','text/html;charset=utf-8');res.end(`<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}body{padding:16px}#settings{max-width:800px;margin:auto}</style></head><body><article class="card"><h2 class="card-title">学习钟</h2><div class="pomo-timer">25:00</div></article><div id="settings"></div><script src="fixture.js"></script></body></html>`);});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});await b.call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/`});await b.waitFor('!!window.base');
+ assert.equal(await b.run('base.get().theme.id'),'modern');
+ assert.equal(await b.run('document.documentElement.dataset.themeStyle'),undefined);
+ await b.click('[data-appearance-mode=light]');
+ assert.equal(await b.run('getComputedStyle(document.documentElement).getPropertyValue("--bg-card").trim()'),'#FFFFFF');
+ assert.equal(await b.run('getComputedStyle(document.querySelector(".card")).borderRadius'),'12px');
+ const leaf=await b.run('String(themes.findIndex(t=>t.id==="leaf"))');await b.fill('[data-appearance-theme]',leaf);
+ assert.equal(await b.run('base.get().theme.id'),'leaf');
+ assert.equal(await b.run('base.get().style'),'modern');
+ await b.run('window.__reload=true');await b.call('Page.reload');await b.waitFor('!window.__reload&&!!window.base');
+ assert.equal(await b.run('base.get().theme.id'),'leaf');
+ assert.equal(await b.run('base.get().style'),'modern');
+ assert.equal(await b.run('base.get().theme.font.kind'),'serif');
+ await b.fill('[data-appearance-style]','default');assert.equal(await b.run('document.documentElement.dataset.appearanceLayout'),'default');await b.fill('[data-appearance-style]','modern');await b.fill('[data-appearance-theme]','0');await b.click('[data-appearance-mode=dark]');
+ assert.equal(await b.run('document.documentElement.dataset.appearancePreset'),'modern');
+ assert.equal(await b.run('getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()'),'#18191B');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ await b.fill('input[type=number][data-appearance-size]','20');
+ assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth'),true);
+ await b.run('window.__reload=true');await b.call('Page.reload');await b.waitFor('!window.__reload&&!!window.base');
+ assert.equal(await b.run('base.get().theme.id'),'modern');assert.equal(await b.run('base.get().mode'),'dark');assert.equal(await b.run('base.get().fontSize'),20);
+ assert.deepEqual(b.exceptions,[]);
+});

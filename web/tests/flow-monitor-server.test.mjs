@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {createPersonalServer} from '../server/personal-server.mjs';
+import {createFlowMonitor} from '../server/flow-monitor.mjs';
+import {get} from 'node:http';
+test('flow routes require host session and CSRF; observation token is revoked on stop',async t=>{
+ const monitor=createFlowMonitor({nativeFactory:async()=>({stop(){}}),watchdog:false});
+ const server=await createPersonalServer({connection:{request:async()=>({})},webRoot:fileURLToPath(new URL('../',import.meta.url)),flowMonitor:monitor});t.after(()=>server.close());
+ const cookie=await new Promise((resolve,reject)=>get(server.entryUrl,res=>{res.resume();resolve(res.headers['set-cookie']?.[0]?.split(';')[0]);}).on('error',reject));assert.ok(cookie);
+ const runtime=await (await fetch(server.origin+'/api/knowledge/session',{headers:{cookie}})).json();
+ const post=(route,body,headers={})=>fetch(server.origin+'/api/flow/'+route,{method:'POST',headers:{cookie,origin:server.origin,'content-type':'application/json','x-mindstellar-csrf':runtime.csrfToken,...headers},body:JSON.stringify(body)});
+ assert.equal((await fetch(server.origin+'/api/flow/status')).status,401);
+ assert.equal((await post('start',{sessionId:'a',rules:[]},{'x-mindstellar-csrf':'bad'})).status,403);
+ assert.equal((await post('start',{sessionId:'a',rules:[]},{origin:'https://evil.test'})).status,403);
+ const start=await post('start',{sessionId:'a',rules:[]});assert.equal(start.status,200);const data=(await start.json()).data;assert.ok(data.token);
+ assert.equal((await post('observe',{token:'wrong',browser:'chrome',url:'https://github.com/'})).status,409);
+ assert.equal((await post('observe',{token:data.token,browser:'chrome',url:'https://github.com/'})).status,200);
+ const status=await (await fetch(server.origin+'/api/flow/status',{headers:{cookie}})).json();assert.equal(JSON.stringify(status).includes(data.token),false);
+ assert.equal((await post('stop',{})).status,200);
+ assert.equal((await post('observe',{token:data.token,browser:'chrome',url:'https://github.com/'})).status,409);
+});

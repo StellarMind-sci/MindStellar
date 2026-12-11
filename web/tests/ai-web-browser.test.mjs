@@ -18,7 +18,8 @@ test('formal HTML uses independent same-origin service, saves privately and rest
  await b.run('window.MindStellarExperience.advisor.setPluginStatus("ai-advisor","installed")');
  await b.run('openSettings();selectSettingsSection("advisor")');
  await b.click('[data-as-tab=connection]');
- await b.waitFor('document.querySelector("[data-as-credential-note]")?.textContent.includes("DPAPI")||document.querySelector("#settings-advisor-panel").textContent.includes("DPAPI")');
+ await b.fill('[name=provider]','openai');
+ await b.waitFor('document.querySelector("[name=authMode] option[value=chatgpt]")?.disabled===false');
  await b.fill('[name=provider]','deepseek');await b.fill('[name=model]','fixture-model');await b.fill('[name=credential]','fixture-key');
  await b.click('[data-as-action=configure]');
  await b.waitFor('window.MindStellarExperience.advisor.getData().config.connection.configured===true&&!document.querySelector("[data-as-action=test]").disabled');
@@ -28,7 +29,7 @@ test('formal HTML uses independent same-origin service, saves privately and rest
  assert.equal(await b.run('JSON.stringify(sessionStorage).includes("fixture-key")'),false);
  await b.click('[data-as-action=test]');
  await b.waitFor('document.querySelector("[data-as-connection-status]").dataset.state==="verified"');
- assert.equal(calls[0].credential.apiKey,'fixture-key');
+ assert.equal(calls[0].credential.apiKey,'fixture-key');assert.equal(calls[0].config.maxTokens,null);
  fail=true;await b.click('[data-as-action=test]');
  await b.waitFor('document.querySelector("[data-as-connection-status]").dataset.state==="failed"');
  assert.match(await b.run('document.querySelector("[data-as-status]").textContent'),/额度|余额/);
@@ -36,12 +37,13 @@ test('formal HTML uses independent same-origin service, saves privately and rest
  await b.call('Page.addScriptToEvaluateOnNewDocument',{source:'window.__mindstellarReloadProbe=true;'});await b.call('Page.reload');await b.waitFor('window.__mindstellarReloadProbe===true&&document.readyState==="complete"&&typeof openSettings==="function"&&!!window.MindStellarExperience?.advisor');
  await b.run('openSettings();selectSettingsSection("advisor")');await b.click('[data-as-tab=connection]');
  await b.waitFor('document.querySelector("[name=model]").value==="fixture-model"');
+ assert.equal(await b.run('document.querySelector("[name=maxTokens]").value'),'');
  assert.equal(await b.run('document.querySelector("[name=credential]").value'),'');
  await b.fill('[name=provider]','openai');
  await b.waitFor('!document.querySelector("[name=authMode] option[value=chatgpt]").disabled');
  await b.fill('[name=authMode]','chatgpt');
  assert.equal(await b.run('document.querySelector("[data-as-auth]").hidden'),false);
- assert.match(await b.run('document.querySelector("[data-as-auth]").textContent'),/Codex App Server/);
+ assert.equal(await b.run('document.querySelector("[data-as-subscription-warning]").hidden'),false);
  assert.equal(await b.run('document.querySelector("[name=credential]").closest("label").hidden'),true);
  await b.run('document.querySelector("[data-as-auth]").scrollIntoView({block:"center"})');
  await b.screenshot(fileURLToPath(new URL('../../tmp/web-model-config-1280.png',import.meta.url)));

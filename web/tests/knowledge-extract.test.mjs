@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {PDFDocument} from 'pdf-lib';import {Document,Packer,Paragraph} from 'docx';
+import {extractKnowledgePages} from '../modules/knowledge-extract.mjs';
+test('knowledge extraction preserves actual PDF page identity and modern Office text',async()=>{const pdf=await PDFDocument.create();pdf.addPage().drawText('PAGE_ONE');pdf.addPage().drawText('PAGE_TWO');const pages=await extractKnowledgePages({type:'pdf',name:'book.pdf',file:new File([await pdf.save()],'book.pdf')});assert.equal(pages.length,2);assert.equal(pages[1].page,2);assert.match(pages[1].text,/PAGE_TWO/);const doc=new Document({sections:[{children:[new Paragraph('正文 extraction')]}]});const office=await extractKnowledgePages({type:'office',name:'book.docx',file:new File([await Packer.toBuffer(doc)],'book.docx')});assert.match(office[0].text,/正文 extraction/);});

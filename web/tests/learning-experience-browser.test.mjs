@@ -8,9 +8,9 @@ test('focus presets drive a remaining-time ring that pauses and resets with the 
  await b.run('switchPage("learning-clock")');
  assert.equal(await b.run('document.getElementById("pomo-timer").textContent'),'30:00');
  for(const [mode,time] of [['focus60','60:00'],['break10','10:00'],['break20','20:00'],['focus30','30:00']]){
-  await b.click('[data-mode='+mode+']');assert.equal(await b.run('document.getElementById("pomo-timer").textContent'),time);
+  await b.click('[data-study-kind='+ (mode.startsWith('break')?'rest':'study') +']');await b.click('[data-mode='+mode+']');assert.equal(await b.run('document.getElementById("pomo-timer").textContent'),time);
  }
- await b.run('voiceEnabled=false;state.flowMode=false;startPomo();clearInterval(pomoState.intervalId);pomoState.wallClockStart=Date.now()-900000;tick()');
+ await b.run('(async()=>{voiceEnabled=false;await startPomo();pomoState.activeSince-=900000;tick();})()');
  assert.equal(await b.run('document.getElementById("pomo-timer").textContent'),'15:00');
  assert.equal(await b.run('Number(document.querySelector("[data-countdown-progress]").getAttribute("aria-valuenow"))'),50);
  await b.run('pausePomo()');const before=await b.run('document.querySelector("[data-countdown-arc]").style.strokeDashoffset');

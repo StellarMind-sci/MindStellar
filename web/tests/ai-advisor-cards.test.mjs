@@ -62,3 +62,25 @@ test('real jobs schema allows explicitly enabling optional schedule',async()=>{
  await mount({id:'p',tool:'jobs_update',status:'pending',args:{id:'job',title:'旧'}},schema);await browser.click('[data-proposal-action=edit]');
  await browser.click('[data-card-object-enable=schedule]');await browser.fill('[data-card-field="schedule.type"]','daily');await browser.fill('[data-card-field="schedule.time"]','09:00');await browser.click('[data-proposal-save]');assert.deepEqual(await browser.run('calls[0]'),{id:'job',title:'旧',schedule:{type:'daily',time:'09:00'}});
 });
+
+test('rich card values use safe Markdown including summaries, items and business details',async()=>{
+ await mount({id:'rich',tool:'present_card',status:'pending',args:{title:'内容',summary:'**摘要**\n\n- 列表',items:[{label:'说明',value:'*重点* [危险](javascript:alert) <img src=x onerror=alert(1)>'}],fields:[]}});
+ assert.equal(await browser.run('document.querySelectorAll(".ai-advisor-card strong").length'),1);
+ assert.equal(await browser.run('document.querySelectorAll(".ai-advisor-card em").length'),1);
+ assert.equal(await browser.run('document.querySelectorAll(".ai-advisor-card img,.ai-advisor-card a,.ai-advisor-card script").length'),0);
+ await mount({id:'task',tool:'task_create',status:'pending',args:{title:'学习'},before:{tasks:[]},after:{tasks:[{title:'**数学**',note:'- 练习\n- 复盘'}]}});
+ assert.equal(await browser.run('document.querySelectorAll("[data-proposal-after] strong").length'),1);
+ assert.equal(await browser.run('document.querySelectorAll("[data-proposal-after] li").length'),3);
+});
+
+test('interactive numeric, date, multiline and multichoice fields preserve their value types',async()=>{
+ await mount({id:'rich',tool:'present_card',status:'pending',args:{title:'计划',summary:'',fields:[{id:'hours',label:'小时',type:'number',value:2},{id:'day',label:'日期',type:'date',value:'2026-10-12'},{id:'note',label:'备注',type:'textarea',value:'第一行\n第二行'},{id:'subjects',label:'科目',type:'multichoice',options:['数学','英语'],value:['数学']}]}});
+ await browser.click('[data-proposal-action=edit]');await browser.fill('[data-card-field="fields.0.value"]','3.5');await browser.fill('[data-card-field="fields.1.value"]','2026-10-13');await browser.fill('[data-card-field="fields.2.value"]','长说明\n下一步');await browser.click('[data-card-field="fields.3.value"][value="英语"]');await browser.click('[data-proposal-save]');
+ assert.deepEqual(await browser.run('calls[0].fields.map(f=>f.value)'),[3.5,'2026-10-13','长说明\n下一步',['数学','英语']]);
+});
+
+test('inline choices save typed values before confirmation without entering editor',async()=>{
+ await mount({id:'inline',tool:'present_card',status:'pending',args:{title:'直接选择',fields:[{id:'pace',label:'节奏',type:'choice',options:['慢','快'],value:'慢'},{id:'hours',label:'小时',type:'number',value:1}]}});
+ await browser.fill('[data-card-input=pace]','快');await browser.fill('[data-card-input=hours]','2.5');await browser.click('[data-proposal-action=approve]');await browser.waitFor('calls.length===2');
+ assert.equal(await browser.run('calls[0].fields[0].value'),'快');assert.equal(await browser.run('calls[0].fields[1].value'),2.5);assert.equal(await browser.run('calls[1]'),'approve');assert.equal(await browser.run('document.querySelectorAll(".ai-advisor-card-editor").length'),0);
+});

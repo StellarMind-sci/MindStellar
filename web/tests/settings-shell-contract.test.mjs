@@ -15,7 +15,8 @@ test('uses a brand gear instead of a settings navigation tab', () => {
 });
 
 test('contains the left settings categories and right content host', () => {
-  assert.match(html, /data-settings-section="pages"/);
+  assert.doesNotMatch(html, /data-settings-section="pages"/);
+  assert.match(html, /data-settings-section="data"/);
   assert.match(html, /data-settings-section="functions"/);
   assert.match(html, /data-settings-section="plugins"/);
   assert.match(html, /data-settings-section="other"/);

@@ -19,7 +19,8 @@ async function ownedProcesses(profile,known=[]){
  let result;try{result=await execute('pwsh.exe');}catch(error){if(error.code!=='ENOENT')throw error;result=await execute('powershell.exe');}const {stdout}=result;
  return JSON.parse(stdout.trim());
 }
-test('normal real Chrome closes and removes its own profile while keeping screenshots',{timeout:30000},async()=>{
+// Real-process cases include several bounded Windows WMI snapshots; allow their combined budget.
+ test('normal real Chrome closes and removes its own profile while keeping screenshots',{timeout:60000},async()=>{
  let browser,closed=false;
  try{
   browser=await startChrome();
@@ -58,7 +59,7 @@ test('unresponsive Browser.close is bounded and cleanup is idempotent',async()=>
 test('three real test failures in a row leave no profiles or owned Chrome processes',{timeout:90000},async()=>{
  for(let i=0;i<3;i++){let b;const error=new Error('test body failed '+i);try{await assert.rejects((async()=>{b=await startChrome();try{b.processes=await ownedProcesses(b.profile);throw error;}finally{await b.close();}})(),e=>e===error);assert.equal(existsSync(b.profile),false);assert.equal((await ownedProcesses(b.profile,b.processes)).length,0);}finally{await b?.close();if(b?.profile)await remove(b.profile);}}
 });
-test('real Chrome initialization failure terminates the process tree and removes profile',{timeout:20000},async()=>{
+test('real Chrome initialization failure terminates the process tree and removes profile',{timeout:60000},async()=>{
  let profile,child;const original=new Error('injected WebSocket constructor failure');
  try{await assert.rejects(startChrome({spawn:(exe,args,options)=>{profile=args.find(a=>a.startsWith('--user-data-dir=')).slice(16);return child=spawn(exe,args,options);},WebSocket:class{constructor(){throw original;}}}),e=>e===original);assert.equal(existsSync(profile),false);assert.ok(child.exitCode!==null||child.signalCode!==null);assert.equal((await ownedProcesses(profile)).length,0);}finally{child?.kill();if(profile)await remove(profile);}
 });
@@ -71,7 +72,7 @@ test('immutable startup errors preserve both the original failure and cleanup fa
  const original=Object.freeze(new Error('immutable HTTP failure'));const {record,options}=simulated({httpError:original,killIneffective:true});
  try{await assert.rejects(startChrome(options),error=>{assert.ok(error instanceof AggregateError);assert.equal(error.cause,original);assert.equal(error.errors[0],original);assert.match(error.errors[1].message,/process did not exit/);return true;});assert.equal(existsSync(record.profile),true);}finally{if(record.profile)await remove(record.profile);}
 });
-test('Windows descendants are reclaimed even when their root exits first',{skip:process.platform!=='win32',timeout:30000},async()=>{
+test('Windows descendants are reclaimed even when their root exits first',{skip:process.platform!=='win32',timeout:60000},async()=>{
  const {record,options}=simulated();options.startupTimeoutMs=3000;let browser,child,profile,descendant,unrelated,forced=false,verified=false;
  const childCode='setInterval(()=>{},1000)';const marker='mindstellar-lifecycle-orphan-'+randomUUID();
  const parentCode='const {spawn}=require("node:child_process"),fs=require("node:fs"),path=require("node:path");const profile=process.argv[1];const child=spawn(process.execPath,["-e",'+JSON.stringify(childCode)+','+JSON.stringify(marker)+'],{windowsHide:true,stdio:"ignore"});fs.writeFileSync(path.join(profile,"child-pid"),String(child.pid));process.send({pid:child.pid});fs.writeFileSync(path.join(profile,"DevToolsActivePort"),"12345\\n");setInterval(()=>{},1000);';
@@ -86,7 +87,7 @@ test('Windows descendants are reclaimed even when their root exits first',{skip:
  }
 });
 
-test('early startup root exit still reclaims its real Windows descendant',{skip:process.platform!=='win32',timeout:30000},async()=>{
+test('early startup root exit still reclaims its real Windows descendant',{skip:process.platform!=='win32',timeout:60000},async()=>{
  const {record,options}=simulated();options.startupTimeoutMs=3000;let child,profile,descendant;
  const childCode='setInterval(()=>{},1000)';const marker='mindstellar-lifecycle-orphan-'+randomUUID();
  const parentCode='const {spawn}=require("node:child_process");const child=spawn(process.execPath,["-e",'+JSON.stringify(childCode)+','+JSON.stringify(marker)+'],{windowsHide:true,stdio:"ignore"});process.send({pid:child.pid},()=>process.exit(1));';
@@ -95,3 +96,38 @@ test('early startup root exit still reclaims its real Windows descendant',{skip:
   child?.kill();if(descendant&&(await ownedProcesses(marker)).includes(descendant))try{process.kill(descendant);}catch(error){if(error.code!=='ESRCH')throw error;}if(profile)await remove(profile);
  }
 });
+
+
+test('Windows process snapshot tolerates slow shell startup while keeping a bounded deadline',{skip:process.platform!=='win32',timeout:15000},async()=>{
+ const {record,options}=simulated();const snapshots=[];const launch=options.spawn;
+ options.spawn=(...args)=>{const child=launch(...args);child.pid=2147483646;return child;};
+ options.execFile=(_exe,args,execution,callback)=>{
+  const script=Buffer.from(args.at(-1),'base64').toString('utf16le');snapshots.push({script,execution});
+  const delay=snapshots.length===1?3100:0;
+  setTimeout(()=>delay>execution.timeout?callback(Object.assign(new Error('process snapshot timed out'),{killed:true})):callback(null,'[]'),Math.min(delay,execution.timeout));
+ };
+ let browser;
+ try{
+  browser=await startChrome(options);await browser.close();
+  assert.equal(existsSync(record.profile),false);assert.equal(snapshots.length,3);
+  for(const {execution} of snapshots){assert.equal(execution.windowsHide,true);assert.ok(execution.timeout>3100&&execution.timeout<=15000,'shell startup and WMI must share a generous but bounded deadline');}
+ }finally{try{await browser?.close();}finally{if(record.profile)await remove(record.profile);}}
+});
+test('Windows verified owned tree exit reclaims profile despite delayed Node exit event',{skip:process.platform!=='win32'},async()=>{
+ const {record,options}=simulated({hangClose:true,killIneffective:true});const launch=options.spawn;
+ options.spawn=(...args)=>{const child=launch(...args);child.pid=2147483646;return child;};
+ let snapshots=0;
+ options.execFile=(_exe,args,execution,callback)=>{const script=Buffer.from(args.at(-1),'base64').toString('utf16le');snapshots++;callback(null,script.includes('if($true -and')?'[]':JSON.stringify([{id:2147483646,born:'639283418327880710'}]));};
+ const browser=await startChrome(options);
+ try{await browser.close();assert.equal(existsSync(record.profile),false);assert.equal(record.kills,0,'never signal a stale Node PID after OS exit proof');assert.equal(snapshots,3);await browser.close();}
+ finally{if(existsSync(record.profile))await remove(record.profile);}
+});
+test('Windows snapshot failure preserves profile without an unverified fallback kill',{skip:process.platform!=='win32'},async()=>{
+ const {record,options}=simulated({hangClose:true});const launch=options.spawn;let snapshots=0;
+ options.spawn=(...args)=>{const child=launch(...args);child.pid=2147483646;return child;};
+ options.execFile=(_exe,args,execution,callback)=>{snapshots++;if(snapshots===1)callback(null,JSON.stringify([{id:2147483646,born:'639283418327880710'}]));else callback(Object.assign(new Error('snapshot permission denied'),{code:'EACCES'}));};
+ const browser=await startChrome(options);
+ try{await assert.rejects(browser.close(),/snapshot.*EACCES/);assert.equal(existsSync(record.profile),true);assert.equal(record.kills,0,'unknown Windows identity must not receive a fallback signal');}
+ finally{await remove(record.profile);}
+});
+

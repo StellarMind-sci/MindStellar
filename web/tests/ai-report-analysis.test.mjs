@@ -1,10 +1,12 @@
+import {buildSync} from '../node_modules/esbuild/lib/main.js';
+import {fileURLToPath as moduleFilePath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { startChrome } from './helpers/chrome-browser.mjs';
 import * as report from '../modules/report-experience.mjs';
 
-const source = () => readFileSync(new URL('../modules/report-experience.mjs', import.meta.url), 'utf8');
+const source = (entry = '../modules/report-experience.mjs') => buildSync({entryPoints:[moduleFilePath(new URL(entry,import.meta.url))],bundle:true,write:false,format:'esm'}).outputFiles[0].text;
 const globalCSS = () => [...readFileSync(new URL('../知星MindStellar-v1.0.html', import.meta.url), 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join('\n');
 const blocks = ['learning', 'goals', 'subjects', 'scores', 'health', 'tasks', 'logs', 'events'];
 const state = () => ({
@@ -153,7 +155,13 @@ test('each report block shows only latest approved red ink for that range; summa
     assert.deepEqual(await b.run('[...document.querySelectorAll("[data-report-annotation]")].map(x=>x.dataset.reportAnnotation).sort()'), ['health', 'new']);
     assert.equal(await b.run('document.querySelectorAll("[data-report-annotation] img").length'), 0);
     assert.ok(await b.run('document.querySelector("[data-report-block=learning] [data-report-annotation]").textContent.includes("80")'));
-    assert.equal(await b.run('getComputedStyle(document.querySelector("[data-report-annotation]")).color'), 'rgb(166, 45, 53)');
+    for (const scheme of ['light', 'dark']) {
+      await b.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
+      const ink = await b.run(`(()=>{const annotation=document.querySelector('[data-report-annotation]'),probe=document.createElement('span');probe.style.color='var(--danger)';document.body.append(probe);const result={actual:getComputedStyle(annotation).color,expected:getComputedStyle(probe).color};probe.remove();return result})()`);
+      assert.equal(ink.actual, ink.expected, `${scheme} annotations must use readable red ink from the active theme`);
+      const [red, green, blue] = ink.actual.match(/\d+/g).map(Number);
+      assert.ok(red > green * 1.4 && red > blue * 1.4, `${scheme} annotation ink must remain visibly red`);
+    }
     for (const text of ['第一次批注', '最新建议', '未经批准不能叠加', '上个月批注', '旧手动批注']) assert.ok(await b.run(`document.querySelector('[data-report-annotation-history]').textContent.includes(${JSON.stringify(text)})`));
     assert.equal(await b.run('document.querySelector("[data-report-annotation-history]").textContent.includes("顾问批注汇总")'), true);
     assert.equal(await b.run('JSON.stringify(state)'), JSON.stringify(data));
@@ -219,22 +227,9 @@ for (const action of ['annotate', 'reference']) {
   test(`deferred ${action} handoff closes report before invocation and leaves the real advisor resizable and cancellable`, { timeout: 60000 }, async () => {
     const b = await harness();
     try {
-      const windowSource = readFileSync(new URL('../modules/ai-advisor-window.mjs', import.meta.url), 'utf8');
-      const styleSource = readFileSync(new URL('../modules/ai-advisor-window-styles.mjs', import.meta.url), 'utf8');
-      const cardSource=readFileSync(new URL('../modules/ai-advisor-cards.mjs',import.meta.url),'utf8');const attachmentSource=readFileSync(new URL('../modules/ai-advisor-attachments.mjs',import.meta.url),'utf8');
-      const uiSource = readFileSync(new URL('../modules/ai-advisor-ui.mjs', import.meta.url), 'utf8');
-      const markdownSource = readFileSync(new URL('../modules/ai-advisor-markdown.mjs', import.meta.url), 'utf8');
-      const diagnosticsSource = readFileSync(new URL('../modules/ai-provider-diagnostics.mjs', import.meta.url), 'utf8');
-      const errorsSource = readFileSync(new URL('../modules/ai-advisor-errors.mjs', import.meta.url), 'utf8');
+      const windowSource = source('../modules/ai-advisor-window.mjs');
       await b.run(`(async()=>{
-        const styleURL=URL.createObjectURL(new Blob([${JSON.stringify(styleSource)}],{type:'text/javascript'}));
-        const uiURL=URL.createObjectURL(new Blob([${JSON.stringify(uiSource)}],{type:'text/javascript'}));
-        const markdownURL=URL.createObjectURL(new Blob([${JSON.stringify(markdownSource)}],{type:'text/javascript'}));
-        const diagnosticsURL=URL.createObjectURL(new Blob([${JSON.stringify(diagnosticsSource)}],{type:'text/javascript'}));
-        const errorsURL=URL.createObjectURL(new Blob([${JSON.stringify(errorsSource)}.replace("'./ai-provider-diagnostics.mjs'",JSON.stringify(diagnosticsURL))],{type:'text/javascript'}));
-        const cardURL=URL.createObjectURL(new Blob([${JSON.stringify(cardSource)}.replace("'./ai-advisor-ui.mjs'",JSON.stringify(uiURL))],{type:"text/javascript"}));const attachmentURL=URL.createObjectURL(new Blob([${JSON.stringify(attachmentSource)}],{type:"text/javascript"}));
-        const windowCode=${JSON.stringify(windowSource)}.replace("'./ai-advisor-markdown.mjs'",JSON.stringify(markdownURL)).replace("'./ai-advisor-window-styles.mjs'",JSON.stringify(styleURL)).replace("'./ai-advisor-ui.mjs'",JSON.stringify(uiURL)).replace("'./ai-advisor-errors.mjs'",JSON.stringify(errorsURL)).replace("'./ai-advisor-cards.mjs'",JSON.stringify(cardURL)).replace("'./ai-advisor-attachments.mjs'",JSON.stringify(attachmentURL));
-        const advisorModule=await import(URL.createObjectURL(new Blob([windowCode],{type:'text/javascript'})));
+        const advisorModule=await import(URL.createObjectURL(new Blob([${JSON.stringify(windowSource)}],{type:'text/javascript'})));
         window.advisorData={config:{voice:{}},messages:[],proposals:[],window:{x:250,y:80,width:480,height:580,dock:'none'}};
         window.modelPending=false;window.handoffPending=false;window.cancelCount=0;
         window.ui=advisorModule.initializeAdvisorWindow({

@@ -7,7 +7,7 @@ const ui = await readFile(new URL('../modules/timetable-management-ui.mjs', impo
 const presentation = await readFile(new URL('../modules/timetable-presentation.mjs', import.meta.url), 'utf8');
 import { cardEditor } from '../modules/timetable-editor-views.mjs';
 import { createPlan } from '../modules/timetable-workspace.mjs';
-const timetablePage = html.match(/<main class="page active" id="page-timetable">([\s\S]*?)<\/main>/)?.[1] || '';
+const timetablePage = html.match(/<main class="page" id="page-timetable">([\s\S]*?)<\/main>/)?.[1] || '';
 
 test('loads the inline timetable control center without a standalone management route', () => {
   assert.match(ui, /clampSelectedWeek,/);
@@ -28,7 +28,9 @@ test('exposes the approved settings surfaces and card-type editor hooks', () => 
   for (const section of ['plans', 'cards', 'reminders', 'help', 'share']) {
     assert.match(ui, new RegExp("id:'" + section + "'"));
   }
-  assert.match(ui, /暂未开放/);
+  assert.doesNotMatch(ui, /提醒暂未开放/);
+  assert.match(ui, /reminder-center/);
+  assert.match(ui, /remind-card/);
   assert.match(ui, /时间表设置/);
   const plan = createPlan({cards:[{id:'sample',type:'course'}]});
   const editor = cardEditor(plan.cards[0],plan);

@@ -197,3 +197,61 @@ test('subscription chat rejects remote image URLs and oversized inline images be
  }
  assert.equal(rpc.calls.filter(call=>call.method==='turn/start').length,0);
 });
+
+test('cancellation reaches account validation and thread creation before turn listeners exist',async t=>{
+ for(const phase of ['account/read','thread/start']){
+  const h=await harness(t);await h.auth.begin();const rpc=h.clients[0];rpc.account={type:'chatgpt'};
+  const accountId=(await h.auth.status()).activeAccountId,original=rpc.request,controller=new AbortController();
+  rpc.request=async(method,params,options)=>{
+   if(method!==phase)return original(method,params);
+   assert.equal(options?.signal,controller.signal,'abort signal must reach '+phase);
+   controller.abort();throw new DOMException('Cancelled','AbortError');
+  };
+  await assert.rejects(h.provider.testConnection({authMode:'chatgpt',accountId,model:'fixture'},{},controller.signal),e=>e.name==='AbortError');
+ }
+});
+test('terminal notification completes even if turn start response is delayed',async t=>{
+ const h=await harness(t);await h.auth.begin();const rpc=h.clients[0];rpc.account={type:'chatgpt'};
+ const accountId=(await h.auth.status()).activeAccountId,original=rpc.request;let release;
+ rpc.request=async(method,params,options)=>{
+  if(method!=='turn/start')return original(method,params,options);
+  queueMicrotask(()=>rpc.emit('notification','turn/completed',{threadId:'fixture-thread',turn:{id:'early',status:'completed'}}));
+  return new Promise(resolve=>release=()=>resolve({turn:{id:'early'}}));
+ };
+ const running=h.provider.testConnection({authMode:'chatgpt',accountId,model:'fixture'},{});
+ const timely=await Promise.race([running.then(()=>true),new Promise(resolve=>setTimeout(()=>resolve(false),100))]);
+ release();await running;assert.equal(timely,true);
+});
+
+test('closed subscription clients are recreated for a retry on the same account',async t=>{
+ const h=await harness(t);await h.auth.begin();const first=h.clients[0];first.account={type:'chatgpt'};
+ const accountId=(await h.auth.status()).activeAccountId;
+ await first.close();
+ await assert.rejects(h.provider.listModels({authMode:'chatgpt',accountId},{}),e=>e.code==='chatgpt_login_required');
+ h.clients[1].account={type:'chatgpt'};
+ assert.equal(h.clients.length,2);
+ assert.equal((await h.provider.listModels({authMode:'chatgpt',accountId},{})).status,'available');
+});
+test('completed turn cleanup uses a short deadline instead of blocking the next task',async t=>{
+ const h=await harness(t);await h.auth.begin();const rpc=h.clients[0];rpc.account={type:'chatgpt'};
+ const accountId=(await h.auth.status()).activeAccountId,original=rpc.request;let deadline;
+ rpc.request=async(method,params,options)=>{
+  if(method==='thread/unsubscribe')deadline=options?.timeoutMs;
+  return original(method,params);
+ };
+ await h.provider.testConnection({authMode:'chatgpt',accountId,model:'fixture'},{});
+ assert.ok(deadline>0&&deadline<=2000);
+});
+
+test('login completion arriving before login start response is recovered',async t=>{
+ const h=await harness(t);await h.auth.begin();const rpc=h.clients[0];rpc.account={type:'chatgpt'};
+ const id=(await h.auth.status()).activeAccountId,original=rpc.request;
+ rpc.request=async(method,params)=>{
+  if(method==='account/login/start'){
+   rpc.account={type:'chatgpt'};
+   rpc.emit('notification','account/login/completed',{loginId:'fixture-login',success:true});
+  }
+  return original(method,params);
+ };
+ await h.auth.begin({accountId:id});assert.equal((await h.auth.status()).status,'connected');
+});
