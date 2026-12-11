@@ -1,0 +1,2291 @@
+{
+  "recordDate": "2026-10-31",
+  "createdAtUtc": "2026-10-31T07:28:58.009Z",
+  "workspace": "E:\\Projects\\知星MindStellar",
+  "baselineCommit": "8ebede98cb41dc97d7d04058d90ef0db60b6a9f7",
+  "mainBefore": "337c207af21ee8d873e03e650d6cc52fbc7d1c65",
+  "indexBeforeSha256": "4008572105affa9c8b00afdde059e2c91566525b8f8a1431c34539d0cb23a8da",
+  "processCheckPath": "tmp/cleanup-batch-1-2026-10-31/process-check.json",
+  "targets": [
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-0AsO0N",
+      "kind": "isolated-test-profile",
+      "bytes": 2013804,
+      "files": 48,
+      "newestMtimeMs": 1791693743058.429,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-0Bb0w5",
+      "kind": "isolated-test-profile",
+      "bytes": 4787128,
+      "files": 144,
+      "newestMtimeMs": 1791694286491.8445,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-0ij1SW",
+      "kind": "isolated-test-profile",
+      "bytes": 1857764,
+      "files": 49,
+      "newestMtimeMs": 1791694048452.5496,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-11Ajqd",
+      "kind": "isolated-test-profile",
+      "bytes": 7700971,
+      "files": 172,
+      "newestMtimeMs": 1791694177596.2903,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-17CnZo",
+      "kind": "isolated-test-profile",
+      "bytes": 7670266,
+      "files": 157,
+      "newestMtimeMs": 1791693921510.4382,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-17En76",
+      "kind": "isolated-test-profile",
+      "bytes": 7758254,
+      "files": 172,
+      "newestMtimeMs": 1791693987661.229,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-1DEM7N",
+      "kind": "isolated-test-profile",
+      "bytes": 2165135,
+      "files": 61,
+      "newestMtimeMs": 1791693665308.7395,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-1lamdx",
+      "kind": "isolated-test-profile",
+      "bytes": 12042612,
+      "files": 195,
+      "newestMtimeMs": 1791694359009.175,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-1QKFsN",
+      "kind": "isolated-test-profile",
+      "bytes": 2731479,
+      "files": 73,
+      "newestMtimeMs": 1791694124392.1653,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-22xztf",
+      "kind": "isolated-test-profile",
+      "bytes": 2161235,
+      "files": 62,
+      "newestMtimeMs": 1791694118138.8916,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-2epaoH",
+      "kind": "isolated-test-profile",
+      "bytes": 2173230,
+      "files": 54,
+      "newestMtimeMs": 1791693901506.508,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-2gEj99",
+      "kind": "isolated-test-profile",
+      "bytes": 2170273,
+      "files": 58,
+      "newestMtimeMs": 1791694073758.3242,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-2goIZ1",
+      "kind": "isolated-test-profile",
+      "bytes": 2392531,
+      "files": 62,
+      "newestMtimeMs": 1791694164536.117,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-2La74D",
+      "kind": "isolated-test-profile",
+      "bytes": 2165863,
+      "files": 59,
+      "newestMtimeMs": 1791693322283.8027,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-2lon1k",
+      "kind": "isolated-test-profile",
+      "bytes": 2152863,
+      "files": 55,
+      "newestMtimeMs": 1791693799858.5618,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-2qjRkT",
+      "kind": "isolated-test-profile",
+      "bytes": 7653079,
+      "files": 167,
+      "newestMtimeMs": 1791693605411.3794,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-3RVplN",
+      "kind": "isolated-test-profile",
+      "bytes": 7222937,
+      "files": 164,
+      "newestMtimeMs": 1791693669594.9968,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-3v699G",
+      "kind": "isolated-test-profile",
+      "bytes": 11991998,
+      "files": 184,
+      "newestMtimeMs": 1791694012304.3914,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-4MMfuf",
+      "kind": "isolated-test-profile",
+      "bytes": 7688618,
+      "files": 170,
+      "newestMtimeMs": 1791693868971.6648,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-4QrcAa",
+      "kind": "isolated-test-profile",
+      "bytes": 2682537,
+      "files": 62,
+      "newestMtimeMs": 1791693766803.675,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-5aLcAy",
+      "kind": "isolated-test-profile",
+      "bytes": 2174901,
+      "files": 83,
+      "newestMtimeMs": 1791694194653.6614,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-5clE4X",
+      "kind": "isolated-test-profile",
+      "bytes": 2429089,
+      "files": 64,
+      "newestMtimeMs": 1791693713722.7622,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-5cyK8A",
+      "kind": "isolated-test-profile",
+      "bytes": 7691981,
+      "files": 170,
+      "newestMtimeMs": 1791694301759.5764,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-5DJZ90",
+      "kind": "isolated-test-profile",
+      "bytes": 1790085,
+      "files": 53,
+      "newestMtimeMs": 1791694115065.2925,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-5iF5OG",
+      "kind": "isolated-test-profile",
+      "bytes": 2439591,
+      "files": 62,
+      "newestMtimeMs": 1791693591982.0881,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-5RhjWH",
+      "kind": "isolated-test-profile",
+      "bytes": 7696099,
+      "files": 170,
+      "newestMtimeMs": 1791693973335.9275,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-5YXizJ",
+      "kind": "isolated-test-profile",
+      "bytes": 2177876,
+      "files": 65,
+      "newestMtimeMs": 1791693742671.1875,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-6BdSUY",
+      "kind": "isolated-test-profile",
+      "bytes": 1861823,
+      "files": 56,
+      "newestMtimeMs": 1791693755770.5574,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-6JG01n",
+      "kind": "isolated-test-profile",
+      "bytes": 1882851,
+      "files": 55,
+      "newestMtimeMs": 1791694138813.9277,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-709h5w",
+      "kind": "isolated-test-profile",
+      "bytes": 11951424,
+      "files": 174,
+      "newestMtimeMs": 1791692382589.3335,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-7tDVaQ",
+      "kind": "isolated-test-profile",
+      "bytes": 2465478,
+      "files": 66,
+      "newestMtimeMs": 1791694161775.3125,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-88iKR7",
+      "kind": "isolated-test-profile",
+      "bytes": 2156100,
+      "files": 64,
+      "newestMtimeMs": 1791693598237.5657,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-9EP8dc",
+      "kind": "isolated-test-profile",
+      "bytes": 7696099,
+      "files": 170,
+      "newestMtimeMs": 1791694308519.1787,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-9YDQb2",
+      "kind": "isolated-test-profile",
+      "bytes": 2160519,
+      "files": 59,
+      "newestMtimeMs": 1791693634046.068,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-9ZrdVI",
+      "kind": "isolated-test-profile",
+      "bytes": 2427641,
+      "files": 58,
+      "newestMtimeMs": 1791693751138.291,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-A3ZYbg",
+      "kind": "isolated-test-profile",
+      "bytes": 1893193,
+      "files": 58,
+      "newestMtimeMs": 1791693729814.076,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-AA9KzP",
+      "kind": "isolated-test-profile",
+      "bytes": 2427671,
+      "files": 64,
+      "newestMtimeMs": 1791694167267.4666,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-aaHEqT",
+      "kind": "isolated-test-profile",
+      "bytes": 2117747,
+      "files": 62,
+      "newestMtimeMs": 1791693679360.261,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-AbE5jw",
+      "kind": "isolated-test-profile",
+      "bytes": 1873195,
+      "files": 51,
+      "newestMtimeMs": 1791694022847.4287,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-acBbcU",
+      "kind": "isolated-test-profile",
+      "bytes": 7687909,
+      "files": 170,
+      "newestMtimeMs": 1791693980815.681,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-aFd8ov",
+      "kind": "isolated-test-profile",
+      "bytes": 1543379,
+      "files": 37,
+      "newestMtimeMs": 1791694145045.114,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-AFeCg7",
+      "kind": "isolated-test-profile",
+      "bytes": 11919031,
+      "files": 174,
+      "newestMtimeMs": 1791692340893.504,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-aiBD3f",
+      "kind": "isolated-test-profile",
+      "bytes": 1725037,
+      "files": 49,
+      "newestMtimeMs": 1791694124127.901,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ALdvp2",
+      "kind": "isolated-test-profile",
+      "bytes": 2116646,
+      "files": 55,
+      "newestMtimeMs": 1791693723435.0103,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-aM1H8t",
+      "kind": "isolated-test-profile",
+      "bytes": 7717137,
+      "files": 172,
+      "newestMtimeMs": 1791694047087.5588,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-apDvds",
+      "kind": "isolated-test-profile",
+      "bytes": 2175627,
+      "files": 64,
+      "newestMtimeMs": 1791694132044.0698,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-aqI8zv",
+      "kind": "isolated-test-profile",
+      "bytes": 12167221,
+      "files": 199,
+      "newestMtimeMs": 1791693872339.0405,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ARkvSA",
+      "kind": "isolated-test-profile",
+      "bytes": 1813223,
+      "files": 40,
+      "newestMtimeMs": 1791694044581.9456,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-aUcIDK",
+      "kind": "isolated-test-profile",
+      "bytes": 2165158,
+      "files": 56,
+      "newestMtimeMs": 1791693896259.4495,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-AXt4VV",
+      "kind": "isolated-test-profile",
+      "bytes": 7692406,
+      "files": 173,
+      "newestMtimeMs": 1791694088045.0347,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-baC3nG",
+      "kind": "isolated-test-profile",
+      "bytes": 11972030,
+      "files": 179,
+      "newestMtimeMs": 1791693586753.1982,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-bcLAAg",
+      "kind": "isolated-test-profile",
+      "bytes": 1857935,
+      "files": 43,
+      "newestMtimeMs": 1791693602881.882,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-bipXxt",
+      "kind": "isolated-test-profile",
+      "bytes": 7779062,
+      "files": 176,
+      "newestMtimeMs": 1791694318542.0405,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-bKx1qw",
+      "kind": "isolated-test-profile",
+      "bytes": 1866519,
+      "files": 49,
+      "newestMtimeMs": 1791693776667.3362,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-BNCadQ",
+      "kind": "isolated-test-profile",
+      "bytes": 1402822,
+      "files": 42,
+      "newestMtimeMs": 1791693700627.0393,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-bqoYxL",
+      "kind": "isolated-test-profile",
+      "bytes": 2749741,
+      "files": 91,
+      "newestMtimeMs": 1791694162792.0176,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-bREHse",
+      "kind": "isolated-test-profile",
+      "bytes": 2112294,
+      "files": 49,
+      "newestMtimeMs": 1791694134595.8923,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-BrvQLy",
+      "kind": "isolated-test-profile",
+      "bytes": 1881990,
+      "files": 53,
+      "newestMtimeMs": 1791693695994.2566,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-BV9b3u",
+      "kind": "isolated-test-profile",
+      "bytes": 2108758,
+      "files": 59,
+      "newestMtimeMs": 1791693606385.4458,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-bzMbwt",
+      "kind": "isolated-test-profile",
+      "bytes": 2548191,
+      "files": 81,
+      "newestMtimeMs": 1791694199584.4321,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-C8kI0j",
+      "kind": "isolated-test-profile",
+      "bytes": 2410939,
+      "files": 60,
+      "newestMtimeMs": 1791693790072.1711,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-cBdxc1",
+      "kind": "isolated-test-profile",
+      "bytes": 2382736,
+      "files": 58,
+      "newestMtimeMs": 1791693710806.0198,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-CckWcK",
+      "kind": "isolated-test-profile",
+      "bytes": 7685103,
+      "files": 174,
+      "newestMtimeMs": 1791694235017.2498,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-cdELMn",
+      "kind": "isolated-test-profile",
+      "bytes": 2119974,
+      "files": 57,
+      "newestMtimeMs": 1791694229444.5908,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Cekryd",
+      "kind": "isolated-test-profile",
+      "bytes": 7690871,
+      "files": 166,
+      "newestMtimeMs": 1791694060318.849,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-cgev62",
+      "kind": "isolated-test-profile",
+      "bytes": 7692007,
+      "files": 170,
+      "newestMtimeMs": 1791693959795.9497,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-cKvRAj",
+      "kind": "isolated-test-profile",
+      "bytes": 1603319,
+      "files": 45,
+      "newestMtimeMs": 1791694079702.5332,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-cqrgmK",
+      "kind": "isolated-test-profile",
+      "bytes": 2431975,
+      "files": 62,
+      "newestMtimeMs": 1791693104209.2002,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-CsBHau",
+      "kind": "isolated-test-profile",
+      "bytes": 12051947,
+      "files": 178,
+      "newestMtimeMs": 1791694012193.2666,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-cwGIVk",
+      "kind": "isolated-test-profile",
+      "bytes": 4964638,
+      "files": 108,
+      "newestMtimeMs": 1791693826685.5642,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-D0wQHq",
+      "kind": "isolated-test-profile",
+      "bytes": 2167049,
+      "files": 62,
+      "newestMtimeMs": 1791693029598.7373,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Dhg9lz",
+      "kind": "isolated-test-profile",
+      "bytes": 4085060,
+      "files": 105,
+      "newestMtimeMs": 1791693847447.953,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-DhyR5l",
+      "kind": "isolated-test-profile",
+      "bytes": 2887138,
+      "files": 80,
+      "newestMtimeMs": 1791693674682.561,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-dj6s6K",
+      "kind": "isolated-test-profile",
+      "bytes": 1808782,
+      "files": 53,
+      "newestMtimeMs": 1791694151500.0422,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-DSVM9R",
+      "kind": "isolated-test-profile",
+      "bytes": 2331748,
+      "files": 74,
+      "newestMtimeMs": 1791694177155.9187,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-DULiwf",
+      "kind": "isolated-test-profile",
+      "bytes": 3173876,
+      "files": 86,
+      "newestMtimeMs": 1791693836937.4458,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-dylcJ4",
+      "kind": "isolated-test-profile",
+      "bytes": 11993089,
+      "files": 174,
+      "newestMtimeMs": 1791692456508.6096,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-DYtIe1",
+      "kind": "isolated-test-profile",
+      "bytes": 2168925,
+      "files": 70,
+      "newestMtimeMs": 1791693781105.295,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-E4dY6N",
+      "kind": "isolated-test-profile",
+      "bytes": 1894927,
+      "files": 55,
+      "newestMtimeMs": 1791693758769.649,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-E5Fdj0",
+      "kind": "isolated-test-profile",
+      "bytes": 3529971,
+      "files": 83,
+      "newestMtimeMs": 1791693613282.855,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ECEWEn",
+      "kind": "isolated-test-profile",
+      "bytes": 2416461,
+      "files": 61,
+      "newestMtimeMs": 1791694223774.577,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ecLXeh",
+      "kind": "isolated-test-profile",
+      "bytes": 2152543,
+      "files": 54,
+      "newestMtimeMs": 1791693784911.8506,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Ei6hDo",
+      "kind": "isolated-test-profile",
+      "bytes": 1596020,
+      "files": 47,
+      "newestMtimeMs": 1791693692358.848,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-EJ4zNI",
+      "kind": "isolated-test-profile",
+      "bytes": 2567179,
+      "files": 80,
+      "newestMtimeMs": 1791694193717.1575,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-eJ5El8",
+      "kind": "isolated-test-profile",
+      "bytes": 1799813,
+      "files": 54,
+      "newestMtimeMs": 1791694151167.4058,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ERaR3d",
+      "kind": "isolated-test-profile",
+      "bytes": 5702719,
+      "files": 175,
+      "newestMtimeMs": 1791871006781.674,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ev0BDY",
+      "kind": "isolated-test-profile",
+      "bytes": 11988982,
+      "files": 182,
+      "newestMtimeMs": 1791693574186.1753,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-eVTT8c",
+      "kind": "isolated-test-profile",
+      "bytes": 2157118,
+      "files": 59,
+      "newestMtimeMs": 1791693068073.2322,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-FaEnx4",
+      "kind": "isolated-test-profile",
+      "bytes": 7656170,
+      "files": 162,
+      "newestMtimeMs": 1791694097624.8745,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-fDIObC",
+      "kind": "isolated-test-profile",
+      "bytes": 2504448,
+      "files": 77,
+      "newestMtimeMs": 1791694205694.8513,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-FFGQ1E",
+      "kind": "isolated-test-profile",
+      "bytes": 7741487,
+      "files": 176,
+      "newestMtimeMs": 1791694225563.144,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-fiYaoQ",
+      "kind": "isolated-test-profile",
+      "bytes": 1584022,
+      "files": 42,
+      "newestMtimeMs": 1791694107409.354,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-fqkGMM",
+      "kind": "isolated-test-profile",
+      "bytes": 2113117,
+      "files": 49,
+      "newestMtimeMs": 1791693609738.3801,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-gAjczO",
+      "kind": "isolated-test-profile",
+      "bytes": 2173543,
+      "files": 60,
+      "newestMtimeMs": 1791693761292.361,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-gbHSjv",
+      "kind": "isolated-test-profile",
+      "bytes": 1886794,
+      "files": 60,
+      "newestMtimeMs": 1791694248201.713,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-geVB0Y",
+      "kind": "isolated-test-profile",
+      "bytes": 11971559,
+      "files": 179,
+      "newestMtimeMs": 1791694465436.499,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-GH0s3y",
+      "kind": "isolated-test-profile",
+      "bytes": 1866023,
+      "files": 50,
+      "newestMtimeMs": 1791694015889.0605,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Gh7QC4",
+      "kind": "isolated-test-profile",
+      "bytes": 7660435,
+      "files": 167,
+      "newestMtimeMs": 1791693637285.2107,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-GK0oPI",
+      "kind": "isolated-test-profile",
+      "bytes": 2124925,
+      "files": 56,
+      "newestMtimeMs": 1791693686203.4468,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-GOGSss",
+      "kind": "isolated-test-profile",
+      "bytes": 3633027,
+      "files": 110,
+      "newestMtimeMs": 1791693842909.1003,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-greJll",
+      "kind": "isolated-test-profile",
+      "bytes": 2174742,
+      "files": 69,
+      "newestMtimeMs": 1791693706194.3647,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-gRYRHv",
+      "kind": "isolated-test-profile",
+      "bytes": 2454527,
+      "files": 67,
+      "newestMtimeMs": 1791694172018.821,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-gsPyfC",
+      "kind": "isolated-test-profile",
+      "bytes": 7657014,
+      "files": 167,
+      "newestMtimeMs": 1791692229749.8318,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-GzQQMa",
+      "kind": "isolated-test-profile",
+      "bytes": 7698810,
+      "files": 169,
+      "newestMtimeMs": 1791694262367.9895,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-hhzn66",
+      "kind": "isolated-test-profile",
+      "bytes": 2152228,
+      "files": 52,
+      "newestMtimeMs": 1791693792262.685,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-hiIwrF",
+      "kind": "isolated-test-profile",
+      "bytes": 2379906,
+      "files": 62,
+      "newestMtimeMs": 1791693317930.208,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-HMkd40",
+      "kind": "isolated-test-profile",
+      "bytes": 7920237,
+      "files": 214,
+      "newestMtimeMs": 1791871094880.7478,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-HQJ92K",
+      "kind": "isolated-test-profile",
+      "bytes": 7657672,
+      "files": 167,
+      "newestMtimeMs": 1791693965890.9258,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-HU3Ysa",
+      "kind": "isolated-test-profile",
+      "bytes": 7697796,
+      "files": 167,
+      "newestMtimeMs": 1791694113304.577,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-hxySZy",
+      "kind": "isolated-test-profile",
+      "bytes": 2175799,
+      "files": 66,
+      "newestMtimeMs": 1791694149393.266,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-HyXCWE",
+      "kind": "isolated-test-profile",
+      "bytes": 2837432,
+      "files": 87,
+      "newestMtimeMs": 1791693839753.7493,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-hziisc",
+      "kind": "isolated-test-profile",
+      "bytes": 11953120,
+      "files": 172,
+      "newestMtimeMs": 1791693586535.3428,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-i0u530",
+      "kind": "isolated-test-profile",
+      "bytes": 2133182,
+      "files": 56,
+      "newestMtimeMs": 1791694158279.1287,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-i2wq4F",
+      "kind": "isolated-test-profile",
+      "bytes": 2112645,
+      "files": 54,
+      "newestMtimeMs": 1791693892300,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-i5MjKa",
+      "kind": "isolated-test-profile",
+      "bytes": 7362454,
+      "files": 160,
+      "newestMtimeMs": 1791693625110.3342,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-i8xEK7",
+      "kind": "isolated-test-profile",
+      "bytes": 2423159,
+      "files": 59,
+      "newestMtimeMs": 1791693722075.1,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ieH1oQ",
+      "kind": "isolated-test-profile",
+      "bytes": 2161295,
+      "files": 60,
+      "newestMtimeMs": 1791693779128.485,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-IfQbfp",
+      "kind": "isolated-test-profile",
+      "bytes": 7694494,
+      "files": 170,
+      "newestMtimeMs": 1791693930453.6265,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-IT9Jt7",
+      "kind": "isolated-test-profile",
+      "bytes": 12343724,
+      "files": 247,
+      "newestMtimeMs": 1791870549139.49,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-IXsw9g",
+      "kind": "isolated-test-profile",
+      "bytes": 1680583,
+      "files": 53,
+      "newestMtimeMs": 1791693770681.272,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-j8QMUv",
+      "kind": "isolated-test-profile",
+      "bytes": 1835628,
+      "files": 59,
+      "newestMtimeMs": 1791694128457.5486,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-J9YBwf",
+      "kind": "isolated-test-profile",
+      "bytes": 1841093,
+      "files": 45,
+      "newestMtimeMs": 1791694052292.0652,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-JD5AQv",
+      "kind": "isolated-test-profile",
+      "bytes": 1849916,
+      "files": 50,
+      "newestMtimeMs": 1791694107535.4756,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-JdxAI9",
+      "kind": "isolated-test-profile",
+      "bytes": 2160519,
+      "files": 59,
+      "newestMtimeMs": 1791693637759.2888,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-JoTblQ",
+      "kind": "isolated-test-profile",
+      "bytes": 2165887,
+      "files": 57,
+      "newestMtimeMs": 1791693878676.6555,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-k1QrUk",
+      "kind": "isolated-test-profile",
+      "bytes": 2396124,
+      "files": 66,
+      "newestMtimeMs": 1791694145269.7454,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-K3FTPr",
+      "kind": "isolated-test-profile",
+      "bytes": 1824565,
+      "files": 51,
+      "newestMtimeMs": 1791693782932.1858,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-K6WIaN",
+      "kind": "isolated-test-profile",
+      "bytes": 14443091,
+      "files": 347,
+      "newestMtimeMs": 1791693718851.6511,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-kDh4zp",
+      "kind": "isolated-test-profile",
+      "bytes": 7704837,
+      "files": 172,
+      "newestMtimeMs": 1791693939536.593,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-kHJpoM",
+      "kind": "isolated-test-profile",
+      "bytes": 3371471,
+      "files": 80,
+      "newestMtimeMs": 1791694141512.145,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-kiPKTf",
+      "kind": "isolated-test-profile",
+      "bytes": 2101030,
+      "files": 57,
+      "newestMtimeMs": 1791694070270.546,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-KN9LMx",
+      "kind": "isolated-test-profile",
+      "bytes": 7701715,
+      "files": 172,
+      "newestMtimeMs": 1791694025039.4268,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-kOHOc8",
+      "kind": "isolated-test-profile",
+      "bytes": 2155433,
+      "files": 69,
+      "newestMtimeMs": 1791694237340.402,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-koZXDe",
+      "kind": "isolated-test-profile",
+      "bytes": 17967701,
+      "files": 458,
+      "newestMtimeMs": 1791694493678.5747,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-KS6Jiy",
+      "kind": "isolated-test-profile",
+      "bytes": 1756531,
+      "files": 53,
+      "newestMtimeMs": 1791693809760.9814,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-kspXEu",
+      "kind": "isolated-test-profile",
+      "bytes": 7671154,
+      "files": 169,
+      "newestMtimeMs": 1791693874264.2183,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-kTne7f",
+      "kind": "isolated-test-profile",
+      "bytes": 17850919,
+      "files": 459,
+      "newestMtimeMs": 1791693530091.4338,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-kVTMYi",
+      "kind": "isolated-test-profile",
+      "bytes": 2127355,
+      "files": 53,
+      "newestMtimeMs": 1791694244859.9585,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-l24mGG",
+      "kind": "isolated-test-profile",
+      "bytes": 1873917,
+      "files": 47,
+      "newestMtimeMs": 1791694038339.8438,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-LdQSAc",
+      "kind": "isolated-test-profile",
+      "bytes": 2156724,
+      "files": 55,
+      "newestMtimeMs": 1791693594952.9211,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-LfEZeh",
+      "kind": "isolated-test-profile",
+      "bytes": 11880021,
+      "files": 178,
+      "newestMtimeMs": 1791870423609.3872,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-lG2d9H",
+      "kind": "isolated-test-profile",
+      "bytes": 12040602,
+      "files": 172,
+      "newestMtimeMs": 1791693438752.513,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-lJ6PwJ",
+      "kind": "isolated-test-profile",
+      "bytes": 2444769,
+      "files": 64,
+      "newestMtimeMs": 1791693797240.636,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-LjBcd4",
+      "kind": "isolated-test-profile",
+      "bytes": 2067309,
+      "files": 55,
+      "newestMtimeMs": 1791693314518.9968,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-LPSeC0",
+      "kind": "isolated-test-profile",
+      "bytes": 7681536,
+      "files": 176,
+      "newestMtimeMs": 1791694012513.0127,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-LRanQH",
+      "kind": "isolated-test-profile",
+      "bytes": 2988585,
+      "files": 80,
+      "newestMtimeMs": 1791694219278.2236,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-lUcTQV",
+      "kind": "isolated-test-profile",
+      "bytes": 2165310,
+      "files": 62,
+      "newestMtimeMs": 1791693033672.7693,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-LuQa3T",
+      "kind": "isolated-test-profile",
+      "bytes": 11655798,
+      "files": 173,
+      "newestMtimeMs": 1791693208200.7698,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-lvj2m3",
+      "kind": "isolated-test-profile",
+      "bytes": 1919826,
+      "files": 68,
+      "newestMtimeMs": 1791694067190.8743,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-lvP13o",
+      "kind": "isolated-test-profile",
+      "bytes": 7814536,
+      "files": 174,
+      "newestMtimeMs": 1791693679381.869,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-LwAnci",
+      "kind": "isolated-test-profile",
+      "bytes": 7696887,
+      "files": 172,
+      "newestMtimeMs": 1791693904873.7705,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-M1ZsUb",
+      "kind": "isolated-test-profile",
+      "bytes": 2171590,
+      "files": 68,
+      "newestMtimeMs": 1791694087163.0498,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-mc3neu",
+      "kind": "isolated-test-profile",
+      "bytes": 7668882,
+      "files": 166,
+      "newestMtimeMs": 1791694069366.193,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-MCW86G",
+      "kind": "isolated-test-profile",
+      "bytes": 2156967,
+      "files": 59,
+      "newestMtimeMs": 1791693748137.1418,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-mEpYcK",
+      "kind": "isolated-test-profile",
+      "bytes": 1774891,
+      "files": 36,
+      "newestMtimeMs": 1791694026902.579,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-mFPmeI",
+      "kind": "isolated-test-profile",
+      "bytes": 2195399,
+      "files": 63,
+      "newestMtimeMs": 1791693728154.8772,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-MggV1O",
+      "kind": "isolated-test-profile",
+      "bytes": 2133258,
+      "files": 60,
+      "newestMtimeMs": 1791693070118.2812,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-MHZL1J",
+      "kind": "isolated-test-profile",
+      "bytes": 7660836,
+      "files": 165,
+      "newestMtimeMs": 1791694287439.3857,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-MoWZac",
+      "kind": "isolated-test-profile",
+      "bytes": 2377194,
+      "files": 77,
+      "newestMtimeMs": 1791694148261.0945,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-mphINZ",
+      "kind": "isolated-test-profile",
+      "bytes": 2174079,
+      "files": 60,
+      "newestMtimeMs": 1791694066705.5352,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-MX1Maw",
+      "kind": "isolated-test-profile",
+      "bytes": 2156967,
+      "files": 61,
+      "newestMtimeMs": 1791693753003.9587,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-MxpV0p",
+      "kind": "isolated-test-profile",
+      "bytes": 2157119,
+      "files": 60,
+      "newestMtimeMs": 1791693622298.6475,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-MYqYx5",
+      "kind": "isolated-test-profile",
+      "bytes": 7649430,
+      "files": 160,
+      "newestMtimeMs": 1791693644985.3103,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-n1EXy8",
+      "kind": "isolated-test-profile",
+      "bytes": 2148989,
+      "files": 51,
+      "newestMtimeMs": 1791694096896.6653,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-N1fFbl",
+      "kind": "isolated-test-profile",
+      "bytes": 17800867,
+      "files": 447,
+      "newestMtimeMs": 1791693449645.416,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-n1v1eZ",
+      "kind": "isolated-test-profile",
+      "bytes": 7742007,
+      "files": 174,
+      "newestMtimeMs": 1791694248197.7234,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-N8XiDV",
+      "kind": "isolated-test-profile",
+      "bytes": 2727662,
+      "files": 81,
+      "newestMtimeMs": 1791694141330.0962,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-N9cJbs",
+      "kind": "isolated-test-profile",
+      "bytes": 11960142,
+      "files": 174,
+      "newestMtimeMs": 1791692402508.234,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-nAGnSc",
+      "kind": "isolated-test-profile",
+      "bytes": 2124341,
+      "files": 56,
+      "newestMtimeMs": 1791693733143.492,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-NDKjeL",
+      "kind": "isolated-test-profile",
+      "bytes": 2165426,
+      "files": 60,
+      "newestMtimeMs": 1791694118204.5454,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-NkfziD",
+      "kind": "isolated-test-profile",
+      "bytes": 2113504,
+      "files": 55,
+      "newestMtimeMs": 1791694148410.1348,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-NTtx4Q",
+      "kind": "isolated-test-profile",
+      "bytes": 2795469,
+      "files": 82,
+      "newestMtimeMs": 1791694190163.607,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-nwdMZp",
+      "kind": "isolated-test-profile",
+      "bytes": 2372375,
+      "files": 60,
+      "newestMtimeMs": 1791693853899.0618,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-nX16Wt",
+      "kind": "isolated-test-profile",
+      "bytes": 2699202,
+      "files": 71,
+      "newestMtimeMs": 1791693708241.1936,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ode4oj",
+      "kind": "isolated-test-profile",
+      "bytes": 1444708,
+      "files": 45,
+      "newestMtimeMs": 1791693999818.665,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ODH2bT",
+      "kind": "isolated-test-profile",
+      "bytes": 14071790,
+      "files": 344,
+      "newestMtimeMs": 1791694119525.6367,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ofEQS8",
+      "kind": "isolated-test-profile",
+      "bytes": 2170114,
+      "files": 62,
+      "newestMtimeMs": 1791693884075.6033,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-oiVhJO",
+      "kind": "isolated-test-profile",
+      "bytes": 1830222,
+      "files": 53,
+      "newestMtimeMs": 1791693660722.4226,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-oxhnrE",
+      "kind": "isolated-test-profile",
+      "bytes": 1417442,
+      "files": 44,
+      "newestMtimeMs": 1791694120538.6282,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-oxOpcz",
+      "kind": "isolated-test-profile",
+      "bytes": 7756006,
+      "files": 175,
+      "newestMtimeMs": 1791694206673.264,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-p4FtZC",
+      "kind": "isolated-test-profile",
+      "bytes": 2436937,
+      "files": 61,
+      "newestMtimeMs": 1791694091337.2964,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-p7t4ip",
+      "kind": "isolated-test-profile",
+      "bytes": 1886807,
+      "files": 54,
+      "newestMtimeMs": 1791693681885.42,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-p8LnCh",
+      "kind": "isolated-test-profile",
+      "bytes": 2185303,
+      "files": 64,
+      "newestMtimeMs": 1791693066243.552,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-PdHHVp",
+      "kind": "isolated-test-profile",
+      "bytes": 1829349,
+      "files": 49,
+      "newestMtimeMs": 1791694012298.1482,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-PEeeuz",
+      "kind": "isolated-test-profile",
+      "bytes": 7826846,
+      "files": 177,
+      "newestMtimeMs": 1791694031425.0044,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-PFYSjK",
+      "kind": "isolated-test-profile",
+      "bytes": 2166723,
+      "files": 61,
+      "newestMtimeMs": 1791694131085.2224,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-PLZql3",
+      "kind": "isolated-test-profile",
+      "bytes": 2486020,
+      "files": 87,
+      "newestMtimeMs": 1791693325698.152,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-PmVN7J",
+      "kind": "isolated-test-profile",
+      "bytes": 7699945,
+      "files": 174,
+      "newestMtimeMs": 1791693660495.5466,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Ppk8MU",
+      "kind": "isolated-test-profile",
+      "bytes": 1884489,
+      "files": 53,
+      "newestMtimeMs": 1791694091832.4622,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-prbn9X",
+      "kind": "isolated-test-profile",
+      "bytes": 1770259,
+      "files": 46,
+      "newestMtimeMs": 1791694254256.2336,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-pSkUTO",
+      "kind": "isolated-test-profile",
+      "bytes": 1842744,
+      "files": 54,
+      "newestMtimeMs": 1791694134346.4326,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-QBeD2B",
+      "kind": "isolated-test-profile",
+      "bytes": 11990452,
+      "files": 179,
+      "newestMtimeMs": 1791692333186.2607,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-QCSNF3",
+      "kind": "isolated-test-profile",
+      "bytes": 4028721,
+      "files": 74,
+      "newestMtimeMs": 1791693098303.2263,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Qd5CvW",
+      "kind": "isolated-test-profile",
+      "bytes": 1624917,
+      "files": 48,
+      "newestMtimeMs": 1791693617915.4172,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-qEyJyl",
+      "kind": "isolated-test-profile",
+      "bytes": 2132048,
+      "files": 50,
+      "newestMtimeMs": 1791694139271.5574,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-QFvPEj",
+      "kind": "isolated-test-profile",
+      "bytes": 7659250,
+      "files": 164,
+      "newestMtimeMs": 1791694236507.3918,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-QHijMj",
+      "kind": "isolated-test-profile",
+      "bytes": 1883006,
+      "files": 60,
+      "newestMtimeMs": 1791694172173.7954,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-qIiL5g",
+      "kind": "isolated-test-profile",
+      "bytes": 2116887,
+      "files": 52,
+      "newestMtimeMs": 1791693904855.818,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-qkMuBb",
+      "kind": "isolated-test-profile",
+      "bytes": 12005506,
+      "files": 174,
+      "newestMtimeMs": 1791694472350.048,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-qM01Gr",
+      "kind": "isolated-test-profile",
+      "bytes": 1894178,
+      "files": 53,
+      "newestMtimeMs": 1791694158557.3608,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-QQPvsp",
+      "kind": "isolated-test-profile",
+      "bytes": 7692003,
+      "files": 170,
+      "newestMtimeMs": 1791693913566.5598,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-qrjypT",
+      "kind": "isolated-test-profile",
+      "bytes": 2161706,
+      "files": 61,
+      "newestMtimeMs": 1791693887208.5842,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-qV4UGs",
+      "kind": "isolated-test-profile",
+      "bytes": 2461853,
+      "files": 68,
+      "newestMtimeMs": 1791693881444.0237,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-qVz7Q3",
+      "kind": "isolated-test-profile",
+      "bytes": 2205786,
+      "files": 64,
+      "newestMtimeMs": 1791694153949.5718,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-QXE2Uu",
+      "kind": "isolated-test-profile",
+      "bytes": 11992966,
+      "files": 174,
+      "newestMtimeMs": 1791692484388.564,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-qXgbwj",
+      "kind": "isolated-test-profile",
+      "bytes": 7665101,
+      "files": 169,
+      "newestMtimeMs": 1791693595040.3652,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-QZyxEb",
+      "kind": "isolated-test-profile",
+      "bytes": 2448323,
+      "files": 66,
+      "newestMtimeMs": 1791693739608.2893,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-r27ebH",
+      "kind": "isolated-test-profile",
+      "bytes": 7687911,
+      "files": 170,
+      "newestMtimeMs": 1791693960013.628,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-R5UXR7",
+      "kind": "isolated-test-profile",
+      "bytes": 2174053,
+      "files": 63,
+      "newestMtimeMs": 1791693725643.6094,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-rA7mKi",
+      "kind": "isolated-test-profile",
+      "bytes": 1818007,
+      "files": 44,
+      "newestMtimeMs": 1791694080611.9648,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-rBK6Cj",
+      "kind": "isolated-test-profile",
+      "bytes": 2187070,
+      "files": 62,
+      "newestMtimeMs": 1791693669601.9778,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-rdqO1w",
+      "kind": "isolated-test-profile",
+      "bytes": 1870850,
+      "files": 49,
+      "newestMtimeMs": 1791693657966.6338,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-RJLsOR",
+      "kind": "isolated-test-profile",
+      "bytes": 2433048,
+      "files": 68,
+      "newestMtimeMs": 1791694061014.0408,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-rSHMym",
+      "kind": "isolated-test-profile",
+      "bytes": 7035105,
+      "files": 106,
+      "newestMtimeMs": 1791694209575.4495,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-RvJsf7",
+      "kind": "isolated-test-profile",
+      "bytes": 1891159,
+      "files": 53,
+      "newestMtimeMs": 1791693773804.817,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Ryd9A2",
+      "kind": "isolated-test-profile",
+      "bytes": 2285982,
+      "files": 77,
+      "newestMtimeMs": 1791693329337.592,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-rYWJVb",
+      "kind": "isolated-test-profile",
+      "bytes": 7753518,
+      "files": 176,
+      "newestMtimeMs": 1791694274254.2292,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-SCjeqU",
+      "kind": "isolated-test-profile",
+      "bytes": 2924410,
+      "files": 76,
+      "newestMtimeMs": 1791694101799.3413,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-smLhjH",
+      "kind": "isolated-test-profile",
+      "bytes": 1829825,
+      "files": 51,
+      "newestMtimeMs": 1791693098021.6287,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-SnzzF8",
+      "kind": "isolated-test-profile",
+      "bytes": 11958145,
+      "files": 179,
+      "newestMtimeMs": 1791693024586.2246,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-SXtm87",
+      "kind": "isolated-test-profile",
+      "bytes": 7717083,
+      "files": 173,
+      "newestMtimeMs": 1791693898154.0527,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-T4Ej2U",
+      "kind": "isolated-test-profile",
+      "bytes": 8149435,
+      "files": 243,
+      "newestMtimeMs": 1791693820574.8132,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-TDgxjS",
+      "kind": "isolated-test-profile",
+      "bytes": 13891987,
+      "files": 351,
+      "newestMtimeMs": 1791693348253.8792,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-teT95d",
+      "kind": "isolated-test-profile",
+      "bytes": 2157363,
+      "files": 58,
+      "newestMtimeMs": 1791693703054.9873,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-TkM4la",
+      "kind": "isolated-test-profile",
+      "bytes": 1877967,
+      "files": 51,
+      "newestMtimeMs": 1791694100485.3005,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-tLKCh5",
+      "kind": "isolated-test-profile",
+      "bytes": 7694372,
+      "files": 172,
+      "newestMtimeMs": 1791694224003.9722,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-tMLnq9",
+      "kind": "isolated-test-profile",
+      "bytes": 6453599,
+      "files": 153,
+      "newestMtimeMs": 1791693947601.4883,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-tPCKT3",
+      "kind": "isolated-test-profile",
+      "bytes": 2153479,
+      "files": 60,
+      "newestMtimeMs": 1791693718852.6482,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-tYHl7J",
+      "kind": "isolated-test-profile",
+      "bytes": 2165038,
+      "files": 52,
+      "newestMtimeMs": 1791694167267.4666,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-u2xiYQ",
+      "kind": "isolated-test-profile",
+      "bytes": 1851464,
+      "files": 57,
+      "newestMtimeMs": 1791694061014.0408,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-uIyCdV",
+      "kind": "isolated-test-profile",
+      "bytes": 2174053,
+      "files": 65,
+      "newestMtimeMs": 1791693031762.4492,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-UjksDF",
+      "kind": "isolated-test-profile",
+      "bytes": 2072148,
+      "files": 56,
+      "newestMtimeMs": 1791693764714.125,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-UJPwpB",
+      "kind": "isolated-test-profile",
+      "bytes": 2174591,
+      "files": 60,
+      "newestMtimeMs": 1791693735644.8833,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-UOrPa5",
+      "kind": "isolated-test-profile",
+      "bytes": 5739404,
+      "files": 175,
+      "newestMtimeMs": 1791870484130.1704,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-uQ3JGW",
+      "kind": "isolated-test-profile",
+      "bytes": 7700008,
+      "files": 173,
+      "newestMtimeMs": 1791694295307.6926,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-utDY7h",
+      "kind": "isolated-test-profile",
+      "bytes": 2160519,
+      "files": 64,
+      "newestMtimeMs": 1791693099977.0095,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-UVrBCQ",
+      "kind": "isolated-test-profile",
+      "bytes": 2440306,
+      "files": 77,
+      "newestMtimeMs": 1791693102086.7048,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-v08ViM",
+      "kind": "isolated-test-profile",
+      "bytes": 2165350,
+      "files": 59,
+      "newestMtimeMs": 1791693738158.7217,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-V3KeJo",
+      "kind": "isolated-test-profile",
+      "bytes": 1834039,
+      "files": 57,
+      "newestMtimeMs": 1791693763097.3694,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-vD2Zgv",
+      "kind": "isolated-test-profile",
+      "bytes": 1976139,
+      "files": 55,
+      "newestMtimeMs": 1791694009377.04,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Vig1lH",
+      "kind": "isolated-test-profile",
+      "bytes": 5854638,
+      "files": 211,
+      "newestMtimeMs": 1791870686495.8308,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-vKEgla",
+      "kind": "isolated-test-profile",
+      "bytes": 2853128,
+      "files": 70,
+      "newestMtimeMs": 1791693803807.1582,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-vnRK6p",
+      "kind": "isolated-test-profile",
+      "bytes": 2761964,
+      "files": 74,
+      "newestMtimeMs": 1791693807649.9656,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-VOMf2r",
+      "kind": "isolated-test-profile",
+      "bytes": 1832960,
+      "files": 49,
+      "newestMtimeMs": 1791693768705.8142,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-VplR36",
+      "kind": "isolated-test-profile",
+      "bytes": 11954066,
+      "files": 174,
+      "newestMtimeMs": 1791693518322.8118,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-VSPRIv",
+      "kind": "isolated-test-profile",
+      "bytes": 1330506,
+      "files": 42,
+      "newestMtimeMs": 1791694114672.0837,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-vWyh0N",
+      "kind": "isolated-test-profile",
+      "bytes": 2153401,
+      "files": 56,
+      "newestMtimeMs": 1791693645965.959,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-vzX11K",
+      "kind": "isolated-test-profile",
+      "bytes": 2113879,
+      "files": 55,
+      "newestMtimeMs": 1791693640909.473,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-WBoFAd",
+      "kind": "isolated-test-profile",
+      "bytes": 7625209,
+      "files": 170,
+      "newestMtimeMs": 1791692308114.6467,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-weTUdX",
+      "kind": "isolated-test-profile",
+      "bytes": 4828665,
+      "files": 97,
+      "newestMtimeMs": 1791693829832.8838,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-WfSOuF",
+      "kind": "isolated-test-profile",
+      "bytes": 7735366,
+      "files": 177,
+      "newestMtimeMs": 1791694276600.185,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-wgX8Xt",
+      "kind": "isolated-test-profile",
+      "bytes": 11985162,
+      "files": 179,
+      "newestMtimeMs": 1791692503994.6372,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-WgyVE1",
+      "kind": "isolated-test-profile",
+      "bytes": 2168861,
+      "files": 57,
+      "newestMtimeMs": 1791694143675.7258,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-WNtws8",
+      "kind": "isolated-test-profile",
+      "bytes": 2722500,
+      "files": 63,
+      "newestMtimeMs": 1791694180100.4788,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-wxWrXd",
+      "kind": "isolated-test-profile",
+      "bytes": 12385239,
+      "files": 192,
+      "newestMtimeMs": 1791693327930.0276,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-x1xorP",
+      "kind": "isolated-test-profile",
+      "bytes": 1545835,
+      "files": 46,
+      "newestMtimeMs": 1791694123551.2476,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-x4BGfG",
+      "kind": "isolated-test-profile",
+      "bytes": 2169643,
+      "files": 62,
+      "newestMtimeMs": 1791693732191.7312,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Xa3119",
+      "kind": "isolated-test-profile",
+      "bytes": 1879079,
+      "files": 49,
+      "newestMtimeMs": 1791694055230.0085,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-xDuCWl",
+      "kind": "isolated-test-profile",
+      "bytes": 3295354,
+      "files": 88,
+      "newestMtimeMs": 1791693787573.7705,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-xEK33b",
+      "kind": "isolated-test-profile",
+      "bytes": 2464700,
+      "files": 82,
+      "newestMtimeMs": 1791693833385.1663,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-XfmHwa",
+      "kind": "isolated-test-profile",
+      "bytes": 1497971,
+      "files": 40,
+      "newestMtimeMs": 1791694041314.956,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-XiUHeh",
+      "kind": "isolated-test-profile",
+      "bytes": 7705834,
+      "files": 170,
+      "newestMtimeMs": 1791693939196.4353,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-XLATTW",
+      "kind": "isolated-test-profile",
+      "bytes": 12015048,
+      "files": 179,
+      "newestMtimeMs": 1791692529223.3096,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-xo6ua0",
+      "kind": "isolated-test-profile",
+      "bytes": 7655481,
+      "files": 164,
+      "newestMtimeMs": 1791693613886.4753,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-xPTO5O",
+      "kind": "isolated-test-profile",
+      "bytes": 7689060,
+      "files": 165,
+      "newestMtimeMs": 1791694277049.7014,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-xrwW6Z",
+      "kind": "isolated-test-profile",
+      "bytes": 2199270,
+      "files": 63,
+      "newestMtimeMs": 1791694017648.796,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-xyO2Su",
+      "kind": "isolated-test-profile",
+      "bytes": 1825019,
+      "files": 46,
+      "newestMtimeMs": 1791694033530.2153,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-y47mgG",
+      "kind": "isolated-test-profile",
+      "bytes": 11951952,
+      "files": 174,
+      "newestMtimeMs": 1791692433503.919,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-y5gVYd",
+      "kind": "isolated-test-profile",
+      "bytes": 2170833,
+      "files": 60,
+      "newestMtimeMs": 1791694244561.6794,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-y5ML7M",
+      "kind": "isolated-test-profile",
+      "bytes": 11965376,
+      "files": 182,
+      "newestMtimeMs": 1791693313594.119,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-yae5CR",
+      "kind": "isolated-test-profile",
+      "bytes": 2169666,
+      "files": 62,
+      "newestMtimeMs": 1791693794809.02,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-YdmCEr",
+      "kind": "isolated-test-profile",
+      "bytes": 1866603,
+      "files": 49,
+      "newestMtimeMs": 1791693065516.699,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-YFYxyz",
+      "kind": "isolated-test-profile",
+      "bytes": 12012521,
+      "files": 175,
+      "newestMtimeMs": 1791692515079.766,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-YLD0Xg",
+      "kind": "isolated-test-profile",
+      "bytes": 2165345,
+      "files": 59,
+      "newestMtimeMs": 1791693716498.9575,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-YOTDz0",
+      "kind": "isolated-test-profile",
+      "bytes": 1445282,
+      "files": 43,
+      "newestMtimeMs": 1791694031635.8337,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-yYBzxD",
+      "kind": "isolated-test-profile",
+      "bytes": 3640528,
+      "files": 103,
+      "newestMtimeMs": 1791694184144.58,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-Z9HIk4",
+      "kind": "isolated-test-profile",
+      "bytes": 1871602,
+      "files": 43,
+      "newestMtimeMs": 1791694086918.8777,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ZMHctw",
+      "kind": "isolated-test-profile",
+      "bytes": 2428534,
+      "files": 60,
+      "newestMtimeMs": 1791694136439.7764,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ZMlSW9",
+      "kind": "isolated-test-profile",
+      "bytes": 3002840,
+      "files": 79,
+      "newestMtimeMs": 1791694162901.0894,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-ZPTcI9",
+      "kind": "isolated-test-profile",
+      "bytes": 2127991,
+      "files": 58,
+      "newestMtimeMs": 1791693736341.4487,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-zRoi1e",
+      "kind": "isolated-test-profile",
+      "bytes": 1855016,
+      "files": 55,
+      "newestMtimeMs": 1791694120797.4536,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-zybYId",
+      "kind": "isolated-test-profile",
+      "bytes": 1896290,
+      "files": 62,
+      "newestMtimeMs": 1791693630349.1555,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    },
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\browser-temp\\mindstellar-formal-qa-zyklAn",
+      "kind": "isolated-test-profile",
+      "bytes": 1546139,
+      "files": 44,
+      "newestMtimeMs": 1791693653404.0476,
+      "proof": "Exact profile prefix created by web/tests/helpers/chrome-browser.mjs; old, no associated process/listening DevTools, no document downloads or links."
+    }
+  ],
+  "skipped": [
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\desktop-first-build-2026-10-08",
+      "kind": "duplicate-package",
+      "reason": "Not an exact subset of retained package",
+      "bytes": 393877521,
+      "differingFiles": [
+        "MindStellar.exe",
+        "resources\\app.asar"
+      ]
+    }
+  ],
+  "totalBytes": 1286206909,
+  "totalFiles": 28961,
+  "protectedPayloadFiles": 1521,
+  "policy": "Only exact listed descendants of tmp/browser-temp with formal QA prefix, or the exact verified duplicate package path. Revalidate ownership, paths and links immediately before native PowerShell deletion. No source, user data, active app package, SDK, dependency or Git cleanup."
+}

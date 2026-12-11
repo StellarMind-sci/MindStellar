@@ -1,4 +1,6 @@
-# SDD ledger — plan: docs/ai-advisor-ui-implementation-plan.md
+# AI 顾问界面重制历史执行记录
+
+2026-11-13 治理说明：已完成且被后续直接连接方案替代的逐步实施清单已删除；界面契约保留在 [界面设计](ai-advisor-ui-redesign.md)，当前连接方案与边界见 [直接连接记录](ai-direct-connection-plan.md)。本文件继续保留原始 RED/GREEN、审查及平台限制证据。
 
 2026-10-08 supersedes notice: this is the historical UI-redesign ledger. The subsequently approved five-item correction replaces the circular apply button with viewport-fixed text 应用设置, uses a soft star launcher, actual bundled official logos and a five-provider collapsed-first layout, and removes the companion/pairing runtime. Windows now owns official authorization inside the application; Android keeps API/local access. Current plan, acceptance evidence and external-account boundaries are in docs/ai-direct-connection-plan.md and docs/ai-provider-support.md. Do not follow historical companion launch or credential instructions below.
 

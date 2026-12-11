@@ -1,0 +1,1347 @@
+{
+  "recordDate": "2026-10-31",
+  "scannedAtUtc": "2026-10-31T07:02:50.184Z",
+  "root": "E:\\Projects\\知星MindStellar",
+  "totalBytes": 6027779907,
+  "totalFiles": 66281,
+  "measurement": "Logical file sizes. Symlinks/junctions not followed. Parent and child directory rows overlap; do not sum. Reports created after scan excluded. Live workspace not frozen.",
+  "git": {
+    "commitCount": 3,
+    "head": "337c207",
+    "lastCommit": "2026-10-14 feat(web): update MindStellar HTML entry",
+    "trackedFiles": 395,
+    "modifiedTracked": 100,
+    "untrackedFiles": 934,
+    "remoteNames": []
+  },
+  "processCheck": {
+    "status": "unavailable",
+    "reason": "Sandbox denied Win32_Process command-line access; no higher-permission process inspection was performed. Candidate directories require later use/ownership checks."
+  },
+  "directories": [
+    {
+      "path": "tmp",
+      "depth": 1,
+      "bytes": 2370377214,
+      "files": 34260
+    },
+    {
+      "path": "mobile",
+      "depth": 1,
+      "bytes": 1648863137,
+      "files": 18941
+    },
+    {
+      "path": "tmp/browser-temp",
+      "depth": 2,
+      "bytes": 1349806514,
+      "files": 30110
+    },
+    {
+      "path": "desktop",
+      "depth": 1,
+      "bytes": 1212714900,
+      "files": 1871
+    },
+    {
+      "path": "mobile/.toolchain",
+      "depth": 2,
+      "bytes": 1153068254,
+      "files": 12163
+    },
+    {
+      "path": "desktop/dist",
+      "depth": 2,
+      "bytes": 798090871,
+      "files": 283
+    },
+    {
+      "path": "desktop/node_modules",
+      "depth": 2,
+      "bytes": 414489384,
+      "files": 1570
+    },
+    {
+      "path": "desktop/dist/personal",
+      "depth": 3,
+      "bytes": 404203855,
+      "files": 209
+    },
+    {
+      "path": "tmp/desktop-precloseout-2026-10-08",
+      "depth": 2,
+      "bytes": 398995287,
+      "files": 141
+    },
+    {
+      "path": "desktop/dist/MindStellar-win32-x64",
+      "depth": 3,
+      "bytes": 393887016,
+      "files": 74
+    },
+    {
+      "path": "tmp/desktop-first-build-2026-10-08",
+      "depth": 2,
+      "bytes": 393877521,
+      "files": 73
+    },
+    {
+      "path": "desktop/node_modules/electron",
+      "depth": 3,
+      "bytes": 386684651,
+      "files": 83
+    },
+    {
+      "path": "mobile/.toolchain/downloads",
+      "depth": 3,
+      "bytes": 360728847,
+      "files": 2
+    },
+    {
+      "path": "mobile/.toolchain/jdk21",
+      "depth": 3,
+      "bytes": 343823876,
+      "files": 490
+    },
+    {
+      "path": "web",
+      "depth": 1,
+      "bytes": 291025010,
+      "files": 9516
+    },
+    {
+      "path": "mobile/.toolchain/android-sdk",
+      "depth": 3,
+      "bytes": 268613928,
+      "files": 11530
+    },
+    {
+      "path": "web/node_modules",
+      "depth": 2,
+      "bytes": 244410601,
+      "files": 8883
+    },
+    {
+      "path": ".superpowers",
+      "depth": 1,
+      "bytes": 219338091,
+      "files": 933
+    },
+    {
+      "path": "mobile/node_modules",
+      "depth": 2,
+      "bytes": 215389287,
+      "files": 4424
+    },
+    {
+      "path": ".superpowers/sdd",
+      "depth": 2,
+      "bytes": 205868230,
+      "files": 916
+    },
+    {
+      "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation",
+      "depth": 3,
+      "bytes": 205868227,
+      "files": 915
+    },
+    {
+      "path": "mobile/android",
+      "depth": 2,
+      "bytes": 201175402,
+      "files": 1570
+    },
+    {
+      "path": "mobile/android/app",
+      "depth": 3,
+      "bytes": 197448595,
+      "files": 1511
+    },
+    {
+      "path": "mobile/.toolchain/cmdline-tools-raw",
+      "depth": 3,
+      "bytes": 179901603,
+      "files": 141
+    },
+    {
+      "path": ".git",
+      "depth": 1,
+      "bytes": 167933604,
+      "files": 561
+    },
+    {
+      "path": ".git/objects",
+      "depth": 2,
+      "bytes": 167859466,
+      "files": 532
+    },
+    {
+      "path": ".git/objects/pack",
+      "depth": 3,
+      "bytes": 120011698,
+      "files": 11
+    },
+    {
+      "path": ".playwright-mcp",
+      "depth": 1,
+      "bytes": 110708892,
+      "files": 19
+    },
+    {
+      "path": "web/node_modules/@fontsource",
+      "depth": 3,
+      "bytes": 75048681,
+      "files": 1904
+    },
+    {
+      "path": "tmp/packaged-qa-profiles-2026-10-08",
+      "depth": 2,
+      "bytes": 59984398,
+      "files": 814
+    },
+    {
+      "path": "tmp/desktop-precloseout-2026-10-08/locales",
+      "depth": 3,
+      "bytes": 50643495,
+      "files": 55
+    },
+    {
+      "path": "tmp/desktop-first-build-2026-10-08/locales",
+      "depth": 3,
+      "bytes": 50643495,
+      "files": 55
+    },
+    {
+      "path": "mobile/www",
+      "depth": 2,
+      "bytes": 39220417,
+      "files": 323
+    },
+    {
+      "path": "web/node_modules/@napi-rs",
+      "depth": 3,
+      "bytes": 37889215,
+      "files": 14
+    },
+    {
+      "path": "mobile/node_modules/@napi-rs",
+      "depth": 3,
+      "bytes": 37889215,
+      "files": 14
+    },
+    {
+      "path": "web/node_modules/pdfjs-dist",
+      "depth": 3,
+      "bytes": 37350025,
+      "files": 355
+    },
+    {
+      "path": "mobile/node_modules/pdfjs-dist",
+      "depth": 3,
+      "bytes": 37350025,
+      "files": 355
+    },
+    {
+      "path": "mobile/public",
+      "depth": 2,
+      "bytes": 35986722,
+      "files": 316
+    },
+    {
+      "path": "web/scripts",
+      "depth": 2,
+      "bytes": 26100911,
+      "files": 11
+    },
+    {
+      "path": "mobile/www/scripts",
+      "depth": 3,
+      "bytes": 26099762,
+      "files": 9
+    },
+    {
+      "path": "mobile/public/scripts",
+      "depth": 3,
+      "bytes": 26099762,
+      "files": 9
+    },
+    {
+      "path": "mobile/node_modules/sql.js",
+      "depth": 3,
+      "bytes": 24151707,
+      "files": 31
+    },
+    {
+      "path": "mobile/node_modules/@stencil",
+      "depth": 3,
+      "bytes": 23083929,
+      "files": 332
+    },
+    {
+      "path": "mobile/node_modules/typescript",
+      "depth": 3,
+      "bytes": 22867703,
+      "files": 130
+    },
+    {
+      "path": "web/node_modules/exceljs",
+      "depth": 3,
+      "bytes": 21825509,
+      "files": 519
+    },
+    {
+      "path": "web/node_modules/pdf-lib",
+      "depth": 3,
+      "bytes": 19461112,
+      "files": 1542
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-koZXDe",
+      "depth": 3,
+      "bytes": 17967701,
+      "files": 458
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-kTne7f",
+      "depth": 3,
+      "bytes": 17850919,
+      "files": 459
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-N1fFbl",
+      "depth": 3,
+      "bytes": 17800867,
+      "files": 447
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-K6WIaN",
+      "depth": 3,
+      "bytes": 14443091,
+      "files": 347
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-ODH2bT",
+      "depth": 3,
+      "bytes": 14071790,
+      "files": 344
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-TDgxjS",
+      "depth": 3,
+      "bytes": 13891987,
+      "files": 351
+    },
+    {
+      "path": ".superpowers/blank-skill-tree-2026-10-23",
+      "depth": 2,
+      "bytes": 13469861,
+      "files": 17
+    },
+    {
+      "path": ".superpowers/blank-skill-tree-2026-10-23/baseline",
+      "depth": 3,
+      "bytes": 12930875,
+      "files": 3
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-wxWrXd",
+      "depth": 3,
+      "bytes": 12385239,
+      "files": 192
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-IT9Jt7",
+      "depth": 3,
+      "bytes": 12343724,
+      "files": 247
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-aqI8zv",
+      "depth": 3,
+      "bytes": 12167221,
+      "files": 199
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-CsBHau",
+      "depth": 3,
+      "bytes": 12051947,
+      "files": 178
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-1lamdx",
+      "depth": 3,
+      "bytes": 12042612,
+      "files": 195
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-lG2d9H",
+      "depth": 3,
+      "bytes": 12040602,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-XLATTW",
+      "depth": 3,
+      "bytes": 12015048,
+      "files": 179
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-YFYxyz",
+      "depth": 3,
+      "bytes": 12012521,
+      "files": 175
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-qkMuBb",
+      "depth": 3,
+      "bytes": 12005506,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-dylcJ4",
+      "depth": 3,
+      "bytes": 11993089,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-QXE2Uu",
+      "depth": 3,
+      "bytes": 11992966,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-3v699G",
+      "depth": 3,
+      "bytes": 11991998,
+      "files": 184
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-QBeD2B",
+      "depth": 3,
+      "bytes": 11990452,
+      "files": 179
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-ev0BDY",
+      "depth": 3,
+      "bytes": 11988982,
+      "files": 182
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-wgX8Xt",
+      "depth": 3,
+      "bytes": 11985162,
+      "files": 179
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-baC3nG",
+      "depth": 3,
+      "bytes": 11972030,
+      "files": 179
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-geVB0Y",
+      "depth": 3,
+      "bytes": 11971559,
+      "files": 179
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-y5ML7M",
+      "depth": 3,
+      "bytes": 11965376,
+      "files": 182
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-N9cJbs",
+      "depth": 3,
+      "bytes": 11960142,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-SnzzF8",
+      "depth": 3,
+      "bytes": 11958145,
+      "files": 179
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-VplR36",
+      "depth": 3,
+      "bytes": 11954066,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-hziisc",
+      "depth": 3,
+      "bytes": 11953120,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-y47mgG",
+      "depth": 3,
+      "bytes": 11951952,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-709h5w",
+      "depth": 3,
+      "bytes": 11951424,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-AFeCg7",
+      "depth": 3,
+      "bytes": 11919031,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-LfEZeh",
+      "depth": 3,
+      "bytes": 11880021,
+      "files": 178
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-LuQa3T",
+      "depth": 3,
+      "bytes": 11655798,
+      "files": 173
+    },
+    {
+      "path": "mobile/node_modules/@esbuild",
+      "depth": 3,
+      "bytes": 10617862,
+      "files": 3
+    },
+    {
+      "path": "tmp/desktop-qa-dMpPUS",
+      "depth": 2,
+      "bytes": 10573193,
+      "files": 88
+    },
+    {
+      "path": "web/node_modules/@esbuild",
+      "depth": 3,
+      "bytes": 10558982,
+      "files": 3
+    },
+    {
+      "path": "mobile/www/assets",
+      "depth": 3,
+      "bytes": 9346794,
+      "files": 197
+    },
+    {
+      "path": "tmp/desktop-stage-yyfGsS",
+      "depth": 2,
+      "bytes": 8554172,
+      "files": 155
+    },
+    {
+      "path": "tmp/desktop-precloseout-2026-10-08/resources",
+      "depth": 3,
+      "bytes": 8479320,
+      "files": 1
+    },
+    {
+      "path": "tmp/desktop-first-build-2026-10-08/resources",
+      "depth": 3,
+      "bytes": 8473024,
+      "files": 1
+    },
+    {
+      "path": "tmp/desktop-stage-ctgT67",
+      "depth": 2,
+      "bytes": 8443840,
+      "files": 153
+    },
+    {
+      "path": "tmp/desktop-stage-03Ubr6",
+      "depth": 2,
+      "bytes": 8443840,
+      "files": 153
+    },
+    {
+      "path": "tmp/desktop-stage-azHV5d",
+      "depth": 2,
+      "bytes": 8440965,
+      "files": 153
+    },
+    {
+      "path": "tmp/desktop-stage-h3f9SL",
+      "depth": 2,
+      "bytes": 8434641,
+      "files": 153
+    },
+    {
+      "path": "tmp/desktop-stage-yyfGsS/web",
+      "depth": 3,
+      "bytes": 8291976,
+      "files": 66
+    },
+    {
+      "path": "tmp/desktop-stage-ctgT67/web",
+      "depth": 3,
+      "bytes": 8208278,
+      "files": 65
+    },
+    {
+      "path": "tmp/desktop-stage-03Ubr6/web",
+      "depth": 3,
+      "bytes": 8208278,
+      "files": 65
+    },
+    {
+      "path": "tmp/desktop-stage-azHV5d/web",
+      "depth": 3,
+      "bytes": 8205553,
+      "files": 65
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-T4Ej2U",
+      "depth": 3,
+      "bytes": 8149435,
+      "files": 243
+    },
+    {
+      "path": "tmp/desktop-stage-h3f9SL/web",
+      "depth": 3,
+      "bytes": 8047073,
+      "files": 64
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-HMkd40",
+      "depth": 3,
+      "bytes": 7920237,
+      "files": 214
+    },
+    {
+      "path": "mobile/node_modules/jeep-sqlite",
+      "depth": 3,
+      "bytes": 7864849,
+      "files": 94
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-PEeeuz",
+      "depth": 3,
+      "bytes": 7826846,
+      "files": 177
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-lvP13o",
+      "depth": 3,
+      "bytes": 7814536,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-bipXxt",
+      "depth": 3,
+      "bytes": 7779062,
+      "files": 176
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-17En76",
+      "depth": 3,
+      "bytes": 7758254,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-oxOpcz",
+      "depth": 3,
+      "bytes": 7756006,
+      "files": 175
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-rYWJVb",
+      "depth": 3,
+      "bytes": 7753518,
+      "files": 176
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-n1v1eZ",
+      "depth": 3,
+      "bytes": 7742007,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-FFGQ1E",
+      "depth": 3,
+      "bytes": 7741487,
+      "files": 176
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-WfSOuF",
+      "depth": 3,
+      "bytes": 7735366,
+      "files": 177
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-aM1H8t",
+      "depth": 3,
+      "bytes": 7717137,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-SXtm87",
+      "depth": 3,
+      "bytes": 7717083,
+      "files": 173
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-XiUHeh",
+      "depth": 3,
+      "bytes": 7705834,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-kDh4zp",
+      "depth": 3,
+      "bytes": 7704837,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-KN9LMx",
+      "depth": 3,
+      "bytes": 7701715,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-11Ajqd",
+      "depth": 3,
+      "bytes": 7700971,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-uQ3JGW",
+      "depth": 3,
+      "bytes": 7700008,
+      "files": 173
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-PmVN7J",
+      "depth": 3,
+      "bytes": 7699945,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-GzQQMa",
+      "depth": 3,
+      "bytes": 7698810,
+      "files": 169
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-HU3Ysa",
+      "depth": 3,
+      "bytes": 7697796,
+      "files": 167
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-LwAnci",
+      "depth": 3,
+      "bytes": 7696887,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-9EP8dc",
+      "depth": 3,
+      "bytes": 7696099,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-5RhjWH",
+      "depth": 3,
+      "bytes": 7696099,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-IfQbfp",
+      "depth": 3,
+      "bytes": 7694494,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-tLKCh5",
+      "depth": 3,
+      "bytes": 7694372,
+      "files": 172
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-AXt4VV",
+      "depth": 3,
+      "bytes": 7692406,
+      "files": 173
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-cgev62",
+      "depth": 3,
+      "bytes": 7692007,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-QQPvsp",
+      "depth": 3,
+      "bytes": 7692003,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-5cyK8A",
+      "depth": 3,
+      "bytes": 7691981,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-Cekryd",
+      "depth": 3,
+      "bytes": 7690871,
+      "files": 166
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-xPTO5O",
+      "depth": 3,
+      "bytes": 7689060,
+      "files": 165
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-4MMfuf",
+      "depth": 3,
+      "bytes": 7688618,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-r27ebH",
+      "depth": 3,
+      "bytes": 7687911,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-acBbcU",
+      "depth": 3,
+      "bytes": 7687909,
+      "files": 170
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-CckWcK",
+      "depth": 3,
+      "bytes": 7685103,
+      "files": 174
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-LPSeC0",
+      "depth": 3,
+      "bytes": 7681536,
+      "files": 176
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-kspXEu",
+      "depth": 3,
+      "bytes": 7671154,
+      "files": 169
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-17CnZo",
+      "depth": 3,
+      "bytes": 7670266,
+      "files": 157
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-mc3neu",
+      "depth": 3,
+      "bytes": 7668882,
+      "files": 166
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-qXgbwj",
+      "depth": 3,
+      "bytes": 7665101,
+      "files": 169
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-MHZL1J",
+      "depth": 3,
+      "bytes": 7660836,
+      "files": 165
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-Gh7QC4",
+      "depth": 3,
+      "bytes": 7660435,
+      "files": 167
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-QFvPEj",
+      "depth": 3,
+      "bytes": 7659250,
+      "files": 164
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-HQJ92K",
+      "depth": 3,
+      "bytes": 7657672,
+      "files": 167
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-gsPyfC",
+      "depth": 3,
+      "bytes": 7657014,
+      "files": 167
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-FaEnx4",
+      "depth": 3,
+      "bytes": 7656170,
+      "files": 162
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-xo6ua0",
+      "depth": 3,
+      "bytes": 7655481,
+      "files": 164
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-2qjRkT",
+      "depth": 3,
+      "bytes": 7653079,
+      "files": 167
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-MYqYx5",
+      "depth": 3,
+      "bytes": 7649430,
+      "files": 160
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-WBoFAd",
+      "depth": 3,
+      "bytes": 7625209,
+      "files": 170
+    },
+    {
+      "path": "tmp/desktop-qa-dMpPUS/Cache",
+      "depth": 3,
+      "bytes": 7598001,
+      "files": 28
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-i5MjKa",
+      "depth": 3,
+      "bytes": 7362454,
+      "files": 160
+    },
+    {
+      "path": "desktop/node_modules/@electron-internal",
+      "depth": 3,
+      "bytes": 7321529,
+      "files": 15
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-3RVplN",
+      "depth": 3,
+      "bytes": 7222937,
+      "files": 164
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-rSHMym",
+      "depth": 3,
+      "bytes": 7035105,
+      "files": 106
+    },
+    {
+      "path": "mobile/node_modules/@capacitor",
+      "depth": 3,
+      "bytes": 6959102,
+      "files": 848
+    },
+    {
+      "path": "web/assets",
+      "depth": 2,
+      "bytes": 6453735,
+      "files": 191
+    },
+    {
+      "path": "mobile/public/assets",
+      "depth": 3,
+      "bytes": 6453735,
+      "files": 191
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-tMLnq9",
+      "depth": 3,
+      "bytes": 6453599,
+      "files": 153
+    },
+    {
+      "path": "mobile/node_modules/@rollup",
+      "depth": 3,
+      "bytes": 6004228,
+      "files": 6
+    },
+    {
+      "path": "web/node_modules/docx",
+      "depth": 3,
+      "bytes": 5967802,
+      "files": 84
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-Vig1lH",
+      "depth": 3,
+      "bytes": 5854638,
+      "files": 211
+    },
+    {
+      "path": "web/node_modules/@pdf-lib",
+      "depth": 3,
+      "bytes": 5825994,
+      "files": 77
+    },
+    {
+      "path": "docs",
+      "depth": 1,
+      "bytes": 5818289,
+      "files": 171
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-UOrPa5",
+      "depth": 3,
+      "bytes": 5739404,
+      "files": 175
+    },
+    {
+      "path": "tmp/browser-temp/mindstellar-formal-qa-ERaR3d",
+      "depth": 3,
+      "bytes": 5702719,
+      "files": 175
+    },
+    {
+      "path": "mobile/node_modules/rollup",
+      "depth": 3,
+      "bytes": 5540286,
+      "files": 30
+    },
+    {
+      "path": "web/node_modules/highlight.js",
+      "depth": 3,
+      "bytes": 5503982,
+      "files": 1569
+    },
+    {
+      "path": "tmp/desktop-qa-XZxwVN",
+      "depth": 2,
+      "bytes": 5177828,
+      "files": 69
+    },
+    {
+      "path": "tmp/desktop-qa-2RmcCo",
+      "depth": 2,
+      "bytes": 5107479,
+      "files": 69
+    },
+    {
+      "path": "tmp/desktop-qa-rXC3R4",
+      "depth": 2,
+      "bytes": 5107443,
+      "files": 69
+    },
+    {
+      "path": "tmp/desktop-qa-ab50QZ",
+      "depth": 2,
+      "bytes": 5104068,
+      "files": 69
+    },
+    {
+      "path": "tmp/desktop-qa-qFCnVP",
+      "depth": 2,
+      "bytes": 5104066,
+      "files": 69
+    },
+    {
+      "path": "tmp/desktop-qa-qFjr62",
+      "depth": 2,
+      "bytes": 5104032,
+      "files": 69
+    },
+    {
+      "path": "tmp/desktop-qa-0oGq6n",
+      "depth": 2,
+      "bytes": 5103818,
+      "files": 68
+    },
+    {
+      "path": "tmp/desktop-qa-6GqKbu",
+      "depth": 2,
+      "bytes": 5103803,
+      "files": 68
+    },
+    {
+      "path": "tmp/desktop-qa-8oInqN",
+      "depth": 2,
+      "bytes": 5103801,
+      "files": 68
+    },
+    {
+      "path": "tmp/desktop-qa-C9rfbR",
+      "depth": 2,
+      "bytes": 5103756,
+      "files": 68
+    },
+    {
+      "path": "tmp/desktop-qa-P1GkFK",
+      "depth": 2,
+      "bytes": 5103649,
+      "files": 68
+    },
+    {
+      "path": "tmp/desktop-qa-6gZC6S",
+      "depth": 2,
+      "bytes": 5103581,
+      "files": 68
+    },
+    {
+      "path": "tmp/desktop-qa-3bvEKB",
+      "depth": 2,
+      "bytes": 5103581,
+      "files": 68
+    },
+    {
+      "path": "tmp/desktop-qa-l2Yt1T",
+      "depth": 2,
+      "bytes": 5096279,
+      "files": 66
+    },
+    {
+      "path": "tmp/desktop-qa-LpwQDx",
+      "depth": 2,
+      "bytes": 5095789,
+      "files": 65
+    },
+    {
+      "path": "tmp/desktop-qa-6b2fLi",
+      "depth": 2,
+      "bytes": 5095789,
+      "files": 65
+    },
+    {
+      "path": "tmp/desktop-qa-ajrTFm",
+      "depth": 2,
+      "bytes": 5095614,
+      "files": 63
+    },
+    {
+      "path": "tmp/codex-protocol",
+      "depth": 2,
+      "bytes": 4286533,
+      "files": 440
+    },
+    {
+      "path": "tmp/desktop-qa-bBVbLj",
+      "depth": 2,
+      "bytes": 2965026,
+      "files": 59
+    },
+    {
+      "path": "tmp/desktop-qa-r3zQjp",
+      "depth": 2,
+      "bytes": 2920106,
+      "files": 51
+    },
+    {
+      "path": "tmp/codex-web-smoke",
+      "depth": 2,
+      "bytes": 2892406,
+      "files": 66
+    },
+    {
+      "path": "tmp/codex-web-login-probe",
+      "depth": 2,
+      "bytes": 2859638,
+      "files": 65
+    },
+    {
+      "path": "tmp/oct14-qa",
+      "depth": 2,
+      "bytes": 1830472,
+      "files": 23
+    },
+    {
+      "path": "tmp/advisor-ui-qa",
+      "depth": 2,
+      "bytes": 554929,
+      "files": 8
+    },
+    {
+      "path": "tmp/model-config-before-20261009",
+      "depth": 2,
+      "bytes": 438893,
+      "files": 8
+    },
+    {
+      "path": "tmp/desktop-qa-GSXdzM",
+      "depth": 2,
+      "bytes": 262572,
+      "files": 7
+    },
+    {
+      "path": "tmp/pdf-preview",
+      "depth": 2,
+      "bytes": 122461,
+      "files": 1
+    },
+    {
+      "path": "tmp/chrome-fix-baseline",
+      "depth": 2,
+      "bytes": 25309,
+      "files": 4
+    },
+    {
+      "path": "tmp/web-dpapi-check",
+      "depth": 2,
+      "bytes": 278,
+      "files": 1
+    },
+    {
+      "path": "tmp/desktop-qa-eqeGON",
+      "depth": 2,
+      "bytes": 60,
+      "files": 4
+    }
+  ],
+  "largeFiles": [
+    {
+      "path": "tmp/desktop-precloseout-2026-10-08/MindStellar.exe",
+      "bytes": 246302720
+    },
+    {
+      "path": "tmp/desktop-first-build-2026-10-08/MindStellar.exe",
+      "bytes": 246302720
+    },
+    {
+      "path": "desktop/dist/personal/MindStellar-win32-x64/MindStellar.exe",
+      "bytes": 246302720
+    },
+    {
+      "path": "desktop/dist/MindStellar-win32-x64/MindStellar.exe",
+      "bytes": 246302720
+    },
+    {
+      "path": "desktop/node_modules/electron/dist/electron.exe",
+      "bytes": 246302208
+    },
+    {
+      "path": "mobile/.toolchain/downloads/temurin21.zip",
+      "bytes": 205073461
+    },
+    {
+      "path": "mobile/.toolchain/downloads/commandlinetools-win.zip",
+      "bytes": 155655386
+    },
+    {
+      "path": "mobile/.toolchain/jdk21/jdk-21.0.12.1+1/lib/modules",
+      "bytes": 140891368
+    },
+    {
+      "path": ".git/objects/pack/pack-77f51e0e4fa64c1e4c941dee6a7d89f974ec0bc0.pack",
+      "bytes": 115355221
+    },
+    {
+      "path": ".playwright-mcp/FY4B--AGRI---N-DISK-1050E-L1--FDI--MULT-NOM-20261013080000-20261013081459-4000M-V0001.HDF",
+      "bytes": 110653030
+    },
+    {
+      "path": "mobile/.toolchain/jdk21/jdk-21.0.12.1+1/lib/src.zip",
+      "bytes": 53010580
+    },
+    {
+      "path": "mobile/.toolchain/cmdline-tools-raw/cmdline-tools/lib/external/lint-psi/kotlin-compiler/kotlin-compiler-mvn.jar",
+      "bytes": 52710921
+    },
+    {
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 42924767
+    },
+    {
+      "path": "mobile/.toolchain/android-sdk/build-tools/35.0.0/lld-bin/lld.exe",
+      "bytes": 40506144
+    },
+    {
+      "path": "mobile/.toolchain/cmdline-tools-raw/cmdline-tools/lib/external/lint-psi/intellij-core/intellij-core-mvn.jar",
+      "bytes": 33910203
+    },
+    {
+      "path": "mobile/.toolchain/android-sdk/platforms/android-36/android.jar",
+      "bytes": 27768026
+    },
+    {
+      "path": "web/node_modules/@napi-rs/canvas-win32-x64-msvc/skia.win32-x64-msvc.node",
+      "bytes": 27294720
+    },
+    {
+      "path": "mobile/node_modules/@napi-rs/canvas-win32-x64-msvc/skia.win32-x64-msvc.node",
+      "bytes": 27294720
+    },
+    {
+      "path": "mobile/.toolchain/android-sdk/build-tools/35.0.0/libLLVM_android.dll",
+      "bytes": 27057952
+    },
+    {
+      "path": "tmp/desktop-precloseout-2026-10-08/dxcompiler.dll",
+      "bytes": 25744384
+    },
+    {
+      "path": "tmp/desktop-first-build-2026-10-08/dxcompiler.dll",
+      "bytes": 25744384
+    },
+    {
+      "path": "desktop/node_modules/electron/dist/dxcompiler.dll",
+      "bytes": 25744384
+    },
+    {
+      "path": "desktop/dist/personal/MindStellar-win32-x64/dxcompiler.dll",
+      "bytes": 25744384
+    },
+    {
+      "path": "desktop/dist/MindStellar-win32-x64/dxcompiler.dll",
+      "bytes": 25744384
+    },
+    {
+      "path": "mobile/.toolchain/jdk21/jdk-21.0.12.1+1/jmods/java.base.jmod",
+      "bytes": 22325787
+    }
+  ],
+  "skippedLinks": [],
+  "readErrors": [],
+  "protectedFileChecks": [
+    {
+      "path": ".gitignore",
+      "before": "6a4f999aaa3a66fc91d1b9b4f6fded665705772eb0797743743d54140ddefbe2",
+      "after": "6a4f999aaa3a66fc91d1b9b4f6fded665705772eb0797743743d54140ddefbe2",
+      "unchanged": true
+    },
+    {
+      "path": ".git/config",
+      "before": "05becdb83bb897f6103c8d91439e2e9092144edf5b3955a746fce4975c12bfdc",
+      "after": "05becdb83bb897f6103c8d91439e2e9092144edf5b3955a746fce4975c12bfdc",
+      "unchanged": true
+    },
+    {
+      "path": "desktop/打开知星.cmd",
+      "before": "b6b4e0e4e170ebab5bf51128409af95b0572fd576166723f0029dd49131c1d9f",
+      "after": "b6b4e0e4e170ebab5bf51128409af95b0572fd576166723f0029dd49131c1d9f",
+      "unchanged": true
+    },
+    {
+      "path": "web/知星MindStellar-v1.0.html",
+      "before": "6a79fe2cf99d2afcc440b696fca7dcc4fd58b25aaa02da408162a2a3a7e7d19c",
+      "after": "6a79fe2cf99d2afcc440b696fca7dcc4fd58b25aaa02da408162a2a3a7e7d19c",
+      "unchanged": true
+    },
+    {
+      "path": "web/modules/skill-tree-runtime.mjs",
+      "before": "5a85484fb936d3c2013e026b436aaa36970cffced8e14ecf3ec2d1c2095b2d24",
+      "after": "5a85484fb936d3c2013e026b436aaa36970cffced8e14ecf3ec2d1c2095b2d24",
+      "unchanged": true
+    },
+    {
+      "path": "mobile/scripts/sync-web-source.ps1",
+      "before": "c3a27fdf19cd7ecaf1c22ec5a9bd08b11db24cd30c3ebb32dcf8b6c774a2c955",
+      "after": "c3a27fdf19cd7ecaf1c22ec5a9bd08b11db24cd30c3ebb32dcf8b6c774a2c955",
+      "unchanged": true
+    }
+  ]
+}

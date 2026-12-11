@@ -1,0 +1,49 @@
+{
+  "recordDate": "2026-10-31",
+  "checkedAtUtc": "2026-10-31T07:38:54.160Z",
+  "validation": "PASS",
+  "removedDirectories": 283,
+  "removedFiles": 28961,
+  "removedLogicalBytes": 1286206909,
+  "removedMiB": 1226.62,
+  "removedGiB": 1.198,
+  "scope": "Exact formal QA browser profile directories under tmp/browser-temp",
+  "remainingBrowserTemp": {
+    "topDirectories": 42,
+    "files": 1149,
+    "bytes": 63599605,
+    "MiB": 60.65
+  },
+  "protectedPayloadHashesChecked": 1521,
+  "protectedPathsPresent": [
+    "tmp/desktop-first-build-2026-10-08",
+    "tmp/desktop-precloseout-2026-10-08",
+    "desktop/dist/personal/MindStellar-win32-x64/MindStellar.exe",
+    "desktop/dist/personal/MindStellar-win32-x64/resources/app.asar",
+    "mobile/.toolchain",
+    "web/node_modules",
+    "mobile/node_modules",
+    "desktop/node_modules",
+    "mindstellar-backup-2026-08-01.json",
+    "mindstellar-backup-2026-10-11.json",
+    "study-cockpit-backup-2026-05-01.json"
+  ],
+  "mainUnchanged": true,
+  "realIndexUnchanged": true,
+  "baselineCommit": "8ebede98cb41dc97d7d04058d90ef0db60b6a9f7",
+  "failedDeletions": 0,
+  "skippedDuringExecution": 0,
+  "preflightRetained": [
+    {
+      "path": "E:\\Projects\\知星MindStellar\\tmp\\desktop-first-build-2026-10-08",
+      "kind": "duplicate-package",
+      "reason": "Not an exact subset of retained package",
+      "bytes": 393877521,
+      "differingFiles": [
+        "MindStellar.exe",
+        "resources\\app.asar"
+      ]
+    }
+  ],
+  "remotePush": false
+}

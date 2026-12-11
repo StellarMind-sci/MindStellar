@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="890" viewBox="0 0 1440 890" role="img" aria-labelledby="title desc">
+<title id="title">知星 · 软件结构现状图</title><desc id="desc">Web 页面交付至网页、浏览器侧栏与 Windows；安卓独立构建。各端运行时依赖与公告发布通道分别绘出。</desc>
+<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#355d96"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#15766f"/></marker></defs><g font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif">
+<rect x="0" y="0" width="1440" height="890" rx="0" fill="#f6f7f4" stroke="none"/>
+<text x="52" y="41" font-size="15" fill="#15766f" font-weight="700">MINDSTELLAR   /   ENGINEERING ATLAS</text>
+<text x="50" y="93" font-size="42" fill="#163943" font-weight="700">知星 · 软件结构现状图</text>
+<text x="1150" y="42" font-size="16" fill="#163943" font-weight="400">工作区快照   /   2026.12.03</text>
+<path d="M990 81h38" fill="none" stroke="#15766f" stroke-width="2.2" marker-end="url(#b)"/>
+<text x="1040" y="87" font-size="16" fill="#163943" font-weight="400">构建 / 复用</text>
+<path d="M1190 81h38" fill="none" stroke="#355d96" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#r)"/>
+<text x="1240" y="87" font-size="16" fill="#163943" font-weight="400">运行时调用</text>
+<text x="52" y="135" font-size="19" fill="#163943" font-weight="700">01   源码入口</text>
+<rect x="52" y="151" width="993" height="90" rx="14" fill="#e4f2ef" stroke="#a8cdc6"/>
+<text x="72" y="186" font-size="24" fill="#163943" font-weight="700">Web 工作区</text>
+<text x="72" y="217" font-size="17" fill="#163943" font-weight="400">主 HTML + web/modules/   ·   esbuild 生成工作区脚本，主页面仍管理导航和状态。</text>
+<rect x="1067" y="151" width="321" height="90" rx="14" fill="#e4f2ef" stroke="#a8cdc6"/>
+<text x="1087" y="186" font-size="24" fill="#163943" font-weight="700">Android 工作区</text>
+<text x="1087" y="217" font-size="17" fill="#163943" font-weight="400">mobile/src/   ·   独立源码快照</text>
+<path d="M550 241v27 M212 268h676" fill="none" stroke="#15766f" stroke-width="2.2"/>
+<path d="M212 268V304" fill="none" stroke="#15766f" stroke-width="2.2" marker-end="url(#b)"/>
+<path d="M550 268V304" fill="none" stroke="#15766f" stroke-width="2.2" marker-end="url(#b)"/>
+<path d="M888 268V304" fill="none" stroke="#15766f" stroke-width="2.2" marker-end="url(#b)"/>
+<path d="M1228 241V304" fill="none" stroke="#15766f" stroke-width="2.2" marker-end="url(#b)"/>
+<text x="52" y="291" font-size="16" fill="#163943" font-weight="700">02   交付端</text>
+<rect x="52" y="307" width="321" height="142" rx="14" fill="white" stroke="#c6d6d5"/>
+<text x="71" y="345" font-size="25" fill="#163943" font-weight="700">网页版</text>
+<text x="71" y="375" font-size="17" fill="#163943" font-weight="400">静态站点 / 本机网页</text>
+<text x="71" y="403" font-size="16" fill="#163943" font-weight="400">主学习状态 → localStorage</text>
+<text x="71" y="430" font-size="15" fill="#15766f" font-weight="600">站点包：sites-public/dist</text>
+<rect x="390" y="307" width="321" height="142" rx="14" fill="white" stroke="#c6d6d5"/>
+<text x="409" y="345" font-size="25" fill="#163943" font-weight="700">知星 Browser</text>
+<text x="409" y="375" font-size="17" fill="#163943" font-weight="400">MV3 浏览器侧栏</text>
+<text x="409" y="403" font-size="16" fill="#163943" font-weight="400">随包工作区，可关闭网页标签</text>
+<text x="409" y="430" font-size="15" fill="#15766f" font-weight="600">产物：mindstellar-browser-*.zip</text>
+<rect x="728" y="307" width="321" height="142" rx="14" fill="white" stroke="#c6d6d5"/>
+<text x="747" y="345" font-size="25" fill="#163943" font-weight="700">Windows 桌面</text>
+<text x="747" y="375" font-size="17" fill="#163943" font-weight="400">Electron 加载同一 Web 入口</text>
+<text x="747" y="403" font-size="16" fill="#163943" font-weight="400">主进程提供目录、通知和模型连接</text>
+<text x="747" y="430" font-size="15" fill="#15766f" font-weight="600">分发目录：desktop/dist/</text>
+<rect x="1067" y="307" width="321" height="142" rx="14" fill="white" stroke="#c6d6d5"/>
+<text x="1086" y="345" font-size="25" fill="#163943" font-weight="700">Android</text>
+<text x="1086" y="375" font-size="17" fill="#163943" font-weight="400">Vite + Capacitor</text>
+<text x="1086" y="403" font-size="16" fill="#163943" font-weight="400">移动页面、适配模块和原生插件</text>
+<text x="1086" y="430" font-size="15" fill="#15766f" font-weight="600">mobile/www/ → Android 包</text>
+<path d="M212 449v24h168 M550 449v24H380" fill="none" stroke="#355d96" stroke-width="2.2" stroke-dasharray="5 4"/>
+<path d="M380 473v31" fill="none" stroke="#355d96" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#r)"/>
+<path d="M888 449v55" fill="none" stroke="#355d96" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#r)"/>
+<path d="M1228 449v55" fill="none" stroke="#355d96" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#r)"/>
+<text x="52" y="491" font-size="16" fill="#163943" font-weight="700">03   运行依赖</text>
+<rect x="52" y="507" width="659" height="113" rx="14" fill="#eaf0fa" stroke="#bed0e6"/>
+<text x="70" y="541" font-size="21" fill="#234671" font-weight="700">Supabase  ·  账号与云副本</text>
+<text x="70" y="572" font-size="16" fill="#163943" font-weight="400">正式网页 / 侧栏：同账号交换支持的学习记录和知识资料。</text>
+<text x="70" y="598" font-size="16" fill="#163943" font-weight="400">数据库按账号隔离；访客本地数据不等于云副本。</text>
+<rect x="728" y="507" width="321" height="113" rx="14" fill="#eaf0fa" stroke="#bed0e6"/>
+<text x="746" y="541" font-size="21" fill="#234671" font-weight="700">Windows 本机能力</text>
+<text x="746" y="572" font-size="16" fill="#163943" font-weight="400">preload / IPC → Electron 主进程</text>
+<text x="746" y="598" font-size="16" fill="#163943" font-weight="400">本机服务也可供浏览器访问</text>
+<rect x="1067" y="507" width="321" height="113" rx="14" fill="#eaf0fa" stroke="#bed0e6"/>
+<text x="1085" y="541" font-size="21" fill="#234671" font-weight="700">Android 本机能力</text>
+<text x="1085" y="572" font-size="16" fill="#163943" font-weight="400">原生桥 → SQLite / 文件 / 分享</text>
+<text x="1085" y="598" font-size="16" fill="#163943" font-weight="400">SQLite 持久化主学习状态</text>
+<rect x="52" y="645" width="1336" height="78" rx="14" fill="white" stroke="#c6d6d5"/>
+<text x="74" y="677" font-size="20" fill="#163943" font-weight="700">独立发布通道</text>
+<text x="74" y="704" font-size="15" fill="#163943" font-weight="400">不参与学习记录同步</text>
+<text x="280" y="691" font-size="19" fill="#163943" font-weight="600">管理员发布草稿</text>
+<text x="470" y="691" font-size="19" fill="#163943" font-weight="600">→</text>
+<text x="530" y="691" font-size="19" fill="#163943" font-weight="600">发布中心（Worker / R2）</text>
+<text x="790" y="691" font-size="19" fill="#163943" font-weight="600">→</text>
+<text x="842" y="691" font-size="19" fill="#163943" font-weight="600">公开公告 API</text>
+<text x="1024" y="691" font-size="19" fill="#163943" font-weight="600">→</text>
+<text x="1085" y="691" font-size="19" fill="#163943" font-weight="600">已配置地址的客户端</text>
+<rect x="52" y="746" width="1336" height="115" rx="14" fill="#173c45" stroke="none"/>
+<text x="76" y="780" font-size="19" fill="#ebf5f3" font-weight="700">04   改规则，从这里找</text>
+<text x="76" y="813" font-size="19" fill="white" font-weight="700">导入如何保留手改课程</text>
+<text x="76" y="840" font-size="15" fill="#c8e1df" font-weight="400">academic-sync.mjs  ·  核对各端适配</text>
+<text x="545" y="813" font-size="19" fill="white" font-weight="700">谁能读写云记录</text>
+<text x="545" y="840" font-size="15" fill="#c8e1df" font-weight="400">supabase/migrations/  ·  数据库策略</text>
+<text x="1007" y="813" font-size="19" fill="white" font-weight="700">谁决定公告可公开</text>
+<text x="1007" y="840" font-size="15" fill="#c8e1df" font-weight="400">announcement-admin/  ·  发布逻辑</text>
+</g></svg>

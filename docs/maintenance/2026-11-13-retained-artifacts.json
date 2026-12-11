@@ -1,0 +1,2858 @@
+[
+  {
+    "path": "web/test-results/flow-extension-real-block.png",
+    "bytes": 26241,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/flow-extension-real-grey.png",
+    "bytes": 29839,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/flow-notice-block-dark.png",
+    "bytes": 15388,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/flow-notice-grey-dark.png",
+    "bytes": 21156,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-appearance-hosted-narrow.png",
+    "bytes": 20897,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-appearance-hosted.png",
+    "bytes": 45652,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-final-native.txt",
+    "bytes": 5745,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-final-regression.txt",
+    "bytes": 23851,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-focused.txt",
+    "bytes": 5155,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-import-desktop.png",
+    "bytes": 98778,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-import-narrow-dark.png",
+    "bytes": 43239,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-management-dark-narrow.png",
+    "bytes": 44351,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-management-desktop.png",
+    "bytes": 53570,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-management-narrow.png",
+    "bytes": 44585,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/knowledge-regression.txt",
+    "bytes": 26115,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-advisor-desktop.png",
+    "bytes": 88186,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-advisor-mobile.png",
+    "bytes": 44953,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-baseline.txt",
+    "bytes": 621211,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-conflict-review.png",
+    "bytes": 134277,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-dark-detail.png",
+    "bytes": 117488,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-dark.png",
+    "bytes": 82851,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-feedback-narrow.png",
+    "bytes": 43856,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-desktop-dark.png",
+    "bytes": 110414,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-desktop-large.png",
+    "bytes": 146099,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-desktop-light.png",
+    "bytes": 115018,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-drag-before.png",
+    "bytes": 133336,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-approval-consequences.png",
+    "bytes": 57383,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-approval-impact.png",
+    "bytes": 32601,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-approval-styled.png",
+    "bytes": 59491,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-history-expanded.png",
+    "bytes": 58877,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-history-readable.png",
+    "bytes": 85783,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-history-rewards.png",
+    "bytes": 79259,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-history.png",
+    "bytes": 50839,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-open.png",
+    "bytes": 22930,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-fix-packaged-knowledge.png",
+    "bytes": 48748,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-graph-font-restored.png",
+    "bytes": 118061,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-large-graph-fixed.png",
+    "bytes": 138790,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-layout-red.png",
+    "bytes": 143711,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-matrix.json",
+    "bytes": 2006,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-mobile-dark.png",
+    "bytes": 46314,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-mobile-large.png",
+    "bytes": 60257,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-final-mobile-light.png",
+    "bytes": 46817,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-host-edit-desktop.png",
+    "bytes": 176670,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-host-edit-mobile.png",
+    "bytes": 67329,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-knowledge-desktop.png",
+    "bytes": 91626,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-knowledge-mobile.png",
+    "bytes": 46261,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-large-font-detail.png",
+    "bytes": 164028,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-large-font.png",
+    "bytes": 121163,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-legacy-detail.png",
+    "bytes": 76806,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-legacy-overview.png",
+    "bytes": 50629,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-light-detail.png",
+    "bytes": 122278,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-light.png",
+    "bytes": 89237,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-mobile-baseline.txt",
+    "bytes": 1864,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-mobile-detail.png",
+    "bytes": 61180,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-mobile-editor.png",
+    "bytes": 36564,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skill-tree-mobile.png",
+    "bytes": 46830,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-guide-desktop.png",
+    "bytes": 135824,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-guide-narrow.png",
+    "bytes": 69486,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-navigation-desktop.png",
+    "bytes": 91679,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-navigation-narrow.png",
+    "bytes": 41617,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-picker-desktop.png",
+    "bytes": 75140,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-picker-narrow.png",
+    "bytes": 34590,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-settings-desktop.png",
+    "bytes": 124560,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-settings-narrow.png",
+    "bytes": 55392,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-tree-desktop.png",
+    "bytes": 119320,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/skills-1111-tree-narrow.png",
+    "bytes": 67355,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-ai-desktop.png",
+    "bytes": 49780,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-backup-dark.png",
+    "bytes": 44924,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-backup-desktop.png",
+    "bytes": 109095,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-backup-mobile.png",
+    "bytes": 51013,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-desktop.png",
+    "bytes": 47702,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-integration-desktop.png",
+    "bytes": 48386,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-integration-mobile.png",
+    "bytes": 28601,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-17-knowledge-mobile.png",
+    "bytes": 31446,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-main-dark.png",
+    "bytes": 82152,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-main-dock.png",
+    "bytes": 70956,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-main-narrow.png",
+    "bytes": 48673,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-preview-desktop.png",
+    "bytes": 59374,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-knowledge-preview-narrow.png",
+    "bytes": 38560,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-preview-fidelity-narrow.png",
+    "bytes": 31779,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-2026-10-18-preview-fidelity.png",
+    "bytes": 53342,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-formats-desktop.png",
+    "bytes": 57871,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-formats-mobile-dark.png",
+    "bytes": 34540,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-formats-mobile-sidebar.png",
+    "bytes": 42930,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-plugins-desktop.png",
+    "bytes": 74825,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/test-results/task-6-knowledge-plugins-mobile.png",
+    "bytes": 51305,
+    "decision": "retain",
+    "reason": "有效浏览器回归生成的当前及必要验收证据"
+  },
+  {
+    "path": "web/web/test-results/knowledge-import-desktop.png",
+    "bytes": 92395,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/knowledge-import-narrow-dark.png",
+    "bytes": 35514,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-conflict-review.png",
+    "bytes": 83179,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-dark-detail.png",
+    "bytes": 68302,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-dark.png",
+    "bytes": 48597,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-desktop-dark.png",
+    "bytes": 110426,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-desktop-large.png",
+    "bytes": 146099,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-desktop-light.png",
+    "bytes": 114964,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-drag-before.png",
+    "bytes": 136828,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-graph-font-restored.png",
+    "bytes": 117858,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-large-graph-fixed.png",
+    "bytes": 136919,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-mobile-large.png",
+    "bytes": 60291,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-mobile-light.png",
+    "bytes": 47024,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-host-edit-desktop.png",
+    "bytes": 164550,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-host-edit-mobile.png",
+    "bytes": 62851,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-large-font-detail.png",
+    "bytes": 99070,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-large-font.png",
+    "bytes": 74087,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-legacy-detail.png",
+    "bytes": 43103,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-legacy-overview.png",
+    "bytes": 57454,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-light-detail.png",
+    "bytes": 69839,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-light.png",
+    "bytes": 50065,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-mobile-detail.png",
+    "bytes": 49407,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-mobile-editor.png",
+    "bytes": 31069,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-mobile.png",
+    "bytes": 39264,
+    "decision": "retain",
+    "reason": "不同轮次完整回归截图，历史报告标记未解决问题；不是当前截图的等价副本"
+  },
+  {
+    "path": ".superpowers/academic-ahnu/extension-probe.mjs",
+    "bytes": 755,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/academic-ahnu/live-capture.json",
+    "bytes": 9853,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/diagnose-startup.mjs",
+    "bytes": 2243,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/entry-desktop.png",
+    "bytes": 161579,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/entry-narrow.png",
+    "bytes": 58442,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/entry-probe-result.json",
+    "bytes": 344,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/entry-probe.mjs",
+    "bytes": 2833,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/failure-desktop.png",
+    "bytes": 38488,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/failure-narrow-dark.png",
+    "bytes": 28688,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/failure-narrow.png",
+    "bytes": 30792,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/final-verification.json",
+    "bytes": 780,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/normal-desktop.png",
+    "bytes": 157425,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/startup-green.log",
+    "bytes": 2918,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/startup-red.log",
+    "bytes": 3261,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/browser-green.log",
+    "bytes": 7129,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/build-imports-final.log",
+    "bytes": 283,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/build-imports-if-changed.mjs",
+    "bytes": 1083,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/build-imports.log",
+    "bytes": 283,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/build-workspace-final.log",
+    "bytes": 264,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/build-workspace.log",
+    "bytes": 265,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/build.log",
+    "bytes": 1791,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/final-focused.log",
+    "bytes": 31093,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/final-source-hashes.json",
+    "bytes": 1442,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/initial-status.txt",
+    "bytes": 18374,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-browser-red.log",
+    "bytes": 1028,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-desktop-dark.png",
+    "bytes": 58553,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-desktop-large.png",
+    "bytes": 85010,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-desktop-light.png",
+    "bytes": 60450,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-matrix-green.log",
+    "bytes": 414,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-narrow-dark.png",
+    "bytes": 38146,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-narrow-large.png",
+    "bytes": 49635,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-narrow-light.png",
+    "bytes": 38830,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/legacy-ui-matrix.json",
+    "bytes": 1283,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/patch-recovery.mjs",
+    "bytes": 5997,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/patch-restore-guard.mjs",
+    "bytes": 1878,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/raw-protection-narrow.png",
+    "bytes": 76382,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/recovery-green.log",
+    "bytes": 2013,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/recovery-red.log",
+    "bytes": 7287,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/related-regression.log",
+    "bytes": 3463,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/restore-concurrent-target.json",
+    "bytes": 9318,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/restore-race-interrupted.log",
+    "bytes": 495,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/restore-race-red.log",
+    "bytes": 1011,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/restore-target-synthetic.json",
+    "bytes": 11803,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/served-artifacts.json",
+    "bytes": 642,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/unit-green.log",
+    "bytes": 21034,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/verify-served.mjs",
+    "bytes": 1566,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/.gitignore",
+    "bytes": 211,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-android-build-cached.txt",
+    "bytes": 16990,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-android-build-final.txt",
+    "bytes": 16990,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-android-build.txt",
+    "bytes": 2160,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-artifact-hashes.json",
+    "bytes": 7554,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-browser-attempt2.txt",
+    "bytes": 1152,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-browser-attempt3.txt",
+    "bytes": 1215,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-browser-attempt4.txt",
+    "bytes": 1787,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-browser-attempt5.txt",
+    "bytes": 1777,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-browser-final.txt",
+    "bytes": 3073,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-browser-open-diagnostic.txt",
+    "bytes": 3210,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-browser-regression.txt",
+    "bytes": 2151,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-cap-sync-final.txt",
+    "bytes": 2223,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-cap-sync.txt",
+    "bytes": 2220,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-changed-existing.json",
+    "bytes": 4187,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-edit.py",
+    "bytes": 4110,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-evidence-inventory.json",
+    "bytes": 11426,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-final-exits.json",
+    "bytes": 462,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-final-screens.txt",
+    "bytes": 881,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-focused-final.txt",
+    "bytes": 18201,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-focused-unit.txt",
+    "bytes": 17930,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-green-unit.txt",
+    "bytes": 1250,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-mobile-generated.json",
+    "bytes": 69686,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-native-green.txt",
+    "bytes": 782,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-native.txt",
+    "bytes": 3765,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-new-files.json",
+    "bytes": 947,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-new-target-guard.json",
+    "bytes": 147,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-final.txt",
+    "bytes": 2910,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-green.txt",
+    "bytes": 600,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-preflight.json",
+    "bytes": 81941,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-recovery-preflight.json",
+    "bytes": 107901,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-recovery-prior.json",
+    "bytes": 20563,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-recovery-proof.json",
+    "bytes": 960,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-red.txt",
+    "bytes": 2245,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-sync-final.txt",
+    "bytes": 259,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-verified.txt",
+    "bytes": 924,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-placement-red.txt",
+    "bytes": 967,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-recover-packaging.py",
+    "bytes": 2357,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-recovered-mobile-generated.json",
+    "bytes": 20565,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-red-browser-owned.txt",
+    "bytes": 3951,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-red-browser.txt",
+    "bytes": 1476,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-red-unit.txt",
+    "bytes": 4206,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-report.md",
+    "bytes": 17645,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-review-package.diff",
+    "bytes": 267488,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-source-sync-final.txt",
+    "bytes": 222,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-source-sync.ps1",
+    "bytes": 1910,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-source-sync.txt",
+    "bytes": 222,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-sync-recovery-proof.json",
+    "bytes": 1736,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-ui-edit.py",
+    "bytes": 4777,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-unit-final.txt",
+    "bytes": 1518,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-verify-hashes.py",
+    "bytes": 2200,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-visual.txt",
+    "bytes": 881,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-web-build-final.txt",
+    "bytes": 726,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-web-build.txt",
+    "bytes": 729,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-write-report.py",
+    "bytes": 18762,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-re-review.md",
+    "bytes": 15389,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-android-build.txt",
+    "bytes": 16989,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-artifact-hashes.json",
+    "bytes": 7554,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-cap-sync.txt",
+    "bytes": 2223,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-changes.json",
+    "bytes": 1176,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-exits.json",
+    "bytes": 215,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-green-browser.txt",
+    "bytes": 373,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-green-unit.txt",
+    "bytes": 3651,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-hash-verification.txt",
+    "bytes": 433,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-inventory.json",
+    "bytes": 3620,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-mobile-generated.json",
+    "bytes": 69686,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-red-browser.txt",
+    "bytes": 1297,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-red-unit.txt",
+    "bytes": 2851,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-report.md",
+    "bytes": 7127,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-review-package.diff",
+    "bytes": 24646,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-review.md",
+    "bytes": 3965,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-source-sync.ps1",
+    "bytes": 1751,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-source-sync.txt",
+    "bytes": 262,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-verify-hashes.py",
+    "bytes": 2232,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-web-build.txt",
+    "bytes": 727,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-write-report.py",
+    "bytes": 9601,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-review-brief.md",
+    "bytes": 5301,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-review-package.diff",
+    "bytes": 1187753,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-review.md",
+    "bytes": 25233,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/package-final-fix-review.py",
+    "bytes": 2127,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/package-final-residual-review.py",
+    "bytes": 2145,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/package-final-review.py",
+    "bytes": 2996,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/package-snapshot-review.py",
+    "bytes": 2038,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/package-task6-review.py",
+    "bytes": 2111,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/plan-path",
+    "bytes": 64,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/progress.md",
+    "bytes": 31467,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-1-brief.md",
+    "bytes": 570,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-1-fix-1.diff",
+    "bytes": 23962,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-1-fix-2.diff",
+    "bytes": 3125,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-1-re-review-1.md",
+    "bytes": 715,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-1-re-review-2.md",
+    "bytes": 238,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-1-report.md",
+    "bytes": 16470,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-1-review.diff",
+    "bytes": 57972,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-1-review.md",
+    "bytes": 2561,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-2-brief.md",
+    "bytes": 5275,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-2-fix1-review-package.diff",
+    "bytes": 67304,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-2-re-review-1.md",
+    "bytes": 1610,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-2-report.md",
+    "bytes": 20162,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-2-review-package.diff",
+    "bytes": 54384,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-2-review.md",
+    "bytes": 4112,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-brief.md",
+    "bytes": 8360,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-fix1-review-package.diff",
+    "bytes": 28807,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-re-review-1.md",
+    "bytes": 1395,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-report.md",
+    "bytes": 25330,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-review-package.diff",
+    "bytes": 104159,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-3-review.md",
+    "bytes": 3781,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-android-build.txt",
+    "bytes": 16990,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-brief.md",
+    "bytes": 7028,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-cap-sync.txt",
+    "bytes": 2219,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-domain-test.txt",
+    "bytes": 15982,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-android-build-cached.txt",
+    "bytes": 16989,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-android-build.txt",
+    "bytes": 2160,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-cap-sync.txt",
+    "bytes": 2217,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-mobile-generated.json",
+    "bytes": 17232,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-review-package.diff",
+    "bytes": 49803,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-tests.txt",
+    "bytes": 29111,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-mobile-generated.json",
+    "bytes": 17230,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-re-review-1.md",
+    "bytes": 4750,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-report.md",
+    "bytes": 24091,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-review-package.diff",
+    "bytes": 288206,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-review.md",
+    "bytes": 7935,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-supplemental-permissions.diff",
+    "bytes": 9037,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-tests.txt",
+    "bytes": 27146,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-advisor-tests.txt",
+    "bytes": 4629,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-brief.md",
+    "bytes": 7046,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-browser-tests.txt",
+    "bytes": 529,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-data-tests.txt",
+    "bytes": 3584,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-browser-tests.txt",
+    "bytes": 1479,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-initial-green.txt",
+    "bytes": 9402,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-mobile-generated.json",
+    "bytes": 20410,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-native-red.txt",
+    "bytes": 2684,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-red.txt",
+    "bytes": 7448,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-review-package.diff",
+    "bytes": 95463,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-tests.txt",
+    "bytes": 17336,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-transport-red.txt",
+    "bytes": 1799,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-focused-tests.txt",
+    "bytes": 5815,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-mobile-build.txt",
+    "bytes": 1618,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-mobile-generated.json",
+    "bytes": 20410,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-mobile-tests.txt",
+    "bytes": 23444,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-re-review-1.md",
+    "bytes": 5434,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-report.md",
+    "bytes": 23643,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-review-package.diff",
+    "bytes": 64262,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-review.md",
+    "bytes": 7379,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-additional-attribution.json",
+    "bytes": 6765,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-android-build.txt",
+    "bytes": 16990,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-artifact-hashes.json",
+    "bytes": 1085,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic-first-failure.txt",
+    "bytes": 564,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic.json",
+    "bytes": 17429,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic.mjs",
+    "bytes": 5765,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-before-feature-diagnostic.txt",
+    "bytes": 17720,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-brief.md",
+    "bytes": 6795,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-cap-sync.txt",
+    "bytes": 2221,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-changed-existing.json",
+    "bytes": 9469,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-diagnostic-exits.json",
+    "bytes": 170,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-diagnostic-source-hashes.json",
+    "bytes": 1364,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-evidence-inventory.json",
+    "bytes": 22281,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-existing-color-evidence.json",
+    "bytes": 1408,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-android-build.txt",
+    "bytes": 16990,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-artifact-hashes.json",
+    "bytes": 3512,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-build-exits.json",
+    "bytes": 115,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-cap-sync.txt",
+    "bytes": 2219,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-exits.json",
+    "bytes": 42,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-review-freeze.json",
+    "bytes": 4097,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-sync-first-failure.txt",
+    "bytes": 341,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-web-build.txt",
+    "bytes": 728,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixture-exits.json",
+    "bytes": 78,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixture-root-exit.json",
+    "bytes": 19,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixtures-knowledge-reminders.txt",
+    "bytes": 5190,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixtures-knowledge-roots.txt",
+    "bytes": 647,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixtures-settings.txt",
+    "bytes": 888,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-fixtures-voice.txt",
+    "bytes": 1702,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-focused.txt",
+    "bytes": 2820,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-frozen-sources.json",
+    "bytes": 1181,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-full-backup-input.json",
+    "bytes": 664,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-full-failure-index.json",
+    "bytes": 16741,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-graph-test-draft.mjs",
+    "bytes": 5165,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-delayed-red.txt",
+    "bytes": 971,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-diagnostic.json",
+    "bytes": 1275,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-diagnostic.mjs",
+    "bytes": 1333,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-final.txt",
+    "bytes": 3572,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-green.txt",
+    "bytes": 3333,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-red.txt",
+    "bytes": 5849,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-helper-timeout-diagnostic.txt",
+    "bytes": 2971,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-import-comparison.json",
+    "bytes": 2390,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-bounds.json",
+    "bytes": 584,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-diagnostic.mjs",
+    "bytes": 1903,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-diagnostic.txt",
+    "bytes": 369,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-green.txt",
+    "bytes": 541,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-matrix-diagnostic.txt",
+    "bytes": 1608,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-mobile-generated.json",
+    "bytes": 20410,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-safety-final.txt",
+    "bytes": 6116,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-safety-green.txt",
+    "bytes": 6033,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-safety-red.txt",
+    "bytes": 1887,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-layout-workspace-build.txt",
+    "bytes": 264,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-matrix.txt",
+    "bytes": 491,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-mobile-complete.txt",
+    "bytes": 22637,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-mobile-navigation.txt",
+    "bytes": 836,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-mobile-tests.txt",
+    "bytes": 43759,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-recovered-mobile-generated.json",
+    "bytes": 20408,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-report.md",
+    "bytes": 39237,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-review-package.diff",
+    "bytes": 542063,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-review.md",
+    "bytes": 8505,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-safety-test-draft.mjs",
+    "bytes": 852,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-six-diagnostic.json",
+    "bytes": 31805,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-six-diagnostic.mjs",
+    "bytes": 8477,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-six-diagnostic.txt",
+    "bytes": 11241,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-skill-test-index.json",
+    "bytes": 26743,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-source-sync.ps1",
+    "bytes": 1118,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-source-sync.txt",
+    "bytes": 222,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-sync-manifest-recovery.json",
+    "bytes": 1285,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-build.txt",
+    "bytes": 730,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-complete.txt",
+    "bytes": 283019,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-final.txt",
+    "bytes": 15616,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-serial.txt",
+    "bytes": 43185,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-web-tests.txt",
+    "bytes": 28338,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-extra-base/manifest.json",
+    "bytes": 281,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-review-base/docs__skill-tree-acceptance-2026-10-23.md",
+    "bytes": 22051,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-review-base/manifest.json",
+    "bytes": 5326,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-review-base/docs__skill-tree-acceptance-2026-10-23.md",
+    "bytes": 23226,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-residual-review-base/manifest.json",
+    "bytes": 1518,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-review-base/manifest.json",
+    "bytes": 19696,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/integration-base/manifest.json",
+    "bytes": 26751,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-base/manifest.json",
+    "bytes": 15356,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-base/manifest.json",
+    "bytes": 4972,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-fix1-review-base/manifest.json",
+    "bytes": 1155,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-review-base/manifest.json",
+    "bytes": 5072,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-base/manifest.json",
+    "bytes": 22400,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-base/manifest.json",
+    "bytes": 4531,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-fix1-review-base/manifest.json",
+    "bytes": 2959,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-5-review-base/manifest.json",
+    "bytes": 3411,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-base/docs__skill-tree-acceptance-2026-10-23.md",
+    "bytes": 8259,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-base/manifest.json",
+    "bytes": 43577,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-extra-fixture-base/manifest.json",
+    "bytes": 1430,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-review-base/docs__skill-tree-acceptance-2026-10-23.md",
+    "bytes": 18197,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-review-base/manifest.json",
+    "bytes": 7920,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-base/mobile-sync-preflight/manifest.json",
+    "bytes": 37094,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-base/mobile-sync-preflight/mobile/public/assets/vendor/anthropic.png",
+    "bytes": 3175,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-base/mobile-sync-preflight/mobile/public/assets/vendor/google.png",
+    "bytes": 61823,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-base/mobile-sync-preflight/mobile/public/assets/vendor/sources.json",
+    "bytes": 10660,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-base/mobile-sync-preflight/mobile/public/assets/vendor/zai-dark.png",
+    "bytes": 2034,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-4-base/mobile-sync-preflight/mobile/public/assets/vendor/zai.png",
+    "bytes": 2034,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/browser-downloads/mindstellar-backup-2026-11-01.json",
+    "bytes": 227217,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/browser-downloads/mindstellar-backup-2026-11-02.json",
+    "bytes": 227217,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/events-baseline/events-change.diff",
+    "bytes": 7067,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/events-baseline/evidence.txt",
+    "bytes": 1219,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/events-baseline/reminders-backup.mjs",
+    "bytes": 4777,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/events-baseline/reminders-ui.mjs",
+    "bytes": 43744,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/events-baseline/知星MindStellar-v1.0.html",
+    "bytes": 343511,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/generated-backups/0-mindstellar-backup-2026-10-31.json",
+    "bytes": 1029,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/generated-backups/0-mindstellar-before-restore-2026-10-31.json",
+    "bytes": 322,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/generated-backups/0-mindstellar-before-restore-raw-2026-10-31.json",
+    "bytes": 803,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/generated-backups/1-mindstellar-backup-2026-10-31.json",
+    "bytes": 1029,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/generated-backups/2-mindstellar-local-snapshot-2026-10-31.json",
+    "bytes": 1029,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/root-baseline/data-management.mjs",
+    "bytes": 26844,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/root-baseline/data-management.test.mjs",
+    "bytes": 17402,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/root-baseline/host-after-events.html",
+    "bytes": 343965,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/root-baseline/timetable-importers.mjs",
+    "bytes": 20109,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/skill-baseline/skill-tree-backup.mjs",
+    "bytes": 1083,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/skill-baseline/skill-tree-domain.mjs",
+    "bytes": 38747,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/skill-baseline/skill-tree-service.mjs",
+    "bytes": 7409,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/baseline/host.html",
+    "bytes": 342646,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/baseline/learning-workspace-runtime.js",
+    "bytes": 12585937,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/baseline/skill-tree-runtime.mjs",
+    "bytes": 2292,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/root-baseline/skill-tree-acceptance.md",
+    "bytes": 24474,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".superpowers/blank-skill-tree-2026-10-23/root-baseline/web-README.md",
+    "bytes": 10905,
+    "decision": "retain",
+    "reason": "历史评审/回归/失败重现或恢复资料；重复项已单列删除，其余未证明可替代"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-10-13T10-52-09-658Z.log",
+    "bytes": 300,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-10-15T23-31-25-866Z.log",
+    "bytes": 144,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-10-16T09-25-24-263Z.log",
+    "bytes": 206,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-10-16T11-04-59-083Z.log",
+    "bytes": 102,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-10-16T11-05-57-567Z.log",
+    "bytes": 102,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-10-18T05-30-05-468Z.log",
+    "bytes": 364,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T04-43-53-241Z.log",
+    "bytes": 144,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T05-11-38-673Z.log",
+    "bytes": 676,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T05-12-18-017Z.log",
+    "bytes": 537,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T05-12-29-203Z.log",
+    "bytes": 537,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T05-14-40-486Z.log",
+    "bytes": 537,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T09-25-39-883Z.log",
+    "bytes": 676,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T09-25-50-897Z.log",
+    "bytes": 537,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T09-30-07-723Z.log",
+    "bytes": 537,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T13-38-09-510Z.log",
+    "bytes": 236,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T13-40-33-443Z.log",
+    "bytes": 464,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T14-07-49-923Z.log",
+    "bytes": 974,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-02T14-21-42-544Z.log",
+    "bytes": 718,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-03T04-14-38-943Z.log",
+    "bytes": 1900,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-04T15-34-17-214Z.log",
+    "bytes": 681,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/console-2026-11-04T15-36-31-327Z.log",
+    "bytes": 537,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/drag-test.md",
+    "bytes": 37,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/FY4B--AGRI---N-DISK-1050E-L1--FDI--MULT-NOM-20261013080000-20261013081459-4000M-V0001.HDF",
+    "bytes": 110653030,
+    "decision": "retain",
+    "reason": "来源和用途未确认，疑似其他任务卫星数据；待用户核实归属"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-15T23-31-26-303Z.yml",
+    "bytes": 14441,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T09-25-24-931Z.yml",
+    "bytes": 4873,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T09-27-49-257Z.yml",
+    "bytes": 3538,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T09-29-16-681Z.yml",
+    "bytes": 3933,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T09-30-39-199Z.yml",
+    "bytes": 4873,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T09-32-05-275Z.yml",
+    "bytes": 4984,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T11-04-59-359Z.yml",
+    "bytes": 4939,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T11-05-57-687Z.yml",
+    "bytes": 4939,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T11-07-54-637Z.yml",
+    "bytes": 4939,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-10-16T11-09-04-188Z.yml",
+    "bytes": 3107,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T04-43-53-615Z.yml",
+    "bytes": 2705,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T05-11-40-360Z.yml",
+    "bytes": 2291,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T05-12-29-953Z.yml",
+    "bytes": 2390,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T05-14-43-155Z.yml",
+    "bytes": 2214,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T09-25-41-814Z.yml",
+    "bytes": 2368,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T09-25-51-505Z.yml",
+    "bytes": 2469,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T09-30-08-368Z.yml",
+    "bytes": 2293,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T13-38-11-638Z.yml",
+    "bytes": 1205,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T13-40-39-371Z.yml",
+    "bytes": 1154,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T14-07-56-265Z.yml",
+    "bytes": 1154,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T14-21-45-395Z.yml",
+    "bytes": 2415,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T14-30-03-415Z.png",
+    "bytes": 138663,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-03T04-14-39-100Z.yml",
+    "bytes": 256,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-04T15-34-18-427Z.yml",
+    "bytes": 2291,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-04T15-36-31-807Z.yml",
+    "bytes": 13335,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": ".playwright-mcp/persist-test.md",
+    "bytes": 41,
+    "decision": "retain",
+    "reason": "跨任务浏览器记录/测试附件，含非本项目页面，归属未确认"
+  },
+  {
+    "path": "archives/.gitignore",
+    "bytes": 84,
+    "decision": "retain",
+    "reason": "历史完整恢复归档及对应完整性记录，无等价恢复副本"
+  },
+  {
+    "path": "archives/source-snapshots/2026-10-23-skill-tree-sources.manifest.json",
+    "bytes": 614307,
+    "decision": "retain",
+    "reason": "历史完整恢复归档及对应完整性记录，无等价恢复副本"
+  },
+  {
+    "path": "archives/source-snapshots/2026-10-23-skill-tree-sources.zip",
+    "bytes": 64705170,
+    "decision": "retain",
+    "reason": "历史完整恢复归档及对应完整性记录，无等价恢复副本"
+  },
+  {
+    "path": "archives/test-artifacts/2026-10-31-old-isolated-tests.manifest.json",
+    "bytes": 2242921,
+    "decision": "retain",
+    "reason": "历史完整恢复归档及对应完整性记录，无等价恢复副本"
+  },
+  {
+    "path": "archives/test-artifacts/2026-10-31-old-isolated-tests.zip",
+    "bytes": 66681304,
+    "decision": "retain",
+    "reason": "历史完整恢复归档及对应完整性记录，无等价恢复副本"
+  },
+  {
+    "path": "archives/test-artifacts/2026-10-31-process-check.json",
+    "bytes": 2361,
+    "decision": "retain",
+    "reason": "历史完整恢复归档及对应完整性记录，无等价恢复副本"
+  }
+]

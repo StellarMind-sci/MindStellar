@@ -1,0 +1,33 @@
+{
+  "recordDate": "2026-10-31",
+  "createdAtUtc": "2026-10-31T07:56:38Z",
+  "archives": [
+    {
+      "source": "E:\\Projects\\知星MindStellar\\tmp\\desktop-first-build-2026-10-08",
+      "archive": "E:\\Projects\\知星MindStellar\\archives\\desktop\\desktop-first-build-2026-10-08.zip",
+      "archiveBytes": 164395472,
+      "archiveSha256": "673eeecd37de22e44b047243edae0c9bcfa1ea2c57b9246286bd2f9f795b96fe",
+      "fileCount": 73,
+      "sourceBytes": 393877521,
+      "verifiedFiles": 73,
+      "verifiedDirectories": 3,
+      "verification": "All entries read completely with CRC and SHA-256 validation; original files still equal manifest."
+    },
+    {
+      "source": "E:\\Projects\\知星MindStellar\\tmp\\desktop-precloseout-2026-10-08",
+      "archive": "E:\\Projects\\知星MindStellar\\archives\\desktop\\desktop-precloseout-2026-10-08.zip",
+      "archiveBytes": 164654619,
+      "archiveSha256": "a1ad548da9b95ea1e6936c648b300dc7ed1aa096a090bdc9b6869695c87ada29",
+      "fileCount": 141,
+      "sourceBytes": 398995287,
+      "verifiedFiles": 141,
+      "verifiedDirectories": 33,
+      "verification": "All entries read completely with CRC and SHA-256 validation; original files still equal manifest."
+    }
+  ],
+  "sourceBytes": 792872808,
+  "archiveBytes": 329050091,
+  "sourcesDeleted": false,
+  "baselineCommit": "8ebede98cb41dc97d7d04058d90ef0db60b6a9f7",
+  "protectedHashesVerified": 1521
+}
