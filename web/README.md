@@ -1,3 +1,5 @@
+当前正式网页版及知星 Browser 2.4.1 的构建与预览步骤见[仓库首页](../README.md)。以下为本机运行说明及历次开发记录。
+
 # MindStellar 网页端 v1.0
 
 网页端开发副本为 `知星MindStellar-v1.0.html`，原始文件 `../知星MindStellar-v2-streak.html` 保持不变，便于回退。

@@ -9,8 +9,12 @@ import {createAdvisorConnection} from '../modules/ai-advisor-connection.mjs';
 import {createDpapiVault} from '../../desktop/modules/vault.mjs';
 import {createChatGptAuth} from '../../desktop/modules/chatgpt-auth.mjs';
 import {secureProviderFetch} from '../../desktop/modules/network.mjs';
+
+const subscriptionAccess = crypto.randomUUID();
+const subscriptionRefresh = crypto.randomUUID();
+const speechCredential = crypto.randomUUID();
 const owned=fileURLToPath(new URL('../../tmp/',import.meta.url));
-const KEY='fixture-secret-not-a-real-key';
+const KEY = crypto.randomUUID();
 function activeRecord(saved){
  assert.equal(saved?.version,2,'registry snapshots must use version 2');
  assert.ok(Array.isArray(saved.records),'registry snapshots must contain connection records');
@@ -49,14 +53,14 @@ test('subscription authorization stays encrypted and disconnect revokes its acco
  const s=await setup(t,{openAuthBrowser:async value=>{authUrl=new URL(value);},authFetch:async(url,init)=>{
   if(url.endsWith('openid-configuration'))return Response.json({issuer:'https://auth.openai.com',jwks_uri:'https://auth.openai.com/jwks',revocation_endpoint:'https://auth.openai.com/revoke'});
   if(url.endsWith('/jwks'))return Response.json({keys:[key]});
-  if(url.endsWith('/revoke')){revoked=new URLSearchParams(init.body).get('token')==='subscription-refresh';return new Response('',{status:200});}
+  if(url.endsWith('/revoke')){revoked=new URLSearchParams(init.body).get('token')===subscriptionRefresh;return new Response('',{status:200});}
   const token=await new SignJWT({nonce:authUrl.searchParams.get('nonce')}).setProtectedHeader({alg:'RS256',kid:'fixture'}).setIssuer('https://auth.openai.com').setAudience('oaiapp_fixture').setSubject('learner').setIssuedAt().setExpirationTime('1h').sign(privateKey);
-  return Response.json({id_token:token,access_token:'subscription-access',refresh_token:'subscription-refresh',token_type:'Bearer',expires_in:3600,scope:'openid resource.invoke chatgpt.tokens.use.direct offline_access'});
- },providerFetch:async(url,init)=>{assert.equal(init.headers.Authorization,'Bearer subscription-access');return Response.json({models:[{slug:'m',display_name:'Model',visibility:'list'}]});}});
+  return Response.json({id_token:token,access_token:subscriptionAccess,refresh_token:subscriptionRefresh,token_type:'Bearer',expires_in:3600,scope:'openid resource.invoke chatgpt.tokens.use.direct offline_access'});
+ },providerFetch:async(url,init)=>{assert.equal(init.headers.Authorization,'Bearer ' + subscriptionAccess);return Response.json({models:[{slug:'m',display_name:'Model',visibility:'list'}]});}});
  await s.call('authBegin');const callback=new URL(authUrl.searchParams.get('redirect_uri'));for(const [k,v]of Object.entries({state:authUrl.searchParams.get('state'),code:'fixture',client_id:'oaiapp_fixture'}))callback.searchParams.set(k,v);assert.equal((await fetch(callback)).status,200);
  const status=(await s.call('authStatus')).data;const config={providerId:'openai',model:'m',authMode:'chatgpt',accountId:status.activeAccountId};
  assert.equal((await s.call('configure',{config})).status,200);assert.equal((await s.call('listModels',{config})).data.models[0].id,'m');
- const encrypted=await fs.readFile(path.join(s.dataDir,'oauth','advisor.dpapi'));assert.equal(encrypted.includes(Buffer.from('subscription-access')),false);assert.equal(JSON.stringify(status).includes('subscription-access'),false);
+ const encrypted=await fs.readFile(path.join(s.dataDir,'oauth','advisor.dpapi'));assert.equal(encrypted.includes(Buffer.from(subscriptionAccess)),false);assert.equal(JSON.stringify(status).includes(subscriptionAccess),false);
  await s.call('disconnect');assert.equal(revoked,true);assert.equal((await s.call('authStatus')).data.accounts[0].signedIn,false);
 });
 
@@ -358,7 +362,7 @@ test('blank configure retains same-provider credentials while provider/endpoint 
   const editConfig={...config,connectionId:configured.data.connectionId};
   assert.equal((await s.call('configure',{config:{...editConfig,model:'m2'}})).status,200);
   await s.call('chat',{messages:[{role:'user',content:'help'}]});assert.equal(f.seen.at(-1).headers.authorization,`Bearer ${KEY}`);
-  assert.equal((await s.call('configure',{config:{...editConfig,stt:{endpoint:other.url+'/speech',model:'voice'}},credential:{sttApiKey:'independent-speech'}})).status,200);
+  assert.equal((await s.call('configure',{config:{...editConfig,stt:{endpoint:other.url+'/speech',model:'voice'}},credential:{sttApiKey:speechCredential}})).status,200);
   await s.call('chat',{messages:[{role:'user',content:'help'}]});assert.equal(f.seen.at(-1).headers.authorization,`Bearer ${KEY}`);
   assert.equal((await s.call('configure',{config:{...editConfig,baseUrl:other.url+'/v1'},credential:{apiKey:''}})).status,200);
   await s.call('chat',{messages:[{role:'user',content:'help'}]});assert.equal(other.seen.at(-1).headers.authorization,undefined);

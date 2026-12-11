@@ -18,6 +18,12 @@ if(version!==release.version)throw Error('扩展清单与网页版本不一致')
 await writeFile(path.join(out,'browser-release.json'),JSON.stringify(release));
 files.push('browser-release.json');
 const zip=new JSZip();for(const file of files.sort())zip.file(file,await readFile(path.join(out,file)),{date:new Date('2026-01-01T00:00:00Z')});
+// JSZip otherwise timestamps auto-created directories with the local build time.
+const production = process.env.MINDSTELLAR_PRODUCTION_BUILD === '2.4.1';
+const directoryDates = production ? JSON.parse(await readFile(new URL('../release-inputs/2.4.1/zip-directories.json',import.meta.url))) : {};
+zip.forEach((name,entry) => {
+  if (entry.dir) entry.date = new Date(directoryDates[name] ?? '2026-01-01T00:00:00Z');
+});
 await mkdir(path.join(web,'downloads'),{recursive:true});const target=path.join(web,'downloads',`mindstellar-browser-${version}.zip`);await writeFile(target,await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE',compressionOptions:{level:9}}));console.log(target);
 if(process.argv.includes('--refresh-unpacked')){
   for(const file of files){

@@ -115,7 +115,7 @@ A–I当前功能证据已逐项建立；J整体回归与Q34完整交付**尚不
 
 主任务要求在独立审查前处理归因疑虑。仅新增隔离诊断工件并更新文档，没有修改已冻结源/测试、重复full或重建APK。`task-6-six-diagnostic.mjs` exit0；`task-6-before-feature-diagnostic.mjs`首轮诊断静态路径错误exit1，修正新工件后exit0；原日志均保留。详细行为/边界/最小修复建议见task-6-report.md末节。
 
-- **647/648/650/651上传/恢复**：四场景×原setup/等待skill.ready共8次，change时File name/size正确，事件后同一个`isConnected`输入files为空。当前effective module无DOM替换；appearance-settings.mjs38的全局change finally无差别清空所有file输入。保存preTask3整页+完整runtime（无新skill runtime）也实际复现，setter栈old194330/current195317。仅在内存移除该监听器，两版本同PDF保留24195bytes并真实解析出PDF测试课程。明确既有上传缺陷；未修产品，原四失败仍保留，不能称恢复后的断言已通过。
+- **647/648/650/651上传/恢复**：四场景×原setup/等待skill.ready共8次，change时File name/size正确，事件后同一个`isConnected`输入files为空。当前effective module无DOM替换；appearance-settings.mjs38的全局change finally无差别清空所有file输入。保存preTask3整页+完整runtime（无新skill runtime）也实际复现，setter栈old194330/current195317。仅在内存移除该监听器，两版本同PDF保留24195bytes并成功解析出测试课程。明确既有上传缺陷；未修产品，原四失败仍保留，不能称恢复后的断言已通过。
 - **657旧备份**：相同未修改的2026-08-01备份分别经current/保存integration-base importer，均拒绝“备份提醒：重要日子格式无效”。输入有两个空日期keyDates，reminder校验先于skill校验。旧importer使用相同共享当前reminder依赖（本功能未改；无单独历史依赖快照），边界已注明。明确既有兼容风险，未改变校验或用户备份。
 - **1060报告剪贴板**：当前和保存preTask3整页+完整runtime实际await导出分别1594/1478ms，均捕获html2canvas `Attempting to parse an unsupported color function "color"`。发生在Canvas创建前，未生成Blob、未调clipboard，toast明确失败；不是断言过早。明确既有CSS颜色导出缺陷，未修主题/renderer。
 

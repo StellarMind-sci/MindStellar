@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import { startChrome } from './helpers/chrome-browser.mjs';
 import * as report from '../modules/report-experience.mjs';
 
+const excludedCredential = crypto.randomUUID();
+
 const source = (entry = '../modules/report-experience.mjs') => buildSync({entryPoints:[moduleFilePath(new URL(entry,import.meta.url))],bundle:true,write:false,format:'esm'}).outputFiles[0].text;
 const globalCSS = () => [...readFileSync(new URL('../知星MindStellar-v1.0.html', import.meta.url), 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join('\n');
 const blocks = ['learning', 'goals', 'subjects', 'scores', 'health', 'tasks', 'logs', 'events'];
@@ -22,7 +24,7 @@ const state = () => ({
   exerciseRecords: [{ date: '2026-10-06', duration: 20, type: '散步' }],
   events: [{ date: '2026-10-06', title: '私人事务', records: [{ text: '讨论记录' }] }],
   dayRecords: { '2026-10-06': { systemScore: 75, aiScore: 0, aiScoreNote: '旧手动批注' } },
-  settings: { apiKey: 'SECRET-NEVER-REFERENCE' },
+  settings: { apiKey: excludedCredential },
   aiAdvisor: { annotations: [] }
 });
 function reference(data, options) {
@@ -51,7 +53,7 @@ test('selected report blocks project real date aggregates without leaking unsele
   assert.equal(ref.data.health.avgSleep, 8);
   assert.equal(ref.data.health.exerciseMinutes, 20);
   assert.ok(Number.isFinite(Date.parse(ref.createdAt)));
-  for (const text of ['私人', 'SECRET', '不应发出', 'aiScoreNote']) assert.equal(JSON.stringify(ref).includes(text), false);
+  for (const text of ['私人', excludedCredential, '不应发出', 'aiScoreNote']) assert.equal(JSON.stringify(ref).includes(text), false);
   assert.equal(JSON.stringify(data), before);
 });
 

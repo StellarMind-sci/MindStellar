@@ -1,0 +1,116 @@
+TAP version 13
+# Subtest: shared knowledge advisor retains source snapshots, legacy history and drafts; cancellation prevents late PDF reads and replies
+ok 1 - shared knowledge advisor retains source snapshots, legacy history and drafts; cancellation prevents late PDF reads and replies
+  ---
+  duration_ms: 10454.7308
+  type: 'test'
+  ...
+# Subtest: workspace backup UI preserves live drafts, additive restore, binary, citations and transactional rollback
+ok 2 - workspace backup UI preserves live drafts, additive restore, binary, citations and transactional rollback
+  ---
+  duration_ms: 7778.2259
+  type: 'test'
+  ...
+# Subtest: knowledge composer shares real messages, attachments, voice choices, models, usage and modes with main advisor
+ok 3 - knowledge composer shares real messages, attachments, voice choices, models, usage and modes with main advisor
+  ---
+  duration_ms: 6458.8195
+  type: 'test'
+  ...
+# Subtest: file session and operations do not wait for provider status, and binary upload round trips
+ok 4 - file session and operations do not wait for provider status, and binary upload round trips
+  ---
+  duration_ms: 110.4728
+  type: 'test'
+  ...
+# Subtest: explicit root selection persists; folders and original text save and reopen on disk
+ok 5 - explicit root selection persists; folders and original text save and reopen on disk
+  ---
+  duration_ms: 91.2118
+  type: 'test'
+  ...
+# Subtest: traversal, Windows special names, executable saves and directory junctions are rejected
+ok 6 - traversal, Windows special names, executable saves and directory junctions are rejected
+  ---
+  duration_ms: 33.8049
+  type: 'test'
+  ...
+# Subtest: directory HTTP bridge requires session, Origin and CSRF and returns safe errors
+ok 7 - directory HTTP bridge requires session, Origin and CSRF and returns safe errors
+  ---
+  duration_ms: 57.8099
+  type: 'test'
+  ...
+# Subtest: reading refreshed disk content returns a fingerprint usable for saving and rejects binary types
+ok 8 - reading refreshed disk content returns a fingerprint usable for saving and rejects binary types
+  ---
+  duration_ms: 63.8802
+  type: 'test'
+  ...
+# Subtest: expected root identity blocks reading or writing a different root after another window switches it
+ok 9 - expected root identity blocks reading or writing a different root after another window switches it
+  ---
+  duration_ms: 34.6133
+  type: 'test'
+  ...
+# Subtest: physical default root and native import copy link move preserve real trees
+ok 10 - physical default root and native import copy link move preserve real trees
+  ---
+  duration_ms: 139.714
+  type: 'test'
+  ...
+# Subtest: picker does not block status; upload and soft deletion preserve bytes; junction imports fail
+ok 11 - picker does not block status; upload and soft deletion preserve bytes; junction imports fail
+  ---
+  duration_ms: 36.1896
+  type: 'test'
+  ...
+# Subtest: link-parent mounts complete parent and linked folder CRUD updates original; traversal and unavailable mounts report safely
+ok 12 - link-parent mounts complete parent and linked folder CRUD updates original; traversal and unavailable mounts report safely
+  ---
+  duration_ms: 47.394
+  type: 'test'
+  ...
+# Subtest: binary reads and uploads reject stale root identity and legacy null root recovers
+ok 13 - binary reads and uploads reject stale root identity and legacy null root recovers
+  ---
+  duration_ms: 28.2517
+  type: 'test'
+  ...
+# Subtest: native import choices manage complete folders, copies, links, moves and reload
+not ok 14 - native import choices manage complete folders, copies, links, moves and reload
+  ---
+  duration_ms: 12688.0848
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\knowledge-import-browser.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: 'Timed out waiting for !knowledgeWorkspace.nativeFiles.busy'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.waitFor (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:117:13)
+    async choose (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/knowledge-import-browser.test.mjs:28:77)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/knowledge-import-browser.test.mjs:57:45)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: root selection, inline names, disk save, native open/reveal and conflicting disk edit
+ok 15 - root selection, inline names, disk save, native open/reveal and conflicting disk edit
+  ---
+  duration_ms: 5962.0953
+  type: 'test'
+  ...
+# Subtest: direct knowledge entry authenticates online search and import, survives reload, and reports failed download
+ok 16 - direct knowledge entry authenticates online search and import, survives reload, and reports failed download
+  ---
+  duration_ms: 5818.0712
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51512.5325

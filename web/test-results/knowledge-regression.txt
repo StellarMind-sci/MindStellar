@@ -1,0 +1,636 @@
+TAP version 13
+# Subtest: shared knowledge advisor retains source snapshots, legacy history and drafts; cancellation prevents late PDF reads and replies
+not ok 1 - shared knowledge advisor retains source snapshots, legacy history and drafts; cancellation prevents late PDF reads and replies
+  ---
+  duration_ms: 13288.7013
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\knowledge-advisor-browser.test.mjs:2:1'
+  failureType: 'testCodeFailure'
+  error: `{"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":50,"scriptId":"79","stackTrace":{"callFrames":[{"functionName":"","scriptId":"79","url":"","lineNumber":0,"columnNumber":50}]},"exception":{"type":"object","subtype":"error","className":"TypeError","description":"TypeError: Cannot read properties of null (reading 'click')\\n    at <anonymous>:1:51","objectId":"7444618407763800644.1.2"}}`
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.run (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:114:178)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/knowledge-advisor-browser.test.mjs:6:53)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: sends only selected evidence and same-document history with no tools
+ok 2 - sends only selected evidence and same-document history with no tools
+  ---
+  duration_ms: 10.4841
+  type: 'test'
+  ...
+# Subtest: plugin and data permission gates reject before reading or sending
+ok 3 - plugin and data permission gates reject before reading or sending
+  ---
+  duration_ms: 0.8358
+  type: 'test'
+  ...
+# Subtest: failed evidence persistence prevents any model request
+ok 4 - failed evidence persistence prevents any model request
+  ---
+  duration_ms: 0.5214
+  type: 'test'
+  ...
+# Subtest: disable while awaiting provider cancels and ignores a late successful response
+ok 5 - disable while awaiting provider cancels and ignores a late successful response
+  ---
+  duration_ms: 1.1905
+  type: 'test'
+  ...
+# Subtest: permission revocation while evidence is persisting prevents request
+ok 6 - permission revocation while evidence is persisting prevents request
+  ---
+  duration_ms: 8.3616
+  type: 'test'
+  ...
+# Subtest: tool calls from a model are rejected without executing anything
+ok 7 - tool calls from a model are rejected without executing anything
+  ---
+  duration_ms: 3.4747
+  type: 'test'
+  ...
+# Subtest: provider failure persists safe error and question, never private exception details
+ok 8 - provider failure persists safe error and question, never private exception details
+  ---
+  duration_ms: 1.5909
+  type: 'test'
+  ...
+# Subtest: knowledge bottom advisor uses shared retrieval and executes library tools without leaking unrelated current page
+ok 9 - knowledge bottom advisor uses shared retrieval and executes library tools without leaking unrelated current page
+  ---
+  duration_ms: 2.5775
+  type: 'test'
+  ...
+# Subtest: current chapter request prioritizes the visible snapshot even when other documents match
+ok 10 - current chapter request prioritizes the visible snapshot even when other documents match
+  ---
+  duration_ms: 1.1139
+  type: 'test'
+  ...
+# Subtest: bottom advisor sends retrieved text once while retaining structured citation snapshots
+ok 11 - bottom advisor sends retrieved text once while retaining structured citation snapshots
+  ---
+  duration_ms: 1.8578
+  type: 'test'
+  ...
+# Subtest: workspace backup UI preserves live drafts, additive restore, binary, citations and transactional rollback
+ok 12 - workspace backup UI preserves live drafts, additive restore, binary, citations and transactional rollback
+  ---
+  duration_ms: 9459.2948
+  type: 'test'
+  ...
+# Subtest: archive roundtrip preserves binary, unsaved drafts and immutable evidence without capabilities
+ok 13 - archive roundtrip preserves binary, unsaved drafts and immutable evidence without capabilities
+  ---
+  duration_ms: 18.2411
+  type: 'test'
+  ...
+# Subtest: tampered binary rejects before restore
+ok 14 - tampered binary rejects before restore
+  ---
+  duration_ms: 3.3773
+  type: 'test'
+  ...
+# Subtest: unknown version, duplicate IDs and missing cross references reject
+ok 15 - unknown version, duplicate IDs and missing cross references reject
+  ---
+  duration_ms: 9.2335
+  type: 'test'
+  ...
+# Subtest: size cap and invalid JSON give actionable error
+ok 16 - size cap and invalid JSON give actionable error
+  ---
+  duration_ms: 0.7118
+  type: 'test'
+  ...
+# Subtest: in progress turn becomes interrupted and restored records do not gain fields
+ok 17 - in progress turn becomes interrupted and restored records do not gain fields
+  ---
+  duration_ms: 3.6535
+  type: 'test'
+  ...
+# Subtest: export rejects missing binary and unresolved media instead of creating partial archive
+ok 18 - export rejects missing binary and unresolved media instead of creating partial archive
+  ---
+  duration_ms: 0.4817
+  type: 'test'
+  ...
+# Subtest: multi-megabyte media survives parsing without regex stack overflow
+ok 19 - multi-megabyte media survives parsing without regex stack overflow
+  ---
+  duration_ms: 1046.8568
+  type: 'test'
+  ...
+# Subtest: agent annotations, formatting, history and multi-file citations survive backup
+ok 20 - agent annotations, formatting, history and multi-file citations survive backup
+  ---
+  duration_ms: 4.3329
+  type: 'test'
+  ...
+# Subtest: knowledge composer shares real messages, attachments, voice choices, models, usage and modes with main advisor
+not ok 21 - knowledge composer shares real messages, attachments, voice choices, models, usage and modes with main advisor
+  ---
+  duration_ms: 14084.56
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\knowledge-composer-browser.test.mjs:2:1'
+  failureType: 'testCodeFailure'
+  error: "Timed out waiting for d.querySelector('[data-message-role=assistant]')?.textContent.includes('已读取')"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.waitFor (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:117:13)
+    async TestContext.<anonymous> (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/knowledge-composer-browser.test.mjs:13:118)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: dirty drafts merge remote metadata and resolve workspace/disk conflicts independently
+ok 22 - dirty drafts merge remote metadata and resolve workspace/disk conflicts independently
+  ---
+  duration_ms: 6668.3943
+  type: 'test'
+  ...
+# Subtest: integrated preview, selected replacement, AI draft apply, annotations and save
+ok 23 - integrated preview, selected replacement, AI draft apply, annotations and save
+  ---
+  duration_ms: 8793.049
+  type: 'test'
+  ...
+# Subtest: comments 1-3: core plugin sidebar, separated actions and in-app knowledge navigation
+ok 24 - comments 1-3: core plugin sidebar, separated actions and in-app knowledge navigation
+  ---
+  duration_ms: 7446.2456
+  type: 'test'
+  ...
+# Warning: Please use the `legacy` build in Node.js environments.
+# Subtest: knowledge extraction preserves actual PDF page identity and modern Office text
+ok 25 - knowledge extraction preserves actual PDF page identity and modern Office text
+  ---
+  duration_ms: 9051.2495
+  type: 'test'
+  ...
+# Subtest: saves text and verifies written bytes
+ok 26 - saves text and verifies written bytes
+  ---
+  duration_ms: 13.6722
+  type: 'test'
+  ...
+# Subtest: same length and timestamp external edits reject overwrite
+ok 27 - same length and timestamp external edits reject overwrite
+  ---
+  duration_ms: 7.636
+  type: 'test'
+  ...
+# Subtest: write failure rejects without reporting saved
+ok 28 - write failure rejects without reporting saved
+  ---
+  duration_ms: 3.3015
+  type: 'test'
+  ...
+# Subtest: denied permission cannot open writable stream
+ok 29 - denied permission cannot open writable stream
+  ---
+  duration_ms: 0.4545
+  type: 'test'
+  ...
+# Subtest: file tree real browser rename, favorites, nested creation, selection delete cancellation and reload
+ok 30 - file tree real browser rename, favorites, nested creation, selection delete cancellation and reload
+  ---
+  duration_ms: 8756.0104
+  type: 'test'
+  ...
+# Subtest: migrates groups, persists placement independent of document revisions
+ok 31 - migrates groups, persists placement independent of document revisions
+  ---
+  duration_ms: 6.4239
+  type: 'test'
+  ...
+# Subtest: rejects cycles and supports root order, nested selection dedup and recursive removal
+ok 32 - rejects cycles and supports root order, nested selection dedup and recursive removal
+  ---
+  duration_ms: 1.3879
+  type: 'test'
+  ...
+# Subtest: restoration handles cyclic/corrupt metadata without hanging
+ok 33 - restoration handles cyclic/corrupt metadata without hanging
+  ---
+  duration_ms: 0.5662
+  type: 'test'
+  ...
+# Subtest: moving a selected folder and its file preserves nesting
+ok 34 - moving a selected folder and its file preserves nesting
+  ---
+  duration_ms: 0.2815
+  type: 'test'
+  ...
+# Subtest: manual reordering persists among peers and files can move back to root
+ok 35 - manual reordering persists among peers and files can move back to root
+  ---
+  duration_ms: 0.4314
+  type: 'test'
+  ...
+# Subtest: native inventory owns placement and empty folders while metadata preserves favorites
+ok 36 - native inventory owns placement and empty folders while metadata preserves favorites
+  ---
+  duration_ms: 0.4966
+  type: 'test'
+  ...
+# Subtest: explicit root selection persists; folders and original text save and reopen on disk
+ok 37 - explicit root selection persists; folders and original text save and reopen on disk
+  ---
+  duration_ms: 77.2126
+  type: 'test'
+  ...
+# Subtest: traversal, Windows special names, executable saves and directory junctions are rejected
+ok 38 - traversal, Windows special names, executable saves and directory junctions are rejected
+  ---
+  duration_ms: 32.6761
+  type: 'test'
+  ...
+# Subtest: directory HTTP bridge requires session, Origin and CSRF and returns safe errors
+ok 39 - directory HTTP bridge requires session, Origin and CSRF and returns safe errors
+  ---
+  duration_ms: 124.6974
+  type: 'test'
+  ...
+# Subtest: reading refreshed disk content returns a fingerprint usable for saving and rejects binary types
+ok 40 - reading refreshed disk content returns a fingerprint usable for saving and rejects binary types
+  ---
+  duration_ms: 63.1536
+  type: 'test'
+  ...
+# Subtest: expected root identity blocks reading or writing a different root after another window switches it
+ok 41 - expected root identity blocks reading or writing a different root after another window switches it
+  ---
+  duration_ms: 28.2343
+  type: 'test'
+  ...
+# Subtest: physical default root and native import copy link move preserve real trees
+ok 42 - physical default root and native import copy link move preserve real trees
+  ---
+  duration_ms: 135.0716
+  type: 'test'
+  ...
+# Subtest: picker does not block status; upload and soft deletion preserve bytes; junction imports fail
+ok 43 - picker does not block status; upload and soft deletion preserve bytes; junction imports fail
+  ---
+  duration_ms: 39.478
+  type: 'test'
+  ...
+# Subtest: link-parent mounts complete parent and linked folder CRUD updates original; traversal and unavailable mounts report safely
+ok 44 - link-parent mounts complete parent and linked folder CRUD updates original; traversal and unavailable mounts report safely
+  ---
+  duration_ms: 60.2205
+  type: 'test'
+  ...
+# Subtest: binary reads and uploads reject stale root identity and legacy null root recovers
+ok 45 - binary reads and uploads reject stale root identity and legacy null root recovers
+  ---
+  duration_ms: 27.371
+  type: 'test'
+  ...
+# Subtest: official local server serves workspace styles, legacy route and sends using the shared configured provider
+ok 46 - official local server serves workspace styles, legacy route and sends using the shared configured provider
+  ---
+  duration_ms: 6555.7189
+  type: 'test'
+  ...
+# Subtest: CSV, code, math and EPUB render, retrieve, export and reopen in the integrated workspace
+ok 47 - CSV, code, math and EPUB render, retrieve, export and reopen in the integrated workspace
+  ---
+  duration_ms: 8965.8621
+  type: 'test'
+  ...
+# Subtest: EPUB 2 NCX and standard XHTML declarations work; corrupt and encrypted archives fail safely
+ok 48 - EPUB 2 NCX and standard XHTML declarations work; corrupt and encrypted archives fail safely
+  ---
+  duration_ms: 5766.0298
+  type: 'test'
+  ...
+# Subtest: CSV preserves quoted delimiters, line breaks, escaped quotes and trailing cells
+ok 49 - CSV preserves quoted delimiters, line breaks, escaped quotes and trailing cells
+  ---
+  duration_ms: 4.4415
+  type: 'test'
+  ...
+# Subtest: code files and fences never become Markdown chapters
+ok 50 - code files and fences never become Markdown chapters
+  ---
+  duration_ms: 1.2062
+  type: 'test'
+  ...
+# Subtest: native import choices manage complete folders, copies, links, moves and reload
+ok 51 - native import choices manage complete folders, copies, links, moves and reload
+  ---
+  duration_ms: 8106.8953
+  type: 'test'
+  ...
+# Subtest: comments 1,2,4-8: compact controls, search/replace, selected passage and file references
+ok 52 - comments 1,2,4-8: compact controls, search/replace, selected passage and file references
+  ---
+  duration_ms: 8043.2756
+  type: 'test'
+  ...
+# Subtest: embedded dock, resizing, composer placement, tool result navigation and themes
+ok 53 - embedded dock, resizing, composer placement, tool result navigation and themes
+  ---
+  duration_ms: 7273.4483
+  type: 'test'
+  ...
+# Subtest: retrieval has a hard shared budget with exact selected text first and scoped documents
+ok 54 - retrieval has a hard shared budget with exact selected text first and scoped documents
+  ---
+  duration_ms: 2.4623
+  type: 'test'
+  ...
+# Subtest: enabled knowledge plugin grants library tools but uninstall and permission denial block before mutation
+ok 55 - enabled knowledge plugin grants library tools but uninstall and permission denial block before mutation
+  ---
+  duration_ms: 1.542
+  type: 'test'
+  ...
+# Subtest: network import uses backend result and checks revocation before adding a file
+ok 56 - network import uses backend result and checks revocation before adding a file
+  ---
+  duration_ms: 0.407
+  type: 'test'
+  ...
+# Subtest: unknown tool, overly broad payload and cancelled operation cannot mutate
+ok 57 - unknown tool, overly broad payload and cancelled operation cannot mutate
+  ---
+  duration_ms: 0.9231
+  type: 'test'
+  ...
+# Subtest: chunks carry stable source offsets and physical pages without splitting surrogate pairs
+ok 58 - chunks carry stable source offsets and physical pages without splitting surrogate pairs
+  ---
+  duration_ms: 2.3591
+  type: 'test'
+  ...
+# Subtest: local cosine vectors select relevant Chinese/English chunks and enforce result budget
+ok 59 - local cosine vectors select relevant Chinese/English chunks and enforce result budget
+  ---
+  duration_ms: 3.5126
+  type: 'test'
+  ...
+# Subtest: library edits compare revisions, preserve snapshots and soft-delete removes retrieval
+ok 60 - library edits compare revisions, preserve snapshots and soft-delete removes retrieval
+  ---
+  duration_ms: 8.2731
+  type: 'test'
+  ...
+# Subtest: explicit document references restrict retrieval, exact selection is frozen and invalid quotes rejected
+ok 61 - explicit document references restrict retrieval, exact selection is frozen and invalid quotes rejected
+  ---
+  duration_ms: 0.6404
+  type: 'test'
+  ...
+# Subtest: annotation and formatting validate supported values and survive readback
+ok 62 - annotation and formatting validate supported values and survive readback
+  ---
+  duration_ms: 1.2549
+  type: 'test'
+  ...
+# Subtest: cancelled retrieval never returns late content; indexing failure is visible without fabricating text
+ok 63 - cancelled retrieval never returns late content; indexing failure is visible without fabricating text
+  ---
+  duration_ms: 1.0678
+  type: 'test'
+  ...
+# Subtest: visible selections spanning bold and code can be referenced, annotated and formatted
+ok 64 - visible selections spanning bold and code can be referenced, annotated and formatted
+  ---
+  duration_ms: 0.8806
+  type: 'test'
+  ...
+# Subtest: main advisor retrieves bounded relevant evidence and persists immutable citations; everyday unrelated chat sends none
+ok 65 - main advisor retrieves bounded relevant evidence and persists immutable citations; everyday unrelated chat sends none
+  ---
+  duration_ms: 33.378
+  type: 'test'
+  ...
+# Subtest: main advisor knowledge picker references bind a document and execute versioned edits through shared tools
+ok 66 - main advisor knowledge picker references bind a document and execute versioned edits through shared tools
+  ---
+  duration_ms: 8.1459
+  type: 'test'
+  ...
+# Subtest: disabling knowledge during retrieval prevents provider receiving late indexed text
+ok 67 - disabling knowledge during retrieval prevents provider receiving late indexed text
+  ---
+  duration_ms: 2.0477
+  type: 'test'
+  ...
+# Subtest: disabled knowledge rejects explicit refs before querying and omits tools in ordinary chat
+ok 68 - disabled knowledge rejects explicit refs before querying and omits tools in ordinary chat
+  ---
+  duration_ms: 3.6142
+  type: 'test'
+  ...
+# Subtest: explicit knowledge quotes enter the provider only through the shared retrieval budget
+ok 69 - explicit knowledge quotes enter the provider only through the shared retrieval budget
+  ---
+  duration_ms: 14.7175
+  type: 'test'
+  ...
+# Subtest: main window selects knowledge, retrieves snapshots, edits and imports through real provider routing
+ok 70 - main window selects knowledge, retrieves snapshots, edits and imports through real provider routing
+  ---
+  duration_ms: 7638.9287
+  type: 'test'
+  ...
+# Subtest: PDF selectable text, persisted red annotations and paragraph styling render after reload
+ok 71 - PDF selectable text, persisted red annotations and paragraph styling render after reload
+  ---
+  duration_ms: 11029.4443
+  type: 'test'
+  ...
+# Subtest: workspace save keeps media as stored binary without base64 encoding or blocking the editor
+ok 72 - workspace save keeps media as stored binary without base64 encoding or blocking the editor
+  ---
+  duration_ms: 7173.732
+  type: 'test'
+  ...
+# Subtest: portable text carries embedded media bytes instead of workspace-only ids
+ok 73 - portable text carries embedded media bytes instead of workspace-only ids
+  ---
+  duration_ms: 2.3343
+  type: 'test'
+  ...
+# Subtest: missing media blocks export rather than silently dropping it
+ok 74 - missing media blocks export rather than silently dropping it
+  ---
+  duration_ms: 0.5538
+  type: 'test'
+  ...
+# Subtest: root selection, inline names, disk save, native open/reveal and conflicting disk edit
+ok 75 - root selection, inline names, disk save, native open/reveal and conflicting disk edit
+  ---
+  duration_ms: 6669.0813
+  type: 'test'
+  ...
+# Subtest: direct knowledge entry authenticates online search and import, survives reload, and reports failed download
+not ok 76 - direct knowledge entry authenticates online search and import, survives reload, and reports failed download
+  ---
+  duration_ms: 8440.5708
+  type: 'test'
+  location: 'E:\\Projects\\知星MindStellar\\web\\tests\\knowledge-online-browser.test.mjs:2:1'
+  failureType: 'hookFailed'
+  error: 'Isolated Chrome process tree did not exit'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    windowsTree (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:56:82)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/web/tests/helpers/chrome-browser.mjs:81:34
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Test.runHook (node:internal/test_runner/test:965:9)
+    async after (node:internal/test_runner/test:1005:9)
+    async Test.run (node:internal/test_runner/test:1070:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: applied suggestion stays draft, Save As writes another file, Save updates original handle
+ok 77 - applied suggestion stays draft, Save As writes another file, Save updates original handle
+  ---
+  duration_ms: 5883.7356
+  type: 'test'
+  ...
+# Subtest: sections preserve original source without inserting navigation labels
+ok 78 - sections preserve original source without inserting navigation labels
+  ---
+  duration_ms: 2.8997
+  type: 'test'
+  ...
+# Subtest: empty and heading-only Markdown previews are faithful, live preview includes all chapters
+ok 79 - empty and heading-only Markdown previews are faithful, live preview includes all chapters
+  ---
+  duration_ms: 7558.1492
+  type: 'test'
+  ...
+# Subtest: suggestions persist, show safe diffs, apply only to draft and reject; Markdown annotations stay inert
+ok 80 - suggestions persist, show safe diffs, apply only to draft and reject; Markdown annotations stay inert
+  ---
+  duration_ms: 9238.9815
+  type: 'test'
+  ...
+# Subtest: AI update persists immutable suggestion; application only invokes draft callback
+ok 81 - AI update persists immutable suggestion; application only invokes draft callback
+  ---
+  duration_ms: 7.9161
+  type: 'test'
+  ...
+# Subtest: stale and rejected proposals cannot apply; metadata-only revision may advance
+ok 82 - stale and rejected proposals cannot apply; metadata-only revision may advance
+  ---
+  duration_ms: 3.0127
+  type: 'test'
+  ...
+# Subtest: format proposal and cancelled generation never write the document
+ok 83 - format proposal and cancelled generation never write the document
+  ---
+  duration_ms: 0.9522
+  type: 'test'
+  ...
+# Subtest: public document fetch validates every redirect and never sends credentials
+ok 84 - public document fetch validates every redirect and never sends credentials
+  ---
+  duration_ms: 8.9031
+  type: 'test'
+  ...
+# Subtest: local, private, credentialed, non-http and redirected private URLs reject before request
+ok 85 - local, private, credentialed, non-http and redirected private URLs reject before request
+  ---
+  duration_ms: 4.9273
+  type: 'test'
+  ...
+# Subtest: stream cap, login rejection, unknown format and cancellation return bounded honest errors
+ok 86 - stream cap, login rejection, unknown format and cancellation return bounded honest errors
+  ---
+  duration_ms: 4.3342
+  type: 'test'
+  ...
+# Subtest: HTML import removes scripts and forms, saves visible text with source instead of executable HTML
+ok 87 - HTML import removes scripts and forms, saves visible text with source instead of executable HTML
+  ---
+  duration_ms: 2.3383
+  type: 'test'
+  ...
+# Subtest: backend enforces session/CSRF for downloads and cannot forward arbitrary options
+ok 88 - backend enforces session/CSRF for downloads and cannot forward arbitrary options
+  ---
+  duration_ms: 130.0982
+  type: 'test'
+  ...
+# Subtest: disk save and Agent mutation serialize without overwriting a newer workspace version
+ok 89 - disk save and Agent mutation serialize without overwriting a newer workspace version
+  ---
+  duration_ms: 9591.9609
+  type: 'test'
+  ...
+# Subtest: content categories respect fenced code and original offsets
+ok 90 - content categories respect fenced code and original offsets
+  ---
+  duration_ms: 6.1244
+  type: 'test'
+  ...
+# Subtest: matches are literal non-overlapping and case insensitive
+ok 91 - matches are literal non-overlapping and case insensitive
+  ---
+  duration_ms: 1.092
+  type: 'test'
+  ...
+# Subtest: standalone source files classify as code
+ok 92 - standalone source files classify as code
+  ---
+  duration_ms: 0.2243
+  type: 'test'
+  ...
+# Subtest: shorter and annotated fences cannot close a longer code fence
+ok 93 - shorter and annotated fences cannot close a longer code fence
+  ---
+  duration_ms: 0.2074
+  type: 'test'
+  ...
+# Subtest: media names locate complete source token and cannot be replaced
+ok 94 - media names locate complete source token and cannot be replaced
+  ---
+  duration_ms: 0.405
+  type: 'test'
+  ...
+# Subtest: HTML media attributes are categorized
+ok 95 - HTML media attributes are categorized
+  ---
+  duration_ms: 0.2098
+  type: 'test'
+  ...
+# Subtest: blocked v1 upgrade explains recovery and never presents an empty writable workspace
+ok 96 - blocked v1 upgrade explains recovery and never presents an empty writable workspace
+  ---
+  duration_ms: 10091.7439
+  type: 'test'
+  ...
+# Subtest: formal workspace saves notes and media across reload, preserves legacy data and fits small screens
+ok 97 - formal workspace saves notes and media across reload, preserves legacy data and fits small screens
+  ---
+  duration_ms: 19635.3552
+  type: 'test'
+  ...
+# Subtest: native bridge compiles once and bounds aborted dialogs without starting them
+ok 98 - native bridge compiles once and bounds aborted dialogs without starting them
+  ---
+  duration_ms: 9.8024
+  type: 'test'
+  ...
+# Subtest: native open and reveal reject missing paths promptly
+ok 99 - native open and reveal reject missing paths promptly
+  ---
+  duration_ms: 711.324
+  type: 'test'
+  ...
+1..99
+# tests 99
+# suites 0
+# pass 96
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 242510.2071

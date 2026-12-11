@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+import {productionInputs} from './production-inputs.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {natureAssets} from '../modules/theme-nature-environment.mjs';
@@ -18,14 +19,14 @@ const definitions=[
 const only=process.argv.find(arg=>arg.startsWith('--only='))?.slice(7);
 if(only&&!definitions.some(def=>def.id===only))throw Error('Unknown official plugin: '+only);
 const selected=only?definitions.filter(def=>def.id===only):definitions;
-const bundle=async(entry,globalName)=>{const result=await build({absWorkingDir:source,nodePaths,plugins,entryPoints:['modules/'+entry],bundle:true,write:false,format:'iife',globalName,platform:'browser',target:'es2020',minify:true,legalComments:'none',logLevel:'warning'});return result.outputFiles[0].text;};
+const bundle=async(entry,globalName,component)=>{const result=await build({absWorkingDir:source,nodePaths,plugins:[...plugins,...productionInputs(component)],entryPoints:['modules/'+entry],bundle:true,write:false,format:'iife',globalName,platform:'browser',target:'es2020',minify:true,legalComments:'none',logLevel:'warning'});return result.outputFiles[0].text;};
 // Capacitor reserves public/plugins and injects every file there as Cordova JS.
 const packageDirectory=mobile?'mindstellar-plugins':'plugins';
 await mkdir(output+'/'+packageDirectory,{recursive:true});
-const entries=await Promise.all(selected.map(def=>bundle(def.entry,'MindStellarPluginModule')));
+const entries=await Promise.all(selected.map(def=>bundle(def.entry,'MindStellarPluginModule',def.id)));
 let knowledgeHtml='';
 if(selected.some(def=>def.id==='knowledge-base')){
- const knowledgeCode=await bundle('knowledge-package-entry.mjs');
+ const knowledgeCode=await bundle('knowledge-package-entry.mjs',undefined,'knowledge-base');
  knowledgeHtml=await readFile(output+'/knowledge-base.html','utf8');
  knowledgeHtml=knowledgeHtml.replace(/<script\b[^>]*\bsrc="[^"]+"[^>]*>\s*<\/script>/g,'');
  knowledgeHtml=knowledgeHtml.replace('</body>',()=>`<script>${knowledgeCode.replace(/<\/script/gi,'<\\/script')}<\/script></body>`);

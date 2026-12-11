@@ -34,6 +34,10 @@ await writeFile(path.join(dist,'browser-release.json'),JSON.stringify(build)+'\n
 for(const name of ['assets','modules','plugins'])await copyTree(path.join(web,name),path.join(dist,name));
 await mkdir(path.join(dist,'downloads'),{recursive:true});
 await copyFile(path.join(web,BROWSER_PACKAGE),path.join(dist,BROWSER_PACKAGE));
+if (process.env.MINDSTELLAR_PRODUCTION_BUILD === '2.4.1') {
+  const previous = path.join(web, 'release-inputs/2.4.1/downloads');
+  for (const name of await readdir(previous)) await copyFile(path.join(previous,name), path.join(dist,'downloads',name));
+}
 await mkdir(path.join(dist,'scripts'),{recursive:true});
 for(const name of await readdir(path.join(web,'scripts')))if(name.endsWith('.js'))await copyFile(path.join(web,'scripts',name),path.join(dist,'scripts',name));
 for(const name of ['知星MindStellar-v1.0.html','knowledge-base.html','account-portal.html']){

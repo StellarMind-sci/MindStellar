@@ -30,7 +30,8 @@
     "start": "node server/main.mjs --open",
     "start:headless": "node server/main.mjs",
     "build:knowledge-formats": "node scripts/build-knowledge-formats.mjs",
-    "build:deferred": "node scripts/build-deferred.mjs"
+    "build:deferred": "node scripts/build-deferred.mjs",
+    "build:production": "node scripts/build-production.mjs"
   },
   "keywords": [],
   "author": "",
