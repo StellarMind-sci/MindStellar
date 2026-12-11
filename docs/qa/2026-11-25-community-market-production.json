@@ -1,0 +1,141 @@
+{
+  "project": "kizoeudcpkfwyjtgicfn",
+  "migrationCalls": 1,
+  "localMigration": "supabase/migrations/20261125064930_community_plugin_market.sql",
+  "schema": {
+    "rpc": [
+      {
+        "name": "community_plugin_catalog",
+        "arguments": "p_mine boolean DEFAULT false, p_limit integer DEFAULT 50, p_after text DEFAULT ''::text",
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": true,
+        "securityDefiner": false,
+        "authenticatedExecute": true
+      },
+      {
+        "name": "community_plugin_download",
+        "arguments": "p_id text, p_expected_sha256 text",
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": true,
+        "securityDefiner": false,
+        "authenticatedExecute": true
+      },
+      {
+        "name": "community_plugin_publish",
+        "arguments": "p_package_text text, p_sha256 text, p_confirm_public boolean, p_expected_sha256 text DEFAULT NULL::text",
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "securityDefiner": false,
+        "authenticatedExecute": true
+      },
+      {
+        "name": "community_plugin_withdraw",
+        "arguments": "p_id text, p_expected_sha256 text",
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "securityDefiner": false,
+        "authenticatedExecute": true
+      }
+    ],
+    "table": {
+      "rls": true,
+      "anonInsert": false,
+      "anonSelect": false,
+      "authenticatedDelete": false,
+      "authenticatedInsert": false,
+      "authenticatedSelect": false,
+      "authenticatedUpdate": false
+    },
+    "migration": {
+      "name": "community_plugin_market",
+      "version": "20261125064930",
+      "sqlSha256": "8f05c2438ccfe16ce0b3ab5d5b59af2d453322eebda6852cdc72d2816b1ef1c7",
+      "statementCount": 1
+    },
+    "ownership": {
+      "sessionGuard": true,
+      "noAuthorArgument": true,
+      "authorFromAuthUid": true
+    },
+    "privateDefiners": [
+      {
+        "name": "catalog",
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": true
+      },
+      {
+        "name": "download",
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": true
+      },
+      {
+        "name": "publish",
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false
+      },
+      {
+        "name": "withdraw",
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false
+      }
+    ]
+  },
+  "http": {
+    "project": "kizoeudcpkfwyjtgicfn",
+    "at": "2026-11-25T06:51:24.854Z",
+    "authentication": "publishable key only, no user session",
+    "checks": [
+      {
+        "rpc": "community_plugin_catalog",
+        "mine": false,
+        "status": 200,
+        "code": null,
+        "outcome": "public catalog available"
+      },
+      {
+        "rpc": "community_plugin_download",
+        "mine": null,
+        "status": 400,
+        "code": "P0001",
+        "outcome": "community_not_found"
+      },
+      {
+        "rpc": "community_plugin_publish",
+        "mine": null,
+        "status": 401,
+        "code": "42501",
+        "outcome": "permission denied for function community_plugin_publish"
+      },
+      {
+        "rpc": "community_plugin_withdraw",
+        "mine": null,
+        "status": 401,
+        "code": "42501",
+        "outcome": "permission denied for function community_plugin_withdraw"
+      },
+      {
+        "rpc": "community_plugin_catalog",
+        "mine": true,
+        "status": 400,
+        "code": "P0001",
+        "outcome": "community_login_required"
+      }
+    ]
+  }
+}

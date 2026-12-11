@@ -1,0 +1,62 @@
+[
+  {
+    "initial": "fresh",
+    "width": 1440,
+    "frames": [
+      [
+        null,
+        "page-timetable",
+        true,
+        false
+      ],
+      [
+        null,
+        "page-timetable",
+        false,
+        true
+      ]
+    ],
+    "page": "page-timetable",
+    "errors": []
+  },
+  {
+    "initial": "timetable",
+    "width": 390,
+    "frames": [
+      [
+        null,
+        "page-timetable",
+        true,
+        false
+      ],
+      [
+        null,
+        "page-timetable",
+        false,
+        true
+      ]
+    ],
+    "page": "page-timetable",
+    "errors": []
+  },
+  {
+    "initial": "report",
+    "width": 1082,
+    "frames": [
+      [
+        null,
+        "page-timetable",
+        true,
+        false
+      ],
+      [
+        null,
+        "page-report",
+        false,
+        true
+      ]
+    ],
+    "page": "page-report",
+    "errors": []
+  }
+]

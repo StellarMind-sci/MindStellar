@@ -1,0 +1,26 @@
+{
+  "time": "2026-11-13T06:38:12.498Z",
+  "serial": "emulator-5556",
+  "android": "15",
+  "environment": {
+    "width": 412,
+    "height": 915,
+    "dpr": 2.625,
+    "top": "48px",
+    "bottom": "24px",
+    "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36"
+  },
+  "checks": [
+    "APK launched offline with SQLite",
+    "Bundled knowledge plugin installs offline and renders in APK",
+    "Real Android IME resizes content and hides bottom navigation",
+    "IME back closes keyboard before changing page",
+    "Task survives force-stop and cold restart in SQLite",
+    "Android back returns from report to functions",
+    "Android back returns from settings detail to settings list",
+    "Android back closes timetable editor before navigating",
+    "Native JSON export opens Android share chooser with the exact cache bytes",
+    "Dark appearance propagates to native system bars",
+    "APK reinstall with -r preserves SQLite task"
+  ]
+}

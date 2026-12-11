@@ -1,0 +1,33 @@
+{
+  "previousDeployment": "8df3b63d-f350-45b9-8e73-633ad7a6bf14",
+  "publicFiles": 464,
+  "updated": {
+    "index.html": "ab7694129d584d356c8110c37fe22db736f9d5024356d5b19f6057826b1cdd7e",
+    "知星MindStellar-v1.0.html": "ab7694129d584d356c8110c37fe22db736f9d5024356d5b19f6057826b1cdd7e",
+    "modules/plugin-catalog.mjs": "b818964cb4ac0940c261f0b203c18013373be8a5eb0ef1d5ed3b3e22282d62b2",
+    "modules/plugin-theme-entry.mjs": "21314053e5d365c7066ae0578784baaa181089f8c13c75ae8e2df9d3d6a3e955",
+    "modules/settings-state.mjs": "96fe88b9e7214a4c86e00dc4a559f08203046b8e555ebd1d67fefa3c7ea4c339",
+    "modules/theme-extension-model.mjs": "24dc0c91ca6be94b14744e1934e1c5f2ea8920c26d3ed6cf79a7969209413474",
+    "modules/theme-extension-styles.mjs": "97b155c96eb02e5c2c27c2d0b49fc68880f0a0a313d2cfb37ecdc7bbe553e729",
+    "modules/theme-nature-environment.mjs": "ee4c3b8f683b779f92ccea5eca2518ea14bf7c43875f94b7a93a340255a309fa",
+    "modules/theme-nature-styles.mjs": "fc17e4c95ce6a98613a1db89503fe92475161ae7e8636e991552f5e35e598135",
+    "modules/workspace-navigation-styles.mjs": "be2f3186ecb335ed22b85e297ef2a4b16a30e15fa7a67a6c9e32b8060739d8db",
+    "modules/workspace-navigation.mjs": "9a08d03645a98a20071fead1aac6d2b163ec8645a5fb3997143383c7a5ff2c7a",
+    "plugins/theme-appearance.mindplugin": "45147e72e5bf7bc77d23af3c2b8e3e920e40fe36805f40bf81a28712ce4a9f7a",
+    "scripts/learning-workspace-runtime.js": "648faf48c392a88ec4a1a12d63c7070d379ece6951dd1d6bda5d87f93339130c",
+    "scripts/page-settings-runtime.js": "7528c03ed316aab404c56fcb4dfbe4b4a61a0177ec15a5aef0289efe7e7212e7",
+    "scripts/soft-ui-runtime.js": "c0dee504e3b92a59c8b3664f49d3a7bae7dced1328433690ab9cf902d72594e2",
+    "scripts/timetable-management-runtime.js": "c798ed1766d5efa02ca07a05ff040637e7578e91c77daec335d875e508c6dc38"
+  },
+  "retired": [
+    "assets/illustrations/alpine-dawn-v1.webp",
+    "assets/illustrations/focus-v2.webp",
+    "assets/illustrations/forest-river-v1.webp",
+    "assets/illustrations/goals-v2.webp",
+    "assets/illustrations/journal-v2.webp",
+    "assets/illustrations/tasks-v2.webp",
+    "modules/theme-illustration-styles.mjs",
+    "modules/theme-illustrations.mjs"
+  ],
+  "verifiedPublishedResponses": 17
+}

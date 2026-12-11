@@ -1,0 +1,670 @@
+TAP version 13
+# Subtest: skill CRUD is strict and atomic with status, permission race and stale refusal
+ok 1 - skill CRUD is strict and atomic with status, permission race and stale refusal
+  ---
+  duration_ms: 50.5907
+  type: 'test'
+  ...
+# Subtest: controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+ok 2 - controlled transport calibration binds evidence, requires approval, rejects later learning and revoke
+  ---
+  duration_ms: 226.2658
+  type: 'test'
+  ...
+# Subtest: background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+ok 3 - background authorized structure applies once, cancelled jobs and accumulated targets never auto apply
+  ---
+  duration_ms: 78.2136
+  type: 'test'
+  ...
+# Subtest: read capability limits information context and growth injection is refused
+ok 4 - read capability limits information context and growth injection is refused
+  ---
+  duration_ms: 4.2512
+  type: 'test'
+  ...
+# Subtest: all four object categories CRUD enforce independent permissions and recover original IDs
+ok 5 - all four object categories CRUD enforce independent permissions and recover original IDs
+  ---
+  duration_ms: 2175.5154
+  type: 'test'
+  ...
+# Subtest: concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+ok 6 - concurrent approval and cancellation cannot double apply or revive a cancelled skill proposal
+  ---
+  duration_ms: 42.6136
+  type: 'test'
+  ...
+# Subtest: background projection contains only readable static/current information, no migration or evidence history
+ok 7 - background projection contains only readable static/current information, no migration or evidence history
+  ---
+  duration_ms: 8.0863
+  type: 'test'
+  ...
+# Subtest: archive preview lists affected routes and successors without removing constraints
+ok 8 - archive preview lists affected routes and successors without removing constraints
+  ---
+  duration_ms: 6.5976
+  type: 'test'
+  ...
+# Subtest: atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+ok 9 - atomic trusted guard rechecks permission at durable commit and never publishes a rejected write
+  ---
+  duration_ms: 5.2499
+  type: 'test'
+  ...
+# Subtest: explicit knowledge evidence freezes selected version and never resolves an existing quote again
+ok 10 - explicit knowledge evidence freezes selected version and never resolves an existing quote again
+  ---
+  duration_ms: 5.5777
+  type: 'test'
+  ...
+# Subtest: confirmed advisor calibration works on locked nodes without fabricating learning time
+ok 11 - confirmed advisor calibration works on locked nodes without fabricating learning time
+  ---
+  duration_ms: 26.2611
+  type: 'test'
+  ...
+# Subtest: stable milestone events share existing background trigger dedup
+ok 12 - stable milestone events share existing background trigger dedup
+  ---
+  duration_ms: 5.1111
+  type: 'test'
+  ...
+# Subtest: model archive impact respects independent read capabilities
+ok 13 - model archive impact respects independent read capabilities
+  ---
+  duration_ms: 3.5852
+  type: 'test'
+  ...
+# Subtest: R1 calibration rejects learning or target changes during the actual model request
+ok 14 - R1 calibration rejects learning or target changes during the actual model request
+  ---
+  duration_ms: 15.2915
+  type: 'test'
+  ...
+# Subtest: R1 selected node binding rejects a different target and stale proposal editing
+ok 15 - R1 selected node binding rejects a different target and stale proposal editing
+  ---
+  duration_ms: 28.7348
+  type: 'test'
+  ...
+# Subtest: R2 pending task proposals retain origin through edits and reject later cancellation or pause
+ok 16 - R2 pending task proposals retain origin through edits and reject later cancellation or pause
+  ---
+  duration_ms: 59.8433
+  type: 'test'
+  ...
+# Subtest: R2 origin is rechecked at durable commit while a normally completed once job can confirm once
+ok 17 - R2 origin is rechecked at durable commit while a normally completed once job can confirm once
+  ---
+  duration_ms: 42.0538
+  type: 'test'
+  ...
+# Subtest: R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots
+ok 18 - R3 direct reads project safe structure and filter IDs without disclosing legacy or reference snapshots
+  ---
+  duration_ms: 6.706
+  type: 'test'
+  ...
+# Subtest: malformed authority and allocations rejected before overwrite in web restore and native codec
+ok 19 - malformed authority and allocations rejected before overwrite in web restore and native codec
+  ---
+  duration_ms: 12.6193
+  type: 'test'
+  ...
+# Subtest: complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once
+ok 20 - complete authority, wallet and pending session round-trip; legacy remains accepted and migrates once
+  ---
+  duration_ms: 55.9297
+  type: 'test'
+  ...
+# Subtest: explicit named prerequisite courses are enforced for signals and data science
+ok 21 - explicit named prerequisite courses are enforced for signals and data science
+  ---
+  duration_ms: 4.7417
+  type: 'test'
+  ...
+# Subtest: database curriculum avoids the source-documented broken Fall 2019 assignment release
+ok 22 - database curriculum avoids the source-documented broken Fall 2019 assignment release
+  ---
+  duration_ms: 0.6338
+  type: 'test'
+  ...
+# Subtest: two sourced curricula replace the placeholder and every course has actionable content
+ok 23 - two sourced curricula replace the placeholder and every course has actionable content
+  ---
+  duration_ms: 105.6063
+  type: 'test'
+  ...
+# Subtest: template links survive save, reapply and JSON roundtrip while personal growth stays private
+ok 24 - template links survive save, reapply and JSON roundtrip while personal growth stays private
+  ---
+  duration_ms: 7.4915
+  type: 'test'
+  ...
+# Subtest: appending a curriculum keeps existing geometry and progress and separates new courses
+ok 25 - appending a curriculum keeps existing geometry and progress and separates new courses
+  ---
+  duration_ms: 51.5362
+  type: 'test'
+  ...
+# Subtest: source retries retain original phase and corrections retain removed revisions
+ok 26 - source retries retain original phase and corrections retain removed revisions
+  ---
+  duration_ms: 19.3879
+  type: 'test'
+  ...
+# Subtest: calibration exception never grants own ordinary access; downstream persists
+ok 27 - calibration exception never grants own ordinary access; downstream persists
+  ---
+  duration_ms: 6.6164
+  type: 'test'
+  ...
+# Subtest: archived entities cannot calibrate or earn unrelated rewards
+ok 28 - archived entities cannot calibrate or earn unrelated rewards
+  ---
+  duration_ms: 1.5859
+  type: 'test'
+  ...
+# Subtest: growth commands are user only and nested structural injection is rejected
+ok 29 - growth commands are user only and nested structural injection is rejected
+  ---
+  duration_ms: 2.6075
+  type: 'test'
+  ...
+# Subtest: target confirmation settles immediately, history and operation identifiers remain stable
+ok 30 - target confirmation settles immediately, history and operation identifiers remain stable
+  ---
+  duration_ms: 4.5057
+  type: 'test'
+  ...
+# Subtest: templates strip all personal state and share route node references
+ok 31 - templates strip all personal state and share route node references
+  ---
+  duration_ms: 34.2155
+  type: 'test'
+  ...
+# Subtest: strict backup validation rejects broken references, phase fields and duplicate claims
+ok 32 - strict backup validation rejects broken references, phase fields and duplicate claims
+  ---
+  duration_ms: 3.1672
+  type: 'test'
+  ...
+# Subtest: real legacy definition migrates branches, prerequisites, resources, 50 percent eligibility and snapshot without rewards
+ok 33 - real legacy definition migrates branches, prerequisites, resources, 50 percent eligibility and snapshot without rewards
+  ---
+  duration_ms: 48.4932
+  type: 'test'
+  ...
+# Subtest: allocation conserves minutes, retries and milestones
+ok 34 - allocation conserves minutes, retries and milestones
+  ---
+  duration_ms: 2.3729
+  type: 'test'
+  ...
+# Subtest: SP conversion cap and next phase preserve history
+ok 35 - SP conversion cap and next phase preserve history
+  ---
+  duration_ms: 3.2788
+  type: 'test'
+  ...
+# Subtest: cycle and archived prerequisite do not unlock
+ok 36 - cycle and archived prerequisite do not unlock
+  ---
+  duration_ms: 2.0437
+  type: 'test'
+  ...
+# Subtest: legacy progress below 50 blocks children, explicit challenge unlock survives
+ok 37 - legacy progress below 50 blocks children, explicit challenge unlock survives
+  ---
+  duration_ms: 1.426
+  type: 'test'
+  ...
+# Subtest: node goal is editable without growth confirmation or target change
+ok 38 - node goal is editable without growth confirmation or target change
+  ---
+  duration_ms: 2.3143
+  type: 'test'
+  ...
+# Subtest: tree and domain archive preserve full history and restore original identities
+ok 39 - tree and domain archive preserve full history and restore original identities
+  ---
+  duration_ms: 9.4458
+  type: 'test'
+  ...
+# Subtest: history qualifies newly created successors after next stage starts at zero
+ok 40 - history qualifies newly created successors after next stage starts at zero
+  ---
+  duration_ms: 2.3868
+  type: 'test'
+  ...
+# Subtest: removed allocations retain history and reintroduction keeps original phase
+ok 41 - removed allocations retain history and reintroduction keeps original phase
+  ---
+  duration_ms: 2.6304
+  type: 'test'
+  ...
+# Subtest: calibration stale versions reject, retry is idempotent and later learning accumulates
+ok 42 - calibration stale versions reject, retry is idempotent and later learning accumulates
+  ---
+  duration_ms: 3.088
+  type: 'test'
+  ...
+# Subtest: SP cannot borrow reward, lowered cap preserves earlier rate and rejects new spend
+ok 43 - SP cannot borrow reward, lowered cap preserves earlier rate and rejects new spend
+  ---
+  duration_ms: 2.6792
+  type: 'test'
+  ...
+# Subtest: invalid references, cross tree routes and fields fail without modifying state
+ok 44 - invalid references, cross tree routes and fields fail without modifying state
+  ---
+  duration_ms: 3.8476
+  type: 'test'
+  ...
+# Subtest: backup rejects invalid view references, booleans, polluted templates and malformed events
+ok 45 - backup rejects invalid view references, booleans, polluted templates and malformed events
+  ---
+  duration_ms: 3.7869
+  type: 'test'
+  ...
+# Subtest: user confirmed calibration always binds a data revision
+ok 46 - user confirmed calibration always binds a data revision
+  ---
+  duration_ms: 1.181
+  type: 'test'
+  ...
+# Subtest: knowledge references map existing stable docId and retain versioned snapshots independently
+ok 47 - knowledge references map existing stable docId and retain versioned snapshots independently
+  ---
+  duration_ms: 1.502
+  type: 'test'
+  ...
+# Subtest: review 1 damaged legacy relations require explicit validated repair before restore
+ok 48 - review 1 damaged legacy relations require explicit validated repair before restore
+  ---
+  duration_ms: 24.5291
+  type: 'test'
+  ...
+# Subtest: review 2 missing original prerequisite never produces a migrated access grant
+ok 49 - review 2 missing original prerequisite never produces a migrated access grant
+  ---
+  duration_ms: 0.7635
+  type: 'test'
+  ...
+# Subtest: review 3 all skill associations can be removed while source duration is retained
+ok 50 - review 3 all skill associations can be removed while source duration is retained
+  ---
+  duration_ms: 2.3526
+  type: 'test'
+  ...
+# Subtest: review 4 reduce and remove archived history, but increasing or new archived growth fails
+ok 51 - review 4 reduce and remove archived history, but increasing or new archived growth fails
+  ---
+  duration_ms: 3.7956
+  type: 'test'
+  ...
+# Subtest: review 5 template extraction has closed effectively available scope
+ok 52 - review 5 template extraction has closed effectively available scope
+  ---
+  duration_ms: 6.7309
+  type: 'test'
+  ...
+# Subtest: review 6 completed zero-target retired phase is rejected by restore validation
+ok 53 - review 6 completed zero-target retired phase is rejected by restore validation
+  ---
+  duration_ms: 1.0284
+  type: 'test'
+  ...
+# Subtest: review 7 correcting an old source cannot replace more recent actual learning location
+ok 54 - review 7 correcting an old source cannot replace more recent actual learning location
+  ---
+  duration_ms: 5.039
+  type: 'test'
+  ...
+# Subtest: review 8 template domain layout survives save and append as a translated group
+ok 55 - review 8 template domain layout survives save and append as a translated group
+  ---
+  duration_ms: 15.6041
+  type: 'test'
+  ...
+# Subtest: review round 2 unrelated legacy cycle quarantine preserves verified healthy branch access
+ok 56 - review round 2 unrelated legacy cycle quarantine preserves verified healthy branch access
+  ---
+  duration_ms: 3.7715
+  type: 'test'
+  ...
+# Subtest: origin cancellation: send after first
+ok 57 - origin cancellation: send after first
+  ---
+  duration_ms: 79.7777
+  type: 'test'
+  ...
+# Subtest: origin cancellation: send durable second wait
+ok 58 - origin cancellation: send durable second wait
+  ---
+  duration_ms: 54.9761
+  type: 'test'
+  ...
+# Subtest: origin cancellation: background after first
+ok 59 - origin cancellation: background after first
+  ---
+  duration_ms: 15.9416
+  type: 'test'
+  ...
+# Subtest: origin cancellation: background durable second wait
+ok 60 - origin cancellation: background durable second wait
+  ---
+  duration_ms: 44.2545
+  type: 'test'
+  ...
+# Subtest: recover link failure through instructed existing selection after recreation
+ok 61 - recover link failure through instructed existing selection after recreation
+  ---
+  duration_ms: 3.6861
+  type: 'test'
+  ...
+# Subtest: recover partial native create through instructed existing selection after recreation
+ok 62 - recover partial native create through instructed existing selection after recreation
+  ---
+  duration_ms: 0.9245
+  type: 'test'
+  ...
+# Subtest: target preview projects reward, remaining capacity and newly eligible successor from same mutation
+ok 63 - target preview projects reward, remaining capacity and newly eligible successor from same mutation
+  ---
+  duration_ms: 25.4102
+  type: 'test'
+  ...
+# Subtest: unsaved recovery survives repeated ensure failures; later link failure false
+ok 64 - unsaved recovery survives repeated ensure failures; later link failure false
+  ---
+  duration_ms: 1.7874
+  type: 'test'
+  ...
+# Subtest: unsaved recovery survives repeated ensure failures; later link failure true
+ok 65 - unsaved recovery survives repeated ensure failures; later link failure true
+  ---
+  duration_ms: 1.7511
+  type: 'test'
+  ...
+# Subtest: multi-tree create/select/archive/restore keep old learning available
+ok 66 - multi-tree create/select/archive/restore keep old learning available
+  ---
+  duration_ms: 64.1054
+  type: 'test'
+  ...
+# Subtest: route and domain diagrams contain prerequisites without copying ability IDs
+ok 67 - route and domain diagrams contain prerequisites without copying ability IDs
+  ---
+  duration_ms: 7.892
+  type: 'test'
+  ...
+# Subtest: layout is deterministic, non-overlapping, topological and does not mutate data
+ok 68 - layout is deterministic, non-overlapping, topological and does not mutate data
+  ---
+  duration_ms: 5.7853
+  type: 'test'
+  ...
+# Subtest: saved layout is per view, survives roundtrip, and does not alter growth or old positions
+ok 69 - saved layout is per view, survives roundtrip, and does not alter growth or old positions
+  ---
+  duration_ms: 47.2779
+  type: 'test'
+  ...
+# Subtest: layout rejects stale view, foreign IDs and invalid positions atomically
+ok 70 - layout rejects stale view, foreign IDs and invalid positions atomically
+  ---
+  duration_ms: 10.1034
+  type: 'test'
+  ...
+# Subtest: manual node position edit updates current view layout and keeps other view layout
+ok 71 - manual node position edit updates current view layout and keeps other view layout
+  ---
+  duration_ms: 11.5877
+  type: 'test'
+  ...
+# Subtest: layout persistence failure and revision conflict cannot partially publish
+ok 72 - layout persistence failure and revision conflict cannot partially publish
+  ---
+  duration_ms: 35.9906
+  type: 'test'
+  ...
+# Subtest: archiving selected domain or route falls back to whole tree
+ok 73 - archiving selected domain or route falls back to whole tree
+  ---
+  duration_ms: 8.5205
+  type: 'test'
+  ...
+# Subtest: empty and disconnected diagrams lay out safely; cycles fail clearly
+ok 74 - empty and disconnected diagrams lay out safely; cycles fail clearly
+  ---
+  duration_ms: 3.2285
+  type: 'test'
+  ...
+# Subtest: new node explicit position belongs to current diagram and old layouts remain untouched
+ok 75 - new node explicit position belongs to current diagram and old layouts remain untouched
+  ---
+  duration_ms: 5.8107
+  type: 'test'
+  ...
+# Subtest: review1 disabled allocation removal rejects; metadata edit preserves exact authority and pending intent
+ok 76 - review1 disabled allocation removal rejects; metadata edit preserves exact authority and pending intent
+  ---
+  duration_ms: 51.1324
+  type: 'test'
+  ...
+# Subtest: review2 legacy metadata edits retain skillNodes without inventing minute allocation or growth
+ok 77 - review2 legacy metadata edits retain skillNodes without inventing minute allocation or growth
+  ---
+  duration_ms: 12.1819
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after stop
+ok 78 - I1 deferred prepare cannot send after stop
+  ---
+  duration_ms: 27.3002
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after dispose
+ok 79 - I1 deferred prepare cannot send after dispose
+  ---
+  duration_ms: 5.1891
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after configuration
+ok 80 - I1 deferred prepare cannot send after configuration
+  ---
+  duration_ms: 5.933
+  type: 'test'
+  ...
+# Subtest: I1 deferred prepare cannot send after conversation
+ok 81 - I1 deferred prepare cannot send after conversation
+  ---
+  duration_ms: 10.8274
+  type: 'test'
+  ...
+# Subtest: I2 revocation after final commit prevents conversation-title transport
+ok 82 - I2 revocation after final commit prevents conversation-title transport
+  ---
+  duration_ms: 27.0474
+  type: 'test'
+  ...
+# Subtest: I2 revocation after sixth tool commit prevents final-summary transport
+ok 83 - I2 revocation after sixth tool commit prevents final-summary transport
+  ---
+  duration_ms: 27.6847
+  type: 'test'
+  ...
+# Subtest: I2 quote-only send refuses disabled KB without refreshing immutable quote
+ok 84 - I2 quote-only send refuses disabled KB without refreshing immutable quote
+  ---
+  duration_ms: 4.3629
+  type: 'test'
+  ...
+# Subtest: I2 whole read revocation rejects resolver result and actual send
+ok 85 - I2 whole read revocation rejects resolver result and actual send
+  ---
+  duration_ms: 5.8604
+  type: 'test'
+  ...
+# Subtest: I2 original knowledge permission remains checked during actual send durable wait
+ok 86 - I2 original knowledge permission remains checked during actual send durable wait
+  ---
+  duration_ms: 8.0009
+  type: 'test'
+  ...
+# Subtest: optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source
+ok 87 - optional association uses durable stable ID; failed link retry creates once, rename/delete/unlink preserve source
+  ---
+  duration_ms: 48.7122
+  type: 'test'
+  ...
+# Subtest: workspace durability failure returns created ID and retry does not create again
+ok 88 - workspace durability failure returns created ID and retry does not create again
+  ---
+  duration_ms: 3.6414
+  type: 'test'
+  ...
+# Subtest: double activation shares one create and one link
+ok 89 - double activation shares one create and one link
+  ---
+  duration_ms: 4.9113
+  type: 'test'
+  ...
+# Subtest: knowledge revocation at durable commit refuses link and retry retains document
+ok 90 - knowledge revocation at durable commit refuses link and retry retains document
+  ---
+  duration_ms: 4.8906
+  type: 'test'
+  ...
+# Subtest: selection cannot apply after node revision changes during picker
+ok 91 - selection cannot apply after node revision changes during picker
+  ---
+  duration_ms: 5.5778
+  type: 'test'
+  ...
+# Subtest: explicit evidence preserves quote snapshot and captures whole current revision without library scan
+ok 92 - explicit evidence preserves quote snapshot and captures whole current revision without library scan
+  ---
+  duration_ms: 21.6741
+  type: 'test'
+  ...
+# Subtest: runtime sender freezes selected references only and never refreshes captured skill revision
+ok 93 - runtime sender freezes selected references only and never refreshes captured skill revision
+  ---
+  duration_ms: 5.5939
+  type: 'test'
+  ...
+# Subtest: classification is explicit and backup keeps supported legacy untouched
+ok 94 - classification is explicit and backup keeps supported legacy untouched
+  ---
+  duration_ms: 10.129
+  type: 'test'
+  ...
+# Subtest: legacy definition takes precedence and built-in history is complete but archived
+ok 95 - legacy definition takes precedence and built-in history is complete but archived
+  ---
+  duration_ms: 12.4393
+  type: 'test'
+  ...
+# Subtest: initialize migration is transactional, retryable and idempotent
+ok 96 - initialize migration is transactional, retryable and idempotent
+  ---
+  duration_ms: 8.6579
+  type: 'test'
+  ...
+# Subtest: archived built-in history retains provable old eligibility without activation
+ok 97 - archived built-in history retains provable old eligibility without activation
+  ---
+  duration_ms: 1.4863
+  type: 'test'
+  ...
+# Subtest: legacy learning targets remain readable in the new phase goal
+ok 98 - legacy learning targets remain readable in the new phase goal
+  ---
+  duration_ms: 1.1659
+  type: 'test'
+  ...
+# Subtest: new authority skips persistence and thrown migration persistence retries untouched
+ok 99 - new authority skips persistence and thrown migration persistence retries untouched
+  ---
+  duration_ms: 3.646
+  type: 'test'
+  ...
+# Subtest: legacy classifier and backup reject malformed resource entries and unresolvable empty prerequisites
+ok 100 - legacy classifier and backup reject malformed resource entries and unresolvable empty prerequisites
+  ---
+  duration_ms: 4.1315
+  type: 'test'
+  ...
+# Subtest: valid resources and recoverable legacy relationships retain the strict new validation contract
+ok 101 - valid resources and recoverable legacy relationships retain the strict new validation contract
+  ---
+  duration_ms: 3.0828
+  type: 'test'
+  ...
+# Subtest: review1 disabled existing learning cannot clear authority; trusted metadata-only keeps all associations
+ok 102 - review1 disabled existing learning cannot clear authority; trusted metadata-only keeps all associations
+  ---
+  duration_ms: 24.3365
+  type: 'test'
+  ...
+# Subtest: trusted learning transaction atomically records host reward, allocation, retry and pending intent
+ok 103 - trusted learning transaction atomically records host reward, allocation, retry and pending intent
+  ---
+  duration_ms: 9.6043
+  type: 'test'
+  ...
+# Subtest: trusted learning refuses locked/malformed allocations, stale revisions and plugin races without host writes
+ok 104 - trusted learning refuses locked/malformed allocations, stale revisions and plugin races without host writes
+  ---
+  duration_ms: 5.4627
+  type: 'test'
+  ...
+# Subtest: ordinary unassociated host learning remains available when corrupt skill initialization fails
+ok 105 - ordinary unassociated host learning remains available when corrupt skill initialization fails
+  ---
+  duration_ms: 0.9068
+  type: 'test'
+  ...
+# Subtest: commit failure preserves state and retry works
+ok 106 - commit failure preserves state and retry works
+  ---
+  duration_ms: 2.5774
+  type: 'test'
+  ...
+# Subtest: serial dispatch uses fresh state and rejects explicit stale revisions
+ok 107 - serial dispatch uses fresh state and rejects explicit stale revisions
+  ---
+  duration_ms: 25.7667
+  type: 'test'
+  ...
+# Subtest: guard rejects disable or revision races before synchronous mutation
+ok 108 - guard rejects disable or revision races before synchronous mutation
+  ---
+  duration_ms: 1.9518
+  type: 'test'
+  ...
+# Subtest: SP persistence failure rolls back wallet, claims, histories and notifications; retry once
+ok 109 - SP persistence failure rolls back wallet, claims, histories and notifications; retry once
+  ---
+  duration_ms: 4.4903
+  type: 'test'
+  ...
+# Subtest: initialize rejects corrupt restored state and snapshots are isolated between subscribers
+ok 110 - initialize rejects corrupt restored state and snapshots are isolated between subscribers
+  ---
+  duration_ms: 5.3489
+  type: 'test'
+  ...
+1..110
+# tests 110
+# suites 0
+# pass 110
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3214.4624

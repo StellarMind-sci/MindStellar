@@ -1,0 +1,137 @@
+[
+  {
+    "file": "index.html",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/account-identities.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/account-manager.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/account-service-client.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/account-view-styles.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/account-view.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/appearance-settings.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/appearance-styles.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/browser-install-styles.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/browser-install.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/learning-experience-styles.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/learning-heatmap.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/learning-workspace-runtime-entry.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/permission-center.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/plugin-catalog.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/plugin-sandbox.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/product-center.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/reminders-runtime.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/reminders-ui.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/report-experience.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/theme-extension-model.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/theme-extension-styles.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "modules/theme-illustrations.mjs",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "plugins/theme-appearance.mindplugin",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "scripts/learning-workspace-runtime.js",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "scripts/timetable-import-content.js",
+    "status": 200,
+    "match": true
+  },
+  {
+    "file": "知星MindStellar-v1.0.html",
+    "status": 200,
+    "match": true
+  }
+]

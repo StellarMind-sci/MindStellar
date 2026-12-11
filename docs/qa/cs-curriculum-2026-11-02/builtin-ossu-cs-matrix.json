@@ -1,0 +1,74 @@
+[
+  {
+    "name": "desktop-light",
+    "width": 1280,
+    "scroll": 1280,
+    "left": 960,
+    "right": 1280,
+    "links": [
+      "https://www.coursera.org/learn/scala-parallel-programming"
+    ],
+    "font": "17.5px",
+    "bg": "rgb(246, 243, 236)"
+  },
+  {
+    "name": "desktop-dark",
+    "width": 1280,
+    "scroll": 1280,
+    "left": 960,
+    "right": 1280,
+    "links": [
+      "https://www.coursera.org/learn/scala-parallel-programming"
+    ],
+    "font": "17.5px",
+    "bg": "rgb(33, 42, 36)"
+  },
+  {
+    "name": "narrow-light",
+    "width": 390,
+    "scroll": 390,
+    "left": 50,
+    "right": 390,
+    "links": [
+      "https://www.coursera.org/learn/scala-parallel-programming"
+    ],
+    "font": "17.5px",
+    "bg": "rgb(246, 243, 236)"
+  },
+  {
+    "name": "narrow-dark",
+    "width": 390,
+    "scroll": 390,
+    "left": 50,
+    "right": 390,
+    "links": [
+      "https://www.coursera.org/learn/scala-parallel-programming"
+    ],
+    "font": "17.5px",
+    "bg": "rgb(33, 42, 36)"
+  },
+  {
+    "name": "desktop-large",
+    "width": 1280,
+    "scroll": 1265,
+    "left": 945,
+    "right": 1265,
+    "links": [
+      "https://www.coursera.org/learn/scala-parallel-programming"
+    ],
+    "font": "26.25px",
+    "bg": "rgb(246, 243, 236)"
+  },
+  {
+    "name": "narrow-large",
+    "width": 390,
+    "scroll": 390,
+    "left": 50,
+    "right": 390,
+    "links": [
+      "https://www.coursera.org/learn/scala-parallel-programming"
+    ],
+    "font": "26.25px",
+    "bg": "rgb(246, 243, 236)"
+  }
+]

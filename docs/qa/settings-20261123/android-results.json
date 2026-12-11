@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-23T23:38:55.716Z",
+  "serial": "emulator-5570",
+  "android": "15",
+  "checks": [
+    "Android settings home permission entrance renders native controls",
+    "Banner/system/sound/vibration defaults survive SQLite flush and Android force-stop/restart",
+    "Open system notification settings launches actual Android Settings activity",
+    "Allow notifications opens Android runtime permission dialog and refreshes granted status",
+    "Manage microphone opens Android application settings",
+    "Manage directory opens the local data directory controls"
+  ],
+  "expected": {
+    "banner": false,
+    "system": false,
+    "sound": false,
+    "vibration": true
+  }
+}
