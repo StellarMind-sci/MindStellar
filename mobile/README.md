@@ -1,6 +1,8 @@
 # MindStellar Android
 
-这是 `web/知星MindStellar-v1.0.html` 的 Android 封装工程。应用显示名为 **MindStellar**，包名为 `com.mindstellar.study`，离线运行。
+知星 Android 应用，基于 Capacitor 8、原生 SQLite 与独立移动端界面。应用显示名为 **知星 MindStellar**，包名为 `com.mindstellar.study`，版本 **1.1.0 / versionCode 2**，最低 Android 7.0（API 24），目标 API 36。核心学习功能离线运行；AI 等联网能力需要相应服务。
+
+第三期提供学习、课表、功能、设置四个底部入口，手机日程课表、触控编辑、系统返回、键盘避让、安全区和系统分享。交付与验收见 [Android 第三期记录](../docs/android-port-acceptance-2026-11-13.md)。
 
 ## 项目结构
 
@@ -20,11 +22,14 @@
 
 ```powershell
 cd E:\Projects\知星MindStellar\mobile
+npm ci --prefix ../web
 npm install
 npm test
 npm run build
 npm run cap:sync
 ```
+
+`npm run build` 的预构建使用共享 Web 构建工具，读取 `mobile/src/modules`，重建移动端课表脚本、插件包和工作区脚本到 `mobile/public`，再由 Vite 打包。需要先安装 `web` 的锁定构建依赖；不会将较新的 Web 页面或模块全量覆盖到移动端。显式同步源码仍使用带源哈希检查的 `scripts/sync-web-source.ps1`。Android 的官方离线插件位于 `mindstellar-plugins/`；不得放入 Capacitor 保留的 `plugins/`，否则会被清除或作为 Cordova JavaScript 注入。
 
 用 Android Studio 打开 `mobile/android`，安装并选择 JDK 21，确保 SDK Platform 36 和 Build Tools 35/36 已安装，然后运行 `app` 的 debug 变体。
 
@@ -68,6 +73,8 @@ Android 原生环境使用 SQLite 数据库 `mindstellar`。核心数据放在 `
 学习日志分享、作息编辑、AI 批注与数据恢复弹窗支持 Android 返回键先关闭弹窗；正在写入数据、拒绝取消的弹窗会阻止返回，不直接跳页。
 
 ## 当前验证记录
+
+当前功能同步与 1.1.1 构建见 [2026-11-15 Android 同步验收](../docs/android-parity-2026-11-15.md)；此前基础移动适配记录见 [2026-11-13 第三期验收](../docs/android-port-acceptance-2026-11-13.md)。下列 10 月记录仅保留历史背景。
 
 2026-10-09 个人端多连接重制：新鲜 `npm test` 96/96，0 failed/cancelled/skipped、exit 0；Vite 构建与 `npx --no-install cap copy android` 成功。46 份共享模块已同步，脚本、厂商素材及已复制的 Android 构建文件逐字节检查一致，知识库返回 `index.html`。完整证据与运行入口见 [阶段验证](../docs/ai-personal-acceptance.md)。
 

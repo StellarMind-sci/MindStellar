@@ -1,5 +1,5 @@
 const BASE_TABS = ['timetable', 'learning-clock', 'report', 'settings'];
-const OPTIONAL_TABS = ['health', 'events', 'tree'];
+const OPTIONAL_TABS = ['health', 'events', 'reminders', 'tree'];
 const PLUGIN_ID = 'knowledge-base';
 
 function clone(value) {
@@ -30,6 +30,7 @@ export function normalizeSettings(value = {}) {
     'ai-advisor':normalizePlugin(source.plugins?.['ai-advisor']),
     'skill-tree':normalizePlugin(source.plugins?.['skill-tree']),
   };
+  for(const [id,plugin] of Object.entries(source.plugins||{}))if(!Object.hasOwn(plugins,id)&&/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)&&!['constructor','prototype'].includes(id))plugins[id]=normalizePlugin(plugin);
   const requestedVisible = unique(Array.isArray(source.visibleTabs) ? source.visibleTabs : []);
   const visibleTabs = BASE_TABS.concat(
     OPTIONAL_TABS.filter(module => enabledModules.includes(module) && requestedVisible.includes(module)),

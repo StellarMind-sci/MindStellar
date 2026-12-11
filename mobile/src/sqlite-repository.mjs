@@ -62,7 +62,7 @@ export function createRepository({ sqlite, defaults, now = () => new Date().toIS
         await db.beginTransaction();
         began = true;
       }
-      const result = await work();
+      const result = await work(began);
       if (began) await db.commitTransaction();
       return result;
     } catch (error) {
@@ -77,30 +77,33 @@ export function createRepository({ sqlite, defaults, now = () => new Date().toIS
     await init();
     const stamp = currentIso(now);
     const next = stateToRows(normalizeState(snapshot, defaults, stamp), stamp, cachedRows);
-    await transaction(async () => {
+    await transaction(async managed => {
+      // Capacitor run() starts its own transaction by default. The outer
+      // snapshot transaction owns commit/rollback for all these statements.
+      const run=(statement,parameters=[])=>db.run(statement,parameters,!managed);
       if (replace) {
-        await db.run('DELETE FROM entities');
-        await db.run('DELETE FROM app_meta');
+        await run('DELETE FROM entities');
+        await run('DELETE FROM app_meta');
       } else {
         const nextEntities = new Set(next.entities.map(row => `${row.collection}:${row.id}`));
         for (const row of cachedRows.entities) {
           if (!nextEntities.has(`${row.collection}:${row.id}`)) {
-            await db.run('DELETE FROM entities WHERE collection=? AND id=?', [row.collection, row.id]);
+            await run('DELETE FROM entities WHERE collection=? AND id=?', [row.collection, row.id]);
           }
         }
         const nextMeta = new Set(next.meta.map(row => row.key));
         for (const row of cachedRows.meta) {
-          if (!nextMeta.has(row.key)) await db.run('DELETE FROM app_meta WHERE key=?', [row.key]);
+          if (!nextMeta.has(row.key)) await run('DELETE FROM app_meta WHERE key=?', [row.key]);
         }
       }
       for (const row of next.entities) {
-        await db.run(
+        await run(
           'INSERT OR REPLACE INTO entities (collection,id,payload_json,createdAt,updatedAt,position) VALUES (?,?,?,?,?,?)',
           [row.collection, row.id, row.payload_json, row.createdAt, row.updatedAt, row.position]
         );
       }
       for (const row of next.meta) {
-        await db.run(
+        await run(
           'INSERT OR REPLACE INTO app_meta (id,key,value_json,createdAt,updatedAt) VALUES (?,?,?,?,?)',
           [row.id, row.key, row.value_json, row.createdAt, row.updatedAt]
         );
@@ -159,7 +162,7 @@ export function createRepository({ sqlite, defaults, now = () => new Date().toIS
   }
 
   function hasData() {
-    return init().then(() => cachedRows.entities.length > 0);
+    return init().then(() => cachedRows.entities.length > 0 || cachedRows.meta.length > 0);
   }
 
   return { init, loadState, saveState, replaceState, flush, getMeta, setMeta, hasData };

@@ -24,7 +24,7 @@ export async function shareTimetableFile(payload,dependencies={}) {
     return {status:'shared',message:'已交给系统分享；请在目标应用中确认。'};
   } catch(error) {
     if (error?.name === 'AbortError' || /cancel(?:led|ed)?|取消/i.test(String(error?.message || error))) return {status:'cancelled',message:'已取消分享。'};
-    return {status:'failed',message:'分享未完成：'+String(error?.message || error)};
+    return {status:'failed',message:'分享未完成，请检查可用空间和目标应用后重试。'};
   }
 }
 export function blobAsBase64(blob) {

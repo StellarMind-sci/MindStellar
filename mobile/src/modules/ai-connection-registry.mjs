@@ -52,7 +52,7 @@ export function createConnectionRegistry(options,createSingle){
  async function metadata(){
   return Promise.all(root.records.map(async item=>{
    const state=engines.has(item.connectionId)?await engines.get(item.connectionId).request({action:'status'}):{configured:true,connected:false,connectionStatus:'configured',error:null};
-   return {connectionId:item.connectionId,config:{...clone(item.record.config),connectionId:item.connectionId},label:getProvider(item.record.config.providerId)?.name??item.record.config.providerId,models:clone(item.models??[]),modelsObservedAt:item.modelsObservedAt??null,credentialStored:Boolean(options.persistent&&(item.record.credential?.apiKey||item.record.config.authMode==='chatgpt')),connectionStatus:state.connectionStatus,connected:state.connected,error:state.error};
+   return {connectionId:item.connectionId,config:{...clone(item.record.config),connectionId:item.connectionId},label:getProvider(item.record.config.providerId)?.name??item.record.config.providerId,models:clone(item.models??[]),modelsObservedAt:item.modelsObservedAt??null,credentialStored:Boolean(options.persistent&&(item.record.credential?.apiKey||item.record.config.authMode==='chatgpt')),connectionStatus:state.connectionStatus,connected:state.connected,error:state.error,diagnostic:state.diagnostic??null};
   }));
  }
  async function status(){
@@ -100,7 +100,7 @@ export function createConnectionRegistry(options,createSingle){
   });
   if(action.startsWith('auth')){
    if(!options.auth)throw new AdvisorError('chatgpt_runtime_required');
-   if(action==='authBegin')return options.auth.begin(payload);if(action==='authStatus')return options.auth.status();if(action==='authCancel')return options.auth.cancel();
+   if(action==='authBegin')return options.auth.begin(payload);if(action==='authStatus')return options.auth.status(payload);if(action==='authCancel')return options.auth.cancel(payload);
    if(action==='authSelect')return serial(async()=>{const result=await options.auth.select(payload),item=root.records.find(item=>item.record.config.authMode==='chatgpt'&&item.record.config.accountId===payload.accountId);if(item)await activate(item.connectionId);return result;});
    if(action==='authSignOut')return serial(async()=>{const accountId=payload.accountId??(await options.auth.status()).activeAccountId,result=await options.auth.signOut({...payload,accountId});for(const id of root.records.filter(item=>item.record.config.authMode==='chatgpt'&&item.record.config.accountId===accountId).map(item=>item.connectionId))await remove(id,false);return result;});
    throw new AdvisorError('action_unsupported');

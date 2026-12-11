@@ -162,6 +162,10 @@ function runJavaPolicy(checks){
   assert.ok(/(?:^|\n)(?:jshell>|->)?\s*ADVISOR_POLICY_OK\s*(?:\n|$)/.test(result.stdout.replace(/\x08/g,'')),result.stdout);
 }
 
+test('native background policy never invents unsupported library grants',()=>{
+ runJavaPolicy('var names=java.util.List.of("library_list","library_read","library_create","library_delete");for(String name:names){if(AdvisorPolicy.allowTool(name,names,names,true,java.util.Map.of("plugins",true))||AdvisorPolicy.allowTool(name,java.util.List.of("information_read"),names,false,java.util.Map.of("plugins",true)))throw new AssertionError("unsupported native library grant");}');
+});
+
 test('Capacitor model object is unwrapped into the shared id/name array contract',async()=>{
   const {createNativeAdvisorBridge}=implementation();
   const bridge=createNativeAdvisorBridge({plugin:{request:async()=>({models:[{id:'manual',name:'Manual'}]})}});
@@ -435,4 +439,8 @@ test('static native TLS pinning is installed before credentials and closed on ca
 
 test('real Java TLS pinning rejects unsupported routes before I/O and closes sockets returned after cancellation',()=>{
   runJavaTls('var address=java.net.InetAddress.getByName("8.8.8.8");var connector=new PinConnector();var delegate=new PinDelegate();var factory=new AdvisorTls(delegate,"api.example.test",443,new java.net.InetAddress[]{address},15000,60000,connector);var retired=new PinnedSocket(java.net.InetAddress.getByName("10.0.0.1"));boolean rejected=false;try{factory.createSocket(retired,"other.example.test",443,false);}catch(java.io.IOException expected){rejected=true;}if(!rejected||!retired.isClosed()||!connector.addresses.isEmpty())throw new AssertionError("retired mismatched DNS route");rejected=false;try{factory.createSocket(java.net.InetAddress.getByName("10.0.0.1"),443);}catch(java.io.IOException expected){rejected=true;}if(!rejected||!connector.addresses.isEmpty())throw new AssertionError("unvetted InetAddress overload");var consumed=new PinnedSocket(address);rejected=false;try{factory.createSocket(consumed,new java.io.ByteArrayInputStream(new byte[0]),false);}catch(java.io.IOException expected){rejected=true;}if(!rejected||!consumed.isClosed()||!connector.addresses.isEmpty())throw new AssertionError("consumed-stream bypass");factory.close();var holder=new AdvisorTls[1];var raw=new java.net.Socket[1];var cancelDelegate=new PinDelegate();AdvisorTls.Connector cancelling=(ip,port,local,localPort,timeout)->{holder[0].close();raw[0]=new PinnedSocket(ip);return raw[0];};holder[0]=new AdvisorTls(cancelDelegate,"api.example.test",443,new java.net.InetAddress[]{address},15000,60000,cancelling);rejected=false;try{holder[0].createSocket("api.example.test",443);}catch(java.io.IOException expected){rejected=true;}if(!rejected||!raw[0].isClosed()||cancelDelegate.count!=0)throw new AssertionError("connect/cancel socket race");');
+});
+test('skill real Java whitelist includes all CRUD and keeps permission/autonomy intersections',()=>{
+ const names=['tree','domain','node','route'].flatMap(k=>['read','create','update','delete','restore'].map(a=>'skill_'+k+'_'+a)).concat(['skill_calibrate','skill_phase_target']);
+ runJavaPolicy('var names=java.util.List.of('+names.map(n=>JSON.stringify(n)).join(',')+');for(String name:names){if(!AdvisorPolicy.isKnownTool(name)||!AdvisorPolicy.allowTool(name,names,names,true,java.util.Map.of("plugins",true))||AdvisorPolicy.allowTool(name,names,names,true,java.util.Map.of("plugins",false))||AdvisorPolicy.allowTool(name,names,java.util.List.of(),true,java.util.Map.of("plugins",true)))throw new AssertionError(name);}if(AdvisorPolicy.isKnownTool("skill_phase_next")||AdvisorPolicy.isKnownTool("skill_wallet_set"))throw new AssertionError("growth injection");');
 });

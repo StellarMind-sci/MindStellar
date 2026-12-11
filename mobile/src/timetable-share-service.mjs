@@ -1,11 +1,16 @@
 function filename(name) {
   return String(name || '计划表').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim() || '计划表';
 }
-const FILE_EXTENSIONS = { 'image/png': 'png', 'text/plain': 'txt', 'application/json': 'json' };
+const FILE_EXTENSIONS = { 'image/png': 'png', 'text/plain': 'txt', 'application/json': 'json',
+  'application/pdf':'pdf','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'xlsx',
+  'text/markdown':'md','text/html':'html','text/csv':'csv','application/epub+zip':'epub',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'docx',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation':'pptx',
+  'image/jpeg':'jpg','image/webp':'webp','image/gif':'gif' };
 function exportFilename(name, extension) {
   const stem = filename(name || '知星导出')
     .replace(/[\u0000-\u001f\u007f]/g, '')
-    .replace(/(?:\.(?:png|txt|json))+$/gi, '')
+    .replace(/(?:\.(?:png|txt|json|pdf|xlsx|md|html|csv|epub|docx|pptx|jpe?g|webp|gif))+$/gi, '')
     .replace(/\.+/g, '-')
     .replace(/^[\s-]+|[\s-]+$/g, '') || '知星导出';
   return stem + '.' + extension;

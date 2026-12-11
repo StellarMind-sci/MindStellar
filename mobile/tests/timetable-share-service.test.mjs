@@ -55,7 +55,10 @@ function genericService({ write, share: send } = {}) {
 for (const [type, data, name] of [
   ['image/png', png, '学习日志.png'],
   ['text/plain', text, '学习日志.txt'],
-  ['application/json', json, '完整备份.json']
+  ['application/json', json, '完整备份.json'],
+  ['application/pdf', text, '课表.pdf'],
+  ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', text, '课表.xlsx'],
+  ['text/markdown', text, '笔记.md']
 ]) {
   test('generic share preserves base64 bytes and uses Share.files for ' + type, async () => {
     const { service, calls, result } = genericService();
@@ -99,7 +102,7 @@ test('generic PNG validation accepts multi-megabyte exports without regexp stack
 
 test('generic sharing rejects nonallowlisted MIME and malformed base64 before cache or share calls', async () => {
   const { service, calls } = genericService();
-  for (const type of ['text/html', 'application/pdf', 'image/jpeg', '__proto__', '', undefined]) {
+  for (const type of ['application/x-msdownload', 'application/octet-stream', '__proto__', '', undefined]) {
     await assert.rejects(() => service.shareFile({ name: 'bad', type, data: text }), /类型|type/i);
   }
   for (const data of ['', null, 42, 'not base64!', 'a', 'AAAA=', 'YQ=', 'a===', 'YQ==\n', 'data:text/plain;base64,YQ==']) {
@@ -154,7 +157,7 @@ test('native storage facade exposes shareTimetableFile forwarding the payload an
     filesystem: { writeFile: async input => { calls.push(input); return { uri: 'file:///cache/native.txt' }; } },
     share: { share: async () => ({ activityType: 'chosen-app' }) }, directoryCache: 'CACHE'
   });
-  const facade = new Function('state', 'repository', 'sqlite', 'flush', 'backupService', 'timetableShareService', source.slice(start, end))({}, {}, {}, () => {}, {}, service);
+  const facade = new Function('state', 'repository', 'sqlite', 'flush', 'backupService', 'timetableShareService', 'hadNativeData', 'legacyPrimaryAbsent', source.slice(start, end))({}, {}, {}, () => {}, {}, service, true, false);
   assert.equal(typeof facade.shareTimetableFile, 'function');
   assert.deepEqual(await facade.shareTimetableFile({ name: '原生日志.txt', data: text, type: 'text/plain' }), { activityType: 'chosen-app' });
   assert.equal(calls[0].data, text);

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "prebuild": "node scripts/sync-public-modules.mjs && node ../web/scripts/build-imports.mjs --mobile && node ../web/scripts/build-plugins.mjs --mobile && node ../web/scripts/build-workspace.mjs --mobile",
     "build": "vite build",
     "cap:sync": "npm run build && npx cap sync",
     "android:build": "npm run cap:sync && npx cap build android",

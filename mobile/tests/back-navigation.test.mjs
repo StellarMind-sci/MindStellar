@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createBackHandler } from '../src/back-navigation.mjs';
+test('phone back prioritizes keyboard, modal and page history and serializes repeated presses',async()=>{
+ const calls=[];let transient=true,modal=true,nested=true;
+ const back=createBackHandler({dismissTransient:async()=>{if(transient){transient=false;calls.push('keyboard');return true;}return false;},getOpenModals:()=>modal?['editor']:[],closeModal:async()=>{modal=false;calls.push('modal');},navigateBack:async()=>{if(nested){nested=false;calls.push('page');return true;}return false;},exitApp:async()=>calls.push('exit')});
+ assert.deepEqual(await Promise.all([back(),back()]),['dismissed','pending']);
+ await back();await back();await back();assert.deepEqual(calls,['keyboard','modal','page','exit']);
+});
 import { readFile } from 'node:fs/promises';
 import { startChrome } from '../../web/tests/helpers/chrome-browser.mjs';
 

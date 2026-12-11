@@ -1,3 +1,4 @@
+import {validateSkillTreeBackup} from '../../web/modules/skill-tree-backup.mjs';
 export const ARRAY_COLLECTIONS = [
   'tasks', 'sessions', 'spHistory', 'events', 'sleepRecords',
   'exerciseRecords', 'keyDates', 'promptTemplates'
@@ -68,6 +69,7 @@ function normalizeWeeklyCounts(input) {
 }
 
 export function normalizeState(input, defaults = {}, now = new Date().toISOString()) {
+  if(isObject(input))validateSkillTreeBackup(input);
   const state = deepMerge(defaults, isObject(input) ? input : {});
   state.tasks = normalizeArray('tasks', state.tasks, now);
   state.sessions = normalizeArray('sessions', state.sessions, now);

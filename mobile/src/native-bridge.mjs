@@ -1,4 +1,4 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
@@ -27,6 +27,8 @@ function registerNativeBackHandler() {
     getDefaultPage: () => window.__mindstellarDefaultPage || 'timetable',
     navigate: page => window.switchPage?.(page),
     exitApp: () => App.exitApp(),
+    dismissTransient: () => window.MindStellarExperience?.navigation?.dismissTransient?.() || false,
+    navigateBack: () => window.MindStellarExperience?.navigation?.handleBack?.() || false,
   });
   App.addListener('backButton', () => backHandler())
     .catch(error => console.warn('Android 返回键监听失败', error));
@@ -49,6 +51,7 @@ export async function startNativeStorage({
   defaults,
   legacyState,
   legacyVoiceEnabled,
+  legacyPrimaryAbsent = false,
   onError = () => {}
 } = {}) {
   const legacy = normalizeState({
@@ -72,12 +75,15 @@ export async function startNativeStorage({
   }
 
   registerNativeBackHandler();
+  const localDirectory = registerPlugin('MindStellarDirectory');
+  window.__mindstellarDirectory = {request:async message => (await localDirectory.request(message)).data};
   const { sqlite, db } = await createDatabaseConnection();
   const repository = createRepository({ sqlite: db, defaults, onError });
   await repository.init();
 
   let state = await repository.loadState();
-  if (!(await repository.hasData())) {
+  const hadNativeData = await repository.hasData();
+  if (!hadNativeData) {
     await repository.replaceState(legacy);
     state = await repository.loadState();
   }
@@ -109,6 +115,7 @@ export async function startNativeStorage({
 
   return {
     mode: 'sqlite',
+    primaryWasEmpty: !hadNativeData && legacyPrimaryAbsent === true,
     state,
     settings: state.settings || {},
     saveState: snapshot => repository.saveState(snapshot),
@@ -118,6 +125,7 @@ export async function startNativeStorage({
     shareTimetablePlan: plan => timetableShareService.sharePlan(plan),
     shareTimetableImage: image => timetableShareService.shareImage(image),
     shareTimetableFile: file => timetableShareService.shareFile(file),
+    shareText: payload => Share.share({title:String(payload.title||'知星'),text:String(payload.text||''),dialogTitle:'分享文字'}),
     repository,
     sqlite
   };
