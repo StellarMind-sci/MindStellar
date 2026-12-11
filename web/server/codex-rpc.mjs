@@ -8,8 +8,8 @@ const SETTINGS = [
  'cli_auth_credentials_store = "keyring"',
  'approval_policy = "on-request"', 'approvals_reviewer = "user"',
  'sandbox_mode = "read-only"', 'web_search = "disabled"',
- 'project_doc_max_bytes = 0', 'respect_system_proxy = true',
- '[features]', 'shell_tool = false', 'unified_exec = false',
+ 'project_doc_max_bytes = 0',
+ '[features]', 'respect_system_proxy = true', 'shell_tool = false', 'unified_exec = false',
  'multi_agent = false', 'shell_snapshot = false', 'view_image = false',
  'apps = false', 'memories = false', 'plugins = false', 'remote_plugin = false'
 ].join('\n')+'\n';
@@ -32,7 +32,8 @@ export function codexFailure(error){
   'codex_request_failed';
  return new AdvisorError(code,502);
 }
-export async function createCodexRpc({home,executable='codex.exe',spawnProcess=spawn,timeoutMs=45000}){
+export async function createCodexRpc({home,executable='codex.exe',spawnProcess=spawn,timeoutMs=45000,closeTimeoutMs=2000,signal}){
+ signal?.throwIfAborted();
  home=path.resolve(home);
  await mkdir(path.join(home,'workspace'),{recursive:true,mode:0o700});
  if((await lstat(home)).isSymbolicLink()||(await lstat(path.join(home,'workspace'))).isSymbolicLink())throw new AdvisorError('codex_profile_invalid');
@@ -44,12 +45,19 @@ export async function createCodexRpc({home,executable='codex.exe',spawnProcess=s
  const child=spawnProcess(executable,['app-server','--listen','stdio://'],{
   cwd:path.join(home,'workspace'),env:codexEnvironment(home),windowsHide:true,stdio:['pipe','pipe','pipe'],shell:false
  });
- const fail=error=>{if(dead)return;dead=true;for(const item of pending.values()){clearTimeout(item.timer);item.reject(error);}pending.clear();rpc.emit('failure',error);};
+ const fail=error=>{if(dead)return;dead=true;for(const item of pending.values()){item.cleanup();item.reject(error);}pending.clear();rpc.emit('failure',error);};
  const send=message=>{if(closing||dead||!child.stdin.writable)throw new AdvisorError('codex_process_closed');child.stdin.write(JSON.stringify(message)+'\n');};
- rpc.request=(method,params={})=>new Promise((resolve,reject)=>{
+ const retire=error=>{fail(error);child.kill();};
+ rpc.request=(method,params={},options={})=>new Promise((resolve,reject)=>{
+  const signal=options.signal;
+  if(signal?.aborted){reject(new DOMException('Cancelled','AbortError'));return;}
   if(dead||closing){reject(new AdvisorError('codex_process_closed'));return;}
-  const id=++sequence,timer=setTimeout(()=>{pending.delete(id);reject(new AdvisorError('codex_request_timeout'));},timeoutMs);
-  pending.set(id,{resolve,reject,timer});try{send({id,method,params});}catch(error){clearTimeout(timer);pending.delete(id);reject(error);}
+  const id=++sequence;
+  const abort=()=>retire(new DOMException('Cancelled','AbortError'));
+  const timer=setTimeout(()=>retire(new AdvisorError('codex_request_timeout')),options.timeoutMs??timeoutMs);
+  const cleanup=()=>{clearTimeout(timer);signal?.removeEventListener('abort',abort);};
+  pending.set(id,{resolve,reject,cleanup});signal?.addEventListener('abort',abort,{once:true});
+  try{send({id,method,params});}catch(error){cleanup();pending.delete(id);reject(error);}
  });
  rpc.respond=(id,result)=>send({id,result});
  rpc.respondError=(id)=>send({id,error:{code:-32601,message:'MindStellar does not authorize this operation'}});
@@ -68,7 +76,7 @@ export async function createCodexRpc({home,executable='codex.exe',spawnProcess=s
      else if(message.method==='mcpServer/elicitation/request')rpc.respond(message.id,{action:'decline',content:null});
      else rpc.respondError(message.id);
     }else if(message.id!==undefined){
-     const item=pending.get(message.id);if(!item)continue;pending.delete(message.id);clearTimeout(item.timer);
+     const item=pending.get(message.id);if(!item)continue;pending.delete(message.id);item.cleanup();
      if(message.error)item.reject(codexFailure(message.error));else item.resolve(message.result);
     }else if(message.method)rpc.emit('notification',message.method,message.params??{});
    }catch{fail(new AdvisorError('codex_response_invalid'));child.kill();return;}
@@ -80,10 +88,10 @@ export async function createCodexRpc({home,executable='codex.exe',spawnProcess=s
  rpc.close=async()=>{
   if(closing)return;closing=true;fail(new AdvisorError('codex_process_closed'));
   if(child.exitCode!==null)return;
-  await new Promise(resolve=>{const timer=setTimeout(()=>child.kill(),2000);child.once('close',()=>{clearTimeout(timer);resolve();});child.stdin.end();});
+  await new Promise(resolve=>{const done=()=>{clearTimeout(timer);child.off('close',done);resolve();};const timer=setTimeout(()=>{child.kill();done();},closeTimeoutMs);child.once('close',done);child.stdin.end();});
  };
  Object.defineProperty(rpc,'closed',{get:()=>closing||dead});rpc.home=home;
- try{await rpc.request('initialize',{clientInfo:{name:'mindstellar_web',title:'知星 MindStellar',version:'1.0.0'},capabilities:{experimentalApi:true}});send({method:'initialized',params:{}});}
+ try{await rpc.request('initialize',{clientInfo:{name:'mindstellar_web',title:'知星 MindStellar',version:'1.0.0'},capabilities:{experimentalApi:true}},{signal});send({method:'initialized',params:{}});}
  catch(error){await rpc.close();throw error;}
  return rpc;
 }

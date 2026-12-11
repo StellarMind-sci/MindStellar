@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知星 · 读取课表页面</title><link rel="stylesheet" href="sidepanel.css"></head>
+<body class="control-window">
+<header><img src="icon128.png" alt=""><div><strong>读取课表页面</strong><small id="source"></small></div></header>
+<section id="picker" hidden><label for="target-tab">选择课表页面</label><select id="target-tab"></select><small id="target-detail" aria-live="polite"></small><div class="actions"><button id="cancel-target">取消</button><button id="use-target">使用此页</button></div></section>
+<section id="consent" aria-labelledby="consent-title" hidden><strong id="consent-title"></strong><div id="site"></div><div class="actions"><button id="once">仅本次</button><button id="always">始终允许</button><button id="deny">取消</button></div></section>
+<div id="feedback" hidden><span id="status" role="status"></span><button id="dismiss" aria-label="关闭提示" title="关闭提示"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<dialog id="confirm-action"><form method="dialog"><strong>批准这项网页操作？</strong><p id="confirm-summary"></p><div class="actions"><button value="deny">取消</button><button value="approve">批准</button></div></form></dialog>
+<script type="module" src="sidepanel.mjs"></script></body></html>

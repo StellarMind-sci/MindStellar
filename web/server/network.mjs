@@ -16,6 +16,7 @@ export async function secureProviderFetch(urlValue, options = {}) {
   const url=new URL(urlValue);
   validateEndpoint(url.origin+url.pathname);
   const local=['127.0.0.1','localhost','[::1]'].includes(url.hostname);
+  if(options.publicOnly&&local)throw new Error('endpoint_forbidden');
   const hostname=url.hostname.replace(/^\[|\]$/g,'');
   const answers=local ? [{address:hostname==='::1'?'::1':'127.0.0.1',family:hostname==='::1'?6:4}] : await lookup(hostname,{all:true});
   if(!answers.length || !local&&answers.some(x=>privateAddress(x.address)))throw new Error('endpoint_forbidden');
@@ -26,7 +27,7 @@ export async function secureProviderFetch(urlValue, options = {}) {
     const client=url.protocol==='https:'?https:http;
     const request=client.request(url,{method:options.method??'GET',headers:Object.fromEntries(headers),signal:options.signal,lookup:(_host,lookupOptions,cb)=>lookupOptions.all?cb(null,[answers[0]]):cb(null,answers[0].address,answers[0].family)},response=>{
       let size=0;
-      const bounded=new Transform({transform(chunk,encoding,callback){size+=chunk.length;callback(size>2*1024*1024?new Error('provider_response_too_large'):null,chunk);}});
+      const bounded=new Transform({transform(chunk,encoding,callback){size+=chunk.length;callback(size>(options.publicOnly?Math.min(20*1024*1024,Math.max(1,Number(options.maxResponseBytes)||2*1024*1024)):2*1024*1024)?new Error('provider_response_too_large'):null,chunk);}});
       response.on('error',()=>bounded.destroy(options.signal?.aborted?new DOMException('Cancelled','AbortError'):new Error('provider_response_failed')));
       bounded.on('close',()=>{response.destroy();request.destroy();});
       response.pipe(bounded);

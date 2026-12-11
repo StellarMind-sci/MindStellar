@@ -2,7 +2,8 @@ export async function saveTimetableFile(file,{picker,download}={}){
  try{
   if(picker){
    const extension='.'+file.filename.split('.').pop();
-   const handle=await picker({suggestedName:file.filename,types:[{description:'时间表文件',accept:{[file.blob.type]:[extension]}}]});
+   const mime=file.blob.type.split(';')[0].trim()||'application/octet-stream';
+   const handle=await picker({suggestedName:file.filename,types:[{description:'时间表文件',accept:{[mime]:[extension]}}]});
    const writable=await handle.createWritable();
    try{await writable.write(file.blob);await writable.close();}catch(error){await writable.abort?.().catch(()=>{});throw error;}
    return {status:'saved',message:'文件已保存到所选位置。'};

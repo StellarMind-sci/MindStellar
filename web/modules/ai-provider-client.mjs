@@ -145,7 +145,12 @@ export function createProviderClient({ fetch: fetcher = globalThis.fetch } = {})
       });
       // Consecutive tool results belong in one user turn.
       const merged=[];for(const m of converted){if(merged.at(-1)?.role===m.role)merged.at(-1).content.push(...m.content);else merged.push(m);}
-      url=config.baseUrl+'/messages';body={model:config.model,max_tokens:config.maxTokens,messages:merged,...(system?{system}:{}),...(definitions.length?{tools:definitions.map(t=>({name:t.name,description:t.description,input_schema:t.parameters}))}:{})};
+      let outputLimit=config.maxTokens;
+      if(outputLimit==null){
+        let modelInfo;try{modelInfo=await json(config.baseUrl+'/models/'+encodeURIComponent(config.model),{credential,protocol:config.protocol,signal});}catch(error){if(error.code==='provider_unsupported')throw new AdvisorError('model_output_limit_required');throw error;}
+        outputLimit=modelInfo.max_tokens;if(!Number.isSafeInteger(outputLimit)||outputLimit<1)throw new AdvisorError('model_output_limit_required');
+      }
+      url=config.baseUrl+'/messages';body={model:config.model,max_tokens:outputLimit,messages:merged,...(system?{system}:{}),...(definitions.length?{tools:definitions.map(t=>({name:t.name,description:t.description,input_schema:t.parameters}))}:{})};
     }else if(config.protocol==='google'){
       const callNames=new Map();for(const m of messages)for(const c of callsOf(m))callNames.set(c.id,c.name);
       const contents=messages.filter(m=>m.role!=='system').map(m=>{
@@ -155,9 +160,9 @@ export function createProviderClient({ fetch: fetcher = globalThis.fetch } = {})
         return {role:m.role==='assistant'?'model':'user',parts:parts.length?parts:[{text:' '}]};
       });
       url=`${config.baseUrl}/models/${encodeURIComponent(config.model.replace(/^models\//,''))}:generateContent`;
-      body={contents,generationConfig:{maxOutputTokens:config.maxTokens},...(system?{systemInstruction:{parts:[{text:system}]}}:{}),...(definitions.length?{tools:[{functionDeclarations:definitions}]}:{})};
+      body={contents,...(config.maxTokens!=null?{generationConfig:{maxOutputTokens:config.maxTokens}}:{}),...(system?{systemInstruction:{parts:[{text:system}]}}:{}),...(definitions.length?{tools:[{functionDeclarations:definitions}]}:{})};
     }else{
-      url=config.baseUrl+'/chat/completions';body={model:config.model,stream:false,max_completion_tokens:config.providerId==='openai'?config.maxTokens:undefined,max_tokens:config.providerId==='openai'?undefined:config.maxTokens,messages:messages.map(m=>{
+      url=config.baseUrl+'/chat/completions';body={model:config.model,stream:false,...(config.maxTokens!=null?{[config.providerId==='openai'?'max_completion_tokens':'max_tokens']:config.maxTokens}:{}),messages:messages.map(m=>{
         if(m.role==='tool')return {role:'tool',tool_call_id:m.tool_call_id??m.toolCallId,content:typeof m.content==='string'?m.content:JSON.stringify(m.content)};
         const calls=callsOf(m);return {role:m.role,content:m.content??null,...(calls.length?{tool_calls:calls.map(c=>({id:c.id,type:'function',function:{name:c.name,arguments:JSON.stringify(c.arguments)}}))}:{})};
       }),...(definitions.length?{tools:definitions.map(t=>({type:'function',function:t}))}:{})};
