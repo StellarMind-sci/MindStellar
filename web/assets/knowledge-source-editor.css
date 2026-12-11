@@ -1,0 +1,11 @@
+.knowledge-source-editor{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;display:flex;width:100%;height:100%}
+.knowledge-source-editor .knowledge-source-input{position:relative;z-index:1;flex:1;width:100%;height:100%;color:transparent!important;caret-color:var(--text,#333);background:transparent!important;resize:none}
+.knowledge-source-input::selection{background:rgba(70,130,220,.3);color:transparent}
+.knowledge-source-layer{position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;overflow:hidden;pointer-events:none;color:var(--text,#333);border:0}
+.knowledge-source-layer a{color:#2673d9;text-decoration:underline;text-decoration-thickness:1px;pointer-events:auto;cursor:pointer}
+.knowledge-link-popover{position:absolute;z-index:10;display:flex;gap:6px;width:min(300px,calc(100% - 8px));padding:7px;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--surface,#fff);box-shadow:0 6px 24px #0002}
+.knowledge-link-popover input{width:0;flex:1;min-width:0;padding:6px;border:1px solid var(--line,#ddd);border-radius:6px;color:var(--text,#333);background:var(--surface,#fff)}
+.knowledge-link-popover button{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:6px;color:var(--accent,#2673d9);background:var(--surface-2,#eef3fa);cursor:pointer}.knowledge-link-popover svg{width:20px;height:20px}
+
+.knowledge-link-card{display:inline-flex;flex-direction:column;gap:2px;padding:8px 12px;border:1px solid var(--line,#ddd);border-radius:8px;max-width:100%;overflow-wrap:anywhere}.knowledge-link-card small{font-size:12px;color:var(--muted,#777)}
+body.dark .knowledge-source-layer a{color:#81b4ff}

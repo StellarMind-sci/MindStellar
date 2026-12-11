@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "width": 1440,
+  "height": 1040,
+  "source": "Actual learning-clock page in an isolated, empty, signed-out browser profile",
+  "images": [
+    {
+      "id": "modern",
+      "name": "现代简约风",
+      "mode": "light",
+      "file": "modern-light.webp",
+      "sha256": "648767eef0d238093af242df805228793601288fd5e7bf70f3e23bd13c7a0628"
+    },
+    {
+      "id": "modern",
+      "name": "现代简约风",
+      "mode": "dark",
+      "file": "modern-dark.webp",
+      "sha256": "4e7071c405e26b1e412e1744f5a13de827d97a977fd9f9463de35b20b99f34dc"
+    },
+    {
+      "id": "leaf",
+      "name": "青苔与暖纸",
+      "mode": "light",
+      "file": "leaf-light.webp",
+      "sha256": "e7c7269192d7e4edc5fce3f9e7814a37b5e87e40dceaeccc667cb784999d2d43"
+    },
+    {
+      "id": "leaf",
+      "name": "青苔与暖纸",
+      "mode": "dark",
+      "file": "leaf-dark.webp",
+      "sha256": "6436d30c4a60e624d68566ea97e2f73876ccbd8c0e7e0a68af0a3ee4b6ac198a"
+    },
+    {
+      "id": "sky",
+      "name": "晴空",
+      "mode": "light",
+      "file": "sky-light.webp",
+      "sha256": "b42bbc4dce6bd67afa2697404e10d4b2f2755d2fc0974210d5d5c514344b23ed"
+    },
+    {
+      "id": "sky",
+      "name": "晴空",
+      "mode": "dark",
+      "file": "sky-dark.webp",
+      "sha256": "f143cc710d760855431e64b55497d1d464bda27dce46ddf418bf739aebda9e18"
+    },
+    {
+      "id": "ink",
+      "name": "墨与纸",
+      "mode": "light",
+      "file": "ink-light.webp",
+      "sha256": "2998dd760e314f417280f2f3d7b2741d0842e5ee70430e661a0fa73ad7d89925"
+    },
+    {
+      "id": "ink",
+      "name": "墨与纸",
+      "mode": "dark",
+      "file": "ink-dark.webp",
+      "sha256": "62fff84f823bec22393c30c3b4ebb6ac72f2deaf9457c3e92c31687adff5ad22"
+    },
+    {
+      "id": "clay",
+      "name": "陶土晨光",
+      "mode": "light",
+      "file": "clay-light.webp",
+      "sha256": "8d0e9b084826644937764b0547efb4980925046be1db2d1f0270fb8441073565"
+    },
+    {
+      "id": "clay",
+      "name": "陶土晨光",
+      "mode": "dark",
+      "file": "clay-dark.webp",
+      "sha256": "88c654828877cfc216b09855ac6cee157953d60f7a1ea40ecea5be56dda1ba58"
+    },
+    {
+      "id": "tidal",
+      "name": "潮汐蓝",
+      "mode": "light",
+      "file": "tidal-light.webp",
+      "sha256": "0670b9d190d40fda3be4c0d72f16314e539008692b1e922b1f648a5b61c1318e"
+    },
+    {
+      "id": "tidal",
+      "name": "潮汐蓝",
+      "mode": "dark",
+      "file": "tidal-dark.webp",
+      "sha256": "8b57c65d07717af91e25878ff82bba4bb08ce2ecd7443b66d008fe0d1eb5986b"
+    },
+    {
+      "id": "rose",
+      "name": "雾粉玫瑰",
+      "mode": "light",
+      "file": "rose-light.webp",
+      "sha256": "8dbc26ec76ba0a8c7c12e42ea30f26e1f40c93ee310eba885bf49ed045f51c8e"
+    },
+    {
+      "id": "rose",
+      "name": "雾粉玫瑰",
+      "mode": "dark",
+      "file": "rose-dark.webp",
+      "sha256": "34a38d2fb0e1c91b134ed8a4f986449bff3257caeb2da87962d982cb83cd7c32"
+    },
+    {
+      "id": "extension-forest",
+      "name": "林间",
+      "mode": "light",
+      "file": "extension-forest-light.webp",
+      "sha256": "84b5923045ae465ba4700465579b974f8abdd58c80f917a8637d8989443525d9"
+    },
+    {
+      "id": "extension-forest",
+      "name": "林间",
+      "mode": "dark",
+      "file": "extension-forest-dark.webp",
+      "sha256": "0d407fd640e68bf96017b3f9215cf74f8e8e14cb6aae5b189358a83ef916b478"
+    },
+    {
+      "id": "extension-sakura",
+      "name": "樱雪",
+      "mode": "light",
+      "file": "extension-sakura-light.webp",
+      "sha256": "78522c2e2ee93e34e9d312c5423de671216d6d44a68a9ca305a6c822afe47889"
+    },
+    {
+      "id": "extension-sakura",
+      "name": "樱雪",
+      "mode": "dark",
+      "file": "extension-sakura-dark.webp",
+      "sha256": "d010f5b570dd2d48b26716ac614113e61f6b8d3e5450bc3a33cd89c840d1da92"
+    },
+    {
+      "id": "extension-lake",
+      "name": "山湖",
+      "mode": "light",
+      "file": "extension-lake-light.webp",
+      "sha256": "7e95f6011cbbf6fc1f5da65738c685b5887c326fb8068ce2bd31cac4b1bcd032"
+    },
+    {
+      "id": "extension-lake",
+      "name": "山湖",
+      "mode": "dark",
+      "file": "extension-lake-dark.webp",
+      "sha256": "e1fa83674d9c76b2f9afb701dd367c45b2f7c8ede25e633f7ae782a4146472e9"
+    },
+    {
+      "id": "extension-paper",
+      "name": "书页",
+      "mode": "light",
+      "file": "extension-paper-light.webp",
+      "sha256": "5a8bd4f25df28d629e79c9c1e72cd426fadb4b37b983423e706d46e349b1b23b"
+    },
+    {
+      "id": "extension-paper",
+      "name": "书页",
+      "mode": "dark",
+      "file": "extension-paper-dark.webp",
+      "sha256": "9df3b6884e231e8e0fa26870ade72f32333d84feed7800311bc123385a8d4eca"
+    }
+  ],
+  "sourceSha256": "da6530b2e7c4324453488328062f626a5e9cfed29209c261cd9e20f6bcc9a163"
+}
