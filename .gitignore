@@ -3,16 +3,20 @@ node_modules/
 /tmp/
 /desktop/dist/
 /mobile/www/
+/mobile/dist/
+/mobile/tmp/
 /mobile/.toolchain/
 /mobile/android/.gradle/
 /mobile/android/build/
 /mobile/android/app/build/
 /mobile/android/app/src/main/assets/public/
+/mobile/public/mindstellar-plugins/
 
 # Local credentials, personal backups and machine settings
 .env
 .env.*
 !.env.example
+.dev.vars*
 *.dpapi
 *.keystore
 *.jks
@@ -21,8 +25,19 @@ node_modules/
 /.codex/
 /.agents/
 /.aws/
+/.serena/
+/.wrangler/
+/supabase/.temp/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Separate repository with its own history; not part of this one
+/announcement-admin/
+
 # Local browser captures and duplicate source snapshots (kept on disk)
 /.playwright-mcp/
+/.superpowers/academic-ahnu/
 /.superpowers/**/baseline/
 /.superpowers/**/root-baseline/
 
@@ -36,3 +51,7 @@ node_modules/
 /web/browser-extension/academic/
 /web/browser-extension/browser-release.json
 /web/browser-extension/study-replica.mjs
+
+# Test run output (the stray web/web copy comes from a relative-path bug)
+/web/test-results/
+/web/web/

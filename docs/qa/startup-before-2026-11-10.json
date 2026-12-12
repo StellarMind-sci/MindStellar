@@ -1,0 +1,69 @@
+{
+  "readyMs": 876.8999999985099,
+  "domContentLoadedMs": 838.5,
+  "resources": [
+    {
+      "path": "/css2",
+      "size": 0,
+      "duration": 0
+    },
+    {
+      "path": "/scripts/soft-ui-runtime.js",
+      "size": 21505,
+      "duration": 20.299999997019768
+    },
+    {
+      "path": "/scripts/page-settings-runtime.js",
+      "size": 5013,
+      "duration": 6.5
+    },
+    {
+      "path": "/scripts/timetable-management-runtime.js",
+      "size": 318845,
+      "duration": 7.100000001490116
+    },
+    {
+      "path": "/scripts/timetable-import-runtime.js",
+      "size": 4832634,
+      "duration": 97.29999999701977
+    },
+    {
+      "path": "/scripts/learning-workspace-runtime.js",
+      "size": 12989258,
+      "duration": 246.29999999701977
+    },
+    {
+      "path": "/assets/fonts/ui-sans/font.css",
+      "size": 98468,
+      "duration": 14.799999997019768
+    },
+    {
+      "path": "/assets/fonts/ui-serif/font.css",
+      "size": 1802,
+      "duration": 13.899999998509884
+    }
+  ],
+  "resourceBytes": 18267525,
+  "plugins": {
+    "knowledge-base": {
+      "status": "not-installed",
+      "version": null,
+      "enabled": false,
+      "visible": false
+    },
+    "skill-tree": {
+      "status": "not-installed",
+      "version": null,
+      "enabled": false,
+      "visible": false
+    },
+    "ai-advisor": {
+      "status": "not-installed",
+      "version": null,
+      "enabled": false,
+      "visible": false
+    }
+  },
+  "bundleBytes": 12989258,
+  "exceptions": []
+}

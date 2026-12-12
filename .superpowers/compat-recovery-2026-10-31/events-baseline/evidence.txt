@@ -1,0 +1,7 @@
+Synthetic data only; no personal diagnostic files or browser profiles accessed.
+Baseline copies captured before editing (existing dirty checkout retained).
+RED: node --test web/tests/reminders-undated.test.mjs => 4 tests, 1 passed, 3 failed: undated backup rejection; non-actionable legacy important-day wording; host accepted invalid date.
+Browser RED: node --test web/tests/reminders-undated-browser.test.mjs => 1 failed: save with empty date must commit (0 !== 1). Dedicated temporary Chrome profile. Initial sandbox attempt failed at CIM permissions, elevated rerun reached intended assertion.
+GREEN: node --test web/tests/reminders-undated.test.mjs web/tests/reminders-backup.test.mjs web/tests/reminders-domain.test.mjs => 37 passed, 0 failed.
+Browser GREEN pending root unified bundle build.
+Changed: reminders-backup permits exactly empty string dates; rejects malformed nonempty dates with Chinese correction guidance. reminders-ui allows empty date input and save; keeps missing-date reminder button disabled. Host saveKeyDates rejects invalid calendar dates before commit. Protocol keyDates / important-day unchanged. Existing strict parseDate reused by module validation; no shared helper edits necessary.

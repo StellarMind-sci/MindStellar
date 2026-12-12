@@ -1,0 +1,944 @@
+{
+  "schema": "mindstellar.academic.capture.v2",
+  "adapterId": "eams-course-table",
+  "adapterVersion": "1.0.0",
+  "schoolId": "ahnu",
+  "source": {
+    "origin": "https://jw.ahnu.edu.cn",
+    "accountKey": "sample-account",
+    "semesterId": "301",
+    "capturedAt": "2026-11-02T00:00:00.000Z"
+  },
+  "semester": {
+    "id": "301",
+    "name": "2026-2027-1",
+    "startDate": "2026-08-31",
+    "endDate": "2027-01-17"
+  },
+  "activities": [
+    {
+      "lessonId": 115,
+      "courseName": "大学物理",
+      "weekIndexes": [
+        5
+      ],
+      "room": "2号楼2020202*",
+      "campus": "花津校区",
+      "weekday": 1,
+      "startUnit": 11,
+      "endUnit": 12,
+      "startTime": "1900",
+      "endTime": "2035",
+      "teachers": [
+        "教师1"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 114,
+      "courseName": "概率论与数理统计",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "1号楼2010506*",
+      "campus": "花津校区",
+      "weekday": 2,
+      "startUnit": 6,
+      "endUnit": 8,
+      "startTime": "1400",
+      "endTime": "1625",
+      "teachers": [
+        "教师2"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 108,
+      "courseName": "数据结构实验",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "学苑南楼2号楼201",
+      "campus": "花津校区",
+      "weekday": 5,
+      "startUnit": 1,
+      "endUnit": 2,
+      "startTime": "800",
+      "endTime": "935",
+      "teachers": [
+        "教师3"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 105,
+      "courseName": "数据结构*",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "3号楼2030202",
+      "campus": "花津校区",
+      "weekday": 5,
+      "startUnit": 3,
+      "endUnit": 4,
+      "startTime": "950",
+      "endTime": "1125",
+      "teachers": [
+        "教师4"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 104,
+      "courseName": "程序设计基础",
+      "weekIndexes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "3号楼2030505",
+      "campus": "花津校区",
+      "weekday": 1,
+      "startUnit": 3,
+      "endUnit": 4,
+      "startTime": "950",
+      "endTime": "1125",
+      "teachers": [
+        "教师5"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 109,
+      "courseName": "大学英语（Ⅲ）",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "7号楼2070205*",
+      "campus": "花津校区",
+      "weekday": 2,
+      "startUnit": 1,
+      "endUnit": 2,
+      "startTime": "800",
+      "endTime": "935",
+      "teachers": [
+        "教师6"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 115,
+      "courseName": "大学物理",
+      "weekIndexes": [
+        16,
+        1,
+        17,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "room": "3号楼2030203",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 3,
+      "endUnit": 5,
+      "startTime": "950",
+      "endTime": "1215",
+      "teachers": [
+        "教师1"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 106,
+      "courseName": "大学体育（Ⅲ）",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "花津校区体育馆",
+      "campus": "花津校区",
+      "weekday": 2,
+      "startUnit": 3,
+      "endUnit": 4,
+      "startTime": "950",
+      "endTime": "1125",
+      "teachers": [
+        "教师7"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 111,
+      "courseName": "计算机组成原理",
+      "weekIndexes": [
+        1,
+        17,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "room": "学苑南楼2号楼202",
+      "campus": "花津校区",
+      "weekday": 1,
+      "startUnit": 1,
+      "endUnit": 2,
+      "startTime": "800",
+      "endTime": "935",
+      "teachers": [
+        "教师8"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 100,
+      "courseName": "认知实习",
+      "weekIndexes": [
+        1
+      ],
+      "room": null,
+      "campus": null,
+      "weekday": 6,
+      "startUnit": 11,
+      "endUnit": 12,
+      "startTime": "1900",
+      "endTime": "2035",
+      "teachers": [
+        "教师9"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 104,
+      "courseName": "程序设计基础",
+      "weekIndexes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "3号楼2030505",
+      "campus": "花津校区",
+      "weekday": 5,
+      "startUnit": 1,
+      "endUnit": 2,
+      "startTime": "800",
+      "endTime": "935",
+      "teachers": [
+        "教师5"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 102,
+      "courseName": "线性代数",
+      "weekIndexes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "1号楼2010506*",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 1,
+      "endUnit": 2,
+      "startTime": "800",
+      "endTime": "935",
+      "teachers": [
+        "教师10"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 111,
+      "courseName": "计算机组成原理",
+      "weekIndexes": [
+        16,
+        1,
+        17,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "room": "3号楼2030203",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 1,
+      "endUnit": 2,
+      "startTime": "800",
+      "endTime": "935",
+      "teachers": [
+        "教师8"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 115,
+      "courseName": "大学物理",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "3号楼2030203",
+      "campus": "花津校区",
+      "weekday": 3,
+      "startUnit": 1,
+      "endUnit": 2,
+      "startTime": "800",
+      "endTime": "935",
+      "teachers": [
+        "教师1"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 102,
+      "courseName": "线性代数",
+      "weekIndexes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "1号楼2010506*",
+      "campus": "花津校区",
+      "weekday": 2,
+      "startUnit": 3,
+      "endUnit": 4,
+      "startTime": "950",
+      "endTime": "1125",
+      "teachers": [
+        "教师10"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 107,
+      "courseName": "中国近现代史纲要",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "3号楼2030503",
+      "campus": "花津校区",
+      "weekday": 1,
+      "startUnit": 6,
+      "endUnit": 8,
+      "startTime": "1400",
+      "endTime": "1625",
+      "teachers": [
+        "教师11"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 110,
+      "courseName": "形势与政策（Ⅲ）",
+      "weekIndexes": [
+        7,
+        8,
+        9
+      ],
+      "room": "3号楼2030503",
+      "campus": "花津校区",
+      "weekday": 2,
+      "startUnit": 9,
+      "endUnit": 10,
+      "startTime": "1640",
+      "endTime": "1815",
+      "teachers": [
+        "教师12"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 105,
+      "courseName": "数据结构*",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "3号楼2030202",
+      "campus": "花津校区",
+      "weekday": 3,
+      "startUnit": 3,
+      "endUnit": 4,
+      "startTime": "950",
+      "endTime": "1125",
+      "teachers": [
+        "教师4"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 112,
+      "courseName": "离散数学II",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "room": "3号楼2030203",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 6,
+      "endUnit": 7,
+      "startTime": "1400",
+      "endTime": "1535",
+      "teachers": [
+        "教师13"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 111,
+      "courseName": "计算机组成原理",
+      "weekIndexes": [
+        16,
+        1,
+        17,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "room": "2号楼2020202*",
+      "campus": "花津校区",
+      "weekday": 1,
+      "startUnit": 3,
+      "endUnit": 5,
+      "startTime": "950",
+      "endTime": "1215",
+      "teachers": [
+        "教师8"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 113,
+      "courseName": "大学生职业生涯规划与就业指导（II）",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "room": "3号楼2030503",
+      "campus": "花津校区",
+      "weekday": 2,
+      "startUnit": 9,
+      "endUnit": 10,
+      "startTime": "1640",
+      "endTime": "1815",
+      "teachers": [
+        "教师14"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 115,
+      "courseName": "大学物理",
+      "weekIndexes": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "room": "生态与环境学院实验楼401",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 3,
+      "endUnit": 5,
+      "startTime": "950",
+      "endTime": "1215",
+      "teachers": [
+        "教师15"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 101,
+      "courseName": "程序设计实践",
+      "weekIndexes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "room": null,
+      "campus": null,
+      "weekday": 7,
+      "startUnit": 1,
+      "endUnit": 9,
+      "startTime": "800",
+      "endTime": "1725",
+      "teachers": [
+        "教师5"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 115,
+      "courseName": "大学物理",
+      "weekIndexes": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "room": "生态与环境学院实验楼404",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 3,
+      "endUnit": 5,
+      "startTime": "950",
+      "endTime": "1215",
+      "teachers": [
+        "教师1"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 115,
+      "courseName": "大学物理",
+      "weekIndexes": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "room": "生态与环境学院实验楼415",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 3,
+      "endUnit": 5,
+      "startTime": "950",
+      "endTime": "1215",
+      "teachers": [
+        "教师16"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 104,
+      "courseName": "程序设计基础",
+      "weekIndexes": [
+        16,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "room": "6号楼2060103",
+      "campus": "花津校区",
+      "weekday": 5,
+      "startUnit": 3,
+      "endUnit": 4,
+      "startTime": "950",
+      "endTime": "1125",
+      "teachers": [
+        "教师5"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 115,
+      "courseName": "大学物理",
+      "weekIndexes": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "room": "生态与环境学院实验楼422",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 3,
+      "endUnit": 5,
+      "startTime": "950",
+      "endTime": "1215",
+      "teachers": [
+        "教师17"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 103,
+      "courseName": "计算机导论",
+      "weekIndexes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "room": "2号楼2020505*",
+      "campus": "花津校区",
+      "weekday": 1,
+      "startUnit": 3,
+      "endUnit": 4,
+      "startTime": "950",
+      "endTime": "1125",
+      "teachers": [
+        "教师18"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    },
+    {
+      "lessonId": 115,
+      "courseName": "大学物理",
+      "weekIndexes": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "room": "生态与环境学院实验楼420",
+      "campus": "花津校区",
+      "weekday": 4,
+      "startUnit": 3,
+      "endUnit": 5,
+      "startTime": "950",
+      "endTime": "1215",
+      "teachers": [
+        "教师19"
+      ],
+      "lessonName": "示例教学班",
+      "lessonRemark": null
+    }
+  ],
+  "periods": [
+    {
+      "index": 1,
+      "startTime": 800,
+      "endTime": 845
+    },
+    {
+      "index": 2,
+      "startTime": 850,
+      "endTime": 935
+    },
+    {
+      "index": 3,
+      "startTime": 950,
+      "endTime": 1035
+    },
+    {
+      "index": 4,
+      "startTime": 1040,
+      "endTime": 1125
+    },
+    {
+      "index": 5,
+      "startTime": 1130,
+      "endTime": 1215
+    },
+    {
+      "index": 6,
+      "startTime": 1400,
+      "endTime": 1445
+    },
+    {
+      "index": 7,
+      "startTime": 1450,
+      "endTime": 1535
+    },
+    {
+      "index": 8,
+      "startTime": 1540,
+      "endTime": 1625
+    },
+    {
+      "index": 9,
+      "startTime": 1640,
+      "endTime": 1725
+    },
+    {
+      "index": 10,
+      "startTime": 1730,
+      "endTime": 1815
+    },
+    {
+      "index": 11,
+      "startTime": 1900,
+      "endTime": 1945
+    },
+    {
+      "index": 12,
+      "startTime": 1950,
+      "endTime": 2035
+    },
+    {
+      "index": 13,
+      "startTime": 2040,
+      "endTime": 2125
+    }
+  ],
+  "lessonIds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "attendance": [
+    102,
+    103,
+    104
+  ]
+}

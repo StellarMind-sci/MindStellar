@@ -1,3 +1,5 @@
+import {buildSync} from '../node_modules/esbuild/lib/main.js';
+import {fileURLToPath as moduleFilePath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -37,7 +39,7 @@ async function openReportHarness(state = {}) {
   try {
     await b.run(`document.open();document.write('<!doctype html><html><head></head><body></body></html>');document.close();`);
     await b.run(`document.head.innerHTML='<meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}</style>';document.body.innerHTML='<select id="report-period"><option value="week">周</option><option value="day">日</option></select><input id="report-anchor" value="2026-10-06"><div id="report-render-area"></div>';`);
-    await b.run(`(async()=>{window.reportState=${JSON.stringify(state)};const m=await import(URL.createObjectURL(new Blob([${JSON.stringify(readFileSync(moduleURL, 'utf8'))}],{type:'text/javascript'})));const icons=await import(URL.createObjectURL(new Blob([${JSON.stringify(readFileSync(new URL('../modules/experience-ui.mjs', import.meta.url), 'utf8'))}],{type:'text/javascript'})));window.r=m.initializeReportExperience({getState:()=>reportState,today:()=> '2026-10-06',icon:icons.experienceIcon});r.render()})()`);
+    await b.run(`(async()=>{window.reportState=${JSON.stringify(state)};const m=await import(URL.createObjectURL(new Blob([${JSON.stringify(buildSync({entryPoints:[moduleFilePath(new URL('../modules/report-experience.mjs',import.meta.url))],bundle:true,write:false,format:'esm'}).outputFiles[0].text)}],{type:'text/javascript'})));const icons=await import(URL.createObjectURL(new Blob([${JSON.stringify(readFileSync(new URL('../modules/experience-ui.mjs', import.meta.url), 'utf8'))}],{type:'text/javascript'})));window.r=m.initializeReportExperience({getState:()=>reportState,today:()=> '2026-10-06',icon:icons.experienceIcon});r.render()})()`);
     return b;
   } catch (error) { await b.close(); throw error; }
 }
@@ -175,7 +177,7 @@ test('hidden report refresh reads replacement state; legacy template shape and u
   fn('initializeReportExperience'); const b = await startChrome();
   try {
     await b.run(`document.body.innerHTML='<select id="report-period"><option value="day">日</option></select><input id="report-anchor" value="2026-10-06"><div id="report-render-area" hidden></div>';`);
-    await b.run(`(async()=>{window.state=${JSON.stringify(fixture())};window.scoreCalls=0;const m=await import(URL.createObjectURL(new Blob([${JSON.stringify(readFileSync(moduleURL, 'utf8'))}],{type:'text/javascript'})));window.r=m.initializeReportExperience({getState:()=>state,today:()=> '2026-10-06',score:()=>{scoreCalls++;return 15},buildPrompt:(period,range,cur,prv)=>{window.promptShape={period,start:range.start,days:cur.days.size,hours:cur.totalHours.toFixed(1),focus:cur.avgFocus.toFixed(1),sleep:cur.avgSleep.toFixed(1),subjects:Object.keys(cur.subjectMap),tasks:cur.tasksDone.length,previous:prv.totalHours.toFixed(1)};return '我的复盘模板'}});r.render();})()`);
+    await b.run(`(async()=>{window.state=${JSON.stringify(fixture())};window.scoreCalls=0;const m=await import(URL.createObjectURL(new Blob([${JSON.stringify(buildSync({entryPoints:[moduleFilePath(new URL('../modules/report-experience.mjs',import.meta.url))],bundle:true,write:false,format:'esm'}).outputFiles[0].text)}],{type:'text/javascript'})));window.r=m.initializeReportExperience({getState:()=>state,today:()=> '2026-10-06',score:()=>{scoreCalls++;return 15},buildPrompt:(period,range,cur,prv)=>{window.promptShape={period,start:range.start,days:cur.days.size,hours:cur.totalHours.toFixed(1),focus:cur.avgFocus.toFixed(1),sleep:cur.avgSleep.toFixed(1),subjects:Object.keys(cur.subjectMap),tasks:cur.tasksDone.length,previous:prv.totalHours.toFixed(1)};return '我的复盘模板'}});r.render();})()`);
     assert.ok(await b.run('r.getText().includes("有进步")'));
     await b.run('state={...state,dayRecords:{"2026-10-06":{aiScore:23,aiScoreNote:"刚刚更新的批注"}}};r.render();document.getElementById("report-render-area").hidden=false');
     assert.ok(await b.run('document.getElementById("report-export-area").textContent.includes("刚刚更新的批注")'));
@@ -195,7 +197,7 @@ test('real DOM renders current data safely, preserves export root and scopes sty
   const b = await startChrome();
   try {
     await b.run(`document.head.innerHTML='<meta name="viewport" content="width=device-width, initial-scale=1">';document.body.innerHTML='<button id="launch">AI</button><select id="report-period"><option value="week">周</option><option value="day">日</option></select><input id="report-anchor" type="date" value="2026-10-06"><div id="report-render-area"></div><button id="outside">外部按钮</button>';`);
-    await b.run(`(async()=>{window.fixture=${JSON.stringify(fixture())}; window.toasts=[]; window.api={getState:()=>window.fixture,today:()=> '2026-10-06',commit:()=>{throw Error('report must be read-only')},toast:x=>toasts.push(x),advisor:{isInstalled:async()=>true,annotate:async ref=>{window.scoreRange=ref.range},reference:async ref=>{window.referenced=ref}}}; window.module=await import(URL.createObjectURL(new Blob([${JSON.stringify(readFileSync(moduleURL, 'utf8'))}],{type:'text/javascript'})));window.report=window.module.initializeReportExperience(api);window.report.render();})()`);
+    await b.run(`(async()=>{window.fixture=${JSON.stringify(fixture())}; window.toasts=[]; window.api={getState:()=>window.fixture,today:()=> '2026-10-06',commit:()=>{throw Error('report must be read-only')},toast:x=>toasts.push(x),advisor:{isInstalled:async()=>true,annotate:async ref=>{window.scoreRange=ref.range},reference:async ref=>{window.referenced=ref}}}; window.module=await import(URL.createObjectURL(new Blob([${JSON.stringify(buildSync({entryPoints:[moduleFilePath(new URL('../modules/report-experience.mjs',import.meta.url))],bundle:true,write:false,format:'esm'}).outputFiles[0].text)}],{type:'text/javascript'})));window.report=window.module.initializeReportExperience(api);window.report.render();})()`);
     assert.equal(await b.run('document.querySelectorAll("#report-export-area").length'), 1);
     assert.equal(await b.run('document.querySelectorAll("#report-export-area script,#report-export-area img,#report-export-area svg[onload]").length'), 0);
     assert.ok(await b.run('document.querySelector("#report-export-area").textContent.includes("需要休息")'));

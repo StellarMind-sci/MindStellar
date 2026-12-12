@@ -1,0 +1,63 @@
+{
+  "matrix": [
+    {
+      "name": "desktop-light",
+      "width": 1280,
+      "scroll": 1280,
+      "x": 960,
+      "right": 1280,
+      "font": "17.5px",
+      "bg": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "desktop-dark",
+      "width": 1280,
+      "scroll": 1280,
+      "x": 960,
+      "right": 1280,
+      "font": "17.5px",
+      "bg": "rgb(33, 34, 36)"
+    },
+    {
+      "name": "narrow-light",
+      "width": 390,
+      "scroll": 390,
+      "x": 50,
+      "right": 390,
+      "font": "17.5px",
+      "bg": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "narrow-dark",
+      "width": 390,
+      "scroll": 390,
+      "x": 50,
+      "right": 390,
+      "font": "17.5px",
+      "bg": "rgb(33, 34, 36)"
+    },
+    {
+      "name": "desktop-large",
+      "width": 1280,
+      "scroll": 1280,
+      "x": 960,
+      "right": 1280,
+      "font": "26.25px",
+      "bg": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "narrow-large",
+      "width": 390,
+      "scroll": 390,
+      "x": 50,
+      "right": 390,
+      "font": "26.25px",
+      "bg": "rgb(255, 255, 255)"
+    }
+  ],
+  "nodes": 233,
+  "custom": 9,
+  "history": 46,
+  "sp": 58,
+  "backup": "E:\\Projects\\知星MindStellar\\.superpowers\\compat-recovery-2026-10-31\\browser-downloads\\mindstellar-backup-2026-11-25.json"
+}

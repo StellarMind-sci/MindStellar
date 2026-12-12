@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {startWebServer} from '../server/main.mjs';
+import {startChrome} from './helpers/chrome-browser.mjs';
+
+test('approved sidebar and free/rest timer persist real actions across pages and reload', {timeout:120000},async t=>{
+ let saved=null;const server=await startWebServer({port:0,knowledgeFilesystem:false,localDirectory:false,auth:{status:async()=>({status:'disconnected',accounts:[]}),close:async()=>{}},vault:{load:async()=>saved,save:async v=>{saved=structuredClone(v);}}});t.after(()=>server.close());
+ const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});await b.call('Page.navigate',{url:server.entryUrl});
+ await b.waitFor('!!window.MindStellarExperience?.timer && !!document.querySelector("#workspace-sidebar")','new timer and sidebar loaded');
+ assert.equal(await b.run('document.querySelectorAll(".topbar .status-bar").length'),0);
+ await b.click('[data-nav-page="learning-clock"]');await b.waitFor('document.querySelector("#page-learning-clock").classList.contains("active")');
+ await b.screenshot(new URL('../../tmp/navigation-study-desktop.png',import.meta.url));
+ await b.click('[data-mode="free"]');assert.equal(await b.run('document.querySelector("#pomo-timer").textContent'),'00:00');
+ await b.click('#pomo-start');await b.waitFor('MindStellarExperience.timer.snapshot().running');await b.click('#pomo-pause');
+ assert.equal(await b.run('MindStellarExperience.timer.snapshot().running'),false);
+ await b.click('#pomo-stop');await b.waitFor('document.querySelector("#toast").textContent.includes("不足 15 分钟")');
+ assert.equal(await b.run('__mindstellarExperienceApi.getState().sessions.length'),0);
+ await b.click('[data-study-kind="rest"]');await b.click('#btn-custom');await b.fill('#custom-duration-input','7');await b.run('confirmCustomDuration()');
+ await b.waitFor('MindStellarExperience.timer.snapshot().mode==="break-custom"');assert.equal(await b.run('document.querySelector("#pomo-timer").textContent'),'07:00');
+ await b.click('[data-nav-action="expand"]');await b.waitFor('document.querySelector("#workspace-extension-items").hidden');
+ await b.run('window.beforeNavigationReload=true');await b.call('Page.reload');await b.waitFor('!window.beforeNavigationReload && !!window.MindStellarExperience?.timer && document.querySelector("#workspace-extension-items")?.hidden && !!document.querySelector("[data-nav-page=learning-clock]")');
+ await b.click('[data-nav-page="learning-clock"]');await b.click('[data-study-kind="rest"]');await b.click('#btn-custom');assert.equal(await b.run('document.querySelector("#custom-duration-input").value'),'7');await b.run('closeModal("custom-duration-modal")');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ await b.run('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');await b.click('.workspace-mobile-menu');
+ await b.screenshot(new URL('../../tmp/navigation-drawer-narrow.png',import.meta.url));
+ assert.equal(await b.run('document.querySelector("#workspace-sidebar").getAttribute("aria-modal")'),'true');
+ await b.click('[data-nav-page="report"]');await b.waitFor('!document.querySelector("#workspace-sidebar").classList.contains("is-open")');
+ assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth+1'),true);
+ assert.deepEqual(b.exceptions,[]);
+});

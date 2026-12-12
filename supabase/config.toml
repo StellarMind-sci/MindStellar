@@ -1,0 +1,2 @@
+[functions.account-service]
+verify_jwt = false

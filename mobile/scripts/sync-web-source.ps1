@@ -6,6 +6,8 @@ param(
   [string]$ExpectedSourceHash
 )
 
+$ErrorActionPreference = 'Stop'
+
 $sourceResolved = [System.IO.Path]::GetFullPath($SourcePath)
 $destinationResolved = [System.IO.Path]::GetFullPath($DestinationPath)
 if (!(Test-Path -LiteralPath $sourceResolved -PathType Leaf)) { throw "网页源文件不存在：$sourceResolved" }
@@ -60,11 +62,15 @@ $destinationScripts = Join-Path (Split-Path -Parent $destinationDirectory) 'publ
 New-Item -ItemType Directory -Force -Path $destinationScripts | Out-Null
 Get-ChildItem -LiteralPath $sourceScripts -Filter '*.js' -File | Copy-Item -Destination $destinationScripts -Force
 
-$sourceVendor = Join-Path (Split-Path -Parent $sourceResolved) 'assets\vendor'
-$destinationVendor = Join-Path (Split-Path -Parent $destinationDirectory) 'public\assets\vendor'
-New-Item -ItemType Directory -Force -Path $destinationVendor | Out-Null
-# Copy the original asset bytes and sources.json provenance without rewriting either.
-Get-ChildItem -LiteralPath $sourceVendor -Force -ErrorAction Stop | Copy-Item -Destination $destinationVendor -Recurse -Force -ErrorAction Stop
+# Official packages are installed from a separate catalog, not the main bundle.
+$sourcePlugins = Join-Path (Split-Path -Parent $sourceResolved) 'plugins'
+$destinationPlugins = Join-Path $publicRoot 'plugins'
+New-Item -ItemType Directory -Force -Path $destinationPlugins | Out-Null
+if (Test-Path -LiteralPath $sourcePlugins -PathType Container) {
+  Get-ChildItem -LiteralPath $sourcePlugins -Filter '*.mindplugin' -File | Copy-Item -Destination $destinationPlugins -Force
+}
+
+# assets/vendor was already copied above with the complete assets tree.
 
 $sourceKnowledge = Join-Path (Split-Path -Parent $sourceResolved) 'knowledge-base.html'
 if (Test-Path -LiteralPath $sourceKnowledge -PathType Leaf) {

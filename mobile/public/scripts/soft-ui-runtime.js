@@ -127,6 +127,7 @@ input:focus, select:focus, textarea:focus { background:var(--bg-card) !important
   grid-template-columns:222px minmax(0,1fr) !important;
   overflow:hidden;
 }
+body.has-workspace-navigation .settings-workspace { grid-template-columns:minmax(0,1fr) !important; }
 .settings-sidebar { background:var(--bg-soft,var(--bg-card)) !important; border-right:0 !important; padding:20px 14px !important; }
 .settings-section-nav { gap:5px !important; }
 .settings-section-nav button {

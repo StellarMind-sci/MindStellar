@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.mindstellar.study',
-  appName: 'MindStellar',
+  appName: '知星 MindStellar',
   webDir: 'www',
   server: {
     androidScheme: 'https'

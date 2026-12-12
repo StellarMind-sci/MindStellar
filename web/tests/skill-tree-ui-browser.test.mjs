@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 import {startWebServer} from '../server/main.mjs';
 import {startChrome} from './helpers/chrome-browser.mjs';
+const TEST_TEMPLATE={"id":"test-learning","title":"测试学习","domains":[{"id":"basics","title":"基础"}],"nodes":[{"id":"understand","domainId":"basics","title":"理解基础","targetMinutes":600,"prerequisites":[],"position":{"x":80,"y":80}},{"id":"practice","domainId":"basics","title":"独立实践","targetMinutes":1200,"prerequisites":[{"nodeId":"understand","threshold":100}],"position":{"x":340,"y":80}}],"routes":[]};
 
 test('skill graph edits persist, cycles reject, recoverable archives, templates, study and viewport remain usable', {timeout:180000}, async t => {
  const server=await startWebServer({knowledgeFilesystem:false,port:0,auth:{status:async()=>({status:'disconnected',accounts:[]}),close:async()=>{}},provider:{},vault:{load:async()=>null,save:async()=>{},clear:async()=>{}}});
@@ -22,7 +23,9 @@ test('skill graph edits persist, cycles reject, recoverable archives, templates,
  window.fixtureState=realHost.getState();window.failSave=false;
  window.fixtureApi={getState:()=>realHost.getState(),commit:async(fn,options={})=>{if(failSave)return false;const result=await realHost.commit(fn,options);fixtureState=realHost.getState();return result;}};
  window.svc=createSkillTreeService(fixtureApi);await svc.initialize();
- await svc.dispatch({type:'template.apply',templateId:'builtin-learning',mode:'new'});
+ await realHost.commit(d=>{d.skillTree.templates.push(${JSON.stringify(TEST_TEMPLATE)});});
+ await svc.dispatch({type:'template.apply',templateId:'test-learning',mode:'new'});
+ await realHost.commit(d=>{d.skillTree.templates=[];});
  window.first=fixtureState.skillTree.nodes[0].id;window.second=fixtureState.skillTree.nodes[1].id;
  const ui=await import('./modules/skill-tree-ui.mjs');
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-tree'));document.querySelector('#page-tree').replaceChildren();
@@ -52,7 +55,7 @@ test('skill graph edits persist, cycles reject, recoverable archives, templates,
  await b.click('[data-restore="node"]');
  await b.waitFor('!fixtureState.skillTree.nodes[0].archived');
  await b.click('[data-action="close-dialog"]');
- await b.click('[data-action="templates"]');
+ await b.click('[data-action="templates"]');await b.click('[data-action=course-plans]');
  await b.click('[data-action="save-template"]');
  await b.fill('[name="title"]','我的模板');
  await b.click('[data-action="save-form"]');
@@ -95,7 +98,7 @@ test('skill graph edits persist, cycles reject, recoverable archives, templates,
  await b.click('[data-action=current]');
  const rect=await b.run('(()=>{const r=document.querySelector(`[data-skill-node="${first}"]`).getBoundingClientRect();return {x:r.x+30,y:r.y+20}})()');
  for(const [type,x,y,buttons] of [['mousePressed',rect.x,rect.y,1],['mouseMoved',rect.x+35,rect.y+25,1],['mouseReleased',rect.x+35,rect.y+25,0]])await b.call('Input.dispatchMouseEvent',{type,x,y,button:type==='mouseMoved'?'none':'left',buttons,clickCount:1});
- await b.waitFor('fixtureState.skillTree.nodes[0].position.x===155');
+ await b.waitFor("fixtureState.skillTree.viewState.layouts['tree:'+fixtureState.skillTree.activeTreeId][first].x===155");
  await b.run('document.querySelector(`[data-connect="${second}"]`).click();document.querySelector(`[data-skill-node="${first}"]`).click()');
  await b.waitFor('document.querySelector(".skill-status").textContent.includes("环路")');
  await b.click('[data-action=manage]');
@@ -150,7 +153,10 @@ test('skill graph edits persist, cycles reject, recoverable archives, templates,
  await b.run(`(async()=>{const {createSkillTreeService}=await import('./modules/skill-tree-service.mjs');const {initializeSkillTreeUI}=await import('./modules/skill-tree-ui.mjs');const api=__mindstellarExperienceApi;const service=createSkillTreeService(api);await service.initialize();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-tree'));window.reopened=initializeSkillTreeUI(api,{service});reopened.render();reopened.openNode(api.getState().skillTree.nodes[0].id);})()`);
  assert.equal(await b.run('document.querySelector(".skill-detail h3").textContent'),'基础能力');
  await b.run(`(async()=>{reopened.destroy();const {createSkillTreeService}=await import('./modules/skill-tree-service.mjs');const {initializeSkillTreeUI}=await import('./modules/skill-tree-ui.mjs');const api=__mindstellarExperienceApi;await api.commit(d=>{delete d.skillTree;d.skillProgress={};});window.legacyService=createSkillTreeService(api,{legacyTreeData:SKILL_TREE_DATA});await legacyService.initialize();window.legacyUI=initializeSkillTreeUI(api,{service:legacyService});legacyUI.render();})()`);
- assert.equal(await b.run('document.querySelectorAll("[data-skill-node]").length'),92);
+ await b.run("legacyService.dispatch({type:'view.update',patch:{currentRouteId:null,currentDomainId:null}})");
+ const actualNodes=await b.run('[...document.querySelectorAll("[data-skill-node]")].map(n=>n.dataset.skillNode).sort()');
+ const activeNodes=await b.run('(()=>{const d=legacyService.readSnapshot().data;return d.nodes.filter(n=>n.treeId===d.activeTreeId&&!n.archived&&!d.domains.find(g=>g.id===n.domainId)?.archived).map(n=>n.id).sort()})()');
+ assert.ok(activeNodes.length>20,'a complete active curriculum remains rendered after retiring the legacy tree');assert.deepEqual(actualNodes,activeNodes);
  await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:true});
  await b.run('document.documentElement.style.setProperty("--appearance-font-scale","1")');
  await b.click('[data-action=fit]');
@@ -159,7 +165,7 @@ test('skill graph edits persist, cycles reject, recoverable archives, templates,
  assert.ok(await b.run('(()=>{const r=document.querySelector(".skill-detail").getBoundingClientRect();return r.width<=innerWidth&&r.left>=0})()'));
  await b.screenshot(fileURLToPath(new URL('../test-results/skill-tree-legacy-detail.png',import.meta.url)));
  // Damaged migration requires explicit repair and then a distinct restore.
- await b.run(`(async()=>{legacyUI.destroy();await __mindstellarExperienceApi.commit(d=>{delete d.skillTree;d.skillProgress={};});const {createSkillTreeService}=await import('./modules/skill-tree-service.mjs');const {initializeSkillTreeUI}=await import('./modules/skill-tree-ui.mjs');window.repairService=createSkillTreeService(__mindstellarExperienceApi,{legacyTreeData:{nodes:[{id:'broken-a',name:'旧能力甲',hours:1,prereqs:['broken-b']},{id:'broken-b',name:'旧能力乙',hours:1,prereqs:['broken-a']}]}});await repairService.initialize();window.repairUI=initializeSkillTreeUI(__mindstellarExperienceApi,{service:repairService});repairUI.render();})()`);
+ await b.run(`(async()=>{legacyUI.destroy();await __mindstellarExperienceApi.commit(d=>{delete d.skillTree;d.skillProgress={};});const {createSkillTreeService}=await import('./modules/skill-tree-service.mjs');const {initializeSkillTreeUI}=await import('./modules/skill-tree-ui.mjs');const broken={nodes:[{id:'broken-a',name:'旧能力甲',hours:1,prereqs:['broken-b']},{id:'broken-b',name:'旧能力乙',hours:1,prereqs:['broken-a']}]};const {migrateSkillTreeState}=await import('./modules/skill-tree-domain.mjs');await __mindstellarExperienceApi.commit(d=>{migrateSkillTreeState(d,broken);d.skillTree.migration.version=2;});window.repairService=createSkillTreeService(__mindstellarExperienceApi,{legacyTreeData:broken});await repairService.initialize();await __mindstellarExperienceApi.commit(d=>{d.skillTree.templates.push(${JSON.stringify(TEST_TEMPLATE)});});window.repairUI=initializeSkillTreeUI(__mindstellarExperienceApi,{service:repairService});repairUI.render();})()`);
  await b.click('[data-action=edit-mode]');
  await b.click('[data-action=manage]');
  assert.ok(await b.run('document.querySelector(".skill-dialog").textContent.includes("原前置")'));
@@ -181,17 +187,17 @@ test('skill graph edits persist, cycles reject, recoverable archives, templates,
  await b.waitFor('__mindstellarExperienceApi.getState().skillTree.trees.length===2');
  await b.click('[data-action=manage]');
  await b.click('[data-restore=tree]');
- await b.waitFor('document.querySelector(".skill-dialog [role=alert]").textContent.includes("归档")');
- assert.equal(await b.run('__mindstellarExperienceApi.getState().skillTree.trees[0].archived'),true);
+ await b.waitFor('!__mindstellarExperienceApi.getState().skillTree.trees[0].archived');
+ assert.equal(await b.run('__mindstellarExperienceApi.getState().skillTree.trees.filter(t=>!t.archived).length'),2);
  await b.click('[data-action=close-dialog]');
- await b.click('[data-action=templates]');
- await b.click('[data-template=builtin-learning]');
+ await b.click('[data-action=templates]');await b.click('[data-action=course-plans]');
+ await b.click('[data-template=test-learning]');
  await b.waitFor('__mindstellarExperienceApi.getState().skillTree.nodes.length===4');
  await b.run('repairUI.openNode(__mindstellarExperienceApi.getState().skillTree.nodes[2].id)');
  await b.click('[data-action=edit-node]');
  await b.screenshot(fileURLToPath(new URL('../test-results/skill-tree-mobile-editor.png',import.meta.url)));
  await b.click('[data-action=cancel-form]');
- t.diagnostic('All UI behavior assertions, actual host commit/reload, 92-node navigation, repair/restore and lifecycle conflict checks completed.');
+ t.diagnostic('All UI behavior assertions, actual host commit/reload, complete active curriculum navigation, isolated repair/restore and lifecycle conflict checks completed.');
 });
 
 test('review regressions: archived relations, explicit conflict recovery and continuous keyboard focus',{timeout:180000},async t=>{
@@ -319,9 +325,9 @@ test('review regressions: archived relations, explicit conflict recovery and con
  });
  await t.test('two arrow moves retain focus, detail Tab and return preserve a keyboard path',async()=>{
  await b.run('resetReview()');
- await b.run('document.querySelector("[data-skill-node=a]").focus()');
+ await b.run('window.beforeKeyboardX=parseFloat(document.querySelector("[data-node-wrap=a]").style.left);document.querySelector("[data-skill-node=a]").focus()');
  for(const x of [10,20]){await b.call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
- await b.waitFor('reviewState.skillTree.nodes[0].position.x==='+x);
+ await b.waitFor("reviewState.skillTree.viewState.layouts['tree:'+reviewState.skillTree.activeTreeId].a.x===beforeKeyboardX+"+x);
  assert.equal(await b.run('document.activeElement.dataset.skillNode'),'a');
  }
  await b.call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});

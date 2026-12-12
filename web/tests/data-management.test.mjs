@@ -102,7 +102,7 @@ test('restore writes guard from latest state first, fills missing defaults and a
 test('guard write failure aborts restore and transactional persist failure preserves old state and guard', async () => {
   const s = setup();
   s.storage.failWrites = true;
-  await assert.rejects(s.service.restoreBackup(JSON.stringify(state('新任务'))), /quota/);
+  await assert.rejects(s.service.restoreBackup(JSON.stringify(state('新任务'))), /保护副本.*未更改/);
   assert.equal(s.api.getState().tasks[0].title, '现有任务');
   s.storage.failWrites = false;
   s.api.replace = async () => { throw new Error('persist failed'); };

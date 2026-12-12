@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {startChrome} from './helpers/chrome-browser.mjs';
+import {startOnboardingSourceServer} from './helpers/onboarding-source-server.mjs';
+
+const output=fileURLToPath(new URL('../../docs/qa/nature-woodland-20261125/',import.meta.url));
+const contrast=(a,b)=>{const lum=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);return (Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);};
+
+test('nature environment and retired-style migration work in the real application',{timeout:180000},async t=>{
+ await mkdir(output,{recursive:true});
+ const pkg=JSON.parse(await readFile(new URL('../plugins/theme-appearance.mindplugin',import.meta.url),'utf8'));
+ assert.equal(pkg.manifest.version,'1.4.0');
+ assert.equal(Object.keys(pkg.files).filter(k=>k.startsWith('assets/illustrations/')).length,0);
+ const server=await startOnboardingSourceServer();t.after(()=>server.close());
+ const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});
+ await b.call('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.setItem('mindstellar.onboarding.v1',JSON.stringify({version:1,status:'completed',step:'theme'}));`});
+ await b.call('Page.navigate',{url:server.entryUrl});await b.waitFor('!!window.MindStellarExperience?.plugins&&!!window.MindStellarAppearance');
+ await b.run(`(async()=>{window.base=MindStellarAppearance;await MindStellarExperience.plugins.install('theme-appearance');window.theme=MindStellarExperience.plugins.getRuntime('theme-appearance');base.update({mode:'light',fontSize:14});})()`);
+ await b.waitFor('!!window.theme');await b.run('switchPage("learning-clock")');await b.waitFor('document.querySelector("#page-learning-clock").classList.contains("active")');
+ assert.equal(await b.run('theme.get().background.source'),'auto');
+ assert.equal(await b.run('document.querySelector(".te-background").hidden'),true,'other styles have no automatic scene');
+ await b.run('MindStellarExperience.plugins.open("theme-appearance").then(()=>true)');
+ await b.waitFor('!!document.querySelector("[data-te-style=nature]")');await b.click('[data-te-style=nature]');
+ await b.waitFor('!document.querySelector(".te-background").hidden');
+ assert.equal(await b.run('theme.current().background.source'),'auto','nature alone selects its default without altering the background preference');
+ const original='data:image/webp;base64,'+(await readFile(new URL('../assets/themes/meadow-v1.webp',import.meta.url))).toString('base64');
+ assert.equal(pkg.files['assets/themes/meadow-v1.webp'],original,'offline package contains the supplied original image conversion');
+ assert.equal(await b.run('document.querySelector(".te-background").style.backgroundImage'),`url("${original}")`);
+ assert.equal(await b.run('getComputedStyle(document.querySelector(".te-background")).opacity'),'1');
+ await b.click('[data-te-action=save]');
+ await b.click('[data-te-style=inherit]');assert.equal(await b.run('document.querySelector(".te-background").hidden'),true);
+ await b.click('[data-te-style=nature]');await b.waitFor('!document.querySelector(".te-background").hidden');
+ await b.fill('[data-te-background]','none');assert.equal(await b.run('document.querySelector(".te-background").hidden'),true);
+ await b.click('[data-te-style=inherit]');await b.click('[data-te-style=nature]');assert.equal(await b.run('document.querySelector(".te-background").hidden'),true,'explicit no-background survives switching');
+ await b.fill('[data-te-background]','auto');await b.click('[data-te-action=save]');
+ await b.run('window.__reloading=true');await b.call('Page.reload');await b.waitFor('!window.__reloading&&!!window.MindStellarExperience?.plugins?.getRuntime("theme-appearance")');
+ await b.run('window.base=MindStellarAppearance;window.theme=MindStellarExperience.plugins.getRuntime("theme-appearance");switchPage("learning-clock")');await b.waitFor('!document.querySelector(".te-background").hidden');
+ assert.equal(await b.run('theme.get().style'),'nature');assert.equal(await b.run('theme.get().background.source'),'auto');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});await b.run('document.fonts.ready');await b.screenshot(output+'nature-original-first-choice-1440.png');
+ await b.run(`window.rgb=value=>{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.fillStyle=value;x.fillRect(0,0,1,1);return [...x.getImageData(0,0,1,1).data].slice(0,3)};`);
+ for(const title of ['整理今日阅读笔记','完成一组练习','回顾昨天的重点']){await b.fill('#task-input',title);await b.click('#page-learning-clock .task-add button');await b.click('#task-edit-modal .btn-primary');}
+ assert.equal(await b.run('document.querySelectorAll("#task-list .task-item").length'),3);await b.waitFor('!document.querySelector("#toast").classList.contains("show")');
+ await b.run(`theme.update({style:'nature',background:{...theme.get().background,source:'forest',opacity:.18,positionX:20,positionY:80,mask:.08}})`);
+ await b.waitFor('!document.querySelector(".te-background").hidden');
+ const retained=await b.run('theme.get().background');
+ await b.run(`theme.update({style:'illustration'});theme.update({style:'nature'});`);
+ assert.deepEqual(await b.run('theme.get().background'),retained,'style changes retain the selected scene and every background parameter');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
+ await b.run('document.fonts.ready');await b.screenshot(output+'nature-existing-forest-1440.png');
+ await b.run(`theme.update({background:{...theme.get().background,source:'meadow',opacity:.8,positionX:50,positionY:50,mask:.05}})`);
+ await b.waitFor('!document.querySelector(".te-background").hidden');
+ assert.match(await b.run('getComputedStyle(document.querySelector(".te-background")).backgroundImage'),/^url\("data:image\/webp/);
+ const layout=await b.run(`(()=>{const timer=document.querySelector('.card.pomodoro').getBoundingClientRect(),goals=document.querySelector('.card:has(#goal-time-val)').getBoundingClientRect(),tasks=document.querySelector('.card:has(#task-list)').getBoundingClientRect();return {timer:timer.toJSON(),goals:goals.toJSON(),tasks:tasks.toJSON(),weight:getComputedStyle(document.querySelector('#pomo-timer')).fontWeight}})()`);
+ assert.ok(layout.timer.width>0&&layout.goals.width>0&&layout.tasks.width>0,'learning clock is actually visible');
+ assert.ok(layout.timer.right<=layout.goals.left&&layout.timer.right<=layout.tasks.left,'timer and supporting cards occupy separate columns');
+ const evidence=[];
+ for(const mode of ['light','dark']){
+  await b.run(`base.update({mode:'${mode}'})`);
+  for(const width of [1440,390]){
+   await b.call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});await b.run('scrollTo(0,0)');
+   assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth'),true,`nature ${mode} ${width} fits`);
+   const c=await b.run(`(()=>{const timer=getComputedStyle(document.querySelector('#pomo-timer'));const root=getComputedStyle(document.documentElement);return {text:rgb(timer.color),paper:rgb(root.getPropertyValue('--nature-paper'))}})()`);
+   assert.ok(contrast(c.text,c.paper)>=7,'nature timer retains strong text contrast on its surface');
+   const fields=await b.run(`['#task-input','#task-subject','.task-item','.goal-item','.countdown-calendar-button'].map(selector=>{const el=document.querySelector(selector),style=getComputedStyle(el),canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,1,1);ctx.fillStyle=style.backgroundColor;ctx.fillRect(0,0,1,1);return {selector,fg:rgb(style.color),bg:[...ctx.getImageData(0,0,1,1).data].slice(0,3)}})`);
+   for(const field of fields)assert.ok(contrast(field.fg,field.bg)>=4.5,field.selector+' remains readable even over a white scene');
+   assert.ok(Number(await b.run('getComputedStyle(document.querySelector(".countdown-arc")).opacity'))<=.3,'scene progress ring stays quiet');
+   await b.screenshot(output+`nature-meadow-${mode}-${width}.png`);evidence.push({style:'nature',mode,width,contrast:contrast(c.text,c.paper)});
+  }
+ }
+ await b.run(`base.update({mode:'light'});theme.update({background:{...theme.get().background,source:'none'}})`);
+ assert.equal(await b.run('document.querySelector(".te-background").hidden'),true);
+ await b.call('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});await b.screenshot(output+'nature-no-background-1440.png');
+ await b.run('theme.update({background:{...theme.get().background,source:"meadow"}});base.update({highContrast:true})');await b.screenshot(output+'nature-high-contrast-1440.png');assert.equal(await b.run('getComputedStyle(document.querySelector(".te-background")).display'),'none');
+ assert.equal(await b.run('getComputedStyle(document.querySelector(".card.pomodoro")).backdropFilter'),'none');
+ await b.run('base.update({highContrast:false});theme.update({style:"illustration",background:{...theme.get().background,source:"none"}})');
+ assert.equal(await b.run('theme.get().style'),'inherit');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:1200,deviceScaleFactor:1,mobile:false});
+ await b.click('#pomo-start');await b.waitFor('getComputedStyle(document.querySelector("#pomo-pause")).display!=="none"');await b.click('#pomo-pause');
+ await b.run('base.update({fontSize:20})');assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth'),true,'large text stays within the narrow viewport');await b.screenshot(output+'illustration-dark-20px-390.png');
+ await b.run('base.update({highContrast:true})');
+ assert.equal(await b.run('getComputedStyle(document.querySelector(".card.pomodoro"),"::after").content'),'none');
+ await b.run('base.update({highContrast:false,fontSize:14});window.__reloading=true');await b.call('Page.reload');await b.waitFor('!window.__reloading&&!!window.MindStellarExperience?.plugins?.getRuntime("theme-appearance")');
+ assert.equal(await b.run('MindStellarExperience.plugins.getRuntime("theme-appearance").get().style'),'inherit');
+ await b.run('MindStellarExperience.plugins.setEnabled("theme-appearance",false)');await b.waitFor('!document.documentElement.dataset.themeStyle');
+ assert.equal(await b.run('getComputedStyle(document.querySelector(".card.pomodoro"),"::after").content'),'none');
+ assert.deepEqual(b.exceptions,[]);
+ await writeFile(output+'results.json',JSON.stringify({packageVersion:pkg.manifest.version,checks:['settings click nature automatically displays supplied original image','automatic scene survives save and reload and stays scoped to nature','explicit no-background survives switching','existing background and parameters retained','new meadow selected without replacing old scenes','real task creation and timer start/pause','nature two-column focus layout','light/dark at 1440/390','nature no-background and high contrast','removed style falls back to base appearance','narrow 20px text','saved style reload','plugin disable cleanup'],evidence},null,2));
+});

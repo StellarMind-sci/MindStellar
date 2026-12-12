@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https: http://127.0.0.1:* http://localhost:* http://[::1]:*; worker-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <!-- MINDSTELLAR_WEB_V1 -->
 <meta name="mindstellar-model-connection" content="local-web-codex-app-server">
 <title>知星 MindStellar · 学习系统 v1.0</title>
@@ -1926,6 +1926,17 @@ body{overflow-wrap:anywhere}button,input,select,textarea{max-width:100%}
 .reminder-source-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:40px;min-height:40px;padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--accent-ink);cursor:pointer}.reminder-source-button svg{width:20px;height:20px}.event-clock-field{display:flex;flex-direction:column;gap:4px;font-size:calc(12px * var(--appearance-font-scale,1));color:var(--text-muted);min-width:110px}.events-add{flex-wrap:wrap}.events-add .event-clock-field input{width:100%;min-width:0}.settings-other-card:has(.settings-inline-voice-controls){grid-template-columns:34px minmax(70px,1fr) auto}.settings-inline-voice-controls{grid-column:3}.event-actions{flex-wrap:wrap}.date-row{flex-wrap:wrap}@media(max-width:650px){.settings-other-card:has(.settings-inline-voice-controls){grid-template-columns:30px minmax(0,1fr)}.settings-inline-voice-controls{grid-column:1/-1}.event-clock-field{flex:1 1 120px}}
 
 .reminders-page-shell{max-width:1100px;margin:0 auto;padding:24px}.important-events-section{margin-bottom:28px}.important-events-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.important-events-heading h2{display:flex;align-items:center;gap:10px;font-size:calc(20px * var(--appearance-font-scale,1))}.important-events-heading svg,.important-event-icon svg{width:22px;height:22px;color:var(--accent-ink)}#important-events-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.important-event-card{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--bg-card)}.important-event-card>div{flex:1;min-width:0}.important-event-card strong{display:block;overflow-wrap:anywhere}.important-event-card>div>span{display:block;color:var(--text-muted);margin-top:6px}.important-events-heading .btn{display:inline-flex;align-items:center;gap:8px}@media(max-width:600px){.reminders-page-shell{padding:16px 12px}.important-events-heading{flex-wrap:wrap}}
+
+/* Shared settings rows and event editor */
+.module-setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px;margin-bottom:18px;border:1px solid var(--border);border-radius:16px;background:var(--bg-card)}
+.module-setting-toggle{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;min-width:0;margin:0!important;color:var(--text);font-weight:600}
+.module-setting-toggle input[type=checkbox]{width:18px!important;height:18px!important;margin:0!important;flex:0 0 18px;accent-color:var(--accent)}
+.module-setting-toggle span{white-space:normal;word-break:normal;overflow-wrap:normal}
+.module-open-button{display:inline-flex;align-items:center;gap:8px;min-height:42px;flex-shrink:0;border:1px solid var(--border);border-radius:12px;padding:8px 12px;background:var(--accent-soft);color:var(--accent-ink);font:inherit;cursor:pointer}.module-open-button svg{width:19px;height:19px}.module-open-button:disabled{opacity:.5;cursor:not-allowed}.settings-library-heading{margin:24px 0 14px}
+#key-dates-modal .modal{max-width:720px;width:min(720px,calc(100% - 24px));padding:24px}#key-dates-modal .key-dates-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}#key-dates-modal h3{margin:0}#key-dates-list{display:grid;gap:12px}#key-dates-list .date-row{display:grid;grid-template-columns:minmax(140px,1fr) minmax(150px,180px) 40px 40px;align-items:end;gap:10px;margin:0;padding:12px 0;border-bottom:1px solid var(--border)}#key-dates-list label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;color:var(--text-muted)}#key-dates-list input{min-width:0;width:100%;height:40px;font:inherit;color:var(--text);background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:8px}#key-dates-modal button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px}#key-dates-modal .key-date-icon{width:40px;min-width:40px;padding:8px}#key-dates-modal svg{width:19px;height:19px}#key-dates-modal .key-date-add{margin-top:14px}#key-dates-modal .modal-actions{position:sticky;bottom:-24px;background:var(--bg-card);padding:16px 0;margin-top:10px}
+#task-edit-modal .modal{max-width:940px}#task-skill-multiselect{max-height:none;overflow:visible;padding:0;border:0;background:none}
+@media(max-width:520px){.module-setting-row{align-items:flex-start;flex-wrap:wrap;padding:14px;gap:12px}.module-open-button{margin-left:28px}#key-dates-modal .modal{padding:16px}#key-dates-list .date-row{grid-template-columns:minmax(0,1fr) 40px 40px}.key-date-name{grid-column:1/-1}#key-dates-list .key-date-date{grid-column:1}#key-dates-modal .modal-actions{bottom:-16px}}
+
 </style>
 <style>
 .settings-plugin-actions{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:8px}.settings-plugin-actions .settings-card-action{position:static}.settings-card-open{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--border);border-radius:9px;background:var(--bg-card);color:var(--accent-ink);cursor:pointer}.settings-card-open .ui-svg{width:19px;height:19px}body:has(#page-knowledge-base.active)>[data-ai-advisor-root]{display:none}body:has(#page-knowledge-base.active){overflow:hidden}#page-knowledge-base{padding:0;margin:0;max-width:none}#page-knowledge-base.active{display:block;height:calc(100dvh - var(--knowledge-shell-top,100px));overflow:hidden}#knowledge-workspace-frame{display:block;width:100%;height:100%;border:0;background:var(--bg-card)}
@@ -1994,7 +2005,7 @@ window.__mindstellarNativeBridgeReady=new Promise(resolve=>window.__mindstellarN
         <div class="pomo-header">
           <div class="card-label experience-title"><span data-learning-icon="timer"></span>专注计时</div>
           <div style="display:flex; gap:6px;">
-            <button class="flow-toggle" id="flow-toggle" title="心流模式：启动后不能暂停，只能放弃（扣 streak）">心流 OFF</button>
+            <button type="button" class="flow-toggle" id="flow-toggle" title="开启心流专注" aria-label="心流专注"><span data-learning-icon="sparkles"></span>心流</button>
             <button class="voice-toggle" id="voice-toggle" title="语音提醒开关">🔊</button>
             <button class="voice-toggle" onclick="openVoiceModal()" title="语音设置" aria-label="语音设置"><span data-learning-icon="settings"></span></button>
           </div>
@@ -2010,7 +2021,7 @@ window.__mindstellarNativeBridgeReady=new Promise(resolve=>window.__mindstellarN
           <svg viewBox="0 0 280 280" aria-hidden="true"><circle class="countdown-track" cx="140" cy="140" r="124"/><circle class="countdown-arc" data-countdown-arc cx="140" cy="140" r="124" pathLength="100"/></svg>
           <div class="countdown-content"><span class="countdown-caption" id="countdown-caption">准备专注</span><div class="pomo-timer" id="pomo-timer">30:00</div><span class="countdown-meta" id="countdown-meta">给这一刻完整的注意力</span></div>
         </div>
-        <div class="pomo-current-task" id="pomo-current-task">点击右侧任务选定焦点</div>
+        <div class="pomo-current-task" id="pomo-current-task">选择任务，开始专注</div>
         <div class="pomo-skill-link" id="pomo-skill-link"></div>
         <div class="pomo-controls">
           <button class="btn btn-primary" id="pomo-start">开始</button>
@@ -2093,11 +2104,13 @@ window.__mindstellarNativeBridgeReady=new Promise(resolve=>window.__mindstellarN
         <button type="button" data-settings-section="pages" onclick="selectSettingsSection('pages')"><span><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 10h16M10 4v16"></path></svg></span><span>页面</span></button>
         <button type="button" data-settings-section="functions" onclick="selectSettingsSection('functions')"><span><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"></circle><path d="M12 8v4l3 2"></path></svg></span><span>功能</span></button>
         <div class="settings-function-subnav" id="settings-function-subnav" aria-label="功能模块"></div>
+        <button type="button" data-settings-section="permissions" onclick="selectSettingsSection('permissions')"><span data-learning-icon="shield"></span><span>权限</span></button>
         <button type="button" data-settings-section="data" onclick="selectSettingsSection('data')"><span data-learning-icon="database"></span><span>数据管理</span></button>
         <button type="button" data-settings-section="plugins" onclick="selectSettingsSection('plugins')"><span><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 9 9-9 9-9-9 9-9Z"></path><path d="M8 12h8"></path></svg></span><span>插件</span></button>
         <button type="button" data-settings-section="advisor" onclick="selectSettingsSection('advisor')" hidden><span data-learning-icon="sparkles"></span><span>AI 顾问设置</span></button>
         <button type="button" data-settings-section="knowledge" onclick="selectSettingsSection('knowledge')" hidden><span data-learning-icon="book"></span><span>知识库设置</span></button>
         <button type="button" data-settings-section="skills" onclick="selectSettingsSection('skills')" hidden><span><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20V6M12 8 7 4M12 12l5-4M12 16l-4-3M12 16l4-3"></path><circle cx="7" cy="4" r="2"></circle><circle cx="17" cy="4" r="2"></circle><circle cx="8" cy="13" r="2"></circle><circle cx="16" cy="13" r="2"></circle></svg></span><span>技能树设置</span></button>
+        <button type="button" data-settings-section="appearance" onclick="selectSettingsSection('appearance')"><span><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6H17a4 4 0 0 0 4-4 9 9 0 0 0-9-8Z"/><circle cx="7" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></span><span>主题外观</span></button>
         <button type="button" data-settings-section="other" onclick="selectSettingsSection('other')"><span><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></span><span>其他</span></button>
       </nav>
     </aside>
@@ -2153,48 +2166,22 @@ window.__mindstellarNativeBridgeReady=new Promise(resolve=>window.__mindstellarN
       <div class="important-events-heading"><h2 id="important-events-heading"><span data-learning-icon="calendar"></span>重要事件</h2><button type="button" class="btn" onclick="openKeyDatesModal()"><span data-learning-icon="edit"></span>管理事件</button></div>
       <div id="important-events-list"></div>
     </section>
-    <div class="info-hint">
-      记录关键节点（导师考核、期中考、竞赛截止、夏令营报名……）。
-      完成后点"记录"写下心得，会自动并入当日总结，方便日后复盘。
-    </div>
-
-    <div class="events-add">
-      <input type="text" id="event-title" placeholder="事务标题（如：操作系统期中考）">
-      <input type="date" id="event-date" aria-label="事务日期">
-      <label class="event-clock-field">开始时间<input type="time" id="event-start-time" aria-label="事务开始时间（可选）"></label>
-      <label class="event-clock-field">结束时间<input type="time" id="event-end-time" aria-label="事务结束时间（可选）"></label>
-      <select id="event-priority">
-        <option value="medium">中等优先级</option>
-        <option value="high">高优先级</option>
-        <option value="low">低优先级</option>
-      </select>
-      <button onclick="addEvent()" aria-label="添加事务" title="添加事务"><span data-learning-icon="plus">+</span></button>
-    </div>
-
+    <section class="event-composer" aria-labelledby="event-compose-heading"><h3 id="event-compose-heading">添加事务</h3>
+    <form class="events-add" onsubmit="event.preventDefault();addEvent()">
+      <label class="event-subject">事务名称<input type="text" id="event-title" placeholder="例如：操作系统期中考" required></label>
+      <label>日期<input type="date" id="event-date" aria-label="事务日期"></label>
+      <label>开始时间<input type="time" id="event-start-time" aria-label="事务开始时间（可选）"></label>
+      <label>结束时间<input type="time" id="event-end-time" aria-label="事务结束时间（可选）"></label>
+      <label>优先级<select id="event-priority"><option value="medium">中等优先级</option><option value="high">高优先级</option><option value="low">低优先级</option></select></label>
+      <button type="submit" aria-label="添加事务" title="添加事务"><span data-learning-icon="plus"></span>添加事务</button>
+    </form></section>
     <div id="events-list"></div>
   </div>
 </main>
 
 <!-- ===== 技能树页 ===== -->
 <main class="page" id="page-tree">
-  <div class="tree-shell">
-    <div class="tree-toolbar">
-      <div class="tree-stats">
-        <span>已点亮 <strong id="tree-done-count">0</strong> / <strong id="tree-total-count">0</strong></span>
-        <span>整体进度 <strong id="tree-overall-pct">0%</strong></span>
-        <span>累计学时 <strong id="tree-total-hours">0</strong> h</span>
-        <span>SP 余额 <strong id="tree-sp">0</strong></span>
-      </div>
-    </div>
-    <div class="tree-content">
-      <div class="tree-branch-sidebar" id="tree-branch-list">
-        <!-- 动态渲染分支卡片 -->
-      </div>
-      <div class="tree-canvas-container" id="tree-canvas-container">
-        <svg class="tree-svg" id="tree-svg"></svg>
-      </div>
-    </div>
-  </div>
+  <section class="card" data-skill-status="loading" role="status" aria-live="polite"><h2>技能树</h2><p>正在载入技能树…</p></section>
 </main>
 
 <!-- 技能节点详情侧栏 -->
@@ -2216,7 +2203,7 @@ window.__mindstellarNativeBridgeReady=new Promise(resolve=>window.__mindstellarN
 <!-- 日志填写 -->
 <div class="modal-backdrop" id="log-modal">
   <div class="modal">
-    <h3>📝 番茄钟完成</h3>
+    <h3>填写学习记录</h3>
     <p class="sub">趁热记录：你刚刚学了什么？卡在哪？下一步想干什么？</p>
     <label>本次学习任务（可修正）</label>
     <select id="log-task-select"></select>
@@ -2233,7 +2220,7 @@ window.__mindstellarNativeBridgeReady=new Promise(resolve=>window.__mindstellarN
     <label>关联技能节点（可多选；本次时长会均分到所选节点）</label>
     <div class="skill-multiselect" id="log-skill-multiselect"></div>
     <div class="modal-actions">
-      <button class="btn" onclick="skipLog()">跳过</button>
+      <button class="btn" data-defer-study-log onclick="closeModal('log-modal')" title="稍后填写，保留本次学习"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>稍后填写</button><button class="btn" onclick="skipLog()" title="不填写正文，保存本次学习"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>直接记录</button>
       <button class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px" onclick="saveLog()"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg>保存</button>
     </div>
   </div>
@@ -2278,15 +2265,15 @@ window.__mindstellarNativeBridgeReady=new Promise(resolve=>window.__mindstellarN
 </div>
 
 <!-- 自定义计时 -->
-<div class="modal-backdrop" id="custom-duration-modal">
+<div class="modal-backdrop" id="custom-duration-modal" role="dialog" aria-modal="true" aria-labelledby="custom-duration-title">
   <div class="modal">
-    <h3>自定义专注时长</h3>
+    <h3 id="custom-duration-title">自定义专注时长</h3>
     <p class="sub">建议单次深度专注不超过 90 分钟；超过后大脑自然进入疲劳期。</p>
-    <label>时长（分钟）</label>
+    <label for="custom-duration-input">时长（分钟）</label>
     <input type="number" id="custom-duration-input" min="1" max="180" step="1" value="45">
     <div class="modal-actions">
-      <button class="btn" onclick="closeModal('custom-duration-modal')">取消</button>
-      <button class="btn btn-primary" onclick="confirmCustomDuration()">确定</button>
+      <button class="btn" onclick="closeModal('custom-duration-modal')" title="取消"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>取消</button>
+      <button class="btn btn-primary" onclick="confirmCustomDuration()" title="保存时长"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>确定</button>
     </div>
   </div>
 </div>
@@ -2306,15 +2293,14 @@ window.__mindstellarNativeBridgeReady=new Promise(resolve=>window.__mindstellarN
 </div>
 
 <!-- 关键日期编辑 -->
-<div class="modal-backdrop" id="key-dates-modal">
+<div class="modal-backdrop" id="key-dates-modal" role="dialog" aria-modal="true" aria-labelledby="key-dates-heading">
   <div class="modal">
-    <h3>重要事件</h3>
-    <p class="sub">管理考试、生日和纪念日，可同步查看倒计时并设置提醒。</p>
+    <div class="key-dates-heading"><h3 id="key-dates-heading">重要事件</h3><button class="btn key-date-icon" type="button" onclick="closeModal('key-dates-modal')" title="关闭" aria-label="关闭重要事件" data-key-date-icon="close"></button></div>
     <div class="dates-list" id="key-dates-list"></div>
-    <button class="btn btn-sm" onclick="addKeyDateRow()" style="margin-top:8px;">+ 添加一条</button>
+    <button class="btn key-date-add" type="button" onclick="addKeyDateRow()"><span data-key-date-icon="plus"></span>添加事件</button>
     <div class="modal-actions">
-      <button class="btn" onclick="closeModal('key-dates-modal')">取消</button>
-      <button class="btn btn-primary" onclick="saveKeyDates()">保存</button>
+      <button class="btn" type="button" onclick="closeModal('key-dates-modal')"><span data-key-date-icon="close"></span>取消</button>
+      <button class="btn btn-primary" type="button" onclick="saveKeyDates()"><span data-key-date-icon="save"></span>保存</button>
     </div>
   </div>
 </div>
@@ -2901,6 +2887,8 @@ const DEFAULT_DATA = {
   timetable: { selectedSemesterId: null, semesters: [], courses: [] },
 };
 
+const directoryPrimaryAbsentAtStartup=localStorage.getItem(STORAGE_KEY)===null;
+let directoryStartupState=null;
 let state = loadData();
 let pomoState = {
   mode: 'focus30',
@@ -2934,7 +2922,7 @@ function loadData() {
     return structuredClone(DEFAULT_DATA);
   }
 }
-function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function saveData({kind}={}) { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); window.dispatchEvent(new CustomEvent('mindstellar-state-changed',{detail:{saved:true,kind}})); }
 
 function uuid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 function todayStr() {
@@ -2952,7 +2940,7 @@ function timeStr(iso) {
 function escapeHTML(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeModal(id) { if(id==='log-modal')window.MindStellarExperience?.timer?.flush();document.getElementById(id).classList.remove('open'); }
 function toast(msg, dur = 2400) {
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -3154,6 +3142,7 @@ function selectTask(id) {
 
 function renderTasks() {
   const listEl = document.getElementById('task-list');
+  const finishMotion=document.__mindstellarInteractions?.captureListMotion(listEl,'[data-task-id]','data-task-id');
   const pending = state.tasks.filter(t => !t.completed);
   const done = state.tasks.filter(t => t.completed);
   const pri = { high: 3, medium: 2, low: 1 };
@@ -3170,6 +3159,7 @@ function renderTasks() {
     return;
   }
   listEl.innerHTML = sorted.map(t => taskHTML(t)).join('');
+  finishMotion?.();
 }
 function taskHTML(t) {
   const selected = (pomoState.selectedTaskId === t.id) ? 'selected' : '';
@@ -3198,7 +3188,7 @@ function taskHTML(t) {
   }
   const subjectTag = t.subject ? `<span class="task-tag">${escapeHTML(t.subject)}</span>` : '';
   const skillTag = (t.skillNodes && t.skillNodes.length) ? `<span class="task-tag skill-linked">⚡${t.skillNodes.length}</span>` : '';
-  return `<div class="task-item ${selected} ${completed}" onclick="selectTask('${t.id}')">
+  return `<div class="task-item ${selected} ${completed}" data-task-id="${escapeHTML(t.id)}" tabindex="-1" onclick="selectTask('${t.id}')">
     <div class="task-checkbox ${checked}" onclick="event.stopPropagation(); toggleTask('${t.id}')"></div>
     <div class="task-content">
       <div class="task-title">${escapeHTML(t.title)}</div>
@@ -3212,12 +3202,19 @@ function taskHTML(t) {
 function renderPomoTask() {
  const taskEl=document.getElementById('pomo-current-task'),skillEl=document.getElementById('pomo-skill-link');
  const task=state.tasks.find(t=>t.id===pomoState.selectedTaskId);
- taskEl.innerHTML=task?'正在专注：<strong>'+escapeHTML(task.title)+'</strong>':'点击右侧任务选定焦点';
+ taskEl.innerHTML=task?'正在专注：<strong>'+escapeHTML(task.title)+'</strong>':'选择任务，开始专注';
  skillEl.innerHTML=pomoState.selectedSkillNodes.map(id=>{const n=skillCatalog().find(n=>n.id===id);return n?'<span class="pill">'+escapeHTML(n.name)+'</span>':'';}).join('');
 }
 
+let v1TaskNodePicker=null;
 function renderSkillMultiselect(containerId, currentSelected, onChange) {
   const container = document.getElementById(containerId);
+  if(containerId==='task-skill-multiselect'){
+    v1TaskNodePicker?.destroy();v1TaskNodePicker=null;
+    const runtime=window.MindStellarExperience?.skillTree;
+    if(runtime?.renderNodePicker){v1TaskNodePicker=runtime.renderNodePicker(container,{selectedIds:[...currentSelected],onChange:ids=>{currentSelected.splice(0,currentSelected.length,...ids);onChange?.(ids);}});return;}
+    container.textContent='启用技能树后可选择能力，已有任务关联会保留。';return;
+  }
   const branchMap = {};
   (state.skillTree?.domains||[]).forEach(b => branchMap[b.id] = b.title);
   const html = skillCatalog().filter(n=>n.canLearn).map(n => {
@@ -3250,57 +3247,20 @@ function renderSkillMultiselect(containerId, currentSelected, onChange) {
 const MODE_DURATIONS = { focus30: 30*60, focus60: 60*60, break10: 10*60, break20: 20*60 };
 function isFocusMode(mode) {
   const m = mode || pomoState.mode;
-  return m.startsWith('focus') || m === 'custom';
+  return m.startsWith('focus') || m === 'custom' || m === 'free';
 }
-function setMode(mode) {
-  if (pomoState.running || pomoState.sourceId || document.getElementById('log-modal').classList.contains('open')) { toast('请先继续或保存当前专注'); return; }
-  if (mode === 'custom') {
-    openCustomDurationModal();
-    return;
-  }
-  pomoState.mode = mode;
-  pomoState.duration = MODE_DURATIONS[mode];
-  pomoState.remaining = pomoState.duration;
-  pomoState.warned15 = false;
-  document.querySelectorAll('.pomo-mode button').forEach(b => {
-    b.classList.toggle('active', b.dataset.mode === mode);
-  });
-  const customBtn = document.getElementById('btn-custom');
-  if (customBtn) customBtn.textContent = '自定义';
-  renderTimer();
-}
-function openCustomDurationModal() {
-  const input = document.getElementById('custom-duration-input');
-  if (pomoState.mode === 'custom') input.value = Math.round(pomoState.duration / 60);
-  document.getElementById('custom-duration-modal').classList.add('open');
-  setTimeout(() => { input.focus(); input.select(); }, 100);
-}
-function confirmCustomDuration() {
-  if(pomoState.sourceId||pomoState.running){toast('请先继续或保存当前专注');return;}
-  const mins = parseInt(document.getElementById('custom-duration-input').value);
-  if (!mins || mins < 1 || mins > 180) {
-    toast('请输入 1 到 180 之间的分钟数');
-    return;
-  }
-  pomoState.mode = 'custom';
-  pomoState.duration = mins * 60;
-  pomoState.remaining = pomoState.duration;
-  pomoState.warned15 = false;
-  document.querySelectorAll('.pomo-mode button').forEach(b => {
-    b.classList.toggle('active', b.dataset.mode === 'custom');
-  });
-  document.getElementById('btn-custom').textContent = `自定义 ${mins}'`;
-  closeModal('custom-duration-modal');
-  renderTimer();
-}
+function setMode(mode) { return window.MindStellarExperience?.timer?.setMode(mode); }
+function openCustomDurationModal() { return window.MindStellarExperience?.timer?.openCustom(); }
+function confirmCustomDuration() { return window.MindStellarExperience?.timer?.confirmCustom(); }
 function renderTimer() {
-  const m = Math.floor(pomoState.remaining / 60);
-  const s = pomoState.remaining % 60;
+  const displaySeconds = pomoState.mode === 'free' ? (pomoState.elapsedSeconds || 0) : pomoState.remaining;
+  const m = Math.floor(displaySeconds / 60);
+  const s = displaySeconds % 60;
   const text = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   const el = document.getElementById('pomo-timer');
   el.textContent = text;
   el.classList.toggle('running', pomoState.running);
-  el.classList.toggle('flow-mode', state.flowMode);
+  el.classList.toggle('flow-mode', Boolean(pomoState.flow && !pomoState.flow.disqualified && !pomoState.flow.cancelled));
   window.MindStellarExperience?.learning.updateTimer(pomoState);
   // 心流覆盖层同步
   const flowOverlay = document.getElementById('flow-overlay');
@@ -3310,66 +3270,9 @@ function renderTimer() {
   document.title = pomoState.running ?
     `${text} · 知星 MindStellar` : '知星 MindStellar · 学习系统';
 }
-function startPomo() {
-  if (pomoState.running) return;
-  if(pomoState.selectedSkillNodes.length&&!window.MindStellarExperience?.skillTree?.isReady()){toast('技能树正在载入，请稍后重试');return;}
-  // 心流模式启动检查
-  if (state.flowMode && isFocusMode()) {
-    if (!confirm('⚠️ 心流模式已启用：启动后无法暂停，只能放弃。放弃将清零连续天数。确定开始？')) return;
-    showFlowOverlay();
-  }
-  pomoState.running = true;
-  pomoState.startedAt ||= new Date().toISOString();
-  window.MindStellarExperience?.skillTree?.capture(pomoState);
-  pomoState.warned15 = false;
-  // ── Wall-clock 锚点 ──
-  // 记录"本段开始时的剩余秒数"和"本段开始时的真实时间戳"
-  // 这样 tick() 可以用 Date.now() 直接算出真实剩余，不依赖 setInterval 触发频率
-  pomoState.wallClockStart = Date.now();
-  pomoState.remainingAtResume = pomoState.remaining;
-  pomoState.intervalId = setInterval(tick, 500);  // 500ms 刷新，更灵敏
-  document.getElementById('pomo-start').style.display = 'none';
-  document.getElementById('pomo-pause').style.display = state.flowMode ? 'none' : '';
-  document.getElementById('pomo-stop').style.display = '';
-  renderTimer();
-}
-function pausePomo() {
-  if (state.flowMode) { toast('心流模式不允许暂停！'); return; }
-  // 暂停前先用 wall-clock 同步一次 remaining，防止暂停时显示跳跃
-  if (pomoState.wallClockStart) {
-    const elapsed = Math.floor((Date.now() - pomoState.wallClockStart) / 1000);
-    pomoState.remaining = Math.max(0, pomoState.remainingAtResume - elapsed);
-  }
-  pomoState.running = false;
-  clearInterval(pomoState.intervalId);
-  pomoState.wallClockStart = null;
-  document.getElementById('pomo-start').style.display = '';
-  document.getElementById('pomo-start').textContent = '继续';
-  document.getElementById('pomo-pause').style.display = 'none';
-  renderTimer();
-}
-function stopPomo() {
-  // 心流模式下点击"结束"等同放弃
-  if (state.flowMode && pomoState.running) {
-    abandonFlow();
-    return;
-  }
-  const wasRunning = pomoState.running || pomoState.remaining < pomoState.duration;
-  // wall-clock 同步一次再算 elapsed
-  if (pomoState.running && pomoState.wallClockStart) {
-    const elapsed = Math.floor((Date.now() - pomoState.wallClockStart) / 1000);
-    pomoState.remaining = Math.max(0, pomoState.remainingAtResume - elapsed);
-  }
-  pomoState.running = false;
-  pomoState.wallClockStart = null;
-  clearInterval(pomoState.intervalId);
-  const elapsed = pomoState.duration - pomoState.remaining;
-  if (wasRunning && isFocusMode() && elapsed >= 60) {
-    openLogModal();
-  } else {
-    resetPomo();
-  }
-}
+function startPomo() { return window.MindStellarExperience?.timer?.start(); }
+function pausePomo() { return window.MindStellarExperience?.timer?.pause(); }
+function stopPomo() { return window.MindStellarExperience?.timer?.stop(); }
 function showFlowOverlay() {
   const overlay = document.getElementById('flow-overlay');
   const t = state.tasks.find(x => x.id === pomoState.selectedTaskId);
@@ -3379,69 +3282,18 @@ function showFlowOverlay() {
 function hideFlowOverlay() {
   document.getElementById('flow-overlay').classList.remove('show');
 }
-function abandonFlow() {
-  if (!confirm('确定放弃本次专注？连续学习天数将清零。')) return;
-  pomoState.running = false;
-  pomoState.wallClockStart = null;
-  clearInterval(pomoState.intervalId);
-  hideFlowOverlay();
-  // 清零 streak
-  state.streak.count = 0;
-  state.streak.lastActiveDate = null;
-  saveData();
-  renderStatus();
-  resetPomo();
-  toast('已放弃专注，连续天数清零', 3500);
-  speak('已放弃专注');
-}
-function onPomoEnd() {
-  window.MindStellarExperience?.advisor?.notifyEvent({type:'timer.ended',mode:pomoState.mode});
-  window.MindStellarExperience?.reminders?.notifyEvent('timer.ended',{mode:pomoState.mode});
-  pomoState.running = false;
-  pomoState.wallClockStart = null;
-  clearInterval(pomoState.intervalId);
-  playBeep();
-  const timer = document.getElementById('pomo-timer');
-  timer.animate?.([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:600,iterations:3});
-  if (isFocusMode()) {
-    setTimeout(() => speak('专注时间结束，记得记录一下刚才学了什么'), 400);
-    hideFlowOverlay();
-    openLogModal();
-  } else {
-    setTimeout(() => speak('休息结束，继续加油'), 400);
-    toast('休息结束，继续加油 ✊');
-    resetPomo();
-  }
-}
-function tick() {
-  if (!pomoState.running || !pomoState.wallClockStart) return;
-
-  // ── 核心修复：用真实时钟算剩余，不靠 setInterval 计数 ──
-  const elapsedSec = Math.floor((Date.now() - pomoState.wallClockStart) / 1000);
-  const newRemaining = Math.max(0, pomoState.remainingAtResume - elapsedSec);
-
-  // 只在整秒变化时才刷新 UI（避免 500ms 间隔导致闪烁）
-  if (newRemaining === pomoState.remaining && newRemaining > 0) return;
-  pomoState.remaining = newRemaining;
-
-  // 剩 15 分钟语音提醒（仅专注模式 且 总时长 > 15 分钟）
-  if (isFocusMode() && pomoState.duration > 15 * 60 && !pomoState.warned15 && pomoState.remaining <= 15 * 60) {
-    pomoState.warned15 = true;
-    speak('还剩十五分钟，保持住');
-  }
-  if (pomoState.remaining <= 0) {
-    renderTimer();
-    onPomoEnd();
-    return;
-  }
-  renderTimer();
-}
+function abandonFlow() { return stopPomo(); }
+function onPomoEnd() { return stopPomo(); }
+function tick() { return window.MindStellarExperience?.timer?.tick(); }
 function openLogModal() {
   const taskSelect = document.getElementById('log-task-select');
   taskSelect.innerHTML = '<option value="">未关联任务</option>' + state.tasks.map(t =>
     `<option value="${escapeHTML(t.id)}">${escapeHTML(t.title)}${t.subject ? ` · ${escapeHTML(t.subject)}` : ''}</option>`
   ).join('');
-  taskSelect.value = pomoState.selectedTaskId || '';
+  const editor=pomoState.logEditor;
+  taskSelect.value = editor?.taskId ?? pomoState.selectedTaskId ?? '';
+  if(editor){pomoState.selectedSkillNodes=[...editor.skillNodes];pomoState.currentFocus=editor.focus;document.getElementById('log-textarea').value=editor.text;}
+  document.querySelectorAll('#focus-rating button').forEach(b=>b.classList.toggle('active',Number(b.dataset.val)===pomoState.currentFocus));
   // 多选技能默认值：选中任务的关联节点
   if (pomoState.selectedSkillNodes.length === 0 && pomoState.selectedTaskId) {
     const t = state.tasks.find(x => x.id === pomoState.selectedTaskId);
@@ -3449,44 +3301,36 @@ function openLogModal() {
   }
   renderLogAllocations();
   renderSkillMultiselect('log-skill-multiselect', pomoState.selectedSkillNodes, (ids) => {
-    pomoState.selectedSkillNodes = ids;renderLogAllocations();
+    pomoState.selectedSkillNodes = ids;pomoState.logEditor=readStudyLogDraft();renderLogAllocations();
   });
   document.getElementById('log-modal').classList.add('open');
   setTimeout(() => document.getElementById('log-textarea').focus(), 100);
 }
+function readStudyLogDraft(){
+ if(!document.querySelector('#log-modal.open'))return null;
+ return {text:document.getElementById('log-textarea').value,taskId:document.getElementById('log-task-select').value,skillNodes:[...pomoState.selectedSkillNodes],focus:pomoState.currentFocus,allocations:[...document.querySelectorAll('#log-allocations [data-log-minutes]')].map(n=>({nodeId:n.dataset.logMinutes,value:n.value})).filter(r=>pomoState.selectedSkillNodes.includes(r.nodeId))};
+}
 function renderLogAllocations(){
  let host=document.getElementById('log-allocations');if(!host){host=document.createElement('div');host.id='log-allocations';document.getElementById('log-skill-multiselect').after(host);}
  const minutes=(pomoState.duration-pomoState.remaining)/60,ids=pomoState.selectedSkillNodes;
- host.innerHTML=ids.map(id=>'<label>'+escapeHTML(skillCatalog().find(n=>n.id===id)?.name||id)+'（分钟）<input type="number" min="0" step="any" data-log-minutes="'+escapeHTML(id)+'" value="'+(minutes/ids.length)+'"></label>').join('');
+ host.innerHTML=ids.map(id=>'<label>'+escapeHTML(skillCatalog().find(n=>n.id===id)?.name||id)+'（分钟）<input type="number" min="0" step="any" data-log-minutes="'+escapeHTML(id)+'" value="'+escapeHTML(pomoState.logEditor?.allocations?.find(r=>r.nodeId===id)?.value??(minutes/ids.length))+'"></label>').join('');
 }
 async function saveLog() {
  const content=document.getElementById('log-textarea').value.trim();
  pomoState.selectedTaskId=document.getElementById('log-task-select').value||null;
- try { const result=await recordSession(content,pomoState.currentFocus);document.getElementById('log-textarea').value='';closeModal('log-modal');resetPomo();toast(result.pending?'学习已保存，请编辑记录重新分配能力':'日志已保存'); }
+ try { const result=await recordSession(content,pomoState.currentFocus);document.getElementById('log-textarea').value='';closeModal('log-modal');await resetPomo();toast(result.pending?'学习已保存，请编辑记录重新分配能力':'日志已保存'); }
  catch(error) { toast(/分配|分钟|前置|解锁/.test(error.message)?error.message:'保存失败，请检查存储空间并重试；本次专注已保留'); }
 }
 
 async function skipLog() {
  pomoState.selectedTaskId=document.getElementById('log-task-select').value||null;
- try { await recordSession('',pomoState.currentFocus);closeModal('log-modal');resetPomo();toast('已记录'); }
+ try { await recordSession('',pomoState.currentFocus);closeModal('log-modal');await resetPomo();toast('已记录'); }
  catch(error) { toast(/分配|分钟|前置|解锁/.test(error.message)?error.message:'保存失败，请检查存储空间并重试；本次专注已保留'); }
 }
 
 function recordSession(log,focus) { return window.MindStellarExperience.skillTree.recordTimer(log,focus); }
 
-function resetPomo() {
-  pomoState.sourceId=null;pomoState.skillCapture=[];
-  pomoState.duration = pomoState.mode === 'custom' ? pomoState.duration : MODE_DURATIONS[pomoState.mode];
-  pomoState.remaining = pomoState.duration;
-  pomoState.startedAt = null;
-  pomoState.warned15 = false;
-  document.getElementById('pomo-start').style.display = '';
-  document.getElementById('pomo-start').textContent = '开始';
-  document.getElementById('pomo-pause').style.display = 'none';
-  document.getElementById('pomo-stop').style.display = 'none';
-  document.getElementById('log-textarea').value = '';
-  renderTimer();
-}
+function resetPomo() { return window.MindStellarExperience?.timer?.reset(); }
 function playBeep() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -3501,16 +3345,9 @@ function playBeep() {
 }
 
 /* ==================== 心流模式开关 ==================== */
-function toggleFlowMode() {
-  state.flowMode = !state.flowMode;
-  saveData();
-  const btn = document.getElementById('flow-toggle');
-  btn.classList.toggle('on', state.flowMode);
-  btn.textContent = state.flowMode ? '心流 ON' : '心流 OFF';
-  toast(state.flowMode ? '心流模式开启：启动后无法暂停' : '心流模式关闭');
-}
+function toggleFlowMode() { return window.MindStellarExperience?.timer?.toggleFlow(); }
 
-/* ==================== 语音提醒（优先大陆/台湾普通话）==================== */
+/* 语音提醒 */
 function getPreferredVoice() {
   if (!('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices();
@@ -3644,7 +3481,7 @@ function getTodayCompletedTasks() {
 function renderGoals() {
   const hoursVal = getTodaySessionMinutes() / 60;
   const targetH = state.goals.dailyHours;
-  const pctH = Math.min(100, Math.round(hoursVal / targetH * 100));
+  const pctH = targetH > 0 ? Math.min(100, Math.round(hoursVal / targetH * 100)) : 0;
   document.getElementById('goal-time-val').textContent = hoursVal.toFixed(1);
   document.getElementById('goal-time-target').textContent = targetH;
   document.getElementById('goal-time-pct').textContent = pctH + '%';
@@ -3652,7 +3489,7 @@ function renderGoals() {
 
   const tasksDone = getTodayCompletedTasks();
   const targetT = state.goals.dailyTasks;
-  const pctT = Math.min(100, Math.round(tasksDone / targetT * 100));
+  const pctT = (targetT > 0 ? Math.min(100, Math.round(tasksDone / targetT * 100)) : 0);
   document.getElementById('goal-tasks-val').textContent = tasksDone;
   document.getElementById('goal-tasks-target').textContent = targetT;
   document.getElementById('goal-tasks-pct').textContent = pctT + '%';
@@ -3762,6 +3599,7 @@ function openImportantEvents(){switchPage('events');renderImportantEvents();docu
 let v1KeyDatesDraft=null;
 function openKeyDatesModal() {
   v1KeyDatesDraft=structuredClone(state.keyDates||[]);
+  document.querySelectorAll('[data-key-date-icon]').forEach(el=>el.innerHTML=v1UiIcon(el.dataset.keyDateIcon));
   renderKeyDatesEditor();
   document.getElementById('key-dates-modal').classList.add('open');
 }
@@ -3769,10 +3607,10 @@ function renderKeyDatesEditor() {
   const wrap = document.getElementById('key-dates-list');
   wrap.innerHTML = (v1KeyDatesDraft||state.keyDates).map((k, i) => `
     <div class="date-row">
-      <input type="text" data-idx="${i}" data-field="label" value="${escapeHTML(k.label)}" placeholder="标签（如：保研夏令营）">
-      <input type="date" data-idx="${i}" data-field="date" value="${k.date || ''}">
+      <label class="key-date-name"><span>事件</span><input type="text" data-idx="${i}" data-field="label" value="${escapeHTML(k.label)}" placeholder="考试、生日或纪念日"></label>
+      <label class="key-date-date"><span>日期（可选）</span><input type="date" data-idx="${i}" data-field="date" value="${escapeHTML(k.date || '')}"></label>
       <button type="button" class="reminder-source-button" data-reminder-source-type="important-day" data-reminder-source-id="${escapeHTML(k.id||'')}" data-reminder-save-key-dates aria-label="保存并设置重要事件提醒" title="保存并设置提醒">${window.MindStellarExperience?.icon("bell")||v1UiIcon("bell")}</button>
-      <button class="btn btn-sm" onclick="removeKeyDateRow(${i})">×</button>
+      <button class="btn key-date-icon" type="button" onclick="removeKeyDateRow(${i})" title="移除事件" aria-label="移除${escapeHTML(k.label||'此事件')}">${v1UiIcon('trash')}</button>
     </div>`).join('');
 }
 function addKeyDateRow() {
@@ -3791,6 +3629,12 @@ async function saveKeyDates() {
   captureKeyDatesDraft();
   const next=v1KeyDatesDraft.filter(item=>item.label||item.date);
   if(next.some(item=>!item.label)){toast('请填写事件名称，或删除空白事件。');return false;}
+  if(next.some(item=>{
+    if(item.date==='')return false;
+    if(typeof item.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date))return true;
+    const [year,month,day]=item.date.split('-').map(Number),date=new Date(year,month-1,day,12);
+    return date.getFullYear()!==year||date.getMonth()!==month-1||date.getDate()!==day;
+  })){toast('重要事件日期无效，请重新选择有效日期，或清空日期设为待定。');return false;}
   try{
     await window.__mindstellarExperienceApi.commit(draft=>{draft.keyDates=structuredClone(next);});
     v1KeyDatesDraft=null;renderCountdownBar();renderImportantEvents();closeModal('key-dates-modal');toast('重要事件已更新');return true;
@@ -4539,7 +4383,24 @@ function renderEvents() {
 }
 
 /* ==================== 技能树渲染 ==================== */
-function renderTree() { window.MindStellarExperience?.skillTree?.render(); }
+function renderSkillTreeStatus(status) {
+  const host=document.getElementById('page-tree');if(!host)return;
+  const loading=status==='loading',missing=status==='missing';
+  const label=missing?'重新加载':'重试';
+  const reloadIcon='<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-1l2 6M4 12l2 6a7 7 0 0 0 12-1"/></svg>';
+  host.innerHTML='<section class="card" data-skill-status="'+status+'" role="'+(loading?'status':'alert')+'" aria-live="polite"><h2>技能树</h2><p>'+(loading?'正在载入技能树…':missing?'技能树组件未载入，请重新加载页面。':'技能树暂时无法载入。可重试；若仍失败，请到设置 → 数据管理恢复备份。')+'</p>'+(loading?'':'<button type="button" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:6px" data-skill-retry title="'+label+'技能树" aria-label="'+label+'技能树">'+reloadIcon+'<span>'+label+'</span></button>')+'</section>';
+  host.querySelector('[data-skill-retry]')?.addEventListener('click',()=>{if(missing)location.reload();else window.MindStellarExperience?.skillTree?.refresh();});
+  if(status==='error'){
+    const copy=document.createElement('button');copy.type='button';copy.className='btn btn-secondary';copy.title='复制技能树诊断';copy.setAttribute('aria-label','复制技能树诊断');copy.dataset.skillDiagnostic='';copy.innerHTML='<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg><span>复制诊断</span>';
+    copy.onclick=async()=>{try{const runtime=window.MindStellarExperience?.skillTree;const cause=runtime?.error?.();const diagnostic=runtime?.diagnostic?.()||{error:{name:cause?.name,message:cause?.message,stack:cause?.stack}};await navigator.clipboard.writeText(JSON.stringify(diagnostic,null,2));toast('诊断已复制，不含学习记录正文');}catch{toast('诊断复制失败，请允许剪贴板访问后重试');}};host.querySelector('section').append(copy);
+  }
+
+}
+function renderTree() {
+  const runtime=window.MindStellarExperience?.skillTree;
+  if(runtime)runtime.render();else renderSkillTreeStatus(document.readyState==='complete'?'missing':'loading');
+}
+window.addEventListener('load',()=>{if(document.querySelector('#page-tree.active'))renderTree();});
 
 function updateTreeStats() {
   const total = skillCatalog().length;
@@ -4585,10 +4446,7 @@ function renderAll() {
   renderTimer();
   renderCountdownBar();
   renderVoiceToggle();
-  // 心流模式按钮初始状态
-  const flowBtn = document.getElementById('flow-toggle');
-  flowBtn.classList.toggle('on', !!state.flowMode);
-  flowBtn.textContent = state.flowMode ? '心流 ON' : '心流 OFF';
+  window.MindStellarExperience?.timer?.refresh();
   // 当前页面
   const activePage = document.querySelector('.page.active')?.id || 'page-dashboard';
   if (activePage === 'page-health') renderHealth();
@@ -4630,15 +4488,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // 模态框点击背景关闭
   document.querySelectorAll('.modal-backdrop').forEach(m => {
     m.addEventListener('click', e => {
-      if (e.target === m) m.classList.remove('open');
+      if (e.target === m) closeModal(m.id);
     });
   });
   // ESC 关闭模态框
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       // 心流模式不让 ESC 退出
-      if (state.flowMode && pomoState.running) return;
-      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
       closeSkillDrawer();
     }
   });
@@ -5742,6 +5599,9 @@ function v1EnsureState() {
 
 function v1UiIcon(name) {
   const paths = {
+    close:'<path d="m6 6 12 12M6 18 18 6"/>',
+    trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
+    save:'<path d="M4 3h13l4 4v14H3V3ZM7 3v6h10V3M7 21v-8h10v8"/>',
     open: '<path d="M14 3h7v7M21 3 10 14M10 3H3v18h18v-7"></path>',
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"></path>',
     calendar: '<rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16M8 14h3M13 14h3"></path>',
@@ -6160,6 +6020,7 @@ function installKnowledgeBase() {
 }
 
 function toggleKnowledgeBaseEnabled(enabled) {
+  if(!enabled&&window.MindStellarExperience?.plugins?.getRuntime('knowledge-base')?.hasDraft?.()){toast('请先保存知识库中未保存的编辑，再停用');renderSettingsWorkspace();return;}
   const next = v1Clone(state.settings);
   const plugin = next.plugins['knowledge-base'];
   if (!plugin || plugin.status !== 'installed') return;
@@ -6203,6 +6064,7 @@ function v1OpenKnowledgeBase() {
     toast('请先在设置中启用知识库插件');
     return;
   }
+  if(window.MindStellarExperience?.plugins){window.MindStellarExperience.plugins.open('knowledge-base').catch(error=>toast(error.message||'知识库暂时不可用，请重试'));return;}
   const frame=document.getElementById('knowledge-workspace-frame');if(!frame.getAttribute('src'))frame.src='knowledge-base.html?embedded=1';
   switchPage('knowledge-base');
 }
@@ -6222,16 +6084,19 @@ function v1CollapseReportAI() {
 
 function v1SwitchPage(pageId) {
   if(pageId==='tree'&&!(state.settings.plugins['skill-tree']?.status==='installed'&&state.settings.plugins['skill-tree']?.enabled)){pageId='settings';toast('请先安装并启用技能树插件');}
-  if(pageId==='knowledge-base'){const frame=document.getElementById('knowledge-workspace-frame');if(!frame.getAttribute('src'))frame.src='knowledge-base.html?embedded=1';}
+  const pluginHost=window.MindStellarExperience?.plugins,pluginId=pageId==='tree'?'skill-tree':['knowledge-base','ai-advisor'].includes(pageId)?pageId:pageId.startsWith('plugin-')?pageId.slice(7):null;
+  if(pluginHost&&pluginId&&!pluginHost.hasRuntime(pluginId)){pluginHost.open(pluginId).catch(error=>toast(error.message||'插件暂时不可用，请重试'));return;}
+  if(pageId==='knowledge-base'){if(pluginHost)pluginHost.getRuntime('knowledge-base').open();else{const frame=document.getElementById('knowledge-workspace-frame');if(!frame.getAttribute('src'))frame.src='knowledge-base.html?embedded=1';}}
   if (!document.getElementById('page-' + pageId)) return;
   if(pageId!=='settings'&&document.getElementById('page-settings')?.classList.contains('active')&&v1SettingsSection==='advisor'&&window.MindStellarExperience?.advisor?.confirmLeaveSettings?.()===false)return;
   if(pageId!=='knowledge-base'&&document.getElementById('page-knowledge-base')?.classList.contains('active'))document.getElementById('knowledge-workspace-frame')?.contentWindow?.knowledgeWorkspace?.pause();
   restoreSettingsFunctionNodes();
   v1OriginalSwitchPage(pageId);
-  if(pageId==='knowledge-base')document.documentElement.style.setProperty('--knowledge-shell-top',document.querySelector('.topbar').getBoundingClientRect().bottom+'px');
+  if(pageId==='knowledge-base')document.documentElement.style.setProperty('--knowledge-shell-top',(document.querySelector('.workspace-mobile-bar')?.getBoundingClientRect().bottom||0)+'px');
   if (pageId === 'timetable' && typeof window.renderTimetablePlanner === 'function') window.renderTimetablePlanner();
   if (pageId === 'settings') v1RenderSettings();
   if (pageId === 'report') v1CollapseReportAI();
+  window.dispatchEvent(new CustomEvent('mindstellar-page-changed',{detail:{pageId}}));
 }
 
 const v1OriginalSwitchPage = switchPage;
@@ -6352,13 +6217,15 @@ function v1SetSettings(next) { const runtime = v1SettingsRuntime(); if (!runtime
 function openSettings() { const active = document.querySelector('.page.active'); const activeId = active ? active.id.replace('page-', '') : ''; if (activeId && activeId !== 'settings') v1LastAppPage = activeId; switchPage('settings'); renderSettingsWorkspace(); }
 function closeSettings() { switchPage(v1LastAppPage || state.settings.defaultPage || 'timetable'); }
 function selectSettingsSection(sectionId) {
+  if(sectionId==='functions')sectionId='plugins';
   if(sectionId==='reminders'){switchPage('reminders');return;}
-  if (!['pages', 'functions', 'data', 'plugins', 'other', 'advisor', 'knowledge', 'skills'].includes(sectionId)) return;
+  if (!['pages', 'functions', 'permissions', 'data', 'plugins', 'other', 'appearance', 'advisor', 'knowledge', 'skills'].includes(sectionId)) return;
   if(sectionId!==v1SettingsSection&&v1SettingsSection==='advisor'&&window.MindStellarExperience?.advisor?.confirmLeaveSettings?.()===false)return;
   if(sectionId==='knowledge'&&state.settings.plugins['knowledge-base']?.status!=='installed'||sectionId==='skills'&&state.settings.plugins['skill-tree']?.status!=='installed')return;
   if(sectionId==='advisor'&&state.settings.plugins['ai-advisor']?.status!=='installed')return;
   if (sectionId === 'functions') v1FunctionSidebarExpanded = v1SettingsSection === 'functions' ? !v1FunctionSidebarExpanded : true;
   else { v1FunctionSidebarExpanded = false; v1SettingsFunctionPage = ''; }
+  if(v1SettingsSection==='appearance'&&sectionId!=='appearance')window.MindStellarExperience?.plugins?.getRuntime('theme-appearance')?.cancelPreview?.();
   v1SettingsSection = sectionId;
   renderSettingsWorkspace();
 }
@@ -6406,9 +6273,7 @@ function renderFunctionsSettingsPanel() {
   const item = V1_NAV_META[v1SettingsFunctionPage];
   return '<div class="settings-function-preview"><div class="settings-function-preview-header"><h1>' + item.label + '</h1><button type="button" class="settings-function-open-button" onclick="openTemporaryFunction(\'' + v1SettingsFunctionPage + '\')">' + v1UiIcon('arrowLeft') + '<span>打开页面</span></button></div><div class="settings-function-preview-content" data-live-function="' + v1SettingsFunctionPage + '"></div></div>';
 }function renderPluginsSettingsPanel() {
-  const items=[{id:'ai-advisor',label:'AI 顾问',icon:'sparkles',note:'对话、学习任务与报告批注'},{id:'knowledge-base',label:'知识库',icon:'book',note:'文档阅读、笔记与顾问检索'},{id:'skill-tree',label:'技能树',icon:'tree',note:'学习技能与进度'}];
-  const cards=items.map(item=>{const installed=state.settings.plugins[item.id]?.status==='installed';const icon=window.MindStellarExperience?.icon?.(item.icon)||v1Icon(item.icon);return `<article class="settings-plugin-card ${installed?'installed':''}"><span class="settings-card-icon">${icon}</span><span class="settings-card-name">${item.label}</span><span class="settings-card-note">${item.note}</span><span class="settings-plugin-status">${installed?'已安装':'未安装'}</span><div class="settings-plugin-actions">${installed?`<button type="button" data-plugin-open="${item.id}" class="settings-card-open" title="打开${item.label}" aria-label="打开${item.label}" onclick="openSettingsPlugin('${item.id}')">${v1UiIcon('open')}</button>`:''}<button class="settings-card-action" type="button" aria-label="${installed?'卸载':'安装'}${item.label}" title="${installed?'卸载':'安装'}${item.label}" onclick="setSettingsPluginStatus('${item.id}','${installed?'not-installed':'installed'}')">${v1UiIcon(installed?'minus':'plus')}</button></div></article>`;}).join('');
-  return v1SettingsPanelHeading('插件')+'<div class="settings-plugin-grid">'+cards+'</div>';
+  return '<div id="settings-plugin-marketplace" aria-live="polite"></div>';
 }
 async function enableSettingsAdvisorFunction(button) {
   if (state.settings.plugins['ai-advisor']?.status !== 'installed') return;
@@ -6423,7 +6288,7 @@ async function enableSettingsAdvisorFunction(button) {
     toast(window.MindStellarExperience?.userFacingError?.(error) || '启用失败，请检查本地存储后重试。');
   } finally { button.disabled = false; }
 }
-function openSettingsPlugin(id){if(state.settings.plugins[id]?.status!=='installed')return;if(id==='ai-advisor')window.MindStellarExperience?.advisor?.open();else if(id==='knowledge-base')v1OpenKnowledgeBase();else if(id==='skill-tree')switchPage('tree');}
+function openSettingsPlugin(id){if(state.settings.plugins[id]?.status!=='installed')return;window.MindStellarExperience?.plugins?.open(id).catch(error=>toast(error.message||'插件暂时不可用，请重试'));}
 function renderInlineVoiceOptions() {
   if (!('speechSynthesis' in window)) return '<option value="">当前浏览器不支持系统语音</option>';
   const voices = window.speechSynthesis.getVoices();
@@ -6452,12 +6317,19 @@ function testInlineVoice() {
 }
 function renderOtherSettingsPanel() {
   const voiceControl = '<div class="settings-inline-voice-controls"><select id="settings-inline-voice-select" class="settings-inline-voice-select" aria-label="选择系统语音" onchange="saveInlineVoiceChoice()">' + renderInlineVoiceOptions() + '</select><button class="settings-inline-voice-test" type="button" aria-label="试听所选语音" title="试听" onclick="testInlineVoice()">' + v1UiIcon('play') + '</button></div>';
-  return v1SettingsPanelHeading('其他', '只保留必要设置') + '<div class="settings-other-grid"><article class="settings-other-card"><span class="settings-card-icon">' + v1UiIcon('volume') + '</span><span class="settings-card-name">语音</span>' + voiceControl + '</article>' + (window.MindStellarAppearance?.render() || '<article class="settings-other-card"><span class="settings-card-name">外观</span><span class="settings-card-note">外观设置正在加载…</span></article>') + '</div>';
-}function renderKnowledgeSettingsPanel(){const p=state.settings.plugins['knowledge-base'];return v1SettingsPanelHeading('知识库设置')+`<div data-knowledge-settings class="settings-other-card"><label><input type="checkbox" ${p.enabled?'checked':''} onchange="toggleKnowledgeBaseEnabled(this.checked)">启用知识库</label><div class="settings-plugin-actions"><button type="button" class="settings-card-open" title="打开知识库" aria-label="打开知识库" onclick="v1OpenKnowledgeBase()">${v1UiIcon('book')}</button></div></div>`;}
+  return v1SettingsPanelHeading('其他', '只保留必要设置') + '<div class="settings-other-grid"><article class="settings-other-card"><span class="settings-card-icon">' + v1UiIcon('volume') + '</span><span class="settings-card-name">语音</span>' + voiceControl + '</article>' + '</div>';
+ }
+
+function renderAppearanceSettingsPanel(){return v1SettingsPanelHeading('主题外观')+'<div class="settings-appearance-page">'+(window.MindStellarAppearance?.render({expanded:true})||'<p role="status">外观设置正在加载…</p>')+'<div id="settings-theme-extension"></div></div>';}
+function renderModuleEnableRow(id,title,enabled,handler,open){return `<div class="module-setting-row" ${id==='knowledge-base'?'data-knowledge-settings':'data-skills-settings'}><label class="module-setting-toggle"><input type="checkbox" ${enabled?'checked':''} onchange="${handler}(this.checked)"><span>启用${title}</span></label><button type="button" class="module-open-button" title="打开${title}" aria-label="打开${title}" ${enabled?'':'disabled'} onclick="${open}">${v1UiIcon(id==='knowledge-base'?'book':'tree')}<span>打开${title}</span></button></div>`;}
+function renderKnowledgeSettingsPanel(){const p=state.settings.plugins['knowledge-base'];return v1SettingsPanelHeading('知识库设置')+renderModuleEnableRow('knowledge-base','知识库',p.enabled,'toggleKnowledgeBaseEnabled','v1OpenKnowledgeBase()')+'<div data-knowledge-management></div>';}
 function toggleSkillsEnabled(enabled){const next=v1Clone(state.settings);if(next.plugins['skill-tree']?.status!=='installed')return;next.plugins['skill-tree'].enabled=Boolean(enabled);v1SetSettings(next);}
-function renderSkillsSettingsPanel(){const p=state.settings.plugins['skill-tree'];return v1SettingsPanelHeading('技能树设置')+`<div data-skills-settings class="settings-other-card"><label><input type="checkbox" ${p.enabled?'checked':''} onchange="toggleSkillsEnabled(this.checked)">启用技能树</label><button type="button" class="settings-card-open" title="打开技能树" aria-label="打开技能树" ${p.enabled?'':'disabled'} onclick="switchPage('tree')">${v1UiIcon('tree')}</button></div><div data-skill-growth-settings></div>`;}
+function renderSkillsSettingsPanel(){const p=state.settings.plugins['skill-tree'];return v1SettingsPanelHeading('技能树设置')+renderModuleEnableRow('skill-tree','技能树',p.enabled,'toggleSkillsEnabled',"switchPage('tree')")+'<div data-skill-growth-settings></div>';}
 
 function renderSettingsWorkspace() {
+  if(v1SettingsSection==='functions')v1SettingsSection='plugins';
+  document.querySelector('[data-settings-section="functions"]')?.remove();
+  document.getElementById('settings-function-subnav')?.remove();
   const host = document.getElementById('settings-workspace-content');
   if (!host) return;
   restoreSettingsFunctionNodes();
@@ -6468,26 +6340,34 @@ function renderSettingsWorkspace() {
   if (V1_SETTINGS_PLUGIN_FUNCTIONS[v1SettingsFunctionPage] && state.settings.plugins[v1SettingsFunctionPage]?.status !== 'installed') v1SettingsFunctionPage = '';
   document.querySelectorAll('[data-settings-section]').forEach(button => button.classList.toggle('active', button.dataset.settingsSection === v1SettingsSection));
   renderSettingsFunctionSubnav();
-  const panels = { knowledge:renderKnowledgeSettingsPanel,skills:renderSkillsSettingsPanel,pages: renderPagesSettingsPanel, functions: renderFunctionsSettingsPanel, data: () => v1SettingsPanelHeading('数据管理') + '<div id="settings-data-panel"></div>', plugins: renderPluginsSettingsPanel, advisor:()=>v1SettingsPanelHeading('AI 顾问设置')+'<div id="settings-advisor-panel"></div>', other: renderOtherSettingsPanel };
+  const panels = { permissions:()=>v1SettingsPanelHeading('权限')+'<div class="permission-center" data-permission-center></div>', appearance:renderAppearanceSettingsPanel,knowledge:renderKnowledgeSettingsPanel,skills:renderSkillsSettingsPanel,pages: renderPagesSettingsPanel, functions: renderFunctionsSettingsPanel, data: () => v1SettingsPanelHeading('数据管理') + '<div id="settings-data-panel"></div>'+ (state.settings.plugins['knowledge-base']?.status==='installed'?'<h3 class="settings-library-heading">知识库资料</h3><div data-knowledge-management></div>':''), plugins: renderPluginsSettingsPanel, advisor:()=>v1SettingsPanelHeading('AI 顾问设置')+'<div id="settings-advisor-panel"></div>', other: renderOtherSettingsPanel };
   host.innerHTML = panels[v1SettingsSection]();
+  if(v1SettingsSection==='permissions')window.MindStellarExperience?.permissions?.render(host.querySelector('[data-permission-center]'));
   const liveHost=host.querySelector('[data-live-function]');
   if(liveHost){const source=document.getElementById('page-'+liveHost.dataset.liveFunction);while(source.firstChild)liveHost.appendChild(source.firstChild);if(liveHost.dataset.liveFunction==='health')renderHealth();else if(liveHost.dataset.liveFunction==='reminders')renderReminderPage();else{renderEvents();renderImportantEvents();}}
-  if(v1SettingsSection==='skills')window.MindStellarExperience?.skillTree?.renderSettings(host.querySelector('[data-skill-growth-settings]'));
+  if(v1SettingsSection==='skills')Promise.resolve(window.MindStellarExperience?.skillTree?.renderSettings(host.querySelector('[data-skill-growth-settings]'))).then(()=>window.MindStellarExperience?.modulePermissions?.mount(host));
+  if(v1SettingsSection==='appearance')window.MindStellarExperience?.plugins?.getRuntime('theme-appearance')?.renderSettings(host.querySelector('#settings-theme-extension'));
   if(v1SettingsSection==='data')window.MindStellarExperience?.data?.render(document.getElementById('settings-data-panel'));
+  const knowledgeHost=host.querySelector('[data-knowledge-management]');if(knowledgeHost)window.MindStellarExperience?.knowledgeSettings?.render(knowledgeHost).catch(()=>toast('知识库管理未载入，请重新打开设置。'));
+  window.MindStellarExperience?.modulePermissions?.mount(host);
+  if(v1SettingsSection==='plugins')window.MindStellarExperience?.plugins?.render(document.getElementById('settings-plugin-marketplace'));
   if(v1SettingsSection==='advisor')window.MindStellarExperience?.advisor?.renderSettings(document.getElementById('settings-advisor-panel'));
   if(v1SettingsSection==='other')window.MindStellarExperience?.advisor?.renderVoiceSettings(host);
   if (v1SettingsSection === 'pages') bindPageDragAndDrop();
+  window.MindStellarExperience?.navigation?.refresh();
+  if(v1SettingsSection==='other'){window.MindStellarExperience?.timer?.mountSettings?.(host);window.MindStellarExperience?.productCenter?.mount(host);}
 }function moveSettingsPage(pageId, zone, index) { v1SetSettings(v1SettingsRuntime().movePage(state.settings, pageId, zone, index)); }
 function setSettingsDefaultPage(pageId) { v1SetSettings(v1SettingsRuntime().setDefaultPage(state.settings, pageId)); }
 function openTemporaryFunction(pageId) { switchPage(pageId); }
 function pinFunctionToHomepage(pageId) { toggleSettingsFunctionHomepage(pageId); }
 function toggleSettingsFunctionHomepage(pageId) { const runtime = v1SettingsRuntime(); const homepageTabs = runtime.getHomepageTabs(state.settings); const zone = homepageTabs.includes(pageId) ? 'hidden' : 'homepage'; const index = zone === 'homepage' ? homepageTabs.length : runtime.getHiddenPageOrder(state.settings).length; moveSettingsPage(pageId, zone, index); }
-async function setSettingsPluginStatus(pluginId,status){const advisor=window.MindStellarExperience?.advisor;if(!advisor){toast('顾问组件正在载入，请稍后重试');return;}try{await advisor.setPluginStatus(pluginId,status);renderSettingsWorkspace();}catch(error){toast(window.MindStellarExperience?.userFacingError?.(error)||'插件状态修改失败，请重试。');}}
+async function setSettingsPluginStatus(pluginId,status){const plugins=window.MindStellarExperience?.plugins;if(!plugins){toast('插件市场正在载入，请稍后重试');return;}try{if(status==='installed')await plugins.install(pluginId);else await plugins.uninstall(pluginId);renderSettingsWorkspace();}catch(error){toast(error.message||'插件操作失败，请重试。');}}
 function v1DropIndex(zone, target, clientX) { const cards = Array.from(zone.querySelectorAll('.settings-page-card')); const card = target && target.closest ? target.closest('.settings-page-card') : null; if (!card || !cards.includes(card)) return cards.length; const index = cards.indexOf(card); return clientX > card.getBoundingClientRect().left + card.getBoundingClientRect().width / 2 ? index + 1 : index; }
 function bindPageDragAndDrop() { document.querySelectorAll('.settings-page-card').forEach(card => { card.addEventListener('dragstart', event => { v1DraggedPageId = card.dataset.pageId; card.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', v1DraggedPageId); }); card.addEventListener('dragend', () => { v1DraggedPageId = ''; card.classList.remove('dragging'); }); card.addEventListener('pointerdown', event => { if (event.pointerType !== 'mouse') { v1TouchDraggedPageId = card.dataset.pageId; card.classList.add('touch-dragging'); } }); card.addEventListener('pointerup', event => { if (!v1TouchDraggedPageId) return; const target = document.elementFromPoint(event.clientX, event.clientY); const zone = target && target.closest ? target.closest('.settings-page-zone') : null; const pageId = v1TouchDraggedPageId; v1TouchDraggedPageId = ''; card.classList.remove('touch-dragging'); if (zone) moveSettingsPage(pageId, zone.dataset.pageZone, v1DropIndex(zone, target, event.clientX)); }); }); document.querySelectorAll('.settings-page-zone').forEach(zone => { zone.addEventListener('dragover', event => { event.preventDefault(); zone.classList.add('is-over'); }); zone.addEventListener('dragleave', () => zone.classList.remove('is-over')); zone.addEventListener('drop', event => { event.preventDefault(); zone.classList.remove('is-over'); const pageId = event.dataTransfer.getData('text/plain') || v1DraggedPageId; if (pageId) moveSettingsPage(pageId, zone.dataset.pageZone, v1DropIndex(zone, event.target, event.clientX)); }); }); }
 v1RenderSettings = renderSettingsWorkspace;
 function v1Initialize() {
   v1EnsureState();
+  if(directoryPrimaryAbsentAtStartup)directoryStartupState=structuredClone(state);
   v1RenderNavigation();
   v1TimetableWeek = v1CurrentSemesterWeek(v1SelectedSemester());
   v1RenderSettings();
@@ -6498,22 +6378,23 @@ function v1Initialize() {
 
 document.addEventListener('DOMContentLoaded', v1Initialize);
 window.__mindstellarPageBridge = {
+  wasDirectoryPrimaryAbsentAtStartup:()=>directoryPrimaryAbsentAtStartup,
   getState: () => state,
   replaceState: value => { state = value; },
   getDefaults: () => v1Clone(DEFAULT_DATA),
   getVoiceEnabled: () => voiceEnabled,
-  save: () => saveData(),
+  save: options => saveData(options),
   attachNativeStorage(storage) {
     if (!storage || storage.mode !== 'sqlite' || window.__mindstellarPrimaryStorage === 'sqlite') return;
     state = storage.state || state;
     window.__mindstellarPrimaryStorage = 'sqlite';
     window.__mindstellarNativeStorage = storage;
-    const previousSaveData = saveData;
-    saveData = function() {
-      previousSaveData();
-      Promise.resolve(storage.saveState(state)).catch(error => console.error('SQLite 保存失败', error));
+    saveData = function({kind}={}) {
+      const snapshot=structuredClone(state);localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot));
+      Promise.resolve(storage.saveState(snapshot)).then(()=>window.dispatchEvent(new CustomEvent('mindstellar-state-changed',{detail:{saved:true,kind}}))).catch(error=>{window.dispatchEvent(new CustomEvent('mindstellar-save-failed'));console.error('SQLite 保存失败',error);});
     };
     v1EnsureState();
+    if(storage.primaryWasEmpty===true)directoryStartupState=structuredClone(state);
     v1TimetableWeek = v1CurrentSemesterWeek(v1SelectedSemester());
     v1RenderNavigation();
     v1RenderSettings();
@@ -6552,12 +6433,37 @@ function completeReminderSourceDraft(draft, ref) {
   }
 }
 window.__mindstellarExperienceApi={
-  skillTreeBridge:{readAllocations:rows=>rows.map(row=>{const input=[...document.querySelectorAll('[data-log-minutes]')].find(n=>n.dataset.logMinutes===row.nodeId);return {...row,minutes:input?Number(input.value):row.minutes};}),legacyTreeData:SKILL_TREE_DATA,timer:()=>pomoState,hasOpenLog:()=>document.getElementById('log-modal').classList.contains('open'),navigate:()=>switchPage('learning-clock'),startFocus:()=>{if(!isFocusMode())setMode('focus30');renderPomoTask();startPomo();},refresh:()=>{renderTasks();renderPomoTask();renderLogs();renderGoals();if(document.querySelector('#page-tree.active'))renderTree();}},
+  workspace:{
+    confirmLeave(){
+      document.getElementById('log-modal')?.classList.remove('open');
+      const editor=document.querySelector('#session-edit-modal.open');if(editor&&!editor.checkVisibility())editor.classList.remove('open');
+      if(document.querySelector('#page-settings.active')&&v1SettingsSection==='advisor'&&window.MindStellarExperience?.advisor?.confirmLeaveSettings?.()===false)return false;
+      return true;
+    },
+    navigate(page){
+      if(!window.__mindstellarExperienceApi.workspace.confirmLeave())return false;
+      if(page==='ai-advisor'){const plugin=state.settings.plugins['ai-advisor'];if(plugin?.status!=='installed'||!plugin.enabled)return false;if(!window.MindStellarExperience?.advisor?.openPage())return false;switchPage('ai-advisor');return document.getElementById('page-ai-advisor')?.classList.contains('active')===true;}
+      if(page==='skill-tree')page='tree';
+      if(page==='knowledge-base'){const plugin=state.settings.plugins['knowledge-base'];if(plugin?.status!=='installed'||!plugin.enabled)return false;}
+      switchPage(page);return document.getElementById('page-'+page)?.classList.contains('active')===true;
+    },
+    settings(section,ref={}){if(!this.navigate('settings'))return false;selectSettingsSection(section);if(section==='appearance')return document.querySelector('.settings-appearance-card')||false;if(ref.kind==='plugin')return [...document.querySelectorAll('[data-plugin-id]')].find(n=>n.dataset.pluginId===ref.id)||false;return document.getElementById('settings-workspace-content');},
+    openStreak:()=>openStreakCalendar(),
+    logRange(value){logRange=value;document.getElementById('log-range-label').textContent=value==='all'?'全部记录':value==='week'?'本周记录':'显示今日';renderLogs();},
+    revealTask(id){if(!state.tasks.some(t=>t.id===id)||!this.navigate('learning-clock'))return false;renderTasks();return [...document.querySelectorAll('[data-task-id]')].find(n=>n.dataset.taskId===id)||false;},
+    revealLog(id){if(!state.sessions.some(s=>s.id===id)||!this.navigate('learning-clock'))return false;this.logRange('all');return window.MindStellarExperience?.learning?.revealLog?.(id)||false;},
+    report(period,date,ref={}){if(!this.navigate('report'))return false;document.getElementById('report-period').value=period||'day';document.getElementById('report-anchor').value=date;renderReport();return window.MindStellarExperience?.report?.locateSearchResult?.({...ref,date})||false;},
+    revealSkill(id){if(!this.navigate('skill-tree'))return false;return window.MindStellarExperience?.skillTree?.locateSearchResult?.(id)||false;},
+  },
+  timerBridge:{getTimer:()=>pomoState,setTimer:value=>{pomoState=value;},render:()=>renderTimer(),openLog:()=>openLogModal(),persistCompleted:async()=>{await window.MindStellarExperience.skillTree.ready;return window.MindStellarExperience.skillTree.recordTimer(pomoState.logDraft||'',pomoState.currentFocus,{automatic:true});},readLogDraft:()=>readStudyLogDraft(),beep:()=>playBeep(),capture:value=>window.MindStellarExperience?.skillTree?.capture(value)},
+  skillTreeBridge:{renderStatus:renderSkillTreeStatus,readAllocations:rows=>rows.map(row=>{const input=[...document.querySelectorAll('[data-log-minutes]')].find(n=>n.dataset.logMinutes===row.nodeId);return {...row,minutes:input?Number(input.value):row.minutes};}),legacyTreeData:SKILL_TREE_DATA,timer:()=>pomoState,hasOpenLog:()=>document.getElementById('log-modal').classList.contains('open'),navigate:()=>switchPage('learning-clock'),startFocus:()=>{if(!isFocusMode())setMode('focus30');renderPomoTask();startPomo();},refresh:()=>{renderTasks();renderPomoTask();renderLogs();renderGoals();if(document.querySelector('#page-tree.active'))renderTree();}},
   completeSourceDraft:completeReminderSourceDraft,
   readPluginData(){if(state.settings.plugins['knowledge-base']?.status!=='installed')return {};try{const raw=localStorage.getItem('knowledgeBaseData_v1');return {'knowledge-base':raw?JSON.parse(raw):{nodes:[],cards:[],resources:[]}};}catch{return {}; }},
   writePluginData(id,next,expected){if(id!=='knowledge-base')throw new Error('未知插件数据连接器');const key='knowledgeBaseData_v1',raw=localStorage.getItem(key),current=raw?JSON.parse(raw):{nodes:[],cards:[],resources:[]};if(JSON.stringify(current)!==JSON.stringify(expected))throw new Error('知识库快照冲突，请重新生成预览');const written=JSON.stringify(next);localStorage.setItem(key,written);return()=>{if(localStorage.getItem(key)!==written)throw new Error('知识库随后发生变更，未覆盖它');if(raw===null)localStorage.removeItem(key);else localStorage.setItem(key,raw);};},
   getState:()=>state,
   getDefaults:()=>structuredClone(DEFAULT_DATA),
+  getDirectoryStartupState:()=>((window.__mindstellarPrimaryStorage==='sqlite'?window.__mindstellarNativeStorage?.primaryWasEmpty===true:directoryPrimaryAbsentAtStartup))?structuredClone(directoryStartupState):null,
+  isDirectoryPrimaryPristine:snapshot=>((window.__mindstellarPrimaryStorage==='sqlite'?window.__mindstellarNativeStorage?.primaryWasEmpty===true:directoryPrimaryAbsentAtStartup))&&directoryStartupState!==null&&JSON.stringify(snapshot)===JSON.stringify(directoryStartupState),
   today:()=>todayStr(),
   getLogRange:()=>logRange,
   editLog:id=>openSessionEditModal(id),
@@ -6570,18 +6476,20 @@ window.__mindstellarExperienceApi={
   refreshSettings:()=>renderSettingsWorkspace(),
   setPluginStatus:(id,status)=>v1SettingsRuntime().setPluginStatus(state.settings,id,status),
   toast:message=>toast(message),
-  commit(mutator,{guard}={}){
+  commit(mutator,{guard,kind}={}){
     const result=v1ExperienceWriteTail.then(async()=>{
     guard?.();const before=state,beforeSnapshot=JSON.stringify(state),next=structuredClone(state);mutator(next);guard?.();
     const native=window.__mindstellarPrimaryStorage==='sqlite'?window.__mindstellarNativeStorage:null;
-    if(native){await native.saveState(next);try{guard?.();if(JSON.stringify(state)!==beforeSnapshot)throw new Error('提交期间发生新的修改，已保留较新数据；请重新确认预览。');}catch(error){await v1RestoreNativeLiveState(native);throw error;}state=next;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn('SQLite 已保存，浏览器镜像未更新',error);}}
-    else{state=next;try{window.__mindstellarPageBridge.save();}catch(error){state=before;throw error;}}
+    if(native){await native.saveState(next);try{guard?.();if(JSON.stringify(state)!==beforeSnapshot)throw new Error('提交期间发生新的修改，已保留较新数据；请重新确认预览。');}catch(error){await v1RestoreNativeLiveState(native);throw error;}state=next;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn('SQLite 已保存，浏览器镜像未更新',error);}window.dispatchEvent(new CustomEvent('mindstellar-state-changed',{detail:{saved:true,kind}}));}
+    else{state=next;try{window.__mindstellarPageBridge.save({kind});}catch(error){state=before;throw error;}}
     renderStatus();v1NotifyAdvisorWrites(before,next);if(JSON.stringify(before.keyDates)!==JSON.stringify(next.keyDates)){renderCountdownBar();renderImportantEvents();window.MindStellarExperience?.reminders?.refresh?.();}return state;
     });v1ExperienceWriteTail=result.catch(()=>{});return result;
   },
-  replace(value){
+  replace(value,{expectedState}={}){
+    const expected=expectedState===undefined?null:JSON.stringify(expectedState);
     window.MindStellarExperience?.advisor?.stop();
     const result=v1ExperienceWriteTail.then(async()=>{
+    if(expected!==null&&JSON.stringify(state)!==expected)throw new Error('保存保护副本后数据发生变化，未执行恢复。请重新预览备份后重试。');
     const before=state,beforeSnapshot=JSON.stringify(state),oldDefault=window.__mindstellarDefaultPage;
     let next;
     try{state=Object.assign(structuredClone(DEFAULT_DATA),structuredClone(value));v1EnsureState();next=state;}
@@ -6589,7 +6497,7 @@ window.__mindstellarExperienceApi={
     await window.MindStellarExperience?.advisor?.suspendBackground?.();
     if(JSON.stringify(state)!==beforeSnapshot)throw new Error('恢复前发生新的修改，已保留较新数据；请重新检查保护副本。');
     const native=window.__mindstellarPrimaryStorage==='sqlite'?window.__mindstellarNativeStorage:null;
-    if(native){await native.repository.replaceState(next);if(JSON.stringify(state)!==beforeSnapshot){await v1RestoreNativeLiveState(native);throw new Error('恢复期间发生新的修改，已保留较新数据；请核对保护副本后再恢复。');}state=next;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn('SQLite 已恢复，浏览器镜像未更新',error);}}
+    if(native){await native.repository.replaceState(next);if(JSON.stringify(state)!==beforeSnapshot){await v1RestoreNativeLiveState(native);throw new Error('恢复期间发生新的修改，已保留较新数据；请核对保护副本后再恢复。');}state=next;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn('SQLite 已恢复，浏览器镜像未更新',error);}window.dispatchEvent(new CustomEvent('mindstellar-state-changed',{detail:{saved:true}}));}
     else{state=next;try{window.__mindstellarPageBridge.save();}catch(error){state=before;throw error;}}
     window.__mindstellarDefaultPage=state.settings.defaultPage||'timetable';
     try{renderAll();v1RenderNavigation();window.MindStellarExperience?.advisor?.hydrate();window.MindStellarExperience?.skillTree?.refresh();}
@@ -6610,5 +6518,5 @@ window.__mindstellarExperienceApi={
   },
 };
 </script>
-<script>window.addEventListener('load',()=>{if(location.hash==='#knowledge-settings'){openSettings();selectSettingsSection('knowledge');}else if(location.hash==='#knowledge')v1OpenKnowledgeBase();else if(location.hash==='#advisor-settings'){openSettings();selectSettingsSection('advisor');}new ResizeObserver(()=>{if(document.querySelector('#page-knowledge-base.active'))document.documentElement.style.setProperty('--knowledge-shell-top',document.querySelector('.topbar').getBoundingClientRect().bottom+'px');}).observe(document.querySelector('.topbar'));});</script></body>
+<script>window.addEventListener('load',()=>{if(location.hash==='#knowledge-settings'){openSettings();selectSettingsSection('knowledge');}else if(location.hash==='#knowledge')v1OpenKnowledgeBase();else if(location.hash==='#advisor-settings'){openSettings();selectSettingsSection('advisor');}new ResizeObserver(()=>{if(document.querySelector('#page-knowledge-base.active'))document.documentElement.style.setProperty('--knowledge-shell-top',(document.querySelector('.workspace-mobile-bar')?.getBoundingClientRect().bottom||0)+'px');}).observe(document.body);});</script></body>
 </html>

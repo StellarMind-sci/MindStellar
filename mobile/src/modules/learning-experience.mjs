@@ -3,12 +3,13 @@ import {experienceIcon as icon,escapeExperience as e} from './experience-ui.mjs'
 import {learningStyles} from './learning-experience-styles.mjs';
 import {SHARE_TARGETS} from './timetable-share.mjs';
 import {brandIcon} from './timetable-brand-icons.mjs';
+import {isStudyMode} from './study-timer-domain.mjs';
 
 function dateKey(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function localTime(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 export function selectLearningLogs(state,range,today){
  const monday=new Date(today+'T12:00:00');monday.setDate(monday.getDate()-(monday.getDay()+6)%7);const start=dateKey(monday);
- return (state.sessions||[]).filter(s=>s&&(/^(focus)/.test(s.mode)||s.mode==='custom')&&dateKey(s.startAt)&&(range==='all'||(range==='week'?dateKey(s.startAt)>=start&&dateKey(s.startAt)<=today:dateKey(s.startAt)===today))).sort((a,b)=>new Date(b.startAt)-new Date(a.startAt));
+ return (state.sessions||[]).filter(s=>s&&isStudyMode(s.mode)&&dateKey(s.startAt)&&(range==='all'||(range==='week'?dateKey(s.startAt)>=start&&dateKey(s.startAt)<=today:dateKey(s.startAt)===today))).sort((a,b)=>new Date(b.startAt)-new Date(a.startAt));
 }
 function wrap(ctx,value,width){const lines=[];for(const paragraph of String(value??'').split('\n')){let line='';for(const char of paragraph){if(ctx.measureText(line+char).width>width&&line){lines.push(line);line='';}line+=char;}lines.push(line);}return lines;}
 export function buildLearningLogFile(state,range,today,format='png',doc=globalThis.document){
@@ -38,22 +39,28 @@ export function buildLearningLogFile(state,range,today,format='png',doc=globalTh
 export function initializeLearningExperience(api){
  if(!document.getElementById('learning-experience-style')){const style=document.createElement('style');style.id='learning-experience-style';style.textContent=learningStyles;document.head.appendChild(style);}
  document.querySelectorAll('[data-learning-icon]').forEach(node=>node.innerHTML=icon(node.dataset.learningIcon));
- let dialog,previewUrl,format='png',target='qq-friend',payload;
+ let dialog,previewUrl,format='png',target='qq-friend',payload,logLimit=50,lastLogRange='';
  const current=()=>buildLearningLogFile(api.getState(),api.getLogRange(),api.today(),format);
  const status=message=>{if(dialog?.open)dialog.querySelector('[data-log-status]').textContent=message;else api.toast(message);};
  function updateTimer(timer){
-  const pct=timer.duration>0?Math.max(0,Math.min(100,timer.remaining/timer.duration*100)):0;
+  const free=timer.mode==='free',rest=timer.mode.startsWith('break');
+  const pct=free?Math.min(100,(timer.elapsedSeconds||0)/900*100):timer.duration>0?Math.max(0,Math.min(100,timer.remaining/timer.duration*100)):0;
   const dial=document.querySelector('[data-countdown-progress]');if(!dial)return;
-  dial.setAttribute('aria-valuenow',String(Math.round(pct)));dial.setAttribute('aria-valuetext','剩余 '+Math.ceil(timer.remaining/60)+' 分钟');dial.querySelector('[data-countdown-arc]').style.strokeDashoffset=String(100-pct);
-  const rest=timer.mode.startsWith('break');dial.classList.toggle('is-rest',rest);
-  document.getElementById('countdown-caption').textContent=timer.running?(rest?'放松片刻':'保持专注'):timer.remaining<timer.duration?'已暂停':rest?'准备休息':'准备专注';
-  document.getElementById('countdown-meta').textContent=timer.running?'剩余 '+Math.ceil(timer.remaining/60)+' / '+Math.round(timer.duration/60)+' 分钟':rest?'休息也是计划的一部分':'给这一刻完整的注意力';
+  dial.dataset.timerMode=timer.mode;
+  dial.setAttribute('aria-label',free?'有效学习门槛进度':'倒计时剩余比例');
+  dial.setAttribute('aria-valuenow',String(Math.round(pct)));dial.setAttribute('aria-valuetext',free?'已学习 '+Math.floor((timer.elapsedSeconds||0)/60)+' 分钟':'剩余 '+Math.ceil(timer.remaining/60)+' 分钟');
+  dial.querySelector('[data-countdown-arc]').style.strokeDashoffset=String(100-pct);dial.classList.toggle('is-rest',rest);
+  document.getElementById('countdown-caption').textContent=timer.status==='logging'?'等待保存':timer.running?(rest?'休息中':free?'自由学习':'专注学习'):timer.status==='paused'?'已暂停':rest?'准备休息':'准备学习';
+  document.getElementById('countdown-meta').textContent=free?((timer.elapsedSeconds||0)>=900?'已达到有效学习时长':'满15分钟计入有效学习'):rest?'休息 · 不计入学习时长':'学习 · 倒计时';
   for(const [id,key] of [['pomo-start','play'],['pomo-pause','pause'],['pomo-stop','stop']]){const button=document.getElementById(id),text=button.textContent.trim();button.innerHTML=icon(key)+'<span>'+e(text)+'</span>';}
  }
  function renderLogs(){
   const host=document.getElementById('log-list'),state=api.getState(),rows=selectLearningLogs(state,api.getLogRange(),api.today());if(!host)return;
-  host.innerHTML=rows.length?'<div class="learning-log-count">'+rows.length+' 条记录'+(rows.length>50?' · 展示最近50条；导出包含当前范围全部记录':'')+'</div>'+rows.slice(0,50).map(s=>{const task=state.tasks.find(t=>t.id===s.taskId);return '<article class="learning-log-row"><header><h3>'+e(task?.title||'未关联任务')+'</h3><button class="experience-icon-button" data-edit-log="'+e(s.id)+'" aria-label="编辑学习记录" title="编辑">'+icon('edit')+'</button></header><div class="learning-log-meta"><span>'+icon('clock')+' '+e(dateKey(s.startAt)+' '+localTime(s.startAt))+'</span><span>'+Math.round(s.durationSec/60)+' 分钟</span><span>专注 '+e(s.focus||0)+'/5</span>'+(task?.subject?'<span>'+e(task.subject)+'</span>':'')+(s.manual?'<span>补录</span>':'')+(s.pendingSkillAllocation?'<span>能力待重新分配</span>':'')+(s.skillNodes||[]).map(id=>'<span>'+e(state.skillTree?.nodes?.find(n=>n.id===id)?.title||id)+'</span>').join('')+'</div><p>'+e(s.log||'未填写日志')+'</p></article>';}).join(''):'<div class="empty-state"><span class="learning-empty-icon">'+icon('book')+'</span>每一段专注，都值得被记住<br>结束计时后，在这里回看学习记录。</div>';
+  if(lastLogRange!==api.getLogRange()){logLimit=50;lastLogRange=api.getLogRange();}
+  host.innerHTML=rows.length?'<div class="learning-log-count">'+rows.length+' 条记录'+(rows.length>logLimit?' · 已显示 '+logLimit+' 条':'')+'</div>'+rows.slice(0,logLimit).map(s=>{const task=state.tasks.find(t=>t.id===s.taskId);return '<article class="learning-log-row" tabindex="-1" data-session-id="'+e(s.id)+'"><header><h3>'+e(task?.title||'未关联任务')+'</h3>'+(s.flow?.qualified?'<button type="button" class="flow-log-badge" data-flow-log="'+e(s.id)+'" aria-label="心流专注 '+Math.floor(s.flow.seconds/60)+' 分钟" title="心流专注 '+Math.floor(s.flow.seconds/60)+' 分钟">'+icon('sparkles')+'</button>':'')+'<button class="experience-icon-button" data-edit-log="'+e(s.id)+'" aria-label="编辑学习记录" title="编辑">'+icon('edit')+'</button></header><div class="learning-log-meta"><span>'+icon('clock')+' '+e(dateKey(s.startAt)+' '+localTime(s.startAt))+'</span><span>'+Math.round(s.durationSec/60)+' 分钟</span><span>专注 '+e(s.focus||0)+'/5</span>'+(task?.subject?'<span>'+e(task.subject)+'</span>':'')+(s.manual?'<span>补录</span>':'')+(s.pendingSkillAllocation?'<span>能力待重新分配</span>':'')+(s.skillNodes||[]).map(id=>'<span>'+e(state.skillTree?.nodes?.find(n=>n.id===id)?.title||id)+'</span>').join('')+'</div><p>'+e(s.log||'未填写日志')+'</p></article>';}).join(''):'<div class="empty-state"><span class="learning-empty-icon">'+icon('book')+'</span>每一段专注，都值得被记住<br>结束计时后，在这里回看学习记录。</div>';
+  if(rows.length>logLimit){const more=document.createElement('button');more.type='button';more.className='action';more.dataset.moreLogs='';more.textContent='显示更多记录';host.append(more);}
  }
+ function revealLog(id){const rows=selectLearningLogs(api.getState(),api.getLogRange(),api.today()),index=rows.findIndex(s=>s.id===id);if(index<0)return false;lastLogRange=api.getLogRange();logLimit=Math.max(logLimit,Math.ceil((index+1)/50)*50);renderLogs();return [...document.querySelectorAll('[data-session-id]')].find(n=>n.dataset.sessionId===id)||false;}
  function renderDialog(){
   if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
   let failure='';try{payload=current();}catch(error){payload=null;failure=userFacingError(error);}
@@ -67,6 +74,6 @@ export function initializeLearningExperience(api){
  }
  document.getElementById('log-share').addEventListener('click',openShare);
  document.getElementById('log-save').addEventListener('click',async()=>{try{const file=buildLearningLogFile(api.getState(),api.getLogRange(),api.today(),'png');const result=await api.saveFile(file);api.toast(result.message);}catch(error){api.toast(userFacingError(error));}});
- document.getElementById('log-list').addEventListener('click',event=>{const button=event.target.closest('[data-edit-log]');if(button)api.editLog(button.dataset.editLog);});
- return {updateTimer,renderLogs,openShare};
+ document.getElementById('log-list').addEventListener('click',event=>{const button=event.target.closest('[data-edit-log]');if(button)api.editLog(button.dataset.editLog);const badge=event.target.closest('[data-flow-log]');if(badge)api.toast(badge.title);if(event.target.closest('[data-more-logs]')){logLimit+=50;renderLogs();}});
+ return {updateTimer,renderLogs,openShare,revealLog};
 }

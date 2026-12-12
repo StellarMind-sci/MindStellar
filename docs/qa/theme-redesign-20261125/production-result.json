@@ -1,0 +1,20 @@
+{
+  "url": "https://mindstellar.pages.dev/",
+  "verifiedAssets": 30,
+  "releaseSha256": "acf92a796dc7fce5632c7627a5c3815eb0fe4e0305c81ecdab9a06ae49f91377",
+  "packages": [
+    [
+      "ai-advisor",
+      "1.1.5"
+    ],
+    [
+      "theme-appearance",
+      "1.1.7"
+    ]
+  ],
+  "anonymousCatalogReadable": true,
+  "emptyAIConversationPrefilled": true,
+  "publicAndPersonalSwitch": true,
+  "defaultMeadowAfterReload": true,
+  "illustrationWithoutMeadow": true
+}

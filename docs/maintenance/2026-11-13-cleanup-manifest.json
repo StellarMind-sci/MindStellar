@@ -1,0 +1,91 @@
+[
+  {
+    "path": "web/web/test-results/skill-tree-final-matrix.json",
+    "replacement": "web/test-results/skill-tree-final-matrix.json",
+    "bytes": 2006,
+    "sha256": "42b762a6754218e8853beb13cc236c0bf4b1a780f58aaa1037874b507002f88d",
+    "references": [
+      "web/tests/skill-tree-acceptance-browser.test.mjs",
+      ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-report.md"
+    ],
+    "action": "delete-identical-copy",
+    "result": "deleted-from-disk"
+  },
+  {
+    "path": "web/web/test-results/skill-tree-final-mobile-dark.png",
+    "replacement": "web/test-results/skill-tree-final-mobile-dark.png",
+    "bytes": 46314,
+    "sha256": "43c8e7d2b6181e587e0a81a436707b174f417cb09415ed5ac054d638df632d1c",
+    "references": [],
+    "action": "delete-identical-copy",
+    "result": "deleted-from-disk"
+  },
+  {
+    "path": ".superpowers/compat-recovery-2026-10-31/browser-initial.log",
+    "replacement": ".superpowers/compat-recovery-2026-10-31/browser-green.log",
+    "bytes": 7129,
+    "sha256": "8e91f9b176f0ec295e947b309107e65262a460585b370a19a2640ca45c2ae2a8",
+    "references": [],
+    "action": "delete-identical-copy",
+    "result": "deleted-from-disk"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-sync.txt",
+    "replacement": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-packaging-sync-final.txt",
+    "bytes": 259,
+    "sha256": "8dbde8b5314907d62df7e58f85f48e91189d3c161887622bc69a1825c846ae8e",
+    "references": [],
+    "action": "delete-identical-copy",
+    "result": "deleted-from-disk"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-source-sync-recovered.txt",
+    "replacement": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-fix-source-sync-final.txt",
+    "bytes": 222,
+    "sha256": "146f1b7bb0af272c172180f0d2d0dfe425a1a181eb7c2c1e7f38fd26e8011f0d",
+    "references": [],
+    "action": "delete-identical-copy",
+    "result": "deleted-from-disk"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-final-source-sync.txt",
+    "replacement": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-source-sync.txt",
+    "bytes": 222,
+    "sha256": "c08dc48d37bd257fb22c7ae59fc51ba7fc4159dee42098bce88f545a2b9e2bb1",
+    "references": [
+      ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-report.md"
+    ],
+    "action": "delete-identical-copy",
+    "result": "deleted-from-disk"
+  },
+  {
+    "path": ".superpowers/sdd/2026-10-23-skill-tree-implementation/final-review-base/docs__skill-tree-acceptance-2026-10-23.md",
+    "replacement": ".superpowers/sdd/2026-10-23-skill-tree-implementation/task-6-review-base/docs__skill-tree-acceptance-2026-10-23.md",
+    "bytes": 18197,
+    "sha256": "99983838d702f266735f970dd8de2329f0816a14f6a73a0e6eca74788a1ae50f",
+    "references": [],
+    "action": "delete-identical-copy",
+    "result": "deleted-from-disk"
+  },
+  {
+    "path": ".playwright-mcp/page-2026-11-02T05-12-19-589Z.yml",
+    "replacement": ".playwright-mcp/page-2026-11-02T05-11-40-360Z.yml",
+    "bytes": 2291,
+    "sha256": "f1bd11320cee4bf33d995b68dcdff48141652a24e84f632368b9d4d607ec6733",
+    "references": [],
+    "action": "delete-identical-copy",
+    "result": "deleted-from-disk"
+  },
+  {
+    "path": "docs/ai-advisor-ui-implementation-plan.md",
+    "replacement": "docs/ai-advisor-ui-redesign.md; docs/ai-advisor-ui-execution.md; docs/ai-direct-connection-plan.md",
+    "bytes": 8371,
+    "sha256": "ec8ea3df2e47e58300a1ea43b88d03358520f374c17e3e2136fa3da9a3e0eaeb",
+    "references": [
+      "docs/ai-advisor-ui-execution.md (updated)",
+      "historical baseline manifests (retained as historical records)"
+    ],
+    "action": "delete-superseded-plan",
+    "result": "deleted-from-disk"
+  }
+]

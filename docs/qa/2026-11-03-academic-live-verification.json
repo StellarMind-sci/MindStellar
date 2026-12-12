@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-03",
+  "timezone": "Asia/Tokyo",
+  "school": "安徽师范大学",
+  "platform": "Windows / Chrome 156.0.8078.79 / 本机 HTTP 网页",
+  "scope": "本科生课表 / 花津校区 / 2026-2027-1",
+  "adapter": "eams-course-table@1.0.0",
+  "realWorkflow": {
+    "extensionInstalled": true,
+    "userInitiatedRead": true,
+    "extensionCallbackToApp": true,
+    "previewBeforeSaveTimetableUnchanged": true,
+    "rows": 29,
+    "courseGroups": 16,
+    "occurrences": 312,
+    "periods": 13,
+    "firstTeachingWeek": "2026-08-31",
+    "comparedFields": [
+      "课程名称",
+      "教师",
+      "星期",
+      "周次",
+      "开始时间",
+      "结束时间",
+      "地点"
+    ],
+    "allRowsMatched": true,
+    "savedAndReopenedSame": true,
+    "repeat": {
+      "added": 0,
+      "updated": 0,
+      "removed": 0,
+      "unchanged": 16,
+      "protected": 0,
+      "rows": 29,
+      "cardIdsAndContentUnchanged": true
+    }
+  },
+  "login": {
+    "expiredObserved": "2026-11-02",
+    "userRelogged": true,
+    "subsequentFreshReadSucceeded": true
+  },
+  "testEvidence": {
+    "regression": "2026-11-03-academic-regression.log",
+    "tests": 61,
+    "pass": 61,
+    "fail": 0,
+    "realCaptureFileBrowserTestPass": true,
+    "changedScheduleMode": "修改采集副本模拟调课，并未修改学校数据"
+  },
+  "pending": [
+    "Edge 实机扩展链路",
+    "本地 file:// 的扩展权限与回传实机验收",
+    "其他校区或学期",
+    "其他学校",
+    "桌面端和手机端独立教务窗口"
+  ],
+  "notes": [
+    "真实扩展链路在同一已登录浏览器完成，未读取或导出凭据。",
+    "调课增改删、人工编辑/删除保护和持久化失败恢复由脱敏样本及真实采集副本测试验证。",
+    "库中原有其他未提交改动保留；未提交、推送或同步其他平台。"
+  ]
+}

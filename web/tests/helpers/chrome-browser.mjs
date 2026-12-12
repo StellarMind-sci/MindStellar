@@ -22,7 +22,7 @@ $rootStarted=[DateTime]::Parse('ROOTSTART').ToUniversalTime().Ticks
 $rootEnded='ROOTEND'
 $known=@(ConvertFrom-Json -InputObject 'KNOWN')
 $items=@(Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,CreationDate,CommandLine,Name)
-$owned=@($items | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($profile) -and ($_.ProcessId -eq $rootId -or $_.Name -in @('chrome.exe','chromium.exe','chrome_crashpad_handler.exe')) })
+$owned=@($items | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($profile) -and ($_.ProcessId -eq $rootId -or $_.Name -in @('chrome.exe','chromium.exe','chrome_crashpad_handler.exe','msedge.exe','msedge_crashpad_handler.exe')) })
 # A parent may exit before its first snapshot or before writing DevToolsActivePort.
 # Only use its observed lifetime when the PID no longer identifies a live process.
 if($rootEnded -and @($items | Where-Object { $_.ProcessId -eq $rootId }).Count -eq 0){
@@ -67,15 +67,16 @@ ConvertTo-Json -Compress -InputObject @($identities)
 }
 
 // Optional dependencies exercise startup failures without launching unrelated processes.
-export async function startChrome({spawn:launch=spawn,execFile:executeProcess=execFile,fetch:request=globalThis.fetch,WebSocket:Socket=globalThis.WebSocket,startupTimeoutMs=15000,closeTimeoutMs=1000}={}){
-  const profileRoot=resolve(tmpdir()),prefix='mindstellar-formal-qa-',profile=mkdtempSync(join(profileRoot,prefix));
+export async function startChrome({spawn:launch=spawn,execFile:executeProcess=execFile,fetch:request=globalThis.fetch,WebSocket:Socket=globalThis.WebSocket,startupTimeoutMs=15000,closeTimeoutMs=1000,profile:existingProfile,preserveProfile=false,executablePath,headless=true}={}){
+  const profileRoot=resolve(tmpdir()),prefix='mindstellar-formal-qa-',profile=existingProfile?resolve(existingProfile):mkdtempSync(join(profileRoot,prefix));
+  if(dirname(profile)!==profileRoot||!basename(profile).startsWith(prefix))throw new Error('Chrome profile boundary mismatch');
   let processHandle,socket,launchError,exited=false,resolveExit,closePromise,closing=false,sequence=0,rejectOpen,processTree=[],rootIdentity,processStartedAt,processExitedAt;
   const exit=new Promise(resolve=>resolveExit=resolve),pending=new Map(),exceptions=[],downloads=[];
   const markExited=()=>{exited=true;processExitedAt=new Date();resolveExit(true);};
   const rejectPending=()=>{for(const item of pending.values())item.reject(new Error('Isolated Chrome connection closed'));pending.clear();};
-  const call=(method,params={})=>new Promise((resolve,reject)=>{
+  const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{
     if(closing||socket?.readyState!==1){reject(new Error('Isolated Chrome connection closed'));return;}
-    const id=++sequence;pending.set(id,{resolve,reject});try{socket.send(JSON.stringify({id,method,params}));}catch(error){pending.delete(id);reject(error);}
+    const id=++sequence;pending.set(id,{resolve,reject});try{socket.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));}catch(error){pending.delete(id);reject(error);}
   });
   async function waitForExit(ms){
     if(!processHandle||exited)return true;let timer;try{return await Promise.race([exit,new Promise(resolve=>timer=setTimeout(()=>resolve(false),ms))]);}finally{clearTimeout(timer);}
@@ -102,11 +103,12 @@ export async function startChrome({spawn:launch=spawn,execFile:executeProcess=ex
     // Never delete a profile while its owning process might still be running.
     if(shutdownError)throw shutdownError;
     if(dirname(profile)!==profileRoot||!basename(profile).startsWith(prefix))throw new Error('Chrome profile cleanup boundary mismatch');
-    await rm(profile,{recursive:true,force:true,maxRetries:10,retryDelay:100});
+    if(!preserveProfile)await rm(profile,{recursive:true,force:true,maxRetries:10,retryDelay:100});
   })();}
   try{
-    const executable=process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe';
-    processStartedAt=new Date();processHandle=launch(executable,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
+    const executable=executablePath||process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe';
+    if(existingProfile)await rm(join(profile,'DevToolsActivePort'),{force:true});
+    processStartedAt=new Date();processHandle=launch(executable,[...(headless?['--headless=new']:['--window-size=1280,900']),'--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
     processHandle.once('exit',markExited);processHandle.on('error',error=>{launchError=error;if(!processHandle.pid)markExited();});
     if(process.platform==='win32'&&Number.isInteger(processHandle.pid)){processTree=await windowsTree(profile,processHandle.pid,[],false,processStartedAt,processExitedAt,executeProcess);rootIdentity=processTree.find(p=>p.id===processHandle.pid);}
     const portFile=join(profile,'DevToolsActivePort'),deadline=Date.now()+startupTimeoutMs;let port;
@@ -130,7 +132,7 @@ export async function startChrome({spawn:launch=spawn,execFile:executeProcess=ex
     await bounded(new Promise((resolve,reject)=>{rejectOpen=reject;socket.onopen=resolve;socket.onerror=event=>reject(event instanceof Error?event:event.error||new Error('Chrome WebSocket connection failed'));}),startupTimeoutMs,'Chrome WebSocket connection timed out');rejectOpen=null;
     const run=async expression=>{const output=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture:true});if(output.exceptionDetails)throw new Error(JSON.stringify(output.exceptionDetails));return output.result.value;};
     const waitFor=async(expression,description=expression)=>{
-      for(let i=0;i<120;i++){if(await run(expression))return;await new Promise(r=>setTimeout(r,50));}
+      for(let i=0;i<120;i++){try{if(await run(expression))return;}catch(error){if(!/Inspected target navigated|Execution context was destroyed|Cannot find context/.test(error.message))throw error;}await new Promise(r=>setTimeout(r,50));}
       throw new Error('Timed out waiting for '+description);
   };
 

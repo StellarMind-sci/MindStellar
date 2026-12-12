@@ -1,8 +1,11 @@
 import { readImportBackup } from './timetable-importers.mjs';
+import { createLocalDirectoryService, directoryError, stateFingerprint } from './local-directory-service.mjs';
+import { createDirectoryManager } from './local-directory-adapters.mjs';
 
 // These browser-only records deliberately live outside the application backup.
 export const AUTOMATIC_BACKUP_KEY = 'mindstellar.data-management.auto.v1';
 export const RESTORE_GUARD_KEY = 'mindstellar.data-management.before-restore.v1';
+export const RAW_PROTECTION_SCHEMA = 'mindstellar.raw-protection.v1';
 const RETENTION = 7;
 const MAX_BACKUP_FILE_BYTES = 30 * 1024 * 1024;
 const clone = value => JSON.parse(JSON.stringify(value));
@@ -52,10 +55,16 @@ export function createDataManagementService(api, { storage = () => globalThis.lo
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('本地日期无效。');
     return date;
   };
-  const validateSnapshot = value => {
+  const validateSnapshot = (value, {allowRaw = false} = {}) => {
     if (!object(value) || !/^\d{4}-\d{2}-\d{2}$/.test(value.date)
       || typeof value.createdAt !== 'string' || !Number.isFinite(Date.parse(value.createdAt))) throw new Error('本地副本信息损坏。');
-    previewDataBackup(JSON.stringify(value.data));
+    if (value.kind === 'raw-protection') {
+      if (!allowRaw || !object(value.data) || typeof value.validationError !== 'string' || !value.validationError
+        || Object.keys(value).some(key => !['date','createdAt','kind','validationError','data'].includes(key))) throw new Error('原始保护副本信息无效，未将其作为可恢复备份读取。');
+    } else {
+      if (value.kind !== undefined && value.kind !== 'validated-backup') throw new Error('本地副本类型无效。');
+      previewDataBackup(JSON.stringify(value.data));
+    }
     return value;
   };
   function readJSON(key) {
@@ -78,9 +87,21 @@ export function createDataManagementService(api, { storage = () => globalThis.lo
     return value;
   }
   const write = (key, value) => store().setItem(key, JSON.stringify(value));
-  const capture = () => ({ date: today(), createdAt: new Date().toISOString(), data: previewDataBackup(JSON.stringify(api.getState())).data });
+  const capture = ({allowRaw = false} = {}) => {
+    // Serialize once before validation: the guard preserves exactly the current JSON,
+    // including unknown fields. It is never silently normalized into a restore target.
+    const serialized = JSON.stringify(api.getState());
+    const snapshot = {date: today(), createdAt: new Date().toISOString()};
+    try { return {...snapshot, data: previewDataBackup(serialized).data}; }
+    catch (error) {
+      if (!allowRaw) throw error;
+      const data = JSON.parse(serialized);
+      if (!object(data)) throw new Error('当前数据无法保存为原始保护副本，未更改数据。');
+      return {...snapshot, kind:'raw-protection', validationError:messageOf(error), data};
+    }
+  };
 
-  async function sendFile(data, filename, share = false) {
+  async function sendFile(data, filename, share = false, raw = false) {
     let result;
     try {
       const bridge = share ? api.shareFile : api.saveFile;
@@ -90,7 +111,7 @@ export function createDataManagementService(api, { storage = () => globalThis.lo
       result = { status: error?.name === 'AbortError' ? 'cancelled' : 'failed', message: messageOf(error) };
     }
     const messages = {
-      saved: '备份文件已保存。', downloaded: '已请求浏览器下载；请在下载列表中确认文件。',
+      saved: raw ? '原始保护副本已保存，不能直接恢复。' : '备份文件已保存。', downloaded: raw ? '已请求下载原始保护副本；请在下载列表确认，文件不能直接恢复。' : '已请求浏览器下载；请在下载列表中确认文件。',
       shared: '已交给系统分享；请在目标应用中确认。', cancelled: '已取消，未确认文件保存或分享。',
       failed: '文件操作失败。', unsupported: '当前环境不支持此文件操作。',
     };
@@ -131,20 +152,26 @@ export function createDataManagementService(api, { storage = () => globalThis.lo
   }
   function getGuard() {
     const guard = readJSON(RESTORE_GUARD_KEY);
-    return guard === null ? null : validateSnapshot(guard);
+    return guard === null ? null : validateSnapshot(guard, {allowRaw:true});
   }
-  async function restoreBackup(text) {
+  async function restoreBackup(text, {expectedState} = {}) {
     if (restoring) throw new Error('数据恢复进行中，请等待完成。');
     const preview = previewDataBackup(text);
     if (typeof api.replace !== 'function') throw new Error('当前环境未提供事务式完整恢复接口，未更改数据。');
     restoring = true;
     try {
       const next = withDefaults(api.getDefaults?.() || {}, preview.data);
-      write(RESTORE_GUARD_KEY, capture());
-      const result = await api.replace(next);
+      const guard = capture({allowRaw:true});
+      if (expectedState !== undefined && JSON.stringify(guard.data) !== JSON.stringify(expectedState)) {
+        throw new Error('读取目录期间当前数据已更新，请查看历史版本后选择恢复。');
+      }
+      try { write(RESTORE_GUARD_KEY, guard); }
+      catch (error) { throw new Error('无法保存恢复前保护副本，未更改当前数据。请释放浏览器存储空间或允许本地存储后重试。', {cause:error}); }
+      const result = await api.replace(next, {expectedState:guard.data});
       if (result === false || result?.ok === false || result?.status === 'failed') throw new Error('持久化未完成，恢复失败。');
-      api.toast?.(result?.warning || '完整数据已恢复；恢复前保护副本仍可导出。');
-      return { status: 'restored', ...(result?.warning ? { warning: result.warning } : {}) };
+      const warning = [result?.warning, guard.kind === 'raw-protection' ? '恢复前数据未通过校验，已保留原始保护副本；该副本仅供导出排查，不能直接恢复。' : ''].filter(Boolean).join(' ');
+      api.toast?.(warning ? '完整数据已恢复；' + warning : '完整数据已恢复；恢复前保护副本仍可导出。');
+      return { status: 'restored', ...(warning ? { warning } : {}) };
     } finally { restoring = false; }
   }
   return {
@@ -156,7 +183,9 @@ export function createDataManagementService(api, { storage = () => globalThis.lo
     exportGuard: () => {
       const guard = getGuard();
       if (!guard) throw new Error('还没有恢复前保护副本。');
-      return sendFile(guard.data, `mindstellar-before-restore-${guard.date}.json`);
+      return guard.kind === 'raw-protection'
+        ? sendFile({schema:RAW_PROTECTION_SCHEMA, ...guard}, `mindstellar-before-restore-raw-${guard.date}.json`, false, true)
+        : sendFile(guard.data, `mindstellar-before-restore-${guard.date}.json`);
     },
   };
 }
@@ -195,17 +224,28 @@ const STYLES = `
 const instances = new WeakMap();
 
 /** Call after DOM ready; render(host) belongs inside main's settings panel.
- * Also checks on render, focus, pageshow and visible-page transitions. No timer,
- * worker, network, native service, or state reset is installed.
+ * Daily browser archives check on focus/visibility; directory backups respond to
+ * successful state changes with bounded debounce. No timer-tick writes.
  */
 export function initializeDataManagement(api) {
   if (instances.has(api)) return instances.get(api);
   const service = createDataManagementService(api);
+  const directoryManager = createDirectoryManager();
+  const directory = createLocalDirectoryService({
+    getState:api.getState,validate:previewDataBackup,
+    restore:(text,expectedState)=>service.restoreBackup(text,{expectedState}),
+    isPristine:async state=>{
+      if(api.isDirectoryPrimaryPristine?.(state))return true;
+      const defaults=api.getDirectoryStartupState ? api.getDirectoryStartupState() : api.getDefaults?.();
+      return Boolean(defaults)&&await stateFingerprint(state)===await stateFingerprint(defaults);
+    },
+    persist:adapter=>directoryManager.persist(adapter),onStatus:()=>redraw()
+  });
   let host = null, dialog = null, checking = null, notice = '', actionBusy = false;
   const doc = globalThis.document;
   const esc = value => api.escape ? api.escape(String(value)) : String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const icon = name => `<span aria-hidden="true" class="msdm-icon">${api.icon?.(name) || '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8 12h8M12 8v8"/></svg>'}</span>`;
-  const button = (action, label, extra = '') => `<button type="button" class="msdm-button ${extra}" data-dm-action="${action}">${icon(({export:'download',share:'share',import:'upload',check:'refresh','snapshot-export':'download','snapshot-preview':'file','guard-export':'download','guard-preview':'shield',restore:'restore','confirm-restore':'check','cancel-confirm':'arrowLeft',close:'close'})[action]||'file')}${label}</button>`;
+  const button = (action, label, extra = '') => `<button type="button" class="msdm-button ${extra}" data-dm-action="${action}">${icon(({export:'download',share:'share',import:'upload',check:'refresh','directory-choose':'folder','directory-retry':'refresh','directory-history':'history','directory-recover':'folder','directory-confirm-current':'check','directory-clean-confirm':'trash','snapshot-export':'download','snapshot-preview':'file','guard-export':'download','guard-preview':'shield',restore:'restore','confirm-restore':'check','cancel-confirm':'arrowLeft',close:'close'})[action]||'file')}${label}</button>`;
   function ensureStyle() {
     if (doc && !doc.querySelector('style[data-mindstellar-data-management]')) {
       const style = doc.createElement('style');
@@ -225,14 +265,23 @@ export function initializeDataManagement(api) {
   }
   function redraw() {
     if (!host) return;
+    const focusedAction=host.contains(doc.activeElement)?doc.activeElement?.dataset.dmAction:null;
     let status, storageError = '', guard = null, guardError = '';
     try { status = service.getStatus(); } catch (error) { storageError = messageOf(error); }
     try { guard = service.getGuard(); } catch (error) { guardError = messageOf(error); }
     const native = status?.available === false;
+    const dir=directory.status();
+    const dirLabel={unconfigured:'尚未选择目录',checking:'正在检查目录',ready:'等待首次备份',saving:'正在更新备份',pending:'备份待更新',updated:'备份已更新',different:'目录备份与当前数据不同，可查看历史版本',error:'备份未更新'}[dir.phase];
     host.innerHTML = `<section class="msdm" aria-label="数据管理">
       <div class="msdm-heading">${icon('database')}<div><h2>数据管理</h2><p class="msdm-muted">留一份安心的副本，让学习记录妥善保存。</p></div></div>
       <div class="msdm-grid">
-        <section class="msdm-card"><h3>${icon('database')}完整数据备份</h3><p class="msdm-muted">导出当前任务、学习记录、课表、提醒、重要日子与设置。浏览器本地副本不包含在文件中。</p><div class="msdm-actions">${button('export', '导出备份', 'msdm-primary')}${button('share', '系统分享', 'msdm-blue')}</div></section>
+        <section class="msdm-card msdm-card-wide" aria-label="本地数据目录"><h3>${icon('folder')}本地数据目录</h3>
+          <p class="msdm-status">${esc(dir.directory||'未选择目录')}</p><p class="msdm-muted" role="status">${esc(dir.dataSaved?'数据已保存 · '+new Date(dir.dataSaved).toLocaleTimeString():'主数据保存在当前设备')} · ${esc(dirLabel)}</p>
+          ${dir.lastSuccess?`<p class="msdm-muted">上次成功：${esc(new Date(dir.lastSuccess).toLocaleString())} · 保留当前版和上一版</p>`:''}
+          ${dir.error?`<p class="msdm-notice" role="alert">${esc(dir.error)}</p>`:''}
+          <div class="msdm-actions">${button('directory-choose',dir.directory?'更换目录':'选择目录','msdm-primary')}${dir.directory?button('directory-retry',dir.phase==='different'?'保留当前数据':dir.phase==='error'?'重试备份':'立即备份')+button('directory-history','历史版本'):''}${button('directory-recover','从目录恢复')}</div>
+        </section>
+        <section class="msdm-card"><h3>${icon('database')}完整数据备份</h3><p class="msdm-muted">导出当前任务、学习记录、课表、提醒、重要事件与设置。浏览器本地副本不包含在文件中。</p><div class="msdm-actions">${button('export', '导出备份', 'msdm-primary')}${button('share', '系统分享', 'msdm-blue')}</div></section>
         <section class="msdm-card"><h3>${icon('upload')}从文件恢复</h3><p class="msdm-muted">先校验并预览，再确认替换全部数据。单独的课表或计划请到课表页导入。</p><div class="msdm-actions">${button('import', '选择备份文件')}</div></section>
         <section class="msdm-card msdm-card-wide"><div class="msdm-row"><div><h3>${icon('calendar')}浏览器每日自动副本</h3><p class="msdm-muted">${native ? '原生主存储已启用：此处不可用，请使用已有原生备份功能。' : `保留最近 ${RETENTION} 份每日副本 · 当前 ${status?.snapshots.length ?? '—'} 份`}</p></div>
           <label class="msdm-toggle"><input type="checkbox" data-dm-auto ${status?.enabled ? 'checked' : ''} ${native || storageError ? 'disabled' : ''}>启用每日副本</label></div>
@@ -242,7 +291,7 @@ export function initializeDataManagement(api) {
           ${!native ? `<div class="msdm-actions">${button('check', '立即检查')}</div>` : ''}
         </section>
         <section class="msdm-card msdm-card-wide"><h3>${icon('shield')}恢复前保护副本</h3><p class="msdm-muted">每次确认恢复前，先保存当时的完整数据；这里只保留最近一次保护副本，不占每日 7 份名额。它也属于浏览器数据。</p>
-          ${guard ? `<p>${esc(guard.date)} · ${esc(guard.createdAt)}</p><div class="msdm-actions">${button('guard-export', '导出保护副本')}${button('guard-preview', '预览保护副本')}</div>` : `<p class="msdm-muted">${esc(guardError || '尚未执行数据恢复，没有保护副本。')}</p>`}
+          ${guard ? `<p>${esc(guard.date)} · ${esc(guard.createdAt)}</p><div class="msdm-actions">${button('guard-export', '导出保护副本')}${guard.kind === 'raw-protection' ? '<span class="msdm-muted">原始保护副本 · 未通过校验，仅供排查，不能直接恢复</span>' : button('guard-preview', '预览保护副本')}</div>` : `<p class="msdm-muted">${esc(guardError || '尚未执行数据恢复，没有保护副本。')}</p>`}
         </section>
       </div><p class="msdm-status" role="status" aria-live="polite">${esc(notice)}</p>
     </section>`;
@@ -269,9 +318,15 @@ export function initializeDataManagement(api) {
         if (action === 'guard-export') await service.exportGuard();
         if (action === 'snapshot-preview') openPreview(JSON.stringify(service.getSnapshot(date).data), `本地副本 · ${date}`);
         if (action === 'guard-preview') openPreview(JSON.stringify(service.getGuard().data), '恢复前保护副本');
-      } catch (error) { displayError(error); }
-      finally { actionBusy = false; element.disabled = false; }
+        if (action === 'directory-choose') {const selected=await directoryManager.pick();if(selected)await directory.switchDirectory(selected);}
+        if (action === 'directory-retry') {await directory.authorize();if(directory.status().phase==='different')openDirectoryConflict();else await directory.flush();}
+        if (action === 'directory-history') await openDirectoryHistory();
+        if (action === 'directory-recover') {const selected=await directoryManager.pick();if(selected)await openDirectoryHistory(selected);}
+      } catch (error) { displayError(element.dataset.dmAction.startsWith('directory-')?directoryError(error):error); }
+      finally { actionBusy = false; element.disabled = false; redraw(); }
     }));
+    host.querySelectorAll('[data-dm-action]').forEach(element=>{element.disabled=actionBusy;});
+    if(focusedAction)host.querySelector(`[data-dm-action="${focusedAction}"]`)?.focus({preventScroll:true});
   }
   function createDialog(title, fileInput) {
     if (!doc) throw new Error('恢复预览需要浏览器页面。');
@@ -289,7 +344,7 @@ export function initializeDataManagement(api) {
     doc.body.append(current); current.showModal();
     return current;
   }
-  function fillPreview(current, text, name) {
+  function fillPreview(current, text, name, {resolveDirectory=false}={}) {
     const previewHost = current.querySelector('[data-dm-preview]');
     const status = current.querySelector('[data-dm-import-status]');
     previewHost.replaceChildren(); status.textContent = '';
@@ -313,6 +368,7 @@ export function initializeDataManagement(api) {
         try {
           const result = await service.restoreBackup(text);
           notice = result.warning || '完整数据已恢复；可导出恢复前保护副本。';
+          try {await directory.flush({resolveConflict:resolveDirectory});} catch(error) {notice='完整数据已恢复；'+directoryError(error).message;}
           current.close();
         } catch (error) {
           status.textContent = '恢复未完成，原数据已保留：' + messageOf(error);
@@ -352,6 +408,65 @@ export function initializeDataManagement(api) {
     const current = createDialog('恢复副本', false);
     if (current) fillPreview(current, text, name);
   }
+  function openDirectoryConflict() {
+    const current=createDialog('保留当前数据',false);
+    if(!current)return;
+    const preview=current.querySelector('[data-dm-preview]');
+    preview.innerHTML='<p>当前设备数据将写入目录，原目录数据将保留为上一版。</p><p role="alert"></p>'+button('directory-confirm-current','确认写入当前数据','msdm-warm');
+    const confirm=preview.querySelector('button');
+    confirm.addEventListener('click',async()=>{
+      confirm.disabled=true;
+      const message=preview.querySelector('[role=alert]');
+      try {
+        await directory.flush({resolveConflict:true});
+        if(directory.status().phase==='different') {
+          message.textContent='目录已有更新，请查看最新历史版本后重新确认。';
+          confirm.disabled=false;
+          return;
+        }
+        current.close();
+      }catch(error){confirm.disabled=false;message.textContent=directoryError(error).message;}
+    });
+  }
+  async function openDirectoryHistory(target) {
+    const [history,legacy]=await Promise.all([directory.history(target),target?null:directory.legacyPreview()]);
+    const current=createDialog('目录历史版本',false);if(!current)return;
+    const preview=current.querySelector('[data-dm-preview]');
+    if(!history.length){preview.textContent='此目录没有通过校验的完整备份，请选择原备份目录。';return;}
+    const list=doc.createElement('ul');list.className='msdm-list';preview.append(list);
+    for(const [index,item] of history.entries()) {
+      const row=doc.createElement('li'),label=doc.createElement('span');label.textContent=(index===0?'最新状态 · ':'历史版本 · ')+new Date(item.createdAt).toLocaleString();
+      const action=doc.createElement('button');action.type='button';action.className='msdm-button';action.innerHTML=icon('restore')+'预览恢复';
+      action.addEventListener('click',()=>fillPreview(current,item.text,label.textContent,{resolveDirectory:!target&&index===0}));row.append(label,action);list.append(row);
+    }
+    if(legacy?.items.length) {
+      const details=doc.createElement('details'),summary=doc.createElement('summary'),filenames=doc.createElement('ul');
+      summary.textContent='清理旧目录文件';
+      details.append(summary,filenames);
+      for(const name of new Set(legacy.items.flatMap(item=>[item.index,item.revision]))) {
+        const row=doc.createElement('li');
+        row.textContent=name;
+        filenames.append(row);
+      }
+      const actions=doc.createElement('div');
+      actions.innerHTML='<p role="alert"></p>'+button('directory-clean-confirm','确认删除所列文件','msdm-warm');
+      const confirm=actions.querySelector('button');
+      confirm.addEventListener('click',async()=>{
+        confirm.disabled=true;
+        try {
+          await directory.cleanLegacy(legacy);
+          current.close();
+          notice='所列旧目录文件已清理。';
+          redraw();
+        }catch(error) {
+          confirm.disabled=false;
+          actions.querySelector('[role=alert]').textContent=directoryError(error).message;
+        }
+      });
+      details.append(actions);
+      preview.append(details);
+    }
+  }
   function checkAutomaticBackup() {
     if (checking) return checking;
     checking = service.checkAutomaticBackup().then(result => {
@@ -368,9 +483,17 @@ export function initializeDataManagement(api) {
     host = target; ensureStyle(); redraw();
     return checkAutomaticBackup();
   }
-  const result = { render, exportBackup: service.exportBackup, openImport, checkAutomaticBackup };
+  const result = { render, exportBackup: service.exportBackup, openImport, checkAutomaticBackup, directory };
   instances.set(api, result);
   if (doc) {
+    void (async()=>{
+      await globalThis.__mindstellarNativeBridgeReady;
+      await globalThis.__mindstellarNativeStorageBootstrap;
+      const adapter=await directoryManager.load();
+      if(adapter)await directory.connect(adapter);
+    })().catch(error=>{notice=directoryError(error).message;redraw();});
+    globalThis.addEventListener?.('mindstellar-state-changed',event=>{if(event.detail?.kind!=='timer-checkpoint')directory.changed();});
+    doc.addEventListener('visibilitychange',()=>{if(doc.visibilityState==='hidden'&&directory.status().phase==='pending')void directory.flush({automatic:true}).catch(()=>{});});
     doc.addEventListener('visibilitychange', () => { if (doc.visibilityState === 'visible') void checkAutomaticBackup(); });
     globalThis.addEventListener?.('focus', () => { void checkAutomaticBackup(); });
     globalThis.addEventListener?.('pageshow', () => { void checkAutomaticBackup(); });

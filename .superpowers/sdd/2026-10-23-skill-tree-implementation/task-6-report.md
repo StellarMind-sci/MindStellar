@@ -208,3 +208,6 @@ This is a pre-existing html2canvas modern CSS-color compatibility defect, not an
 ### Updated closure
 
 `task-6-full-failure-index.json` keeps every original failure/classification and adds `diagnosticAttribution` for these six. The full web remains1056/1088 exit1;96feature/97mobile/32targeted evidence and APK hashes are unchanged. Six unknown attributions are now **six reproduced existing failures**; they are still unresolved user-visible issues. Root explicitly directed preserving them without extending product scope. Windows startup/cancel/process-query and independent review limits remain as documented. New diagnostics and the generated diagnostic full-backup JSON are listed in the refreshed evidence inventory. No claims of all-regression GREEN or completed unrelated repairs.
+
+
+2026-11-13 重复证据整理：嵌套目录中的 skill-tree-final-matrix.json 与 skill-tree-final-mobile-dark.png 经逐字节确认和 web/test-results 中同名文件完全一致，保留后者；其余不同截图继续保留在原位置。逐文件替代位置见 docs/maintenance/2026-11-13-cleanup-manifest.json。

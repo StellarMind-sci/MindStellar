@@ -1,0 +1,38 @@
+{
+  "recordDate": "2026-10-31",
+  "deletedAtUtc": "2026-10-31T09:00:57.1722745Z",
+  "reason": "用户确认不再保留两份旧版成品ZIP，要求在不影响当前开发的前提下删除。",
+  "targets": [
+    {
+      "path": "archives/desktop/desktop-first-build-2026-10-08.zip",
+      "bytes": 164395472,
+      "sha256": "673eeecd37de22e44b047243edae0c9bcfa1ea2c57b9246286bd2f9f795b96fe",
+      "deleted": true
+    },
+    {
+      "path": "archives/desktop/desktop-precloseout-2026-10-08.zip",
+      "bytes": 164654619,
+      "sha256": "a1ad548da9b95ea1e6936c648b300dc7ed1aa096a090bdc9b6869695c87ada29",
+      "deleted": true
+    }
+  ],
+  "deletedFiles": 2,
+  "deletedLogicalBytes": 329050091,
+  "currentSourceCheckBefore": 1521,
+  "entryAndBuildReferencesFound": 0,
+  "zipPreviouslyUploaded": false,
+  "validation": "PASS",
+  "checkedAtUtc": "2026-10-31T09:02:57.019Z",
+  "deletedMiB": 313.81,
+  "cumulativeNetLogicalReductionBytes": 2079079717,
+  "cumulativeNetReductionGiB": 1.936,
+  "protectedSourceHashesCheckedAfter": 1521,
+  "protectedDesktopBinariesUnchanged": 4,
+  "mainUnchanged": true,
+  "baselineCommitUnchanged": true,
+  "originalStagingUnchanged": true,
+  "repositoryConfigurationUnchanged": true,
+  "productTestsRerun": false,
+  "commitCreated": false,
+  "remotePush": false
+}

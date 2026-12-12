@@ -1,0 +1,64 @@
+{
+  "packageVersion": "1.1.8",
+  "checks": [
+    "settings click nature automatically displays supplied original image",
+    "automatic scene survives save and reload and stays scoped to nature",
+    "explicit no-background survives switching",
+    "existing background and parameters retained",
+    "new meadow selected without replacing old scenes",
+    "real task creation and timer start/pause",
+    "nature two-column focus layout",
+    "light/dark at 1440/390",
+    "nature no-background and high contrast",
+    "four distinct functional offline artworks",
+    "narrow 20px text",
+    "saved style reload",
+    "plugin disable cleanup"
+  ],
+  "evidence": [
+    {
+      "style": "nature",
+      "mode": "light",
+      "width": 1440,
+      "contrast": 11.672518942915772
+    },
+    {
+      "style": "nature",
+      "mode": "light",
+      "width": 390,
+      "contrast": 11.672518942915772
+    },
+    {
+      "style": "nature",
+      "mode": "dark",
+      "width": 1440,
+      "contrast": 13.7174906669256
+    },
+    {
+      "style": "nature",
+      "mode": "dark",
+      "width": 390,
+      "contrast": 13.7174906669256
+    },
+    {
+      "style": "illustration",
+      "mode": "light",
+      "width": 1440
+    },
+    {
+      "style": "illustration",
+      "mode": "light",
+      "width": 390
+    },
+    {
+      "style": "illustration",
+      "mode": "dark",
+      "width": 1440
+    },
+    {
+      "style": "illustration",
+      "mode": "dark",
+      "width": 390
+    }
+  ]
+}

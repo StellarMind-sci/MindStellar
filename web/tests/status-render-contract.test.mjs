@@ -3,14 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const html = await readFile(new URL('../知星MindStellar-v1.0.html', import.meta.url), 'utf8');
-const renderStatus = html.match(/function renderStatus\(\) \{([\s\S]*?)\r?\n\}\s*function checkAlert/);
-
-test('renderStatus tolerates optional status nodes missing during initialization', () => {
-  assert.ok(renderStatus, 'renderStatus must remain extractable for the status contract');
-  const body = renderStatus[1];
-
-  for (const id of ['stat-streak', 'stat-today-time', 'stat-sp', 'stat-date']) {
-    assert.doesNotMatch(body, new RegExp("document\\.getElementById\\('" + id + "'\\)\\.textContent"));
-    assert.match(body, new RegExp("const (\\w+) = document\\.getElementById\\('" + id + "'\\);\\s*if \\(\\1\\) \\1\\.textContent"));
-  }
+test('the initial document contains one sidebar and no retired statistics or timetable loader', () => {
+  assert.equal(html.match(/<aside id="workspace-sidebar"/g)?.length, 1);
+  assert.doesNotMatch(html, /<header class="topbar"|id="stat-(?:streak|today-time|sp|date)"|正在载入时间表/);
+  assert.match(html, /<section id="workspace-startup"[^>]*role="status"/);
 });

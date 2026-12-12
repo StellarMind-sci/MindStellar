@@ -31,7 +31,7 @@ export function detailView(card){
 }
 export function cardEditor(card,plan){
  const course=card.type==='course';
- const field=(label,key,type='text',extra='')=>input(label,key,card[key],type,extra,eye(card,key,label));
+ const field=(label,key,type='text',extra='')=>input(label,key,key==='category'?({study:'学习',general:'一般'}[card[key]]||card[key]):card[key],type,extra,eye(card,key,label));
  const fields=field(course?'课程名称':'标题','title')+field('类别','category')+field('颜色','color','color')+field(course?'教室':'地点','location')+(course?field('教师','teacher')+field('班级','className'):field('参与者','participants'));
  const check=(name,label,checked,extra='')=>'<label><input type="checkbox" name="'+name+'" '+(checked?'checked ':'')+extra+'>'+label+'</label>';
  const modes={all:'全选',odd:'单周',even:'双周',custom:'逐周选择'};
@@ -43,9 +43,7 @@ export function timelineView(draft){
 }
 export function shareView(plan,week,selected,format='png'){
  if(!plan)return '<p class="tt-hint">请先创建时间表。</p>';
- const targets=[...SHARE_TARGETS,{id:'folder',label:'另存为',icon:'folder'}];
- const target=targets.find(item=>item.id===selected)||targets[0];
- const socialFileBlocked=['qq-zone','wechat-moments'].includes(target.id)&&format!=='png';
  const formats=[['png','图片'],['pdf','PDF'],['xlsx','Excel'],['json','JSON']];
- return '<p class="tt-share-plan">'+e(plan.name)+' · 第 '+week+' 周</p><div class="tt-share-targets">'+targets.map(item=>'<button class="tt-share-target '+(target.id===item.id?'active':'')+'" data-v2-action="share-target" data-share-target="'+item.id+'" aria-label="'+item.label+'" aria-pressed="'+(target.id===item.id)+'">'+(item.id==='folder'?icon('folder'):brandIcon(item.id))+'<span>'+item.label+'</span></button>').join('')+'</div><div class="tt-share-formats" aria-label="文件格式">'+formats.map(([key,label])=>button('share-format',label,'data-share-format="'+key+'" aria-pressed="'+(format===key)+'"',format===key?'active':'')).join('')+'</div><p class="tt-hint">'+(['png','pdf'].includes(format)?'导出当前周，使用卡面显示设置。':'导出完整时间表资料，包含卡面隐藏字段。')+'</p>'+(socialFileBlocked?'<p class="tt-notice">此动态入口使用图片；其他文件格式可另存为，或选择好友聊天。</p>':'')+'<div data-share-status role="status">正在生成文件…</div><img id="timetable-share-preview" alt="当前周时间表预览" hidden><div class="tt-file-summary" data-file-summary hidden></div><div class="tt-week-modes">'+(target.id!=='folder'?button('share-system',icon('share')+'系统分享','disabled '+(socialFileBlocked?'data-share-blocked="true"':'')):'')+button('share-save',icon('folder')+'另存为…','disabled')+button('share-download',icon('export')+'下载文件','disabled')+'</div><details class="tt-share-help tt-hint"><summary>分享说明</summary><p>网页不能直接指定好友或自动发布动态。系统分享是否列出目标应用，取决于设备和已安装应用。</p><p>'+(target.help?e(target.help):'支持保存位置选择的浏览器可选择文件夹，否则使用浏览器下载。')+'</p><p>桌面软件移植时将接入原生社交分享；当前网页不代表已实现直达发送。</p></details>';
+ return '<p class="tt-share-plan">'+e(plan.name)+' · 第 '+week+' 周</p><div class="tt-share-formats" aria-label="文件格式">'+formats.map(([key,label])=>button('share-format',label,'data-share-format="'+key+'" aria-pressed="'+(format===key)+'"',format===key?'active':'')).join('')+'</div><p class="tt-hint">'+(['png','pdf'].includes(format)?'导出当前周。':'导出完整时间表，包含隐藏字段。')+'</p><div data-share-status role="status">正在生成文件…</div><img id="timetable-share-preview" alt="当前周时间表预览" hidden><div class="tt-file-summary" data-file-summary hidden></div><div class="tt-week-modes">'+button('share-system',icon('share')+'保存或分享','disabled')+'</div>';
+
 }

@@ -1,0 +1,96 @@
+TAP version 13
+# Subtest: builtin-ossu-cs: normal UI applies curriculum, retries storage failure and preserves resources after reload
+ok 1 - builtin-ossu-cs: normal UI applies curriculum, retries storage failure and preserves resources after reload
+  ---
+  duration_ms: 15084.8792
+  type: 'test'
+  ...
+# Subtest: builtin-csdiy-cs: normal UI applies curriculum, retries storage failure and preserves resources after reload
+ok 2 - builtin-csdiy-cs: normal UI applies curriculum, retries storage failure and preserves resources after reload
+  ---
+  duration_ms: 12172.241
+  type: 'test'
+  ...
+# Subtest: both curricula append through normal UI without replacing personal nodes or learning
+ok 3 - both curricula append through normal UI without replacing personal nodes or learning
+  ---
+  duration_ms: 7228.4683
+  type: 'test'
+  ...
+# Subtest: growth tree gallery, persisted arrange/undo, failures, drag, themes and shared progress
+ok 4 - growth tree gallery, persisted arrange/undo, failures, drag, themes and shared progress
+  ---
+  duration_ms: 14240.5817
+  type: 'test'
+  ...
+# Subtest: skill graph edits persist, cycles reject, recoverable archives, templates, study and viewport remain usable
+ok 5 - skill graph edits persist, cycles reject, recoverable archives, templates, study and viewport remain usable
+  ---
+  duration_ms: 12792.3891
+  type: 'test'
+  ...
+# All UI behavior assertions, actual host commit/reload, 92-node navigation, repair/restore and lifecycle conflict checks completed.
+# Subtest: review regressions: archived relations, explicit conflict recovery and continuous keyboard focus
+    # Subtest: archived prerequisite survives unrelated notes edit and restore without access grant
+    ok 1 - archived prerequisite survives unrelated notes edit and restore without access grant
+      ---
+      duration_ms: 126.8776
+      type: 'test'
+      ...
+    # Subtest: renaming a route retains archived members in original order
+    ok 2 - renaming a route retains archived members in original order
+      ---
+      duration_ms: 60.7257
+      type: 'test'
+      ...
+    # Subtest: editing a member of an archived domain retains its owner
+    ok 3 - editing a member of an archived domain retains its owner
+      ---
+      duration_ms: 82.8108
+      type: 'test'
+      ...
+    # Subtest: conflict reread retains draft and explicitly merges only edited fields
+    ok 4 - conflict reread retains draft and explicitly merges only edited fields
+      ---
+      duration_ms: 467.2335
+      type: 'test'
+      ...
+    # Subtest: target form conflict preserves input and regenerates preview from latest learning
+    ok 5 - target form conflict preserves input and regenerates preview from latest learning
+      ---
+      duration_ms: 102.6503
+      type: 'test'
+      ...
+    # Subtest: target confirmation conflict recomputes latest growth, rewards and eligibility
+    ok 6 - target confirmation conflict recomputes latest growth, rewards and eligibility
+      ---
+      duration_ms: 112.6512
+      type: 'test'
+      ...
+    # Subtest: settings conflict recovers explicitly and keeps the other concurrent setting
+    ok 7 - settings conflict recovers explicitly and keeps the other concurrent setting
+      ---
+      duration_ms: 65.1984
+      type: 'test'
+      ...
+    # Subtest: two arrow moves retain focus, detail Tab and return preserve a keyboard path
+    ok 8 - two arrow moves retain focus, detail Tab and return preserve a keyboard path
+      ---
+      duration_ms: 187.9827
+      type: 'test'
+      ...
+    1..8
+ok 6 - review regressions: archived relations, explicit conflict recovery and continuous keyboard focus
+  ---
+  duration_ms: 7229.3378
+  type: 'test'
+  ...
+1..6
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35690.8626

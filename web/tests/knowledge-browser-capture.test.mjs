@@ -1,0 +1,106 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createPersonalServer} from '../server/personal-server.mjs';
+import {createKnowledgeFilesystem} from '../server/knowledge-filesystem.mjs';
+import {startChrome} from './helpers/chrome-browser.mjs';
+
+const capture = {kind:'page',title:'浏览摘录',url:'https://example.org/article',text:'第一段\n第二段'};
+const modal = '#browser-capture';
+const field = name => modal+' [name='+name+']';
+
+async function workspace(t, fs) {
+  const server=await createPersonalServer({port:0,webRoot:fileURLToPath(new URL('..',import.meta.url)),connection:{request:async()=>({})},knowledgeFilesystem:fs});
+  t.after(()=>server.close());
+  const b=await startChrome();
+  t.after(()=>b.close());
+  await b.call('Network.setBlockedURLs',{urls:['https://*']});
+  await b.call('Page.navigate',{url:server.entryUrl+'knowledge-base.html'});
+  const ready=()=>b.waitFor('!!window.knowledgeWorkspace?.importBrowserCapture');
+  await ready();
+  const start=async expression=>{
+    await b.run('void(window.pendingCapture=knowledgeWorkspace.importBrowserCapture('+expression+'))');
+    await b.waitFor('document.querySelector("#browser-capture").open');
+  };
+  const save=async()=>{await b.click(field('submitCapture'));return b.run('pendingCapture');};
+  const reload=async()=>{await b.run('window.knowledgeWorkspace=undefined');await b.call('Page.reload');await ready();await b.run('knowledgeWorkspace.ready');};
+  return {b,start,save,reload};
+}
+
+test('browser capture saves page revisions and original bytes, chooses recent notes, and preserves edit history', {timeout:100000},async t=>{
+  const {b,start,save,reload}=await workspace(t);
+  await b.run("knowledgeWorkspace.fileTree.newFolder()");
+  await b.fill('.kft-inline-input','课堂');
+  await b.run("document.querySelector('.kft-inline-input').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))");
+  await b.waitFor('knowledgeWorkspace.fileTree.getMetadata().folders.some(f=>f.name==="课堂")');
+  const folder=await b.run('knowledgeWorkspace.fileTree.getMetadata().folders.find(f=>f.name==="课堂").id');
+  await start(JSON.stringify(capture));
+  const fits='(()=>{const dialog=document.querySelector("#browser-capture"),r=dialog.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&dialog.scrollWidth<=dialog.clientWidth})()';
+  assert.equal(await b.run(fits),true);
+  await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await b.run('localStorage.setItem("mindstellar.appearance.v1",JSON.stringify({mode:"dark",fontSize:20}));dispatchEvent(new StorageEvent("storage",{key:"mindstellar.appearance.v1"}))');
+  assert.equal(await b.run(fits),true);
+  await b.fill(field('pageTitle'),'来源标题');await b.fill(field('filename'),'复习');
+  await b.fill(field('text'),'已校对的内容');await b.fill(field('folder'),folder);
+  await b.fill(field('url'),'invalid');await b.click(field('submitCapture'));
+  await b.waitFor('document.querySelector("#browser-capture [role=alert]").textContent.includes("网页地址")');
+  await b.fill(field('url'),'https://example.org/edited');
+  await b.run(`window.captureOriginalPut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...args){if(this.name==='documents')throw new DOMException('storage full','QuotaExceededError');return captureOriginalPut.apply(this,args)}`);
+  await b.click(field('submitCapture'));
+  await b.waitFor('document.querySelector("#browser-capture [role=alert]").textContent.includes("存储空间")');
+  assert.equal(await b.run('knowledgeWorkspace.docs.some(d=>d.name==="复习.md")'),false);
+  await b.run('IDBObjectStore.prototype.put=captureOriginalPut');
+  const page=await save();
+  assert.equal(page.status,'saved');await reload();
+  const doc='knowledgeWorkspace.docs.find(d=>d.id==='+JSON.stringify(page.id)+')';
+  assert.equal(await b.run(doc+'.text'),'# 来源标题\n\n已校对的内容\n\n来源：https://example.org/edited');
+  assert.equal(await b.run('knowledgeWorkspace.fileTree.getPath('+doc+'.id)'),'知识库/课堂/复习.md');
+  await b.run('knowledgeWorkspace.select('+doc+'.id)');await b.click('[data-action=edit]');
+  await b.fill('#editor','我的草稿');
+  const quote={...capture,kind:'selection',text:'选中文字'};
+  assert.equal((await b.run('MindStellarKnowledgeWorkspace.importBrowserCapture('+JSON.stringify(quote)+')')).status,'draft');
+  assert.match(await b.run('document.querySelector("#editor").value'),/^我的草稿\n\n选中文字.*example.org\/article$/s);
+  await b.click('[data-tool=undo]');assert.equal(await b.run('document.querySelector("#editor").value'),'我的草稿');
+  await b.click('[data-tool=redo]');await b.click('[data-action=save]');await b.waitFor('!'+doc+'.dirty');
+  await reload();await start(JSON.stringify(quote));
+  assert.equal(await b.run('document.querySelector("#browser-capture [name=target]").value'),page.id);
+  await b.click(field('cancel'));assert.equal(await b.run('pendingCapture'),null);
+  await start(JSON.stringify(quote));await b.fill(field('target'),'');await b.fill(field('filename'),'单独摘录');assert.equal((await save()).status,'saved');
+  const downloaded='{kind:"file",url:"https://example.org/data.bin",file:new File([new Uint8Array([0,255,3,18])],"数据.bin")}';
+  await start(downloaded);await b.fill(field('folder'),folder);
+  const binary=await save();await reload();
+  const binaryDoc='knowledgeWorkspace.docs.find(d=>d.id==='+JSON.stringify(binary.id)+')';
+  assert.deepEqual(await b.run('(async()=>Array.from(new Uint8Array(await '+binaryDoc+'.file.arrayBuffer())))()'),[0,255,3,18]);
+  assert.equal(await b.run('knowledgeWorkspace.fileTree.getPath('+binaryDoc+'.id)'),'知识库/课堂/数据.bin');
+  await start('{kind:"file",url:"https://example.org/notes.txt",file:new File(["初始原文"],"阅读.txt",{type:"text/plain"})}');
+  const downloadedNote=await save();
+  await b.click('[data-action=edit]');await b.fill('#editor','知识库中的修订');
+  await b.click('[data-action=save]');await b.waitFor('document.querySelector("#save-state").textContent==="已保存到工作区"');
+  await reload();
+  assert.deepEqual(await b.run('(async()=>{const d=knowledgeWorkspace.docs.find(d=>d.id==='+JSON.stringify(downloadedNote.id)+');return [d.text,await d.file.text()]})()'),['知识库中的修订','知识库中的修订']);
+  assert.deepEqual(b.exceptions,[]);
+});
+
+test('native capture writes to a registered linked folder and rejects invalid locations', {timeout:100000}, async t=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'mindstellar-capture-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const linked=path.join(dir,'外部课程');
+  await mkdir(linked);
+  const fs=createKnowledgeFilesystem({dataDir:path.join(dir,'settings'),chooseDirectory:async()=>linked});
+  const picked=await fs.request('import/pick',{kind:'folder'});
+  await fs.request('import/commit',{selectionId:picked.selectionId,mode:'link'});
+  for(const dest of [{mountId:'missing'},{relativePath:'../outside'}])await assert.rejects(fs.importUpload({name:'a.bin',bytes:Buffer.from([1]),...dest}));
+  const {b,start,save,reload}=await workspace(t,fs);
+  await b.run('knowledgeWorkspace.ready');
+  const folder=await b.run('knowledgeWorkspace.nativeFiles.folders.find(f=>f.linked).id');
+  await start('{kind:"file",url:"https://example.org/a.bin",file:new File([new Uint8Array([19,0,255])],"样本.bin")}');
+  await b.fill(field('folder'),folder);const result=await save();assert.equal(result.status,'saved');
+  assert.deepEqual(await readFile(path.join(linked,'样本.bin')),Buffer.from([19,0,255]));
+  await reload();assert.equal(await b.run('knowledgeWorkspace.docs.filter(d=>!d.nativeHidden&&d.name==="样本.bin").length'),1);
+  await start(JSON.stringify(capture));await b.fill(field('folder'),folder);await save();
+  assert.match(await readFile(path.join(linked,'浏览摘录.md'),'utf8'),/来源：https:\/\/example.org\/article/);
+  assert.deepEqual(b.exceptions,[]);
+});

@@ -1,0 +1,5 @@
+PASS APK launched offline with SQLite
+PASS Bundled knowledge plugin installs offline and renders in APK
+PASS Real Android IME resizes content and hides bottom navigation
+PASS Native JSON export opens Android share chooser with the exact cache bytes
+{"passed":11,"checks":["APK launched offline with SQLite","Bundled knowledge plugin installs offline and renders in APK","Real Android IME resizes content and hides bottom navigation","IME back closes keyboard before changing page","Task survives force-stop and cold restart in SQLite","Android back returns from report to functions","Android back returns from settings detail to settings list","Android back closes timetable editor before navigating","Native JSON export opens Android share chooser with the exact cache bytes","Dark appearance propagates to native system bars","APK reinstall with -r preserves SQLite task"]}

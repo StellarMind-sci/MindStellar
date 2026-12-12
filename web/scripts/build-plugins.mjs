@@ -34,7 +34,7 @@ if(selected.some(def=>def.id==='knowledge-base')){
 const catalog=only?JSON.parse((await readFile(source+'/modules/plugin-catalog.mjs','utf8')).match(/OFFICIAL_PLUGIN_CATALOG=(\[[\s\S]*\]);/)[1]):[];
 for(const [index,def]of selected.entries()){
  // Cached official packages update on version change, not just a new catalog hash.
- const version=def.id==='knowledge-base'?(mobile?'1.1.3':'1.1.7'):def.id==='flow-focus'?'1.0.0':def.id==='theme-appearance'?(mobile?'1.2.2':'1.4.0'):mobile?'1.1.2':def.id==='ai-advisor'?'1.1.6':'1.1.4';
+ const version=def.id==='knowledge-base'?(mobile?'1.1.3':'1.1.8'):def.id==='flow-focus'?'1.0.0':def.id==='theme-appearance'?(mobile?'1.2.2':'1.4.0'):mobile?'1.1.2':def.id==='ai-advisor'?'1.1.6':'1.1.4';
  const manifest={schemaVersion:1,apiVersion:1,id:def.id,name:def.name,version,description:def.description,tags:def.tags,kind:'official',entry:'entry.js'};
  const files={'entry.js':entries[index],...(def.id==='knowledge-base'?{'knowledge.html':knowledgeHtml}:{})};
  if(def.id==='theme-appearance')for(const {file}of THEME_SCENES.filter(scene=>scene.file))files['assets/themes/'+file]='data:image/'+(file.endsWith('.webp')?'webp':'png')+';base64,'+(await readFile(output+'/assets/themes/'+file)).toString('base64');

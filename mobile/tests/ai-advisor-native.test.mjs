@@ -162,6 +162,10 @@ function runJavaPolicy(checks){
   assert.ok(/(?:^|\n)(?:jshell>|->)?\s*ADVISOR_POLICY_OK\s*(?:\n|$)/.test(result.stdout.replace(/\x08/g,'')),result.stdout);
 }
 
+test('native background policy never invents unsupported library grants',()=>{
+ runJavaPolicy('var names=java.util.List.of("library_list","library_read","library_create","library_delete");for(String name:names){if(AdvisorPolicy.allowTool(name,names,names,true,java.util.Map.of("plugins",true))||AdvisorPolicy.allowTool(name,java.util.List.of("information_read"),names,false,java.util.Map.of("plugins",true)))throw new AssertionError("unsupported native library grant");}');
+});
+
 test('Capacitor model object is unwrapped into the shared id/name array contract',async()=>{
   const {createNativeAdvisorBridge}=implementation();
   const bridge=createNativeAdvisorBridge({plugin:{request:async()=>({models:[{id:'manual',name:'Manual'}]})}});

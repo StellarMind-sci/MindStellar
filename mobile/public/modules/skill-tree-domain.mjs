@@ -1,4 +1,5 @@
 import { BUILTIN_SKILL_TREE_TEMPLATES } from './skill-tree-templates.mjs';
+import {skillViewKey,visibleSkillNodes,readSkillLayout} from './skill-tree-layout.mjs';
 
 const copy = value => structuredClone(value);
 const fail = message => { throw new Error(message); };
@@ -82,7 +83,7 @@ function cleanTemplate(data, treeId, domainId, id, title) {
   const nodes = data.nodes.filter(node => node.treeId === treeId && available(data, node) && (!domainId || node.domainId === domainId));
   const ids = new Set(nodes.map(node => node.id));
   return {id, title, domains: data.domains.filter(row => row.treeId === treeId && !row.archived && !get(data, 'trees', row.treeId).archived && (!domainId || row.id === domainId)).map(row => ({id: row.id, title: row.title || row.name || '', ...(row.color ? {color: row.color} : {}), ...(row.position ? {position: copy(row.position)} : {})})),
-    nodes: nodes.map(node => ({id: node.id, title: node.title || node.name || '', ...(node.domainId ? {domainId: node.domainId} : {}), position: copy(node.position || {}), prerequisites: (node.prerequisites || []).filter(rule => ids.has(rule.nodeId)).map(copy), waivePrerequisites: !!node.waivePrerequisites, targetMinutes: get(data, 'phases', node.activePhaseId).targetMinutes, goal: get(data, 'phases', node.activePhaseId).goal || ''})),
+    nodes: nodes.map(node => ({id: node.id, title: node.title || node.name || '', ...(node.domainId ? {domainId: node.domainId} : {}), ...(node.externalLinks ? {externalLinks: copy(node.externalLinks)} : {}), position: copy(node.position || {}), prerequisites: (node.prerequisites || []).filter(rule => ids.has(rule.nodeId)).map(copy), waivePrerequisites: !!node.waivePrerequisites, targetMinutes: get(data, 'phases', node.activePhaseId).targetMinutes, goal: get(data, 'phases', node.activePhaseId).goal || ''})),
     routes: data.routes.filter(row => row.treeId === treeId && !row.archived).map(row => ({id: row.id, title: row.title || row.name || '', nodeIds: (row.nodeIds || []).filter(id => ids.has(id))})).filter(row => row.nodeIds.length)};
 }
 
@@ -130,8 +131,8 @@ function apply(state, c, {actor = 'user', now = new Date().toISOString(), id = (
       const value = copy(c.data); value.id ??= uid();
       if (!text(value.id) || data[key].some(row => row.id === value.id)) fail('标识无效或重复');
       if (kind === 'tree') {
-        if (data.activeTreeId) fail('请先归档当前技能树');
         data.activeTreeId = value.id;
+        data.viewState.currentRouteId = null; data.viewState.currentDomainId = null;
       } else {
         value.treeId ??= data.activeTreeId;
         if (find('trees', value.treeId).archived) fail('技能树已归档');
@@ -142,9 +143,16 @@ function apply(state, c, {actor = 'user', now = new Date().toISOString(), id = (
         newPhase(value, minutes, value.goal || ''); delete value.goal;
       }
       data[key].push(value); result = value;
+      if (kind==='node' && value.position && value.treeId===data.activeTreeId && visibleSkillNodes(data).some(n=>n.id===value.id)) {
+        const layout=readSkillLayout(data).positions;layout[value.id]=copy(value.position);
+        (data.viewState.layouts ??= {})[skillViewKey(data)]=layout;
+      }
     } else {
       const value = find(key, c.id);
-      if (action === 'update') {
+      if (kind === 'tree' && action === 'select') {
+        if (value.archived) fail('技能树已归档，请先恢复');
+        data.activeTreeId = value.id; data.viewState.currentRouteId = null; data.viewState.currentDomainId = null;
+      } else if (action === 'update') {
         whitelist(c.patch, fields[kind].filter(field => !['id', 'treeId'].includes(field)));
         const patch = copy(c.patch);
         if (kind === 'node' && patch.goal !== undefined) {
@@ -152,13 +160,17 @@ function apply(state, c, {actor = 'user', now = new Date().toISOString(), id = (
           find('phases', value.activePhaseId).goal = patch.goal;
           delete patch.goal;
         }
+        if (kind === 'node' && patch.position && value.treeId === data.activeTreeId && visibleSkillNodes(data).some(n=>n.id===value.id)) {
+          const layout=readSkillLayout(data).positions; layout[value.id]=copy(patch.position);
+          (data.viewState.layouts ??= {})[skillViewKey(data)]=layout;
+        }
         Object.assign(value, patch);
       } else if (action === 'archive' || action === 'restore') {
         if (kind === 'node' && action === 'restore' && (data.migration.pendingRepairs || []).some(row => row.nodeId === value.id)) fail('请先确认并修复旧前置关系，再恢复能力');
         if (kind === 'tree') {
-          if (action === 'restore' && data.activeTreeId && data.activeTreeId !== value.id) fail('请先归档当前技能树');
           if (action === 'restore') data.activeTreeId = value.id;
-          else if (data.activeTreeId === value.id) data.activeTreeId = null;
+          else if (data.activeTreeId === value.id) data.activeTreeId = data.trees.find(t=>t.id!==value.id&&!t.archived)?.id || null;
+          data.viewState.currentRouteId = null; data.viewState.currentDomainId = null;
         }
         value.archived = action === 'archive';
       } else if (kind === 'node' && action === 'repair') {
@@ -250,8 +262,20 @@ function apply(state, c, {actor = 'user', now = new Date().toISOString(), id = (
     const patch = c.patch || c.settings;
     whitelist(patch, ['minutesPerSP', 'spCapPercent']); Object.assign(data.settings, copy(patch));
   } else if (c.type === 'view.update') {
-    whitelist(c.patch, ['selectedNodeId', 'currentRouteId', 'viewport', 'positions', 'editMode']);
+    whitelist(c.patch, ['selectedNodeId', 'currentRouteId', 'currentDomainId', 'viewport', 'positions', 'editMode']);
+    if (c.patch.currentRouteId) data.viewState.currentDomainId=null;
+    if (c.patch.currentDomainId) data.viewState.currentRouteId=null;
     Object.assign(data.viewState, copy(c.patch));
+  } else if (c.type === 'layout.save') {
+    if (c.viewKey !== skillViewKey(data) || !data.activeTreeId) fail('当前树图已改变，请重新整理');
+    if (!object(c.positions)) fail('布局位置无效');
+    const visible=new Set(visibleSkillNodes(data).map(n=>n.id));
+    if (Object.keys(c.positions).length!==visible.size || Object.keys(c.positions).some(id=>!visible.has(id))) fail('树图节点已改变，请重新整理');
+    for (const pos of Object.values(c.positions)) {
+      whitelist(pos,['x','y']);
+      if (!finite(pos.x)||!finite(pos.y)) fail('布局位置无效');
+    }
+    (data.viewState.layouts ??= {})[c.viewKey]=copy(c.positions);
   } else if (c.type === 'reference.add') {
     const node = nodeFor();
     whitelist(c.reference, ['id', 'documentId', 'docId', 'title', 'name', 'label', 'kind', 'sourceId', 'selection', 'version', 'revision', 'snapshot', 'status']);
@@ -276,18 +300,23 @@ function apply(state, c, {actor = 'user', now = new Date().toISOString(), id = (
     validateTemplate(template);
     let treeId = c.treeId || data.activeTreeId;
     if (c.mode === 'new' || !treeId) {
-      if (data.activeTreeId) fail('请先归档当前技能树');
+      data.viewState.currentRouteId=null; data.viewState.currentDomainId=null;
       treeId = uid(); data.trees.push({id: treeId, title: c.title || template.title}); data.activeTreeId = treeId;
     }
     if (find('trees', treeId).archived) fail('技能树已归档');
+    const existing = data.nodes.filter(row => row.treeId === treeId && !row.archived);
+    const left = Math.min(80, ...template.nodes.map(row => row.position?.x ?? 80), ...template.domains.map(row => row.position?.x ?? 20));
+    const offset = existing.length ? Math.max(...existing.map(row => row.position?.x ?? 80)) + 340 - left : 0;
+    const placed = (row, fallback) => offset ? {x: (row.position?.x ?? fallback) + offset, y: row.position?.y ?? fallback} : copy(row.position || {});
     const mapping = new Map([...template.domains, ...template.nodes, ...template.routes].map(row => [row.id, uid()]));
-    for (const row of template.domains) data.domains.push({...copy(row), id: mapping.get(row.id), treeId});
+    for (const row of template.domains) data.domains.push({...copy(row), position: placed(row, 20), id: mapping.get(row.id), treeId});
     for (const row of template.nodes) {
-      const node = {id: mapping.get(row.id), treeId, title: row.title || row.name || '', position: copy(row.position || {}), waivePrerequisites: !!row.waivePrerequisites, prerequisites: (row.prerequisites || []).map(rule => ({...rule, nodeId: mapping.get(rule.nodeId)})), references: []};
+      const node = {id: mapping.get(row.id), treeId, title: row.title || row.name || '', position: placed(row, 80), ...(row.externalLinks ? {externalLinks: copy(row.externalLinks)} : {}), waivePrerequisites: !!row.waivePrerequisites, prerequisites: (row.prerequisites || []).map(rule => ({...rule, nodeId: mapping.get(rule.nodeId)})), references: []};
       if (row.domainId) node.domainId = mapping.get(row.domainId);
       newPhase(node, row.targetMinutes, row.goal || ''); data.nodes.push(node);
     }
     for (const row of template.routes) data.routes.push({...copy(row), id: mapping.get(row.id), treeId, nodeIds: row.nodeIds.map(nodeId => mapping.get(nodeId))});
+    if (template.routes.length && BUILTIN_SKILL_TREE_TEMPLATES.includes(template)) data.viewState.currentRouteId = mapping.get(template.routes[0].id);
   } else fail('未知技能操作');
   validateSkillTreeData(data);
   for (const node of data.nodes) if (evaluateNode(data, node.id).canLearn && !data.accessGrants.some(row => row.nodeId === node.id)) data.accessGrants.push({id: uid(), nodeId: node.id, reason: 'prerequisites', at: now});
@@ -336,7 +365,7 @@ function validateTemplate(template) {
   const data = createSkillTreeData(); data.trees.push({id: 'template'}); data.activeTreeId = 'template';
   for (const row of template.domains) {staticFields(row, ['id', 'title', 'name', 'color', 'position']); data.domains.push({...row, treeId: 'template'});}
   for (const row of template.nodes) {
-    staticFields(row, [...fields.node.filter(key => !['treeId', 'notes', 'externalLinks'].includes(key)), 'targetMinutes']);
+    staticFields(row, [...fields.node.filter(key => !['treeId', 'notes'].includes(key)), 'targetMinutes']);
     const phaseId = `phase-${row.id}`; const node = {...row, treeId: 'template', activePhaseId: phaseId}; delete node.targetMinutes; delete node.goal;
     data.nodes.push(node); data.phases.push({id: phaseId, nodeId: row.id, targetMinutes: row.targetMinutes, goal: row.goal || ''});
   }
@@ -349,7 +378,7 @@ export function validateSkillTreeData(data) {
   for (const key of collections) {if (!Array.isArray(data[key])) fail('技能数据格式无效'); unique(data[key]);}
   whitelist(data.settings, ['minutesPerSP', 'spCapPercent']);
   if (!positive(data.settings.minutesPerSP) || !positive(data.settings.spCapPercent) || data.settings.spCapPercent > 100) fail('技能设置无效');
-  whitelist(data.viewState, ['selectedNodeId', 'currentRouteId', 'viewport', 'positions', 'editMode', 'lastLearnedNodeId']);
+  whitelist(data.viewState, ['selectedNodeId', 'currentRouteId', 'currentDomainId', 'layouts', 'viewport', 'positions', 'editMode', 'lastLearnedNodeId']);
   whitelist(data.migration, ['completed', 'version', 'legacySnapshot', 'warnings', 'pendingRepairs']);
   if (typeof data.migration.completed !== 'boolean' || data.migration.version !== undefined && (!Number.isInteger(data.migration.version) || data.migration.version < 1)) fail('迁移状态无效');
   if (data.migration.legacySnapshot !== undefined && !object(data.migration.legacySnapshot) || data.migration.warnings !== undefined && (!Array.isArray(data.migration.warnings) || data.migration.warnings.some(value => typeof value !== 'string'))) fail('迁移保护信息无效');
@@ -367,6 +396,20 @@ export function validateSkillTreeData(data) {
   }
   for (const key of ['selectedNodeId', 'lastLearnedNodeId']) if (data.viewState[key] != null) get(data, 'nodes', data.viewState[key]);
   if (data.viewState.currentRouteId != null) get(data, 'routes', data.viewState.currentRouteId);
+  if (data.viewState.currentDomainId != null) get(data, 'domains', data.viewState.currentDomainId);
+  if (data.viewState.layouts !== undefined) {
+    if (!object(data.viewState.layouts)) fail('树图布局无效');
+    for (const [key,positions] of Object.entries(data.viewState.layouts)) {
+      const separator=key.indexOf(':'),kind=key.slice(0,separator),id=key.slice(separator+1);
+      if (!['tree','domain','route'].includes(kind)) fail('树图布局类型无效');
+      const owner=get(data,keys[kind],id),treeId=kind==='tree'?owner.id:owner.treeId;
+      if (!object(positions)) fail('树图布局无效');
+      for (const [nodeId,pos] of Object.entries(positions)) {
+        if (get(data,'nodes',nodeId).treeId!==treeId) fail('布局能力不属于该树');
+        whitelist(pos,['x','y']); if(!finite(pos.x)||!finite(pos.y)) fail('布局位置无效');
+      }
+    }
+  }
   if (data.viewState.editMode !== undefined && typeof data.viewState.editMode !== 'boolean') fail('视图编辑状态无效');
   if (data.viewState.viewport !== undefined) {
     whitelist(data.viewState.viewport, ['x', 'y', 'zoom']);
@@ -398,7 +441,7 @@ export function validateSkillTreeData(data) {
   }
   const active = data.trees.filter(row => !row.archived);
   if (data.activeTreeId !== null) {if (!text(data.activeTreeId) || get(data, 'trees', data.activeTreeId).archived) fail('活动技能树无效');}
-  if (active.length > 1 || active.length === 1 && active[0].id !== data.activeTreeId || active.length === 0 && data.activeTreeId !== null) fail('活动技能树状态冲突');
+  if (active.length > 0 && data.activeTreeId === null || active.length === 0 && data.activeTreeId !== null) fail('活动技能树状态冲突');
   for (const phase of data.phases) {
     whitelist(phase, ['id', 'nodeId', 'targetMinutes', 'goal', 'createdAt', 'completed', 'completedAt']);
     const node = get(data, 'nodes', phase.nodeId);
@@ -448,19 +491,68 @@ export function validateSkillTreeData(data) {
   return true;
 }
 
+// Legacy definitions are a separate format, never an exception to the v1 whitelist.
+function validateLegacySkillTreeData(data) {
+  whitelist(data, ['branches', 'nodes']);
+  if (!Array.isArray(data.branches) || !Array.isArray(data.nodes)) fail('旧技能定义格式无效');
+  unique(data.branches); unique(data.nodes);
+  for (const branch of data.branches) {
+    whitelist(branch, ['id', 'name', 'title', 'color', 'emoji', 'layer0X', 'layer0Y']);
+    for (const key of ['name', 'title', 'color', 'emoji']) if (branch[key] !== undefined && typeof branch[key] !== 'string') fail('旧领域格式无效');
+    for (const key of ['layer0X', 'layer0Y']) if (branch[key] !== undefined && !finite(branch[key])) fail('旧领域位置无效');
+  }
+  for (const node of data.nodes) {
+    whitelist(node, ['id', 'branch', 'name', 'title', 'desc', 'goal', 'hours', 'requiredHours', 'type', 'unlockCost', 'targets', 'prereqs', 'resources', 'layer', 'posX']);
+    for (const key of ['branch', 'name', 'title', 'desc', 'goal', 'type']) if (node[key] !== undefined && typeof node[key] !== 'string') fail('旧能力格式无效');
+    for (const key of ['hours', 'requiredHours', 'unlockCost', 'layer', 'posX']) if (node[key] !== undefined && !finite(node[key])) fail('旧能力数值无效');
+    for (const key of ['hours', 'requiredHours', 'unlockCost']) if (node[key] !== undefined && node[key] < 0) fail('旧能力数值无效');
+    for (const key of ['targets', 'prereqs']) if (node[key] !== undefined && (!Array.isArray(node[key]) || node[key].some(value => typeof value !== 'string'))) fail('旧能力关系无效');
+    if (node.prereqs !== undefined && (node.prereqs.some(value => !text(value)) || new Set(node.prereqs).size !== node.prereqs.length)) fail('旧能力前置标识无效或重复');
+    if (!finite((node.layer || 0) * 260) || !finite((node.posX || 0) * 110)) fail('旧能力位置无效');
+    // Apply exactly the existing v1 external-link contract before accepting a backup.
+    staticFields({id: node.id, externalLinks: node.resources}, ['id', 'externalLinks']);
+  }
+}
+export function classifySkillTreeData(value) {
+  if (value === undefined) return 'absent';
+  try {
+    if (object(value) && !Object.hasOwn(value, 'version') && Object.hasOwn(value, 'branches')) {
+      validateLegacySkillTreeData(value); return 'supported-legacy';
+    }
+    validateSkillTreeData(value); return 'valid-new';
+  } catch { return 'unknown-corrupt'; }
+}
 export function migrateSkillTreeState(state, legacyTreeData = []) {
-  if (state.skillTree !== undefined) { validateSkillTreeData(state.skillTree); return state.skillTree; }
+  const format = classifySkillTreeData(state.skillTree);
+  if (format === 'valid-new') return state.skillTree;
+  if (format === 'unknown-corrupt') fail('技能数据格式无效，请选择有效备份');
   const data = createSkillTreeData();
-  const definitions = Array.isArray(legacyTreeData) ? {nodes: legacyTreeData.flatMap(row => row.nodes || row.skills || [row]), branches: []} : legacyTreeData;
+  const builtin = Array.isArray(legacyTreeData) ? {nodes: legacyTreeData.flatMap(row => row.nodes || row.skills || [row]), branches: []} : legacyTreeData;
+  const saved = format === 'supported-legacy' ? state.skillTree : null;
+  const definitions = saved || builtin;
   const progress = state.skillProgress || {};
   const now = new Date().toISOString();
-  data.migration = {completed: true, version: 1, legacySnapshot: {tree: copy(legacyTreeData), progress: copy(progress)}, warnings: [], pendingRepairs: []};
+  data.migration = {completed: true, version: 1, legacySnapshot: {tree: copy(saved || legacyTreeData), ...(saved ? {builtinTree: copy(legacyTreeData)} : {}), progress: copy(progress)}, warnings: [], pendingRepairs: []};
   const treeId = 'legacy-personal'; data.trees.push({id: treeId, title: '个人技能树'}); data.activeTreeId = treeId;
   for (const branch of definitions.branches || []) data.domains.push({id: branch.id, treeId, title: branch.name || branch.title || '', ...(branch.color ? {color: branch.color} : {}), position: {x: branch.layer0X || 0, y: branch.layer0Y || 0}});
-  const originalNodes = [...(definitions.nodes || [])];
-  const oldNodes = [...originalNodes];
-  for (const nodeId of Object.keys(progress)) if (!oldNodes.some(row => row.id === nodeId)) oldNodes.push({id: nodeId, name: nodeId, hours: 0});
-  for (const old of [...oldNodes]) for (const parentId of old.prereqs || []) if (!oldNodes.some(row => row.id === parentId)) oldNodes.push({id: parentId, name: parentId, hours: 0});
+  const visibleNodes = [...(definitions.nodes || [])];
+  const oldNodes = [...visibleNodes];
+  const definedIds = new Set(visibleNodes.map(row => row.id));
+  const visibleIds = new Set(definedIds);
+  function retain(nodeId) {
+    if (!text(nodeId) || oldNodes.some(row => row.id === nodeId)) return;
+    const definition = saved && (builtin.nodes || []).find(row => row.id === nodeId);
+    oldNodes.push(definition || {id: nodeId, name: nodeId, hours: 0});
+    if (definition) definedIds.add(nodeId);
+  }
+  Object.keys(progress).forEach(retain);
+  for (const session of state.sessions || []) for (const nodeId of session.skillNodes || []) retain(nodeId);
+  // Iterate the growing list so every historical prerequisite gets its definition.
+  for (let i = 0; i < oldNodes.length; i++) for (const parentId of oldNodes[i].prereqs || []) retain(parentId);
+  if (saved) for (const branch of builtin.branches || []) {
+    if (!data.domains.some(row => row.id === branch.id) && oldNodes.some(row => row.branch === branch.id))
+      data.domains.push({id: branch.id, treeId, title: branch.name || branch.title || branch.id, ...(branch.color ? {color: branch.color} : {})});
+  }
   for (const old of oldNodes) {
     if (!text(old.id) || data.nodes.some(row => row.id === old.id)) {data.migration.warnings.push('旧能力标识无效或重复，原始数据已保留'); continue;}
     const record = progress[old.id] || {}, phaseId = `migration-phase-${old.id}`;
@@ -471,8 +563,11 @@ export function migrateSkillTreeState(state, legacyTreeData = []) {
       if (!data.domains.some(row => row.id === old.branch)) {data.domains.push({id: old.branch, treeId, title: old.branch}); data.migration.warnings.push(`请检查旧领域：${old.branch}`);}
       node.domainId = old.branch;
     }
-    data.nodes.push(node); data.phases.push({id: phaseId, nodeId: old.id, targetMinutes: minutes, goal: old.desc || old.goal || ''});
-    if (!originalNodes.some(row => row.id === old.id)) {
+    data.nodes.push(node); data.phases.push({id: phaseId, nodeId: old.id, targetMinutes: minutes, goal: [old.desc || old.goal || '', ...(old.targets || [])].filter(Boolean).join('\n')});
+    // Recover catalog history outside the saved tree in an archived state.
+    // Historical eligibility is preserved below without activating these nodes.
+    if (!visibleIds.has(old.id) || saved && old.type === 'challenge' && !record.unlocked) node.archived = true;
+    if (!definedIds.has(old.id)) {
       node.archived = true;
       data.migration.pendingRepairs.push({nodeId: node.id, prerequisites: copy(node.prerequisites), reason: 'missing-definition'});
     }
@@ -488,7 +583,7 @@ export function migrateSkillTreeState(state, legacyTreeData = []) {
   function legacyStatus(nodeId, visiting = new Set()) {
     if (visiting.has(nodeId)) return 'locked';
     visiting.add(nodeId);
-    const old = originalNodes.find(row => row.id === nodeId);
+    const old = definedIds.has(nodeId) && oldNodes.find(row => row.id === nodeId);
     if (!old || old.type === 'challenge' && !progress[nodeId]?.unlocked) return 'locked';
     for (const parentId of old.prereqs || []) {
       const parentStatus = legacyStatus(parentId, new Set(visiting));

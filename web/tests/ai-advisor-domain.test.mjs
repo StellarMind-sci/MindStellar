@@ -42,7 +42,10 @@ test('defaults contain complete separate non-secret config and safe autonomy', (
   assert.equal(data.config.autonomy.intervalMinutes, 60);
   assert.deepEqual(data.config.autonomy.timeWindow, { start: '09:00', end: '22:00' });
   assert.deepEqual(data.config.autonomy.events, []);
-  assert.deepEqual(Object.keys(data.config.permissions).sort(), ['events','health','learning','plugins','settings','timetable']);
+  assert.deepEqual(Object.keys(data.config.permissions).sort(), ['browserOperate','browserRead','events','health','learning','plugins','settings','timetable']);
+  assert.equal(data.config.permissions.browserRead,false);
+  assert.equal(data.config.permissions.browserOperate,false);
+  assert.equal(data.config.browserImportantPolicy,'ask');
   assert.ok(Array.isArray(data.config.capabilities));
   assert.equal(typeof data.config.voice.stt, 'object');
   assert.equal(JSON.stringify(data).includes('apiKey'), false);

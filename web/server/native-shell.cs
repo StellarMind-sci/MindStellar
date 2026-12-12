@@ -23,7 +23,7 @@ internal static class NativeShell {
  static object DirectoryPicker(IntPtr owner) {
   var dialog=(IFileDialog)new FileOpenDialog();
   try {
-   uint options;dialog.GetOptions(out options);dialog.SetOptions(options|0x20|0x40|0x800|0x1000);dialog.SetTitle("选择知识库目录");
+   uint options;dialog.GetOptions(out options);dialog.SetOptions(options|0x20|0x40|0x800|0x1000);dialog.SetTitle("选择目录");
    int hr=dialog.Show(owner);if(hr==unchecked((int)0x800704C7))return null;Marshal.ThrowExceptionForHR(hr);
    IShellItem item;dialog.GetResult(out item);try {IntPtr name;item.GetDisplayName(0x80058000,out name);try{return Marshal.PtrToStringUni(name);}finally{Marshal.FreeCoTaskMem(name);}}finally{Marshal.ReleaseComObject(item);}
   }finally{Marshal.ReleaseComObject(dialog);}
@@ -40,7 +40,7 @@ internal static class NativeShell {
   Console.InputEncoding=new UTF8Encoding(false);Console.OutputEncoding=new UTF8Encoding(false);var json=new JavaScriptSerializer();
   try{
    var input=json.Deserialize<Dictionary<string,object>>(Console.In.ReadToEnd());string operation=(string)input["operation"];object result=true;
-   if(operation=="chooseDirectory"){using(var owner=DialogOwner()){try{result=DirectoryPicker(owner.Handle);}catch(COMException){using(var fallback=new FolderBrowserDialog(){Description="选择知识库目录",ShowNewFolderButton=true})result=fallback.ShowDialog(owner)==DialogResult.OK?fallback.SelectedPath:null;}}}
+   if(operation=="chooseDirectory"){using(var owner=DialogOwner()){try{result=DirectoryPicker(owner.Handle);}catch(COMException){using(var fallback=new FolderBrowserDialog(){Description="选择目录",ShowNewFolderButton=true})result=fallback.ShowDialog(owner)==DialogResult.OK?fallback.SelectedPath:null;}}}
    else if(operation=="chooseFiles") {Application.EnableVisualStyles();using(var owner=DialogOwner())using(var dialog=new OpenFileDialog(){Title="添加知识库文件",Multiselect=true,CheckFileExists=true,RestoreDirectory=true,AutoUpgradeEnabled=true})result=dialog.ShowDialog(owner)==DialogResult.OK?dialog.FileNames:new string[0];}
    else if(operation=="open")Open((string)input["path"]);
    else if(operation=="reveal") {string filename=(string)input["path"];if(!File.Exists(filename)&&!Directory.Exists(filename))throw new FileNotFoundException();bool select=input.ContainsKey("selectFile")&&(bool)input["selectFile"];if(!select)Open(Directory.Exists(filename)?filename:Path.GetDirectoryName(filename));else {IntPtr id;uint attrs;Marshal.ThrowExceptionForHR(SHParseDisplayName(filename,IntPtr.Zero,out id,0,out attrs));try{Marshal.ThrowExceptionForHR(SHOpenFolderAndSelectItems(id,0,IntPtr.Zero,0));}finally{Marshal.FreeCoTaskMem(id);}}}

@@ -7,10 +7,12 @@ import {renderTimetableImage} from './timetable-image.mjs';
 import {buildPlanExport,safeFilename,shareTimetableFile,blobAsBase64} from './timetable-share.mjs';
 import {isCardFieldVisible} from './timetable-card-display.mjs';
 import {saveTimetableFile} from './timetable-file-save.mjs';
+import {exportMobileFile} from './mobile-file-export.mjs';
 
 let menu=null,surface=null,section='plans',editingCard=null,detailCardId=null,planDraft=null,timelineDraft=null,weekEditorOpen=false;
 let error='',shareTarget='qq-friend',shareBlob=null,shareUrl=null,shareVersion=0,draggedPlanId=null;
 let sharePlanId=null,shareReturn=null,shareFormat='png',sharePayload=null;
+let mobileDay=(new Date().getDay()+6)%7+1,mobileView='agenda';
 const clone=value=>JSON.parse(JSON.stringify(value));
 const bridge=()=>window.__mindstellarPageBridge;
 const app=()=>bridge()?.getState?.();
@@ -83,11 +85,12 @@ function renderDrawer(workspace){
  else if(!sameView)(content.querySelector('input,select,textarea,button')||node.querySelector('[data-v2-action=close-control-surface]'))?.focus({preventScroll:true});
  if(surface==='settings'&&section==='share'&&!planDraft&&!editingCard&&!detailCardId&&sharing)void prepareShare(sharing,clampSelectedWeek(workspace.currentWeek,sharing.weekCount));
 }
-function render(){const host=page();if(!host||!app())return;const workspace=data();host.innerHTML=renderPlanner(plan(workspace),{...workspace,surface:menu},menuMarkup(),weekEditorOpen);renderDrawer(workspace);if(weekEditorOpen){const field=host.querySelector('[data-v2-week-input]');field?.focus();field?.select();}}
+function render(){const host=page();if(!host||!app())return;const workspace=data();host.innerHTML=renderPlanner(plan(workspace),{...workspace,surface:menu,mobileDay,mobileView},menuMarkup(),weekEditorOpen);renderDrawer(workspace);if(weekEditorOpen){const field=host.querySelector('[data-v2-week-input]');field?.focus();field?.select();}}
 function captureCard(){
  if(!editingCard)return;const root=drawer();
  for(const field of ['title','category','color','startTime','endTime','location','participants','note','teacher','className','weekText']){const input=root.querySelector('[name="'+field+'"]');if(input)editingCard[field]=input.value;}
  editingCard.weekdays=[...root.querySelectorAll('[name=weekday]:checked')].map(input=>Number(input.value));
+ editingCard.category=({'学习':'study','一般':'general'})[editingCard.category]||editingCard.category;
  editingCard.display ||= {};root.querySelectorAll('[name^="display-"]').forEach(input=>{editingCard.display[input.name.slice(8)]=input.checked;});
 }
 function captureTimeline(){if(!timelineDraft)return;timelineDraft.mode=drawer().querySelector('[data-timeline-mode]').value;drawer().querySelectorAll('[data-timeline-index]').forEach(row=>{const slot=timelineDraft.rows[Number(row.dataset.timelineIndex)];row.querySelectorAll('[data-timeline-field]').forEach(input=>{slot[input.dataset.timelineField]=input.type==='checkbox'?input.checked:input.value;});});}
@@ -120,7 +123,7 @@ function savePlan(){
  draft.updatedAt=new Date().toISOString();commit(next=>{const index=next.plans.findIndex(p=>p.id===draft.id);if(index<0)next.plans.push(draft);else next.plans[index]=draft;next.selectedPlanId=draft.id;next.currentWeek=clampSelectedWeek(next.currentWeek,draft.weekCount);});planDraft=null;render();
 }
 function download(blob,filename){const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function exportPlan(planId){const selected=data().plans.find(p=>p.id===planId);if(!selected)return;const payload=buildPlanExport(selected);download(new Blob([payload.data],{type:payload.type}),payload.filename);}
+async function exportPlan(planId){const selected=data().plans.find(p=>p.id===planId);if(!selected)return;const payload=buildPlanExport(selected);try{bridge()?.toast?.(await exportMobileFile(new Blob([payload.data],{type:payload.type}),payload.filename));}catch(error){showError(error);}}
 let exportRuntimePromise;
 function loadExportRuntime(){
  if(window.MindStellarTimetableExports)return Promise.resolve(window.MindStellarTimetableExports);
@@ -152,7 +155,7 @@ async function saveSharedFile(){
 }
 function setWeek(value,keepSlider=false){
  const selected=plan();if(!selected)return;const week=clampSelectedWeek(value,selected.weekCount);commit(next=>{next.currentWeek=week;});
- if(!keepSlider){weekEditorOpen=false;render();return;}
+ if(!keepSlider||mobileView==='agenda'){weekEditorOpen=false;render();return;}
  const host=page(),scroll=host.querySelector('.tt-grid-scroll'),left=scroll?.scrollLeft||0;
  const holder=document.createElement('div');holder.innerHTML=renderGrid(selected,week);
  const planner=host.querySelector('.tt-planner');[...planner.children].filter(child=>!child.classList.contains('timetable-v2-toolbar')).forEach(child=>child.remove());while(holder.firstChild)planner.appendChild(holder.firstChild);
@@ -165,7 +168,9 @@ function onAction(event){
  const target=event.target.closest('[data-v2-action]');if(!target||target.disabled)return;
  const action=target.dataset.v2Action;error='';const errorNode=drawer()?.querySelector('[data-v2-error]');if(errorNode)errorNode.textContent='';
  try{
-  if(action==='open-create-menu'||action==='open-import-menu'){const next=action==='open-create-menu'?'create':'import';menu=menu===next?null:next;render();}
+  if(action==='mobile-day'){mobileDay=Number(target.dataset.day);render();}
+  else if(action==='mobile-view'){mobileView=target.dataset.view==='week'?'week':'agenda';render();}
+  else if(action==='open-create-menu'||action==='open-import-menu'){const next=action==='open-create-menu'?'create':'import';menu=menu===next?null:next;render();}
   else if(['title-manage','open-management','open-timetable-settings'].includes(action))openSettings('plans');
   else if(action==='reminder-center'){closeSurface();window.MindStellarExperience?.reminders?.openCenter();}
   else if(action==='remind-card'){const ref={type:'timetable',id:target.dataset.cardId,planId:plan()?.id};closeSurface();window.MindStellarExperience?.reminders?.openEditor(ref);}
@@ -221,6 +226,14 @@ function bindEvents(){
 }
 window.renderTimetablePlanner=render;
 window.openTimetableManagement=()=>openSettings('plans');
+window.openTimetableSearchResult=result=>{
+ if(editingCard||planDraft||timelineDraft)throw Error('请先保存或取消时间表中未保存的编辑');
+ const selected=data().plans.find(p=>p.id===(result.kind==='plan'?result.id:result.parentId));
+ if(!selected||result.kind==='time-card'&&!selected.cards.some(c=>c.id===result.id))throw Error('时间表或时间卡已删除，请刷新搜索');
+ commit(next=>{next.selectedPlanId=selected.id;});resetDrafts();surface='settings';section=result.kind==='time-card'?'cards':'plans';detailCardId=result.kind==='time-card'?result.id:null;render();
+ const target=result.kind==='time-card'?drawer()?.querySelector('.tt-drawer-body'):[...drawer().querySelectorAll('[data-plan-row]')].find(el=>el.dataset.planRow===selected.id);
+ if(!target)throw Error('时间表定位尚未就绪，请刷新后重试');target.classList.add('global-search-highlight');target.scrollIntoView({block:'center'});setTimeout(()=>target.classList.remove('global-search-highlight'),6000);return true;
+};
 window.closeTimetableSettings=closeSurface;
 export function initializeTimetableManagement(){
  const start=()=>{injectTimetableStyles();bindEvents();render();const current=bridge();if(current?.attachNativeStorage&&!current.__timetableManagementWrapped){const original=current.attachNativeStorage;current.attachNativeStorage=storage=>{const result=original(storage);queueMicrotask(()=>{resetDrafts();surface=null;render();});return result;};current.__timetableManagementWrapped=true;}};

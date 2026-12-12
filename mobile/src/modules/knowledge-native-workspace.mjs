@@ -37,7 +37,9 @@ export function initializeNativeKnowledgeFiles({docs,current,tree,persist,loadFi
    folders=entries.filter(e=>e.kind==='folder').map(e=>({...e,nativeLocation:e.locator}));
    const found=new Set();let changed=false;
    for(const entry of entries.filter(e=>e.kind==='file')){
-    const base=basePath(entry.locator);let d=docs.find(d=>d.nativeRoot===base&&nodeKey(d.nativeLocation||{mountId:'root',relativePath:d.nativePath})===nodeKey(entry.locator)&&!d.deleted);
+    const base=basePath(entry.locator);
+    if(docs.some(d=>d.managementRemoved&&d.deleted&&!d.originalDeleted&&d.nativeRoot===base&&nodeKey(d.nativeLocation||{mountId:'root',relativePath:d.nativePath})===nodeKey(entry.locator)))continue;
+    let d=docs.find(d=>d.nativeRoot===base&&nodeKey(d.nativeLocation||{mountId:'root',relativePath:d.nativePath})===nodeKey(entry.locator)&&!d.deleted);
     if(!d){d={id:crypto.randomUUID(),name:entry.name,type:textType(entry.name)?'note':/\.pdf$/i.test(entry.name)?'pdf':/\.epub$/i.test(entry.name)?'epub':knowledgeMime(entry.name).split('/')[0]==='image'?'image':knowledgeMime(entry.name).split('/')[0]==='audio'?'audio':knowledgeMime(entry.name).split('/')[0]==='video'?'video':'office',text:'',saved:true,nativeLoaded:false};docs.push(d);binding(d,entry);await persist(d);changed=true;}
     found.add(d.id);if(d.nativeHidden||d.name!==entry.name)changed=true;binding(d,entry);
     const shouldLoad=d.type==='note'||current()?.id===d.id;

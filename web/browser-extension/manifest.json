@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "知星 Browser",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoMZlAqd54UNX3RWtVvaVIm9SMiw6cvYJZv0c9PvHAsKx3PgDjaCddphiX3Fp1NqOBHZm8ot8roALRMRjBSydtrJavazIveH3HpuJ93DhesdLRHOYJYgbcbcz/F/zWZsuWVfdtARK8aSerrBuHB87sWDoyk+ZeKbd0sttHLIhF6Bxbhte/7lZEkOHCqSOFhetlScUX0yO4BkSYMIYFD8UnTIOQNb0yoVfLM/b2iacVU06WXBfBpZcofZiOUSwTvaTlIHFUALVNcKMec40pmXg8lofG8wNpeqFl/UpnFHmiUUUHSn2ZQD2Dg8J60nOjXTzdEwv1sv4x5MBb+h4NkEdzQIDAQAB",
   "description": "在浏览器侧边栏使用知星、摘录网页、授权读取网页并导入课表。",

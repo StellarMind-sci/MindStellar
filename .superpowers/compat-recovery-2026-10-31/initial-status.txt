@@ -1,0 +1,413 @@
+ M .gitignore
+ M mobile/android/app/src/main/java/com/mindstellar/study/AdvisorPolicy.java
+ M mobile/android/app/src/main/java/com/mindstellar/study/AdvisorProtocol.java
+ M mobile/android/app/src/main/java/com/mindstellar/study/AdvisorWorker.java
+ M mobile/public/knowledge-base.html
+ M mobile/public/scripts/learning-workspace-runtime.js
+ M mobile/public/scripts/page-settings-runtime.js
+ M mobile/public/scripts/soft-ui-runtime.js
+ M mobile/public/scripts/timetable-import-runtime.js
+ M mobile/public/scripts/timetable-management-runtime.js
+ M mobile/scripts/sync-web-source.ps1
+ M mobile/src/index.html
+ M mobile/src/modules/ai-advisor-background.mjs
+ M mobile/src/modules/ai-advisor-connection.mjs
+ M mobile/src/modules/ai-advisor-domain.mjs
+ M mobile/src/modules/ai-advisor-errors.mjs
+ M mobile/src/modules/ai-advisor-runtime.mjs
+ M mobile/src/modules/ai-advisor-service.mjs
+ M mobile/src/modules/ai-advisor-settings.mjs
+ M mobile/src/modules/ai-advisor-transport.mjs
+ M mobile/src/modules/ai-advisor-ui.mjs
+ M mobile/src/modules/ai-advisor-window-styles.mjs
+ M mobile/src/modules/ai-advisor-window.mjs
+ M mobile/src/modules/ai-connection-registry.mjs
+ M mobile/src/modules/ai-provider-catalog.mjs
+ M mobile/src/modules/ai-provider-client.mjs
+ M mobile/src/modules/data-management.mjs
+ M mobile/src/modules/experience-ui.mjs
+ M mobile/src/modules/health-experience.mjs
+ M mobile/src/modules/learning-experience-styles.mjs
+ M mobile/src/modules/learning-experience.mjs
+ M mobile/src/modules/learning-workspace-runtime-entry.mjs
+ M mobile/src/modules/report-experience.mjs
+ M mobile/src/modules/settings-state.mjs
+ M mobile/src/modules/timetable-import-center.mjs
+ M mobile/src/modules/timetable-importers.mjs
+ M mobile/src/modules/timetable-management-ui.mjs
+ M mobile/src/modules/timetable-styles.mjs
+ M mobile/src/state-codec.mjs
+ M mobile/tests/ai-advisor-native.test.mjs
+ M mobile/tests/ai-web-sync.test.mjs
+ M web/README.md
+ M web/knowledge-base.html
+ M web/modules/ai-advisor-attachments.mjs
+ M web/modules/ai-advisor-background.mjs
+ M web/modules/ai-advisor-cards.mjs
+ M web/modules/ai-advisor-connection.mjs
+ M web/modules/ai-advisor-domain.mjs
+ M web/modules/ai-advisor-errors.mjs
+ M web/modules/ai-advisor-interaction-contract.mjs
+ M web/modules/ai-advisor-runtime.mjs
+ M web/modules/ai-advisor-service.mjs
+ M web/modules/ai-advisor-settings.mjs
+ M web/modules/ai-advisor-transport.mjs
+ M web/modules/ai-advisor-ui.mjs
+ M web/modules/ai-advisor-window-styles.mjs
+ M web/modules/ai-advisor-window.mjs
+ M web/modules/ai-connection-registry.mjs
+ M web/modules/ai-provider-catalog.mjs
+ M web/modules/ai-provider-client.mjs
+ M web/modules/data-management.mjs
+ M web/modules/experience-ui.mjs
+ M web/modules/health-experience.mjs
+ M web/modules/learning-experience-styles.mjs
+ M web/modules/learning-experience.mjs
+ M web/modules/learning-workspace-runtime-entry.mjs
+ M web/modules/report-experience.mjs
+ M web/modules/settings-state.mjs
+ M web/modules/timetable-import-center.mjs
+ M web/modules/timetable-importers.mjs
+ M web/modules/timetable-management-ui.mjs
+ M web/modules/timetable-styles.mjs
+ M web/package-lock.json
+ M web/package.json
+ M web/scripts/learning-workspace-runtime.js
+ M web/scripts/page-settings-runtime.js
+ M web/scripts/soft-ui-runtime.js
+ M web/scripts/timetable-import-runtime.js
+ M web/scripts/timetable-management-runtime.js
+ M web/server/codex-accounts.mjs
+ M web/server/codex-rpc.mjs
+ M web/server/main.mjs
+ M web/server/network.mjs
+ M web/server/personal-server.mjs
+ M web/tests/ai-advisor-cards.test.mjs
+ M web/tests/ai-advisor-domain.test.mjs
+ M web/tests/ai-advisor-service.test.mjs
+ M web/tests/ai-advisor-settings-ui.test.mjs
+ M web/tests/ai-advisor-window.test.mjs
+ M web/tests/ai-multi-connection-ui.test.mjs
+ M web/tests/ai-provider-lifecycle.test.mjs
+ M web/tests/ai-report-analysis.test.mjs
+ M web/tests/ai-web-browser.test.mjs
+ M web/tests/ai-web-server.test.mjs
+ M web/tests/chrome-browser-lifecycle.test.mjs
+ M web/tests/fixtures/import-course.xlsx
+ M web/tests/helpers/chrome-browser.mjs
+ M web/tests/page-settings-runtime.test.mjs
+ M web/tests/theme-colors.test.mjs
+ M web/tests/timetable-management-shell.test.mjs
+ M "web/\347\237\245\346\230\237MindStellar-v1.0.html"
+?? .superpowers/
+?? AGENTS.md
+?? archives/
+?? docs/ai-advisor-completion-2026-10-12.md
+?? docs/ai-advisor-fixes-2026-10-12.md
+?? docs/ai-settings-acceptance-2026-10-13.md
+?? docs/design/
+?? docs/html-appearance-reminders-acceptance-2026-10-14.md
+?? docs/knowledge-advisor-acceptance-2026-10-17.md
+?? docs/knowledge-agent-integration-acceptance-2026-10-17.md
+?? docs/knowledge-backup-acceptance-2026-10-17.md
+?? docs/knowledge-embedded-formats-acceptance-2026-10-18.md
+?? docs/knowledge-file-editing-acceptance-2026-10-18.md
+?? docs/knowledge-native-files-acceptance-2026-10-20.md
+?? docs/knowledge-refinement-acceptance-2026-10-18.md
+?? docs/knowledge-workspace-acceptance-2026-10-17.md
+?? docs/maintenance/
+?? docs/qa/
+?? docs/reminder-actions-acceptance-2026-10-15.md
+?? docs/reminder-events-history-acceptance-2026-10-15.md
+?? docs/reminders-redesign-acceptance-2026-10-15.md
+?? docs/skill-tree-acceptance-2026-10-23.md
+?? docs/superpowers/plans/2026-10-13-settings-twelve-comments.md
+?? docs/superpowers/plans/2026-10-14-execution-ledger.md
+?? docs/superpowers/plans/2026-10-14-html-appearance.md
+?? docs/superpowers/plans/2026-10-14-html-reminders.md
+?? docs/superpowers/plans/2026-10-17-knowledge-advisor.md
+?? docs/superpowers/plans/2026-10-17-knowledge-agent-integration.md
+?? docs/superpowers/plans/2026-10-17-knowledge-backup.md
+?? docs/superpowers/plans/2026-10-17-knowledge-embedded-formats.md
+?? docs/superpowers/plans/2026-10-17-knowledge-workspace.md
+?? docs/superpowers/plans/2026-10-18-knowledge-file-editing.md
+?? docs/superpowers/plans/2026-10-23-skill-tree-core-report.md
+?? docs/superpowers/plans/2026-10-23-skill-tree-implementation.md
+?? docs/superpowers/specs/2026-10-14-html-appearance-reminders.md
+?? docs/superpowers/specs/2026-10-16-knowledge-base-design.md
+?? docs/superpowers/specs/2026-10-17-knowledge-agent-integration-design.md
+?? docs/superpowers/specs/2026-10-17-knowledge-embedded-formats-design.md
+?? docs/superpowers/specs/2026-10-18-knowledge-file-editing-design.md
+?? docs/superpowers/specs/2026-10-23-skill-tree-design.md
+?? mobile/public/assets/brands/
+?? mobile/public/assets/fonts/
+?? mobile/public/assets/katex/
+?? mobile/public/assets/knowledge-file-tree.css
+?? mobile/public/assets/knowledge-import.css
+?? mobile/public/assets/knowledge-layout.css
+?? mobile/public/assets/knowledge-proposals-ui.css
+?? mobile/public/assets/knowledge-search.css
+?? mobile/public/assets/knowledge-source-editor.css
+?? mobile/public/assets/knowledge-workspace.css
+?? mobile/public/modules/
+?? mobile/public/scripts/knowledge-document-runtime.js
+?? mobile/public/scripts/knowledge-formats-runtime.js
+?? mobile/public/scripts/knowledge-pdf-runtime.js
+?? mobile/src/modules/ai-advisor-attachments.mjs
+?? mobile/src/modules/ai-advisor-cards.mjs
+?? mobile/src/modules/ai-advisor-document-parser.mjs
+?? mobile/src/modules/ai-advisor-file-tools.mjs
+?? mobile/src/modules/ai-advisor-interaction-contract.mjs
+?? mobile/src/modules/ai-advisor-markdown.mjs
+?? mobile/src/modules/ai-advisor-pdf-font.mjs
+?? mobile/src/modules/ai-advisor-prompts.mjs
+?? mobile/src/modules/ai-advisor-speech.mjs
+?? mobile/src/modules/ai-advisor-usage-view.mjs
+?? mobile/src/modules/ai-attachment-opener.mjs
+?? mobile/src/modules/ai-provider-diagnostics.mjs
+?? mobile/src/modules/appearance-fonts.mjs
+?? mobile/src/modules/appearance-model.mjs
+?? mobile/src/modules/appearance-settings.mjs
+?? mobile/src/modules/appearance-styles.mjs
+?? mobile/src/modules/knowledge-advisor-ui.mjs
+?? mobile/src/modules/knowledge-advisor.mjs
+?? mobile/src/modules/knowledge-backup-ui.mjs
+?? mobile/src/modules/knowledge-backup.mjs
+?? mobile/src/modules/knowledge-composer.mjs
+?? mobile/src/modules/knowledge-document-runtime-entry.mjs
+?? mobile/src/modules/knowledge-extract.mjs
+?? mobile/src/modules/knowledge-file-access.mjs
+?? mobile/src/modules/knowledge-file-tree.mjs
+?? mobile/src/modules/knowledge-formats-runtime-entry.mjs
+?? mobile/src/modules/knowledge-formats.mjs
+?? mobile/src/modules/knowledge-import-ui.mjs
+?? mobile/src/modules/knowledge-layout.mjs
+?? mobile/src/modules/knowledge-library-tools.mjs
+?? mobile/src/modules/knowledge-library.mjs
+?? mobile/src/modules/knowledge-markup.mjs
+?? mobile/src/modules/knowledge-media.mjs
+?? mobile/src/modules/knowledge-native-workspace.mjs
+?? mobile/src/modules/knowledge-native.mjs
+?? mobile/src/modules/knowledge-picker.mjs
+?? mobile/src/modules/knowledge-proposals-ui.mjs
+?? mobile/src/modules/knowledge-proposals.mjs
+?? mobile/src/modules/knowledge-retrieval.mjs
+?? mobile/src/modules/knowledge-search.mjs
+?? mobile/src/modules/knowledge-source-editor.mjs
+?? mobile/src/modules/knowledge-text.mjs
+?? mobile/src/modules/knowledge-workspace-actions.mjs
+?? mobile/src/modules/knowledge-workspace-store.mjs
+?? mobile/src/modules/knowledge-workspace.mjs
+?? mobile/src/modules/reminders-app-adapter.mjs
+?? mobile/src/modules/reminders-backup.mjs
+?? mobile/src/modules/reminders-domain.mjs
+?? mobile/src/modules/reminders-history.mjs
+?? mobile/src/modules/reminders-runtime.mjs
+?? mobile/src/modules/reminders-schedule.mjs
+?? mobile/src/modules/reminders-selection.mjs
+?? mobile/src/modules/reminders-sources.mjs
+?? mobile/src/modules/reminders-styles.mjs
+?? mobile/src/modules/reminders-ui-model.mjs
+?? mobile/src/modules/reminders-ui.mjs
+?? mobile/src/modules/skill-tree-advisor.mjs
+?? mobile/src/modules/skill-tree-backup.mjs
+?? mobile/src/modules/skill-tree-domain.mjs
+?? mobile/src/modules/skill-tree-graph.mjs
+?? mobile/src/modules/skill-tree-host.mjs
+?? mobile/src/modules/skill-tree-knowledge.mjs
+?? mobile/src/modules/skill-tree-projections.mjs
+?? mobile/src/modules/skill-tree-runtime.mjs
+?? mobile/src/modules/skill-tree-service.mjs
+?? mobile/src/modules/skill-tree-styles.mjs
+?? mobile/src/modules/skill-tree-templates.mjs
+?? mobile/src/modules/skill-tree-ui.mjs
+?? web/assets/fonts/
+?? web/assets/katex/
+?? web/assets/knowledge-file-tree.css
+?? web/assets/knowledge-import.css
+?? web/assets/knowledge-layout.css
+?? web/assets/knowledge-proposals-ui.css
+?? web/assets/knowledge-search.css
+?? web/assets/knowledge-source-editor.css
+?? web/assets/knowledge-workspace.css
+?? web/knowledge-base-legacy.html
+?? web/modules/ai-advisor-document-parser.mjs
+?? web/modules/ai-advisor-file-tools.mjs
+?? web/modules/ai-advisor-pdf-font.mjs
+?? web/modules/ai-advisor-prompts.mjs
+?? web/modules/ai-advisor-usage-view.mjs
+?? web/modules/ai-attachment-opener.mjs
+?? web/modules/appearance-fonts.mjs
+?? web/modules/appearance-model.mjs
+?? web/modules/appearance-settings.mjs
+?? web/modules/appearance-styles.mjs
+?? web/modules/knowledge-advisor-ui.mjs
+?? web/modules/knowledge-advisor.mjs
+?? web/modules/knowledge-backup-ui.mjs
+?? web/modules/knowledge-backup.mjs
+?? web/modules/knowledge-composer.mjs
+?? web/modules/knowledge-document-runtime-entry.mjs
+?? web/modules/knowledge-extract.mjs
+?? web/modules/knowledge-file-access.mjs
+?? web/modules/knowledge-file-tree.mjs
+?? web/modules/knowledge-formats-runtime-entry.mjs
+?? web/modules/knowledge-formats.mjs
+?? web/modules/knowledge-import-ui.mjs
+?? web/modules/knowledge-layout.mjs
+?? web/modules/knowledge-library-tools.mjs
+?? web/modules/knowledge-library.mjs
+?? web/modules/knowledge-markup.mjs
+?? web/modules/knowledge-media.mjs
+?? web/modules/knowledge-native-workspace.mjs
+?? web/modules/knowledge-native.mjs
+?? web/modules/knowledge-picker.mjs
+?? web/modules/knowledge-proposals-ui.css
+?? web/modules/knowledge-proposals-ui.mjs
+?? web/modules/knowledge-proposals.mjs
+?? web/modules/knowledge-retrieval.mjs
+?? web/modules/knowledge-search.mjs
+?? web/modules/knowledge-source-editor.mjs
+?? web/modules/knowledge-text.mjs
+?? web/modules/knowledge-workspace-actions.mjs
+?? web/modules/knowledge-workspace-store.mjs
+?? web/modules/knowledge-workspace.mjs
+?? web/modules/reminders-app-adapter.mjs
+?? web/modules/reminders-backup.mjs
+?? web/modules/reminders-domain.mjs
+?? web/modules/reminders-history.mjs
+?? web/modules/reminders-runtime.mjs
+?? web/modules/reminders-schedule.mjs
+?? web/modules/reminders-selection.mjs
+?? web/modules/reminders-sources.mjs
+?? web/modules/reminders-styles.mjs
+?? web/modules/reminders-ui-model.mjs
+?? web/modules/reminders-ui.mjs
+?? web/modules/skill-tree-advisor.mjs
+?? web/modules/skill-tree-backup.mjs
+?? web/modules/skill-tree-domain.mjs
+?? web/modules/skill-tree-graph.mjs
+?? web/modules/skill-tree-host.mjs
+?? web/modules/skill-tree-knowledge.mjs
+?? web/modules/skill-tree-projections.mjs
+?? web/modules/skill-tree-runtime.mjs
+?? web/modules/skill-tree-service.mjs
+?? web/modules/skill-tree-styles.mjs
+?? web/modules/skill-tree-templates.mjs
+?? web/modules/skill-tree-ui.mjs
+?? web/scripts/build-knowledge-formats.mjs
+?? web/scripts/knowledge-document-runtime.js
+?? web/scripts/knowledge-formats-runtime.js
+?? web/scripts/knowledge-pdf-runtime.js
+?? web/server/knowledge-filesystem.mjs
+?? web/server/local-attachments.mjs
+?? web/server/native-shell.cs
+?? web/server/native-shell.mjs
+?? web/server/public-documents.mjs
+?? web/server/web-search.mjs
+?? web/test-results/
+?? web/tests/ai-advisor-completion.test.mjs
+?? web/tests/ai-advisor-continuity.test.mjs
+?? web/tests/ai-advisor-file-tools.test.mjs
+?? web/tests/ai-advisor-ppt-media.test.mjs
+?? web/tests/ai-advisor-prompts.test.mjs
+?? web/tests/ai-advisor-settings-tools.test.mjs
+?? web/tests/ai-advisor-style-management.test.mjs
+?? web/tests/ai-advisor-tools-integration.test.mjs
+?? web/tests/ai-advisor-usage-view.test.mjs
+?? web/tests/ai-attachment-open.test.mjs
+?? web/tests/ai-codex-recovery.test.mjs
+?? web/tests/ai-output-limit.test.mjs
+?? web/tests/ai-user-errors.test.mjs
+?? web/tests/ai-web-search.test.mjs
+?? web/tests/appearance-fonts-browser.test.mjs
+?? web/tests/appearance-formal-integration.test.mjs
+?? web/tests/appearance-settings-browser.test.mjs
+?? web/tests/appearance-settings.test.mjs
+?? web/tests/knowledge-advisor-browser.test.mjs
+?? web/tests/knowledge-advisor.test.mjs
+?? web/tests/knowledge-backup-browser.test.mjs
+?? web/tests/knowledge-backup.test.mjs
+?? web/tests/knowledge-composer-browser.test.mjs
+?? web/tests/knowledge-editing-conflicts-browser.test.mjs
+?? web/tests/knowledge-editing-integration-browser.test.mjs
+?? web/tests/knowledge-embedded-shell.test.mjs
+?? web/tests/knowledge-extract.test.mjs
+?? web/tests/knowledge-file-access.test.mjs
+?? web/tests/knowledge-file-tree-browser.test.mjs
+?? web/tests/knowledge-file-tree.test.mjs
+?? web/tests/knowledge-filesystem.test.mjs
+?? web/tests/knowledge-formal-server.test.mjs
+?? web/tests/knowledge-formats-browser.test.mjs
+?? web/tests/knowledge-formats.test.mjs
+?? web/tests/knowledge-import-browser.test.mjs
+?? web/tests/knowledge-integration-ui.test.mjs
+?? web/tests/knowledge-layout-browser.test.mjs
+?? web/tests/knowledge-library-tools.test.mjs
+?? web/tests/knowledge-library.test.mjs
+?? web/tests/knowledge-main-advisor.test.mjs
+?? web/tests/knowledge-main-browser.test.mjs
+?? web/tests/knowledge-markup-browser.test.mjs
+?? web/tests/knowledge-media-save-browser.test.mjs
+?? web/tests/knowledge-media.test.mjs
+?? web/tests/knowledge-native-browser.test.mjs
+?? web/tests/knowledge-online-browser.test.mjs
+?? web/tests/knowledge-original-save-browser.test.mjs
+?? web/tests/knowledge-preview-fidelity-browser.test.mjs
+?? web/tests/knowledge-proposals-browser.test.mjs
+?? web/tests/knowledge-proposals.test.mjs
+?? web/tests/knowledge-public-documents.test.mjs
+?? web/tests/knowledge-save-race-browser.test.mjs
+?? web/tests/knowledge-search-browser.qa.mjs
+?? web/tests/knowledge-search.test.mjs
+?? web/tests/knowledge-storage-browser.test.mjs
+?? web/tests/knowledge-workspace-browser.test.mjs
+?? web/tests/native-shell.test.mjs
+?? web/tests/plugin-function-navigation-browser.test.mjs
+?? web/tests/reminders-actions-browser.test.mjs
+?? web/tests/reminders-actions-formal.test.mjs
+?? web/tests/reminders-adapter.test.mjs
+?? web/tests/reminders-backup.test.mjs
+?? web/tests/reminders-browser.test.mjs
+?? web/tests/reminders-delivery.test.mjs
+?? web/tests/reminders-domain.test.mjs
+?? web/tests/reminders-history.test.mjs
+?? web/tests/reminders-important-formal.test.mjs
+?? web/tests/reminders-important-inline-browser.test.mjs
+?? web/tests/reminders-integration.test.mjs
+?? web/tests/reminders-live-delivery-browser.test.mjs
+?? web/tests/reminders-multitab.test.mjs
+?? web/tests/reminders-none-browser.test.mjs
+?? web/tests/reminders-page-management.test.mjs
+?? web/tests/reminders-redesign.test.mjs
+?? web/tests/reminders-runtime.test.mjs
+?? web/tests/reminders-selection.test.mjs
+?? web/tests/reminders-undated-browser.test.mjs
+?? web/tests/reminders-undated.test.mjs
+?? web/tests/search-desktop.png
+?? web/tests/search-narrow.png
+?? web/tests/skill-tree-acceptance-browser.test.mjs
+?? web/tests/skill-tree-advisor-browser.test.mjs
+?? web/tests/skill-tree-advisor.test.mjs
+?? web/tests/skill-tree-backup.test.mjs
+?? web/tests/skill-tree-domain.test.mjs
+?? web/tests/skill-tree-final-fix-browser.test.mjs
+?? web/tests/skill-tree-final-fix-native.test.mjs
+?? web/tests/skill-tree-final-fix-packaging-browser.test.mjs
+?? web/tests/skill-tree-final-fix-placement-browser.test.mjs
+?? web/tests/skill-tree-final-fix.test.mjs
+?? web/tests/skill-tree-graph-layout-browser.test.mjs
+?? web/tests/skill-tree-host-browser.test.mjs
+?? web/tests/skill-tree-host.test.mjs
+?? web/tests/skill-tree-knowledge-browser.test.mjs
+?? web/tests/skill-tree-knowledge-lifecycle.test.mjs
+?? web/tests/skill-tree-knowledge-native.test.mjs
+?? web/tests/skill-tree-knowledge.test.mjs
+?? web/tests/skill-tree-service.test.mjs
+?? web/tests/skill-tree-startup-browser.test.mjs
+?? web/tests/skill-tree-ui-browser.test.mjs
+?? web/tests/source-editor-browser.test.mjs
+?? web/tests/source-editor.test.mjs
+?? web/tests/theme-propagation.test.mjs
+?? web/tests/tree-desktop.png
+?? web/tests/tree-narrow.png
+?? web/web/

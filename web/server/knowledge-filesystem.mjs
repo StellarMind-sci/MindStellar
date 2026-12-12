@@ -67,7 +67,7 @@ export function createKnowledgeFilesystem({dataDir,chooseDirectory=nativeChooseD
   }
   if(action==='file/read'){
    const parts=segments(payload.relativePath),name=parts.pop(),parent=await checked(parts.join('/'),{empty:true}),filename=path.join(parent,name);
-   if(!/\.(md|txt|json|csv|tsv|log|py|java|cpp|c|h|hpp|js|ts|css|html|xml|yaml|yml|sql|rs|go|rb|sh)$/i.test(name))fail('此文件类型不支持作为文本读取。');
+   if(!/\.(md|markdown|txt|json|csv|tsv|log|py|java|cpp|c|h|hpp|js|ts|css|html|xml|yaml|yml|sql|rs|go|rb|sh)$/i.test(name))fail('此文件类型不支持作为文本读取。');
    const stat=await lstat(filename);if(!stat.isFile()||stat.isSymbolicLink()||stat.nlink!==1)fail('文件不可用，请重新导入。');
    if(stat.size>16*1024*1024)fail('内容超过 16 MiB，请拆分文件后读取。');
    const handle=await open(filename,'r');let bytes;
@@ -89,7 +89,7 @@ export function createKnowledgeFilesystem({dataDir,chooseDirectory=nativeChooseD
    const parts=segments(payload.relativePath),name=parts.pop(),parent=await checked(parts.join('/'),{empty:true}),filename=path.join(parent,name);
    if(action==='file/open'){const stat=await lstat(filename);if(!stat.isFile()||stat.isSymbolicLink())fail('文件不可用，请重新导入。');validateAttachmentOpen(name,stat.size);await openPath(filename);return {opened:true};}
    if(typeof payload.text!=='string'||Buffer.byteLength(payload.text)>16*1024*1024)fail('内容超过 16 MiB，请拆分内容或另存为其他文件。');
-   if(!/\.(md|txt|json|csv|tsv|log|py|java|cpp|c|h|hpp|js|ts|css|html|xml|yaml|yml|sql|rs|go|rb|sh)$/i.test(name))fail('此文件类型不支持保存为文本。');
+   if(!/\.(md|markdown|txt|json|csv|tsv|log|py|java|cpp|c|h|hpp|js|ts|css|html|xml|yaml|yml|sql|rs|go|rb|sh)$/i.test(name))fail('此文件类型不支持保存为文本。');
    let handle;
    try{
     if(payload.expectedFingerprint===undefined){handle=await open(filename,'wx',0o600);}
@@ -103,7 +103,7 @@ export function createKnowledgeFilesystem({dataDir,chooseDirectory=nativeChooseD
  function enqueue(fn){const operation=queue.then(fn);queue=operation.catch(()=>{});return operation;}
  return {request(action,payload={}){if(action==='root/choose')return (async()=>{const selected=await chooseDirectory();if(!selected)return {...await run('root/status'),cancelled:true};return enqueue(async()=>{const st=await lstat(selected);if(st.isSymbolicLink()||!st.isDirectory())fail('请选择真实文件夹。');const resolved=await realpath(selected);await persist({...await config(),rootPath:resolved});return {...await run('root/status'),cancelled:false};});})();if(action==='import/pick')return (async()=>{const kind=payload.kind;if(!['file','folder'].includes(kind))fail('请选择文件或文件夹。');const picked=kind==='folder'?await chooseDirectory():await chooseFiles();const paths=typeof picked==='string'?[picked]:picked??[];if(!paths.length)return {cancelled:true};for(const p of paths){const st=await lstat(p);if(st.isSymbolicLink()||(kind==='folder'?!st.isDirectory():!st.isFile()))fail('请选择真实文件或文件夹。');}const selectionId=randomUUID();selections.set(selectionId,{paths,kind,expires:Date.now()+15*60000});return {cancelled:false,selectionId,kind,names:paths.map(p=>path.basename(p))};})();return enqueue(()=>run(action,payload));},
  readBinary(locator,{expectedRoot}={}){return enqueue(async()=>{if((locator.mountId??'root')==='root'&&expectedRoot!==undefined&&expectedRoot!==await root())fail('知识库位置已在其他窗口更改，请切回此文件所属目录后重试。');const filename=await locate(locator),st=await lstat(filename);if(!st.isFile()||st.size>256*1024*1024)fail('文件过大或不可用。');const bytes=await readFile(filename);return {bytes,name:path.basename(filename),fingerprint:fingerprint(bytes),size:bytes.length,modified:st.mtimeMs};});},
- importUpload({name,relativePath='',bytes,expectedRoot}){return enqueue(async()=>{if(expectedRoot!==undefined&&expectedRoot!==await root())fail('知识库位置已在其他窗口更改，请切回此文件所属目录后重试。');if(segments(name).length!==1)fail('文件名称无效。');const target={mountId:'root',relativePath};const parent=await locate(target),actual=await freeName(parent,name);await writeFile(path.join(parent,actual),bytes,{flag:'wx'});return {locator:{mountId:'root',relativePath:[relativePath,actual].filter(Boolean).join('/')},name:actual,fingerprint:fingerprint(bytes)};});}};
+ importUpload({name,mountId='root',relativePath='',bytes,expectedRoot}){return enqueue(async()=>{if(expectedRoot!==undefined&&expectedRoot!==await root())fail('知识库位置已在其他窗口更改，请切回此文件所属目录后重试。');if(segments(name).length!==1)fail('文件名称无效。');const parent=await locate({mountId,relativePath}),actual=await freeName(parent,name);await writeFile(path.join(parent,actual),bytes,{flag:'wx'});return {locator:{mountId,relativePath:[relativePath,actual].filter(Boolean).join('/')},name:actual,fingerprint:fingerprint(bytes)};});}};
 }
 
 

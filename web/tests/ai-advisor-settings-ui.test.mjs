@@ -337,7 +337,8 @@ test('October connection surface removes explanatory panels and reports availabi
  assert.match(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").textContent'),/暂不支持/);
  await b.fill('[name=provider]','openai');assert.match(await b.run('document.querySelector("[name=authMode] option[value=chatgpt]").textContent'),/不可用/);
  assert.equal(await b.run('document.querySelector("[data-as-auth] > p:not([data-as-auth-status])")'),null);
- assert.equal(await b.run('document.querySelector("[data-as-subscription-warning]").textContent'),'⚠️ 订阅套餐连接方式会读取模型并发起短连接测试，消耗少量额度');
+ assert.match(await b.run('document.querySelector("[data-as-subscription-warning]").textContent'),/读取模型.*测试.*消耗少量额度/);
+ assert.equal(await b.run('!!document.querySelector("[data-as-subscription-warning] svg")'),true);
 });
 test('October output limit starts empty persists custom values and can return to unlimited',async t=>{
  const b=await mount(t);await b.click('[data-as-tab=connection]');assert.equal(await b.run('document.querySelector("[name=maxTokens]").value'),'');

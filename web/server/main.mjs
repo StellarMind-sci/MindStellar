@@ -1,5 +1,6 @@
 import {warmupNativeShell} from './native-shell.mjs';
 import {createKnowledgeFilesystem} from './knowledge-filesystem.mjs';
+import {createLocalDirectoryHost} from './local-directory-host.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -33,7 +34,7 @@ export function openBrowser(url,spawnProcess=spawn){
 }
 export async function startWebServer({
  dataDir=process.env.MINDSTELLAR_DATA_DIR??path.join(process.env.LOCALAPPDATA??os.homedir(),'MindStellarWeb'),
- port=Number(process.env.MINDSTELLAR_PORT??18765),open=false,auth:providedAuth,provider:providedProvider,vault:providedVault,searchWeb,downloadDocument,knowledgeFilesystem:providedFilesystem
+ port=Number(process.env.MINDSTELLAR_PORT??18765),open=false,auth:providedAuth,provider:providedProvider,vault:providedVault,searchWeb,downloadDocument,knowledgeFilesystem:providedFilesystem,localDirectory:providedDirectory
 }={}){
  if(process.platform!=='win32'&&!providedVault)throw new Error('当前版本使用 Windows 安全凭据存储。');
  const auth=providedAuth??createCodexAccounts({
@@ -48,7 +49,7 @@ export async function startWebServer({
   server=await createPersonalServer({connection:{async request(message){
    const result=await connection.request(message);
    return message.action==='status'?{...result,webEntryUrl:server?.entryUrl,authProvider:'codex-app-server'}:result;
-  }},webRoot:path.resolve(directory,'..'),port,knowledgeFilesystem:providedFilesystem===false?undefined:providedFilesystem??createKnowledgeFilesystem({dataDir}),...(searchWeb?{searchWeb}:{}),...(downloadDocument?{downloadDocument}:{})});
+  }},webRoot:path.resolve(directory,'..'),port,knowledgeFilesystem:providedFilesystem===false?undefined:providedFilesystem??createKnowledgeFilesystem({dataDir}),localDirectory:providedDirectory===false?undefined:providedDirectory??(process.platform==='win32'?createLocalDirectoryHost({dataDir}):undefined),...(searchWeb?{searchWeb}:{}),...(downloadDocument?{downloadDocument}:{})});
  }catch(error){await connection.close();throw error;}
  let closing;
  const close=()=>closing??=(async()=>{await server.close();await connection.close();})();

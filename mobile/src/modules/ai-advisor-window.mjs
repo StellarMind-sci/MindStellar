@@ -18,6 +18,7 @@ const docks = ['none', 'left', 'right', 'bottom'];
 /** UI-only adapter. getData/updateData refer to state.aiAdvisor, never the whole business state. */
 export function initializeAdvisorWindow(api, options = {}) {
   const embedded=!!options.embeddedHost;
+  let pageHost, pageMode=false;
   let installed = false, disposed = false, root, launcher, panel, body, composer, input, status, messages, referencesView, proposalsView, draftsView, popover, modelButton, modeButton, dockPreview;
   let references = [], cleanup = [], gesture, suppressLauncherClick = false, writeQueue = Promise.resolve();
   let busy = false, operation = 0, sendButton, stopButton;
@@ -191,7 +192,7 @@ export function initializeAdvisorWindow(api, options = {}) {
     {icon:'mic',label:'语音输入方式',action:showVoiceChoices}
   ],modeButton);}
   function animateWindow(opening){
-    if(embedded)return;
+    if(embedded||pageMode)return;
     windowAnimation?.cancel();if(!panel.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const target=panel.getBoundingClientRect(),origin=launcher.getBoundingClientRect();
     const collapsed={transform:`translate(${origin.x+origin.width/2-target.x-target.width/2}px,${origin.y+origin.height/2-target.y-target.height/2}px) scale(${origin.width/target.width},${origin.height/target.height})`,opacity:0,borderRadius:'50%'};
@@ -224,7 +225,7 @@ export function initializeAdvisorWindow(api, options = {}) {
   }
   function paint() {
     if (!panel) return;
-    if(embedded){positionMenu();return;}
+    if(embedded||pageMode){if(pageMode&&pageHost?.classList.contains('active'))pageHost.style.height=Math.max(0,viewport().height-pageHost.getBoundingClientRect().top)+'px';body.hidden=composer.hidden=false;positionMenu();return;}
     const v = viewport(), r = floatRect();
     if (geometry.maximized) Object.assign(r, { x: 8, y: 8, width: v.width - 16, height: v.height - 16 });
     else if (geometry.dock === 'left' || geometry.dock === 'right') Object.assign(r, { x: geometry.dock === 'left' ? 8 : v.width - r.width - 8, y: 8, height: v.height - 16 });
@@ -242,11 +243,12 @@ export function initializeAdvisorWindow(api, options = {}) {
     for (const handle of panel.querySelectorAll('[data-advisor-resize]')) handle.hidden = geometry.minimized || geometry.maximized || geometry.dock !== 'none';
   }
   function restore() { geometry.dock = 'none'; geometry.maximized = geometry.minimized = false; paint(); persist(); }
-  function close() {if(!panel)return;operation++;closePreview(); if (busy || consentView) cancel();popover.hidden=true; const animation=animateWindow(false);const target=panel;if(animation)animation.finished.then(()=>{if(launcher?.getAttribute('aria-expanded')==='false')target.hidden=true;}).catch(()=>{});else panel.hidden=true; launcher.setAttribute('aria-expanded', 'false'); if(embedded)options.onClose?.();else launcher.focus(); }
+  function close() {if(!panel)return;if(pageMode){options.onLeavePage?.();return;}operation++;closePreview(); if (busy || consentView) cancel();popover.hidden=true; const animation=animateWindow(false);const target=panel;if(animation)animation.finished.then(()=>{if(launcher?.getAttribute('aria-expanded')==='false')target.hidden=true;}).catch(()=>{});else panel.hidden=true; launcher.setAttribute('aria-expanded', 'false'); if(embedded)options.onClose?.();else launcher.focus(); }
   function modify(kind, dx, dy, base) {
     if (kind === 'launcher') {
       const v = viewport(); geometry.launcher = { x: clamp(base.x + dx, 0, v.width - 48), y: clamp(base.y + dy, 0, v.height - 48) };
     } else if (kind === 'move') {
+      if(pageMode)return;
       geometry.dock = 'none'; geometry.maximized = false;
       geometry.x = base.x + dx; geometry.y = base.y + dy;
       const r = floatRect(); geometry.x = r.x; geometry.y = r.y;
@@ -264,6 +266,7 @@ export function initializeAdvisorWindow(api, options = {}) {
   }
   function bindGeometry(el, kind) {
     listen(el, 'pointerdown', event => {
+      if(pageMode&&kind!=='launcher')return;
       if (event.button !== 0 || gesture) return;
       const r = kind === 'launcher' ? { x: parseFloat(launcher.style.left), y: parseFloat(launcher.style.top) } : floatRect();
       gesture = { el, kind, id: event.pointerId, x: event.clientX, y: event.clientY, base: r, moved: false };
@@ -628,13 +631,13 @@ export function initializeAdvisorWindow(api, options = {}) {
     root = node('div', null, { 'data-ai-advisor-root': '' }); root.append(node('style', advisorWindowStyles+advisorCardStyles));
     launcher = iconButton('sparkles', '打开顾问；方向键移动，Shift 微调', event => {
       if (suppressLauncherClick && event.detail > 0) { suppressLauncherClick = false; return; }
-      suppressLauncherClick = false;if(launcher.getAttribute('aria-expanded')==='true')close();else open();
+      suppressLauncherClick = false;if(pageMode){open();return;}if(launcher.getAttribute('aria-expanded')==='true')close();else open();
     }, { id: 'ai-advisor-launcher', 'aria-controls': 'ai-advisor-window', 'aria-expanded': 'false' });
     panel = node('section', null, { id: 'ai-advisor-window', role: 'dialog', 'aria-label': '全局顾问', 'aria-modal': 'false' }); panel.hidden = true;
     const header = node('header', null, { class: 'ai-advisor-header' }), titleLine = node('div', null, { class: 'ai-advisor-title-line' });
     const dragHandle = button('知星顾问', '移动窗口；方向键移动，Shift 微调', () => {}, { 'data-advisor-drag': '' });
     listen(dragHandle,'dblclick',editConversationTitle);
-    titleLine.append(iconButton('chat','选择聊天对话',showConversations,{'data-advisor-action':'conversations'}),dragHandle,iconButton('plus','新建对话',()=>perform(async()=>{await api.createConversation?.();render();input.focus();},'正在新建对话…'),{'data-advisor-action':'new'}),iconButton('settings','AI 顾问设置',()=>showSettings(),{'data-advisor-action':'settings'}),iconButton('minus','最小化',()=>{geometry.minimized=true;paint();persist();},{'data-advisor-action':'minimize'}),iconButton('maximize','最大化或恢复浮动',()=>{if(geometry.maximized)restore();else{geometry.maximized=true;geometry.minimized=false;paint();persist();}},{'data-advisor-action':'maximize'}),iconButton('close','关闭窗口',close));header.append(titleLine);
+    titleLine.append(iconButton('chat','选择聊天对话',showConversations,{'data-advisor-action':'conversations'}),dragHandle,iconButton('plus','新建对话',()=>perform(async()=>{await api.createConversation?.();render();input.focus();},'正在新建对话…'),{'data-advisor-action':'new'}),iconButton('settings','AI 顾问设置',()=>showSettings(),{'data-advisor-action':'settings'}),iconButton('minus','最小化',()=>{geometry.minimized=true;paint();persist();},{'data-advisor-action':'minimize'}),iconButton('maximize','最大化或恢复浮动',()=>{if(geometry.maximized)restore();else{geometry.maximized=true;geometry.minimized=false;paint();persist();}},{'data-advisor-action':'maximize'}),iconButton('close','关闭窗口',close,{'data-advisor-action':'close'}));header.append(titleLine);
     popover=node('div',null,{class:'ai-advisor-popover',role:'region','aria-label':'顾问操作菜单'});popover.hidden=true;
     body = node('div', null, { class: 'ai-advisor-body' });
     messages = node('div', null, { id: 'ai-advisor-messages', role: 'log', 'aria-live': 'polite', 'aria-relevant': 'additions text', 'aria-label': '顾问聊天记录' });
@@ -671,13 +674,28 @@ export function initializeAdvisorWindow(api, options = {}) {
     if(!embedded){bindGeometry(dragHandle, 'move'); bindGeometry(launcher, 'launcher');}else{root.dataset.advisorEmbedded='';launcher.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','知识库顾问');dragHandle.setAttribute('aria-label','对话名称；双击重命名');dragHandle.title='对话名称；双击重命名';for(const button of titleLine.querySelectorAll('[data-advisor-action=minimize],[data-advisor-action=maximize]'))button.remove();}
     listen(panel, 'keydown', event => { if (event.key === 'Escape') { event.preventDefault();if(previewView){closePreview();input.focus();}else if(!popover.hidden){popover.hidden=true;menuAnchor?.focus();}else close(); } });
     dockPreview=node('div',null,{class:'ai-advisor-dock-preview','aria-hidden':'true',hidden:''});listen(document,'pointerdown',event=>{if(!popover.contains(event.target)&&!menuAnchor?.contains(event.target))popover.hidden=true;});
+    if(!embedded)listen(window,'mindstellar-page-changed',()=>{if(pageHost?.classList.contains('active'))openPage();});
     listen(window, 'resize', paint); root.append(dockPreview,launcher, panel); (options.embeddedHost||document.body).append(root);usageTimer=setInterval(()=>{refreshUsage();if(installed&&!panel.hidden)render();},60000); render();
   }
   function open({ reference, text } = {}) {
     if (!installed || disposed) return false;
+    if(pageMode){geometry.maximized=false;geometry.dock='none';setPageMode(false);if(pageHost?.classList.contains('active'))options.onLeavePage?.();}
     if (reference != null) { try { references.push(freeze(clone(reference))); } catch (error) { onError(error); return false; } }
     if (text != null) input.value = String(text);
     const wasClosed=panel.hidden||launcher.getAttribute('aria-expanded')==='false';geometry.minimized = false; panel.hidden = false; launcher.setAttribute('aria-expanded', 'true'); render();if(wasClosed)animateWindow(true);void refreshUsage();input.focus(); return true;
+  }
+  function setPageMode(value){
+    pageMode=value;windowAnimation?.cancel();panel.toggleAttribute('data-advisor-page',value);
+    panel.setAttribute('role',value?'region':'dialog');panel.setAttribute('aria-label',value?'AI 顾问会话':'全局顾问');
+    (value?pageHost:root).append(panel);
+    for(const control of panel.querySelectorAll('[data-advisor-action=minimize],[data-advisor-action=maximize],[data-advisor-resize]'))control.hidden=value;
+    const title=panel.querySelector('[data-advisor-drag]');title.setAttribute('aria-label',value?'对话名称；双击重命名':'移动窗口；方向键移动，Shift 微调');title.title=title.getAttribute('aria-label');
+    launcher.setAttribute('aria-expanded',String(!value&&!panel.hidden));
+  }
+  function openPage(){
+    if(!installed||disposed||embedded)return false;
+    if(!pageHost){pageHost=node('main',null,{id:'page-ai-advisor',class:'page','aria-label':'AI 顾问'});document.body.append(pageHost);}
+    setPageMode(true);panel.hidden=false;render();void refreshUsage();return true;
   }
   async function submit(options = {}) {
     if (!installed || disposed) return;
@@ -699,7 +717,9 @@ export function initializeAdvisorWindow(api, options = {}) {
     clearConsent(); releaseVoice(voiceSession, true); voiceSession = null;
     if(!embedded||wasBusy)stopApi();
     if (gesture) { try { gesture.el.releasePointerCapture(gesture.id); } catch {} gesture = null; }
-    cleanup.forEach(remove => remove()); cleanup = []; root?.remove();
+    cleanup.forEach(remove => remove()); cleanup = [];
+    if(pageHost?.classList.contains('active'))options.onLeavePage?.();
+    pageHost?.remove();pageHost=null;pageMode=false;root?.remove();
     root = launcher = panel = status = draftsView = null; references = []; pendingDrafts = [];
   }
   function setInstalled(value) {
@@ -707,5 +727,19 @@ export function initializeAdvisorWindow(api, options = {}) {
     installed = Boolean(value); if (installed) mount(); else unmount();
   }
   function dispose() { if (disposed) return; if (installed) { installed = false; unmount(); } disposed = true; }
-  return { open, close, submit, render, setInstalled, dispose };
+  async function locateSearchResult(result) {
+    if (!installed || disposed) throw new Error('AI 顾问已停用，请先启用');
+    if (panel?.querySelector('[data-message-editor]') || titleEditing) throw new Error('请先保存或取消当前未保存的编辑');
+    const data = api.getData(), conversationId = result.kind === 'conversation' ? result.id : result.parentId;
+    if (!data.conversations?.some(c => c.id === conversationId)) throw new Error('会话已删除，请刷新搜索');
+    if (result.kind === 'message' && !data.messages?.some(m => m.id === result.id && (m.conversationId || 'default') === conversationId)) throw new Error('消息已删除，请刷新搜索');
+    await api.selectConversation(conversationId);
+    open(); render();
+    const target = result.kind === 'message' ? [...messages.querySelectorAll('[data-message-id]')].find(el => el.dataset.messageId === result.id) : panel.querySelector('[data-advisor-drag]');
+    if (!target) throw new Error('消息定位尚未就绪，请刷新后重试');
+    target.classList.add('global-search-highlight'); target.scrollIntoView({block:'center'}); target.focus?.({preventScroll:true});
+    setTimeout(() => target.classList.remove('global-search-highlight'), 6000);
+    return true;
+  }
+  return { open, openPage, close, submit, render, setInstalled, dispose, locateSearchResult };
 }

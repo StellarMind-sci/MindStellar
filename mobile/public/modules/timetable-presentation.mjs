@@ -4,6 +4,7 @@ import {visibleCardFields,isCardFieldVisible,occurrenceDetails} from './timetabl
 
 export const DAYS=['周一','周二','周三','周四','周五','周六','周日'];
 const ICONS={
+  save:'<path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01"/>',
   academic:'<path d="m2 9 10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6M22 9v8"/>',
   cards:'<rect x="5" y="5" width="15" height="16" rx="2"/><path d="M15 2H4a2 2 0 0 0-2 2v12M8 10h9M8 14h9M8 18h5"/>',
@@ -56,10 +57,21 @@ export function renderGrid(plan,week){
   const empty=projection.occurrences.length?'':'<p class="tt-hint tt-week-empty">本周暂无安排'+(plan.cards.length?'，可切换周次或查看时间卡设置。':'，点击右上角“＋”添加时间卡。')+'</p>';
   return invalid+'<div class="tt-grid-scroll"><table class="timetable-v2-grid" aria-label="每周时间表"><colgroup><col class="tt-time-col">'+projection.days.map(()=>'<col>').join('')+'</colgroup>'+head+'<tbody><tr>'+time+cells+'</tr></tbody></table></div>'+empty;
 }
+export function renderMobileSchedule(plan,week,weekday,view='agenda'){
+  const projection=projectTimetable(plan,week);
+  const selected=projection.days.find(day=>day.weekday===weekday)||projection.days[0];
+  const tabs='<div class="mobile-schedule-mode" role="group" aria-label="课表视图">'+['agenda','week'].map(mode=>button('mobile-view',mode==='agenda'?'日程':'周视图','data-view="'+mode+'" aria-pressed="'+(view===mode)+'"')).join('')+'</div>';
+  if(view==='week')return tabs+renderGrid(plan,week);
+  const days='<div class="mobile-schedule-days" role="group" aria-label="选择日期">'+projection.days.map(day=>button('mobile-day','<span>'+DAYS[day.weekday-1].slice(1)+'</span><strong>'+Number(day.date.slice(-2))+'</strong>','data-day="'+day.weekday+'" aria-label="'+day.date+' '+DAYS[day.weekday-1]+'" aria-pressed="'+(day.weekday===selected.weekday)+'"',day.today?'is-today':'')).join('')+'</div>';
+  const items=projection.occurrences.filter(item=>item.weekday===selected.weekday&&!item.ghost).sort((a,b)=>a.startMinute-b.startMinute);
+  const cards=items.map(item=>'<button type="button" class="mobile-agenda-card" data-v2-action="show-detail" data-card-id="'+escapeHtml(item.card.id)+'" style="--card-color:'+cardColor(item.card.color)+'"><span class="mobile-agenda-time"><strong>'+item.card.startTime+'</strong><small>'+item.card.endTime+'</small></span><span class="mobile-agenda-content"><strong>'+escapeHtml(item.card.title)+'</strong>'+cardLines(item.card).map(line=>'<small>'+escapeHtml(line)+'</small>').join('')+'</span>'+icon('right')+'</button>').join('');
+  const invalid=projection.unscheduledCards.length?'<p class="tt-notice">有 '+projection.unscheduledCards.length+' 张时间卡尚未排入日程。'+button('manage-cards','补全时间')+'</p>':'';
+  return tabs+days+'<h2 class="mobile-agenda-date">'+selected.date.replaceAll('-',' / ')+'</h2><div class="mobile-agenda-list">'+(cards||'<div class="mobile-agenda-empty">'+icon('calendar')+'<p>这一天暂无安排</p>'+button('new-general-card',icon('plus')+'添加安排')+'</div>')+'</div>'+invalid;
+}
 export function renderPlanner(plan,data,menuMarkup='',weekEditorOpen=false){
   const week=plan?Math.max(1,Math.min(plan.weekCount,Number(data.currentWeek)||1)):1,max=plan?.weekCount||1,today=new Date();
   const dateLabel=today.getFullYear()+'年'+(today.getMonth()+1)+'月'+today.getDate()+'日 '+DAYS[(today.getDay()+6)%7];
   const editor=weekEditorOpen?'<input class="tt-week-input" data-v2-week-input type="number" min="1" max="'+max+'" value="'+week+'" aria-label="输入周数">':'<button type="button" class="tt-week-label" data-v2-action="edit-week" title="点击输入周数" '+(!plan?'disabled':'')+'>第 '+week+' 周</button>';
-  const body=plan?renderGrid(plan,week):'<section class="timetable-v2-empty"><div class="tt-empty-icon">'+icon('calendar')+'</div><h2>创建你的第一张时间表</h2><p>添加课程或通用安排，也可以先导入旧课表。</p>'+button('new-plan','＋ 创建时间表')+'</section>';
+  const body=plan?renderMobileSchedule(plan,week,data.mobileDay||((today.getDay()+6)%7+1),data.mobileView):'<section class="timetable-v2-empty"><div class="tt-empty-icon">'+icon('calendar')+'</div><h2>创建你的第一张时间表</h2><p>添加课程或通用安排，也可以先导入旧课表。</p>'+button('new-plan',icon('plus')+'创建时间表')+'</section>';
   return '<div class="timetable-v2 timetable-v3"><section class="tt-planner"><header class="timetable-v2-toolbar"><button type="button" class="tt-identity" data-v2-action="title-manage" aria-label="打开时间表管理"><span class="tt-brand-icon">'+icon('calendar')+'</span><span><span class="tt-plan-title" role="heading" aria-level="1">'+escapeHtml(plan?.name||'我的时间表')+'</span><span class="tt-subtitle">时间表</span></span></button><div class="tt-week">'+iconButton('previous-week','left','上一周',week<=1?'disabled':'','tt-week-arrow')+'<div class="tt-week-center">'+editor+'<input class="tt-week-range" type="range" min="1" max="'+max+'" value="'+week+'" data-v2-week-progress aria-label="拖动选择周数" style="--fill:'+(max>1?(week-1)/(max-1)*100:0)+'%" '+(!plan?'disabled':'')+'><time class="tt-today">今天 · '+dateLabel+'</time></div>'+iconButton('next-week','right','下一周',week>=max?'disabled':'','tt-week-arrow')+'</div><div class="timetable-v2-actions">'+iconButton('open-create-menu','plus','创建','aria-expanded="'+(data.surface==='create')+'"')+iconButton('open-import-menu','import','导入','aria-expanded="'+(data.surface==='import')+'"')+iconButton('open-timetable-settings','clockGear','时间表设置')+menuMarkup+'</div></header>'+body+'</section></div>';
 }

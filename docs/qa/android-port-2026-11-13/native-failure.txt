@@ -1,0 +1,4 @@
+Error: Timed out: !!window.MindStellarExperience?.navigation && !!window.__mindstellarNativeStorage
+    at wait (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/scripts/verify-android-app.mjs:30:137)
+    at async connect (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/scripts/verify-android-app.mjs:33:35)
+    at async file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/scripts/verify-android-app.mjs:40:4

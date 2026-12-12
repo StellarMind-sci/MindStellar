@@ -1,0 +1,42 @@
+{
+  "schema": "mindstellar.raw-protection.v1",
+  "date": "2026-10-31",
+  "createdAt": "2026-11-15T19:28:06.742Z",
+  "kind": "raw-protection",
+  "validationError": "技能数据损坏，请选择有效备份。",
+  "data": {
+    "version": 2,
+    "sp": 58,
+    "goals": {
+      "dailyHours": 4,
+      "dailyTasks": 3
+    },
+    "tasks": [
+      {
+        "id": "task-safe",
+        "title": "脱敏任务"
+      }
+    ],
+    "events": [],
+    "sessions": [],
+    "keyDates": [
+      {
+        "id": "undated",
+        "label": "待定考试",
+        "date": ""
+      }
+    ],
+    "settings": {},
+    "timetable": {
+      "plans": [],
+      "semesters": [],
+      "courses": []
+    },
+    "skillTree": {
+      "version": 1,
+      "unknownField": {
+        "keep": "原始未知字段"
+      }
+    }
+  }
+}

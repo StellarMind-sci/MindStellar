@@ -7,7 +7,7 @@ const ui = await readFile(new URL('../modules/timetable-management-ui.mjs', impo
 const presentation = await readFile(new URL('../modules/timetable-presentation.mjs', import.meta.url), 'utf8');
 import { cardEditor } from '../modules/timetable-editor-views.mjs';
 import { createPlan } from '../modules/timetable-workspace.mjs';
-const timetablePage = html.match(/<main class="page active" id="page-timetable">([\s\S]*?)<\/main>/)?.[1] || '';
+const timetablePage = html.match(/<main class="page" id="page-timetable">([\s\S]*?)<\/main>/)?.[1] || '';
 
 test('loads the inline timetable control center without a standalone management route', () => {
   assert.match(ui, /clampSelectedWeek,/);

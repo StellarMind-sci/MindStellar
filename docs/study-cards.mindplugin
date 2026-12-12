@@ -1,0 +1,15 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "study-cards",
+    "name": "学习卡片",
+    "version": "1.0.0",
+    "description": "点击卡片，检查你对一个知识点的理解。",
+    "tags": ["学习", "知识"],
+    "kind": "sandbox",
+    "entry": "index.html"
+  },
+  "files": {
+    "index.html": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>学习卡片</title><style>:root{color-scheme:light dark;font:18px/1.7 system-ui}body{max-width:36rem;padding:24px;margin:auto}button{font:inherit;padding:12px 18px;border-radius:12px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #668ad8;outline-offset:4px}p{min-height:4em}</style><h1>学习卡片</h1><p id=\"question\">什么是主动回忆？</p><button id=\"flip\" type=\"button\" aria-expanded=\"false\">显示答案</button><script>let revealed=false;document.getElementById('flip').onclick=()=>{revealed=!revealed;document.getElementById('question').textContent=revealed?'不看资料，尝试从记忆中提取知识，再对照检查。':'什么是主动回忆？';document.getElementById('flip').textContent=revealed?'返回问题':'显示答案';document.getElementById('flip').setAttribute('aria-expanded',String(revealed));};</script></html>"
+  }
+}

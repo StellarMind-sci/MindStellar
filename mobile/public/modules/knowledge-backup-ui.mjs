@@ -1,4 +1,5 @@
 import {createKnowledgeBackup,readKnowledgeBackup} from './knowledge-backup.mjs';
+import {exportMobileFile} from './mobile-file-export.mjs';
 
 export function initializeKnowledgeBackup({snapshot,restore,enabled,toast}){
  const dialog=document.createElement('dialog');dialog.id='backup-dialog';dialog.className='backup-dialog';
@@ -12,7 +13,7 @@ export function initializeKnowledgeBackup({snapshot,restore,enabled,toast}){
  $('#backup-choose').onclick=()=>$('#backup-picker').click();
  $('#backup-export').onclick=async()=>{
   if(busy)return;busy=true;sync();status('正在整理备份…');
-  try{const captured=await snapshot(),blob=await createKnowledgeBackup(captured),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='知星知识库-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status('已请求下载备份，请确认文件已保存。');}
+  try{const captured=await snapshot(),blob=await createKnowledgeBackup(captured);status(await exportMobileFile(blob,'知星知识库-'+new Date().toISOString().slice(0,10)+'.json'));}
   catch(error){status(error.message?.startsWith('备份')?error.message:'备份失败，请检查存储空间与资料完整性后重试。');}
   finally{busy=false;sync();}
  };

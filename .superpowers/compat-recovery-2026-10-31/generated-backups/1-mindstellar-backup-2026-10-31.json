@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "sp": 58,
+  "goals": {
+    "dailyHours": 4,
+    "dailyTasks": 3
+  },
+  "tasks": [
+    {
+      "id": "task-safe",
+      "title": "脱敏任务"
+    }
+  ],
+  "events": [],
+  "sessions": [],
+  "keyDates": [
+    {
+      "id": "date-pending",
+      "label": "待定考试",
+      "date": "",
+      "note": "附加信息"
+    },
+    {
+      "id": "date-known",
+      "label": "确定考试",
+      "date": "2026-12-01"
+    }
+  ],
+  "settings": {},
+  "timetable": {
+    "plans": [],
+    "semesters": [],
+    "courses": []
+  },
+  "skillTree": {
+    "branches": [
+      {
+        "id": "domain-safe",
+        "name": "自定义领域"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "custom-safe",
+        "name": "自定义能力",
+        "branch": "domain-safe",
+        "hours": 8,
+        "prereqs": [],
+        "resources": []
+      }
+    ]
+  },
+  "skillProgress": {
+    "custom-safe": {
+      "hoursAccumulated": 2,
+      "spInjected": 1,
+      "manualNotes": "保留笔记",
+      "history": []
+    }
+  }
+}

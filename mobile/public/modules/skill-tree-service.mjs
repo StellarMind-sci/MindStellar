@@ -1,4 +1,5 @@
-import { migrateSkillTreeState, mutateSkillTreeState, validateSkillTreeData, evaluateNode } from './skill-tree-domain.mjs';
+import { migrateSkillTreeState, mutateSkillTreeState, validateSkillTreeData, classifySkillTreeData, evaluateNode } from './skill-tree-domain.mjs';
+import {retireUntouchedLegacyTree} from './skill-tree-retirement.mjs';
 
 export function createSkillTreeService(api, {legacyTreeData = []} = {}) {
   let queue = Promise.resolve();
@@ -32,10 +33,16 @@ export function createSkillTreeService(api, {legacyTreeData = []} = {}) {
     },
     initialize() {
       return enqueue(async () => {
-        if (api.getState().skillTree !== undefined) validateSkillTreeData(api.getState().skillTree);
-        else {
-          const ok = await api.commit(draft => migrateSkillTreeState(draft, legacyTreeData));
+        const format = classifySkillTreeData(api.getState().skillTree);
+        if (format === 'unknown-corrupt') throw new Error('技能数据格式无效，请选择有效备份');
+        if (format !== 'valid-new') {
+          const ok = await api.commit(draft => {migrateSkillTreeState(draft, legacyTreeData);retireUntouchedLegacyTree(draft,legacyTreeData);});
           if (ok === false) throw new Error('技能保存失败，请重试');
+        }
+        const probe=structuredClone(api.getState());
+        if(retireUntouchedLegacyTree(probe,legacyTreeData)){
+          const ok=await api.commit(draft=>retireUntouchedLegacyTree(draft,legacyTreeData));
+          if(ok===false)throw new Error('技能保存失败，请重试');
         }
         return publish();
       });
@@ -76,7 +83,8 @@ export function createSkillTreeService(api, {legacyTreeData = []} = {}) {
             if(previous&&previous.phaseId===row.phaseId&&row.minutes<=previous.minutes)return false;
             return !node || node.archived || row.phaseId && row.phaseId !== node.activePhaseId ||
               draft.skillTree.trees.find(t=>t.id===node.treeId)?.archived ||
-              draft.skillTree.domains.find(d=>d.id===node.domainId)?.archived;
+              draft.skillTree.domains.find(d=>d.id===node.domainId)?.archived ||
+              intent.allowPending && !evaluateNode(draft.skillTree,row.nodeId).canLearn;
           }));
           if (pending && !intent.allowPending) throw new Error('关联能力或阶段已改变，请重新分配');
           if (!pending && allocations.length && allocations.some(row=>{

@@ -20,8 +20,8 @@ before(async () => {
       return;
     }
     const name = req.url?.slice(1);
-    const modules = ['skill-tree-advisor.mjs','skill-tree-domain.mjs','skill-tree-templates.mjs','knowledge-native.mjs','knowledge-proposals.mjs','knowledge-formats.mjs','knowledge-picker.mjs','knowledge-library.mjs','knowledge-library-tools.mjs','knowledge-retrieval.mjs','knowledge-workspace-store.mjs','knowledge-extract.mjs','knowledge-text.mjs','ai-advisor-usage-view.mjs','settings-state.mjs','ai-advisor-prompts.mjs','ai-advisor-file-tools.mjs','ai-advisor-cards.mjs','ai-advisor-attachments.mjs','ai-advisor-interaction-contract.mjs','ai-advisor-markdown.mjs', 'ai-provider-diagnostics.mjs', 'report-experience.mjs', 'ai-advisor-errors.mjs', 'ai-advisor-ui.mjs', 'ai-advisor-window.mjs', 'ai-advisor-window-styles.mjs', 'ai-advisor-service.mjs', 'ai-advisor-domain.mjs', 'ai-advisor-transport.mjs', 'ai-advisor-connection.mjs', 'ai-connection-registry.mjs', 'ai-provider-client.mjs', 'ai-advisor-background.mjs', 'ai-advisor-settings.mjs', 'ai-provider-catalog.mjs', 'health-experience.mjs', 'timetable-codec.mjs', 'timetable-workspace.mjs'];
-    if (!modules.includes(name)) { res.writeHead(404).end(); return; }
+    const modules = ['skill-tree-curriculum-csdiy.mjs','skill-tree-curriculum-ossu.mjs','skill-tree-projections.mjs','skill-tree-layout.mjs','github-advisor-tools.mjs','skill-tree-advisor.mjs','skill-tree-domain.mjs','skill-tree-templates.mjs','knowledge-native.mjs','knowledge-proposals.mjs','knowledge-formats.mjs','knowledge-picker.mjs','knowledge-library.mjs','knowledge-library-tools.mjs','knowledge-retrieval.mjs','knowledge-workspace-store.mjs','knowledge-extract.mjs','knowledge-text.mjs','ai-advisor-usage-view.mjs','settings-state.mjs','ai-advisor-prompts.mjs','ai-advisor-file-tools.mjs','ai-advisor-cards.mjs','ai-advisor-attachments.mjs','ai-advisor-interaction-contract.mjs','ai-advisor-markdown.mjs', 'ai-provider-diagnostics.mjs', 'report-experience.mjs', 'ai-advisor-errors.mjs', 'ai-advisor-ui.mjs', 'ai-advisor-window.mjs', 'ai-advisor-window-styles.mjs', 'ai-advisor-service.mjs', 'ai-advisor-domain.mjs', 'ai-advisor-transport.mjs', 'ai-advisor-connection.mjs', 'ai-connection-registry.mjs', 'ai-provider-client.mjs', 'ai-advisor-background.mjs', 'ai-advisor-settings.mjs', 'ai-provider-catalog.mjs', 'health-experience.mjs', 'timetable-codec.mjs', 'timetable-workspace.mjs'];
+    if (!modules.includes(name) && !/^[a-z0-9-]+\.mjs$/.test(name)) { res.writeHead(404).end(); return; }
     try { res.setHeader('Content-Type', 'text/javascript; charset=utf-8'); res.end(await readFile(new URL('../modules/' + name, import.meta.url))); }
     catch { res.writeHead(404).end(); }
   });
@@ -104,13 +104,14 @@ test('redesigned launcher and composer provide icons and settings navigation',as
  await click('[data-advisor-action=settings]');assert.equal(await run('calls.settings'),true);
 });
 
-test('star launcher keeps its icon with a muted lavender slate palette in both schemes',async()=>{
+test('star launcher keeps its icon and follows the active theme tokens in both schemes',async()=>{
  await mount('',{width:907,height:676,formal:true});
  const icon=await run('document.querySelector("#ai-advisor-launcher svg").innerHTML');
  for(const scheme of ['light','dark']){
   await browser.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:scheme}]});
   const colors=await run('(()=>{const s=getComputedStyle(document.querySelector("#ai-advisor-launcher"));return {background:s.backgroundColor,foreground:s.color}})()');
-  assert.deepEqual(colors,{background:'rgb(222, 219, 233)',foreground:'rgb(91, 97, 116)'});
+  const theme=await run(`(()=>{const probe=document.createElement('span');probe.style.cssText='background:var(--accent);color:var(--on-accent)';document.body.append(probe);const s=getComputedStyle(probe),result={background:s.backgroundColor,foreground:s.color};probe.remove();return result;})()`);
+  assert.deepEqual(colors,theme);
   assert.equal(await run('document.querySelector("#ai-advisor-launcher svg").innerHTML'),icon);
  }
 });

@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-11-01T15:56:54.837Z",
+  "base": "http://127.0.0.1:18765",
+  "artifacts": [
+    {
+      "path": "web/scripts/learning-workspace-runtime.js",
+      "sha256": "5d9f77e30921851c966218d9b17ec25e82e32205a051b5909db2bdc774b12953",
+      "matchesBuild": true
+    },
+    {
+      "path": "web/scripts/timetable-import-runtime.js",
+      "sha256": "04abcf4acf244917cd58664f03999d2cf720659956aa8849062d9b01c38d551e",
+      "matchesBuild": true
+    },
+    {
+      "path": "web/scripts/timetable-management-runtime.js",
+      "sha256": "a974fddfda45fafe91d05d5be88e3cfc2f1219cab56be52a4b9d5860a3312b73",
+      "matchesBuild": true
+    }
+  ],
+  "served": [
+    {
+      "route": "/",
+      "sha256": "c36222e13391ffdb28c5b328a64322990d909b42e67dbccb369d97a5064ab2c3",
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "/scripts/learning-workspace-runtime.js",
+      "sha256": "5d9f77e30921851c966218d9b17ec25e82e32205a051b5909db2bdc774b12953",
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "/scripts/timetable-import-runtime.js",
+      "sha256": "04abcf4acf244917cd58664f03999d2cf720659956aa8849062d9b01c38d551e",
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "/scripts/timetable-management-runtime.js",
+      "sha256": "a974fddfda45fafe91d05d5be88e3cfc2f1219cab56be52a4b9d5860a3312b73",
+      "cacheControl": "no-store"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "web/modules/skill-tree-curriculum-ossu.mjs",
+      "sha256": "40299e823bb3cad370e3ddb379cfa23163f9a4cefccd318c08099d10e914bb59"
+    },
+    {
+      "path": "web/modules/skill-tree-curriculum-csdiy.mjs",
+      "sha256": "c32cfd1f36e47369dd5ee1632c7c4460c1bbc2aaa8d28af263ad9deabc6128bf"
+    },
+    {
+      "path": "web/modules/skill-tree-templates.mjs",
+      "sha256": "354d391f9630f2018e93b3779b3f79642e4fed14a41a14641bbfdaf43d737958"
+    },
+    {
+      "path": "web/modules/skill-tree-domain.mjs",
+      "sha256": "3c0d696e49fe6efe7a243487845fc11ae7d4356657cdc267cf341075cb31fb08"
+    },
+    {
+      "path": "web/modules/skill-tree-ui.mjs",
+      "sha256": "af9fb5efa6d98cfbb64ee7b21332ba50e74649a95fc930bcc43203562b57e73b"
+    },
+    {
+      "path": "web/modules/skill-tree-styles.mjs",
+      "sha256": "9f4a3d41330586d27d966003793beadcc7643de59929c29116ba45f680920745"
+    },
+    {
+      "path": "web/modules/skill-tree-graph.mjs",
+      "sha256": "1fbed9224fe16756438f490183e577e2182aa45e862c2fcf30ab157cbf563308"
+    }
+  ]
+}

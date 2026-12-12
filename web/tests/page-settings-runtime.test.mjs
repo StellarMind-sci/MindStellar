@@ -20,9 +20,9 @@ test('moves a page across zones and falls back when its default is hidden', () =
   const before = runtime.normalizeSettings();
   const moved = runtime.movePage(before, 'report', 'hidden', 0);
 
-  assert.deepEqual(runtime.getHomepageTabs(moved), ['timetable', 'learning-clock']);
+  assert.deepEqual(runtime.getHomepageTabs(moved), ['learning-clock', 'timetable']);
   assert.deepEqual(runtime.getHiddenPageOrder(moved).slice(0, 1), ['report']);
-  assert.equal(runtime.setDefaultPage(moved, 'report').defaultPage, 'timetable');
+  assert.equal(runtime.setDefaultPage(moved, 'report').defaultPage, 'learning-clock');
 });
 
 test('reorders homepage cards and refuses to remove its final page', () => {

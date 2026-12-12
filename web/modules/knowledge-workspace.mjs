@@ -22,6 +22,7 @@ import {initializeKnowledgeBackup} from './knowledge-backup-ui.mjs';
 import {prepareKnowledgeRestore} from './knowledge-backup.mjs';
 import {userFacingError} from './ai-advisor-errors.mjs';
 import {initializeKnowledgeComposer} from './knowledge-composer.mjs';
+import {createKnowledgeAppState} from './knowledge-app-state.mjs';
 import {knowledgeAccess} from './knowledge-advisor.mjs';
 import {portableText} from './knowledge-media.mjs';
 import {normalizeAppearance,themeTokens,APPEARANCE_STORAGE_KEY} from './appearance-model.mjs';
@@ -84,7 +85,7 @@ const docs=[];
 let current,page=1,edit=false,preview=false,renderSerial=0,toastTimer,mediaKind='image',lastSidebar='files';
 let mediaTarget,advisorUI,backupUI,actionsUI,sourceEditor,fileTree,nativeFiles,layout,editorDocId;
 const library=createKnowledgeLibrary(),transport=createAdvisorTransport();
-function getAppState(){try{const raw=localStorage.getItem('studyCockpitData_v2');return raw?JSON.parse(raw):null;}catch{return {settings:{}};}}
+const {getState:getAppState,commit:commitAppState,observesStorage}=createKnowledgeAppState();
 function workspaceEnabled(){return knowledgeAccess(getAppState());}
 function requireWorkspace(){if(workspaceEnabled())return true;toast('知识库已停用，请在主应用中重新启用。');return false;}
 const media=new Map(),handles=new Map(),polling=new Set(),saving=new Set();
@@ -324,7 +325,7 @@ async function compareSource(){const d=current,pendingRecord=d.pendingRecord,pen
 fileTree=initializeKnowledgeFileTree({host:$('#file-tree'),externalNavigation:true,canEdit:workspaceEnabled,onViewChange:view=>{if(lastSidebar==='outline')return;lastSidebar=view;$('#files-tab').setAttribute('aria-selected',view==='files');$('#favorites-tab').setAttribute('aria-selected',view==='favorites');},getFolders:()=>nativeFiles.available?nativeFiles.folders:undefined,getDocs:()=>docs.filter(d=>!d.deleted&&!d.nativeHidden&&!(nativeFiles.available&&d.welcome)),getCurrentId:()=>current.id,resolvePath:id=>nativeFiles.actualPath(id),toast,onSelect:select,onOpen:openNativeNode,onReveal:revealNativeNode,onChooseRoot:chooseNativeRoot,onCreateFolder:createNativeFolder,onRenameFolder:renameNativeFolder,onCreateFile:newNote,onRename:renameDocument,onSave:id=>save(docs.find(d=>d.id===id)),onSaveAs:saveAs,onRefresh:async id=>{if(nativeFiles.available)await nativeFiles.refresh({force:true});await checkSources();if(current.id===id)await render();},onMove:(ids,parentId)=>nativeFiles.available?nativeFiles.move(ids,parentId):true,onDelete:async ids=>{if(nativeFiles.available){await nativeFiles.remove(ids);if(current.nativeHidden){const next=docs.find(d=>!d.deleted&&!d.nativeHidden&&!d.welcome);if(next)await select(next.id);else{current={id:crypto.randomUUID(),name:'未命名笔记.md',type:'note',text:'',welcome:true};docs.push(current);edit=false;await render();}}return;}for(const id of ids){await ensureStored(docs.find(d=>d.id===id));const d=docs.find(d=>d.id===id);await library.remove(id,d.revision||0);d.deleted=true;d.dirty=false;d.hasLocalEdits=false;}await syncWorkspaceRecords();},onShare:shareDocuments,onReference:async ids=>{for(const id of ids){await ensureStored(docs.find(d=>d.id===id));advisorUI.addReference(await library.reference(id));}}});
 
 $('#doc-name').ondblclick=()=>{sidebar('files');fileTree.reveal(current.id);fileTree.rename(current.id);};
-advisorUI=initializeKnowledgeComposer({getState:getAppState,getDocId:()=>current.id,readEvidence,toast,library});
+advisorUI=initializeKnowledgeComposer({getState:getAppState,commitAppState,getDocId:()=>current.id,readEvidence,toast,library});
 layout=initializeKnowledgeLayout();
 let refreshingRecords=false,refreshQueued=false;
 async function syncWorkspaceRecords(){
@@ -396,7 +397,7 @@ function syncLifecycle(){
  document.querySelectorAll('[data-tool],[data-action=new],[data-action=open],[data-action=edit],[data-action=save],[data-action=compare-source]').forEach(button=>button.disabled=!enabled);
  if(enabled){document.querySelector('[data-tool=undo]').disabled=!sourceEditor.canUndo;document.querySelector('[data-tool=redo]').disabled=!sourceEditor.canRedo;}advisorUI.refreshAccess();backupUI?.sync();
 }
-window.addEventListener('storage',e=>{if(e.key==='studyCockpitData_v2'||e.key===null)syncLifecycle();});
+window.addEventListener('storage',e=>{if(observesStorage(e.key))syncLifecycle();});
 let lifecycleTimer=setInterval(syncLifecycle,1000);window.addEventListener('pagehide',e=>{clearInterval(timer);clearInterval(lifecycleTimer);if(e.persisted)advisorUI.pause();else advisorUI.dispose();});window.addEventListener('pageshow',e=>{if(e.persisted){clearInterval(timer);clearInterval(lifecycleTimer);timer=setInterval(checkSources,2000);lifecycleTimer=setInterval(syncLifecycle,1000);syncLifecycle();advisorUI.refreshDocument();checkSources();}});
 syncLifecycle();await render();await nativeFiles.initialize();window.dispatchEvent(new Event('knowledge-workspace-ready'));
 })();

@@ -1,6 +1,7 @@
 // Deliberately finite: remote error messages can contain credentials or model input.
 import {safeDiagnostic,diagnosticText} from './ai-provider-diagnostics.mjs';
 export const ADVISOR_ERRORS=Object.freeze({
+  github_project_unavailable:'GitHub 项目暂时无法读取，请检查公开项目名称、文件路径或稍后重试。',
   knowledge_download_url:"请使用公开网站的 HTTP/HTTPS 文档地址，不支持本机、私网或带登录信息的链接。",
   knowledge_download_large:"在线文档超过 20 MiB，请下载后通过打开文件导入。",
   knowledge_download_failed:"资料载入失败，请检查链接是否公开可访问，或下载后手动打开。",

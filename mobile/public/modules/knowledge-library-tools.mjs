@@ -1,3 +1,4 @@
+import {libraryCapabilityAllowed} from './advisor-module-policy.mjs';
 const str={type:'string'},integer={type:'integer',minimum:0};
 const tool=(name,description,properties,required=[])=>({type:'function',function:{name,description,parameters:{type:'object',properties,required,additionalProperties:false}}});
 export const KNOWLEDGE_TOOLS=[
@@ -27,8 +28,8 @@ export function publicDocumentFile(result){
  if(typeof result?.base64!=='string'||result.base64.length>28*1024*1024||typeof result.name!=='string')throw Error('在线文件数据无效，请重试。');
  return new File([Uint8Array.from(atob(result.base64),c=>c.charCodeAt(0))],result.name,{type:result.mimeType||'application/octet-stream'});
 }
-export async function executeKnowledgeTool(name,args,{library,getState,transport,signal}={}){
- const check=()=>{if(signal?.aborted)throw new DOMException('Cancelled','AbortError');if(!knowledgeAgentEnabled(getState()))throw Error('知识库已停用或插件资料权限已关闭。');};check();
+export async function executeKnowledgeTool(name,args,{library,getState,transport,signal,autonomous=false}={}){
+ const check=()=>{if(signal?.aborted)throw new DOMException('Cancelled','AbortError');if(!knowledgeAgentEnabled(getState())||!libraryCapabilityAllowed(getState()?.aiAdvisor?.config,name,{autonomous}))throw Error('此知识库操作的权限已关闭，请在知识库设置中调整权限后重试。');};check();
  const definition=KNOWLEDGE_TOOLS.find(t=>t.function.name===name)?.function.parameters;if(!definition||!args||typeof args!=='object'||Array.isArray(args)||Object.keys(args).some(k=>!Object.hasOwn(definition.properties,k))||definition.required.some(k=>!Object.hasOwn(args,k)))throw Error('知识库操作参数无效，请重新读取后重试。');
  for(const [key,value]of Object.entries(args)){const schema=definition.properties[key];if(schema.type==='integer'?!Number.isSafeInteger(value)||value<schema.minimum:schema.type==='array'?!Array.isArray(value)||value.length>20||value.some(x=>typeof x!=='string'):typeof value!==schema.type)throw Error('知识库操作参数无效。');}
  const {id,revision,...change}=args;let result;

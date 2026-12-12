@@ -1,0 +1,388 @@
+{
+  "mirrors": [
+    {
+      "module": "advisor-module-policy.mjs",
+      "bytes": 3168,
+      "sha256": "66b0e6a35fb2f82218887eea2fd992e943fc1c4c1cf0d5cc4d2f080a351ec09a",
+      "threeWayMatch": true
+    },
+    {
+      "module": "ai-advisor-domain.mjs",
+      "bytes": 58877,
+      "sha256": "81c2604cff7089102b6175a79af1765871fb021349d4f49f8917f51a74bb10b4",
+      "threeWayMatch": true
+    },
+    {
+      "module": "timetable-importers.mjs",
+      "bytes": 16539,
+      "sha256": "47ad383de6f7b972fd679069285d2fdd9514aef2396a6d7da11f998814390418",
+      "threeWayMatch": true
+    },
+    {
+      "module": "timetable-import-rows.mjs",
+      "bytes": 4227,
+      "sha256": "7772412e2654c383bc9fcd5a609aecaa34c36d8dc3a1d9254a44d842492e01ff",
+      "threeWayMatch": true
+    },
+    {
+      "module": "pdf-timetable-adapter.mjs",
+      "bytes": 5097,
+      "sha256": "cc293c743bbc0142eeea185a3b36b5a57f22a48e33e1037189488ebe7f7e3f3d",
+      "threeWayMatch": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "tmp/governance-r2/android-dist/app-debug.apk",
+      "bytes": 51364132,
+      "sha256": "b191dbaaf090332c223ce00337482273b811048e547652aad32071897e921228"
+    },
+    {
+      "path": "tmp/governance-r2/windows-dist/MindStellar-win32-x64/resources/app.asar",
+      "bytes": 42248759,
+      "sha256": "c2ca5255d362c62f276b488b3c98a716d968d3384f140844bafa5df633009bf6"
+    }
+  ],
+  "windowsDirectoryBytesExcludingQA": 427653256,
+  "mobileDistBytes": 48403382,
+  "androidEmbeddedFiles": 12,
+  "windowsEmbeddedFiles": 12,
+  "baselineDeltas": [
+    {
+      "path": "web/modules/advisor-module-policy.mjs",
+      "beforeBytes": 2820,
+      "afterBytes": 3168,
+      "deltaBytes": 348,
+      "changed": true
+    },
+    {
+      "path": "web/modules/ai-advisor-domain.mjs",
+      "beforeBytes": 58948,
+      "afterBytes": 58877,
+      "deltaBytes": -71,
+      "changed": true
+    },
+    {
+      "path": "web/modules/timetable-importers.mjs",
+      "beforeBytes": 20390,
+      "afterBytes": 16539,
+      "deltaBytes": -3851,
+      "changed": true
+    },
+    {
+      "path": "web/modules/pdf-timetable-adapter.mjs",
+      "beforeBytes": 5095,
+      "afterBytes": 5097,
+      "deltaBytes": 2,
+      "changed": true
+    },
+    {
+      "path": "mobile/src/modules/advisor-module-policy.mjs",
+      "beforeBytes": 2820,
+      "afterBytes": 3168,
+      "deltaBytes": 348,
+      "changed": true
+    },
+    {
+      "path": "mobile/src/modules/ai-advisor-domain.mjs",
+      "beforeBytes": 58948,
+      "afterBytes": 58877,
+      "deltaBytes": -71,
+      "changed": true
+    },
+    {
+      "path": "mobile/src/modules/timetable-importers.mjs",
+      "beforeBytes": 20390,
+      "afterBytes": 16539,
+      "deltaBytes": -3851,
+      "changed": true
+    },
+    {
+      "path": "mobile/src/modules/pdf-timetable-adapter.mjs",
+      "beforeBytes": 5095,
+      "afterBytes": 5097,
+      "deltaBytes": 2,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/modules/advisor-module-policy.mjs",
+      "beforeBytes": 2820,
+      "afterBytes": 3168,
+      "deltaBytes": 348,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/modules/ai-advisor-domain.mjs",
+      "beforeBytes": 58948,
+      "afterBytes": 58877,
+      "deltaBytes": -71,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/modules/timetable-importers.mjs",
+      "beforeBytes": 20390,
+      "afterBytes": 16539,
+      "deltaBytes": -3851,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/modules/pdf-timetable-adapter.mjs",
+      "beforeBytes": 5095,
+      "afterBytes": 5097,
+      "deltaBytes": 2,
+      "changed": true
+    },
+    {
+      "path": "web/scripts/build-deferred.mjs",
+      "beforeBytes": 516,
+      "afterBytes": 516,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/build-imports.mjs",
+      "beforeBytes": 482,
+      "afterBytes": 516,
+      "deltaBytes": 34,
+      "changed": true
+    },
+    {
+      "path": "web/scripts/build-knowledge-formats.mjs",
+      "beforeBytes": 620,
+      "afterBytes": 620,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/build-plugins.mjs",
+      "beforeBytes": 2768,
+      "afterBytes": 3079,
+      "deltaBytes": 311,
+      "changed": true
+    },
+    {
+      "path": "web/scripts/build-workspace.mjs",
+      "beforeBytes": 749,
+      "afterBytes": 815,
+      "deltaBytes": 66,
+      "changed": true
+    },
+    {
+      "path": "web/scripts/capture-runtime.js",
+      "beforeBytes": 203766,
+      "afterBytes": 203766,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/knowledge-document-runtime.js",
+      "beforeBytes": 2740125,
+      "afterBytes": 2740125,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/knowledge-formats-runtime.js",
+      "beforeBytes": 571859,
+      "afterBytes": 571859,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/knowledge-pdf-runtime.js",
+      "beforeBytes": 1655727,
+      "afterBytes": 1655727,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/learning-workspace-runtime.js",
+      "beforeBytes": 735047,
+      "afterBytes": 735158,
+      "deltaBytes": 111,
+      "changed": true
+    },
+    {
+      "path": "web/scripts/measure-plugin-startup.mjs",
+      "beforeBytes": 1600,
+      "afterBytes": 1600,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/page-settings-runtime.js",
+      "beforeBytes": 5165,
+      "afterBytes": 5165,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/soft-ui-runtime.js",
+      "beforeBytes": 21505,
+      "afterBytes": 21505,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/timetable-export-runtime.js",
+      "beforeBytes": 1397400,
+      "afterBytes": 1397400,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/timetable-import-content.js",
+      "beforeBytes": 2851450,
+      "afterBytes": 2851450,
+      "deltaBytes": 0,
+      "changed": true
+    },
+    {
+      "path": "web/scripts/timetable-import-runtime.js",
+      "beforeBytes": 1287,
+      "afterBytes": 1287,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "web/scripts/timetable-management-runtime.js",
+      "beforeBytes": 248174,
+      "afterBytes": 248174,
+      "deltaBytes": 0,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/scripts/capture-runtime.js",
+      "beforeBytes": 203766,
+      "afterBytes": 203766,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/scripts/knowledge-document-runtime.js",
+      "beforeBytes": 5065048,
+      "afterBytes": 5065048,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/scripts/knowledge-formats-runtime.js",
+      "beforeBytes": 571859,
+      "afterBytes": 571859,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/scripts/knowledge-pdf-runtime.js",
+      "beforeBytes": 1655727,
+      "afterBytes": 1655727,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/scripts/learning-workspace-runtime.js",
+      "beforeBytes": 698720,
+      "afterBytes": 698831,
+      "deltaBytes": 111,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/scripts/page-settings-runtime.js",
+      "beforeBytes": 5165,
+      "afterBytes": 5165,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/scripts/soft-ui-runtime.js",
+      "beforeBytes": 21505,
+      "afterBytes": 21505,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/scripts/timetable-export-runtime.js",
+      "beforeBytes": 1397606,
+      "afterBytes": 1397606,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/scripts/timetable-import-content.js",
+      "beforeBytes": 2851103,
+      "afterBytes": 2851450,
+      "deltaBytes": 347,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/scripts/timetable-import-runtime.js",
+      "beforeBytes": 1287,
+      "afterBytes": 1287,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/scripts/timetable-management-runtime.js",
+      "beforeBytes": 248310,
+      "afterBytes": 248174,
+      "deltaBytes": -136,
+      "changed": true
+    },
+    {
+      "path": "web/plugins/ai-advisor.mindplugin",
+      "beforeBytes": 7824387,
+      "afterBytes": 7824424,
+      "deltaBytes": 37,
+      "changed": true
+    },
+    {
+      "path": "web/plugins/knowledge-base.mindplugin",
+      "beforeBytes": 8410442,
+      "afterBytes": 8410530,
+      "deltaBytes": 88,
+      "changed": true
+    },
+    {
+      "path": "web/plugins/skill-tree.mindplugin",
+      "beforeBytes": 342177,
+      "afterBytes": 342177,
+      "deltaBytes": 0,
+      "changed": true
+    },
+    {
+      "path": "web/plugins/theme-appearance.mindplugin",
+      "beforeBytes": 1274277,
+      "afterBytes": 1274277,
+      "deltaBytes": 0,
+      "changed": false
+    },
+    {
+      "path": "mobile/public/plugins/ai-advisor.mindplugin",
+      "beforeBytes": 7823985,
+      "afterBytes": 7923250,
+      "deltaBytes": 99265,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/plugins/knowledge-base.mindplugin",
+      "beforeBytes": 8410040,
+      "afterBytes": 8509353,
+      "deltaBytes": 99313,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/plugins/skill-tree.mindplugin",
+      "beforeBytes": 341775,
+      "afterBytes": 341775,
+      "deltaBytes": 0,
+      "changed": true
+    },
+    {
+      "path": "mobile/public/plugins/theme-appearance.mindplugin",
+      "beforeBytes": 1273875,
+      "afterBytes": 1273875,
+      "deltaBytes": 0,
+      "changed": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "manifest_version":3,
+ "name":"知星心流连接",
+ "version":"1.1.0",
+ "description":"仅在你明确开启心流时，向本机知星报告活动网站并跳转禁止的网站。",
+ "permissions":["tabs"],
+ "background":{"service_worker":"background.mjs","type":"module"},
+ "content_scripts":[{"matches":["http://127.0.0.1/*"],"js":["content.js"],"run_at":"document_start","all_frames":false},{"matches":["http://*/*","https://*/*"],"js":["notice.js"],"run_at":"document_idle","all_frames":false}],
+ "web_accessible_resources":[{"resources":["blocked.html","blocked.js","blocked.css"],"matches":["http://*/*","https://*/*"]}]
+}

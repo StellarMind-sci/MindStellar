@@ -13,4 +13,19 @@ export const learningStyles=`
 @media(prefers-reduced-motion:reduce){.countdown-arc{transition:none}}
 
 .countdown-dial.is-rest .countdown-arc{stroke:var(--chart-2)}.countdown-arc{stroke:var(--accent)}#page-learning-clock .goal-value{font-family:var(--sans)!important}
+.events-shell{min-width:0;container-type:inline-size}
+.events-shell .event-composer{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:clamp(14px,2.4%,24px);margin-block:16px}
+.event-composer h3{font-size:1.08em;margin:0 0 14px}
+.events-shell .event-composer .events-add{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;border:0;background:none;padding:0;margin:0;gap:12px}
+.event-composer .events-add label{display:grid;gap:5px;min-width:0;color:var(--text-muted);font:inherit;font-size:.91em}
+.event-composer .event-subject{grid-column:1/4}.event-composer label:has(#event-date){grid-column:4}
+.events-shell .event-composer :is(input,select,button){box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;margin:0}
+.events-shell .event-composer button{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:var(--accent-on,#fff);font-weight:600}
+@container(max-width:650px){.events-shell .event-composer .events-add{grid-template-columns:repeat(2,minmax(0,1fr))}.event-composer .event-subject{grid-column:1/-1}.event-composer label:has(#event-date){grid-column:auto}.event-composer button{grid-column:1/-1}}
+@container(max-width:300px){.events-shell .event-composer .events-add{grid-template-columns:minmax(0,1fr)}}
+.permission-center{max-width:58rem;min-width:0}.permission-center h3{display:flex;align-items:center;gap:8px;font-size:1.06em;margin:22px 0 10px}
+.permission-center section{padding:0 clamp(12px,2vw,22px);border:1px solid var(--border);border-radius:16px;background:var(--bg-card)}
+.permission-center svg{width:1.15em;height:1.15em;flex:none}.pc-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:8px 0;line-height:1.45;overflow-wrap:anywhere}
+.pc-row+.pc-row{border-top:1px solid var(--border)}.pc-row small,.permission-center .pc-actions small{display:block;color:var(--text-muted)}
+.pc-row input[type=checkbox]{width:1.18em;height:1.18em;flex:none;accent-color:var(--accent)}.pc-row .btn{flex:none}.pc-actions:not(:empty){padding-bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
 `;

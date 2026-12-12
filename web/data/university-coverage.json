@@ -1,0 +1,32 @@
+{
+  "identityCount": 3196,
+  "regularCount": 2952,
+  "adultCount": 244,
+  "schoolsWithEntry": 2361,
+  "schoolsWithAcademicOffice": 186,
+  "schoolsWithLogin": 2361,
+  "entryCount": 2737,
+  "schoolsAttemptable": 2361,
+  "schoolsTested": 0,
+  "pendingMatches": 1984,
+  "sourceCheckedAt": "2026-11-17T14:12:18.779Z",
+  "identityDate": "2026-06-17",
+  "sourceRows": [
+    {
+      "url": "https://github.com/cakeni/CourseSchedule/blob/ae1432dbc57807f66480141332db37acd9e861e9/app/src/main/assets/academic_school_directory.json",
+      "rows": 3566
+    },
+    {
+      "url": "https://github.com/baoozak/timetable/blob/e4b57dfa63359320ad0642aaf8c1f703e9236101/utils/schools.json",
+      "rows": 1542
+    }
+  ],
+  "meaning": {
+    "attemptable": "Public HTTP(S) address recorded by a source; no reachability or login guarantee.",
+    "tested": "Successful schedule extraction tested by this project, never inferred from upstream support."
+  },
+  "schoolsWithVerifiedLogin": 72,
+  "accessibleEntryCount": 233,
+  "schoolsWithAccessibleEntry": 175,
+  "uncheckedEntryCount": 2441
+}

@@ -1,0 +1,63 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {startWebServer} from '../server/main.mjs';
+import {startChrome} from './helpers/chrome-browser.mjs';
+import {fileURLToPath} from 'node:url';
+
+test('shared settings persist module permissions and knowledge operations across both real entrances',{timeout:180000},async t=>{
+ const server=await startWebServer({port:0,knowledgeFilesystem:false,auth:{status:async()=>({status:'disconnected',accounts:[]}),close:async()=>{}},vault:{load:async()=>null,save:async()=>{}}});t.after(()=>server.close());
+ const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});await b.call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+ const load=async()=>{await b.call('Page.navigate',{url:server.entryUrl});await b.waitFor('!!window.MindStellarExperience?.plugins');await b.run('MindStellarExperience.ready.then(()=>true)');};await load();
+ await b.run(`(async()=>{await MindStellarExperience.plugins.install('ai-advisor');await MindStellarExperience.plugins.install('knowledge-base');})()`);
+ // This scenario starts from an explicit grant, then checks revocation across settings surfaces.
+ await b.run(`MindStellarExperience.advisor.updateConfig(c=>{if(!c.capabilities.includes('library_read'))c.capabilities.push('library_read');})`);
+ const open=async section=>{await b.run(`openSettings();selectSettingsSection(${JSON.stringify(section)})`);};
+ await open('knowledge');await b.waitFor(`!!document.querySelector('[data-mp-key="cap:library_read"]')`);
+ const enableLayout=await b.run(`(()=>{const row=document.querySelector('[data-knowledge-settings] label'),text=row.querySelector('span'),r=text.getBoundingClientRect();return {width:r.width,height:r.height,line:parseFloat(getComputedStyle(text).lineHeight),text:row.textContent};})()`);
+ assert.ok(enableLayout.height<=enableLayout.line*1.1,'enable label stays on one readable line: '+JSON.stringify(enableLayout));
+ await b.run(`document.querySelector('[data-module-permissions=knowledge-base] details').open=true`);
+ await b.click('[data-mp-key="cap:library_read"]');await b.waitFor('!MindStellarExperience.advisor.getData().config.capabilities.includes("library_read")');
+ await open('advisor');await b.click('[data-as-tab=permissions]');
+ assert.equal(await b.run(`document.querySelector('[data-module-permissions=knowledge-base] [data-mp-key="cap:library_read"]').checked`),false);
+ await b.run(`document.querySelector('[data-module-permissions=knowledge-base] details').open=true`);await b.click('[data-module-permissions=knowledge-base] [data-mp-key="cap:library_read"]');await b.waitFor('MindStellarExperience.advisor.getData().config.capabilities.includes("library_read")');
+ await open('knowledge');await b.waitFor('!!document.querySelector("[data-km-files]")');
+ assert.equal(await b.run(`document.querySelector('[data-mp-key="cap:library_read"]').checked`),true);
+ await b.run(`MindStellarExperience.plugins.install('skill-tree').then(()=>true)`);await open('skills');await b.waitFor(`!!document.querySelector('[data-mp-key="cap:skill_node_read"]')`);
+ await b.run(`document.querySelector('[data-module-permissions=skill-tree] details').open=true`);await b.click('[data-mp-key="cap:skill_node_read"]');await b.waitFor('!MindStellarExperience.advisor.getData().config.capabilities.includes("skill_node_read")');
+ await open('advisor');await b.click('[data-as-tab=permissions]');assert.equal(await b.run(`document.querySelector('[data-module-permissions=skill-tree] [data-mp-key="cap:skill_node_read"]').checked`),false);
+ await b.run(`document.querySelector('[data-module-permissions=skill-tree] details').open=true`);await b.click('[data-module-permissions=skill-tree] [data-mp-key="cap:skill_node_read"]');await b.waitFor('MindStellarExperience.advisor.getData().config.capabilities.includes("skill_node_read")');
+ await open('skills');await b.waitFor('!!document.querySelector("[data-settings-tree]")');assert.equal(await b.run(`document.querySelector('[data-mp-key="cap:skill_node_read"]').checked`),true);
+ await b.screenshot(fileURLToPath(new URL('../../docs/qa/settings-skills-desktop-1111.png',import.meta.url)));
+ await open('knowledge');await b.waitFor('!!document.querySelector("[data-km-files]")');
+ await b.run(`(()=>{const data=new DataTransfer();data.items.add(new File(['第一章内容'],'权限同步验收.txt',{type:'text/plain'}));data.items.add(new File(['第二章内容'],'批量操作验收.txt',{type:'text/plain'}));const input=document.querySelector('[data-km-files]');input.files=data.files;input.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+ await b.waitFor('document.querySelectorAll("[data-km-id]").length===2');
+ await b.screenshot(fileURLToPath(new URL('../../docs/qa/settings-knowledge-desktop-1111.png',import.meta.url)));
+ await open('data');await b.waitFor('document.querySelectorAll("[data-km-id]").length===2');
+ await b.click('[data-km-id] [data-km-action=menu]');await b.click('.km-menu [data-km-action=rename]');await b.fill('.km-dialog input','重命名同步验收.txt');await b.click('.km-dialog [data-km-action=confirm]');
+ await b.waitFor('document.querySelector(".km-list").textContent.includes("重命名同步验收.txt")');
+ await open('knowledge');await b.waitFor('document.querySelector(".km-list").textContent.includes("重命名同步验收.txt")');
+ await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ await b.run(`MindStellarAppearance.update({mode:'dark',fontSize:20})`);
+ assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth'),true);
+ assert.equal(await b.run('[...document.querySelectorAll(".module-setting-row input[type=checkbox]")].every(el=>el.getBoundingClientRect().width>=16)'),true);
+ await b.screenshot(fileURLToPath(new URL('../../docs/qa/settings-knowledge-narrow-1111.png',import.meta.url)));
+ await open('skills');await b.waitFor('!!document.querySelector("[data-settings-tree]")');assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth'),true);
+ assert.equal(await b.run('[...document.querySelectorAll(".module-setting-row input[type=checkbox]")].every(el=>el.getBoundingClientRect().width>=16)'),true);
+ await b.screenshot(fileURLToPath(new URL('../../docs/qa/settings-skills-narrow-1111.png',import.meta.url)));
+ await load();await open('knowledge');await b.waitFor('document.querySelector(".km-list")?.textContent.includes("重命名同步验收.txt")');assert.equal(await b.run('MindStellarExperience.advisor.getData().config.capabilities.includes("library_read")'),true);
+ assert.deepEqual(b.exceptions,[]);
+});
+
+test('important dates save and reopen, fit narrow viewport and modal motion can be interrupted',{timeout:90000},async t=>{
+ const server=await startWebServer({port:0,knowledgeFilesystem:false,auth:{status:async()=>({status:'disconnected',accounts:[]}),close:async()=>{}},vault:{load:async()=>null,save:async()=>{}}});t.after(()=>server.close());
+ const b=await startChrome();t.after(()=>b.close());await b.call('Network.setBlockedURLs',{urls:['https://*']});await b.call('Page.navigate',{url:server.entryUrl});await b.waitFor('!!window.MindStellarExperience?.plugins');
+ await b.run('openKeyDatesModal();addKeyDateRow()');await b.fill('#key-dates-list .date-row:last-child [data-field=label]','课程期末验收');await b.fill('#key-dates-list .date-row:last-child [data-field=date]','2026-12-20');
+ assert.equal(await b.run('saveKeyDates()'),true);await b.run('openKeyDatesModal()');assert.equal(await b.run('document.querySelector("#key-dates-list .date-row:last-child [data-field=label]").value'),'课程期末验收');
+ assert.equal(await b.run('document.querySelectorAll("#key-dates-modal button:not(:has(svg))").length'),0);
+ await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ assert.equal(await b.run('document.querySelector("#key-dates-modal .modal").scrollWidth<=document.querySelector("#key-dates-modal .modal").clientWidth'),true);
+ await b.screenshot(fileURLToPath(new URL('../../docs/qa/important-dates-narrow-1111.png',import.meta.url)));
+ await b.run(`closeModal('key-dates-modal');openKeyDatesModal();closeModal('key-dates-modal');openKeyDatesModal()`);await b.waitFor('document.activeElement.closest("#key-dates-modal")!==null');
+ assert.equal(await b.run('document.querySelector("#key-dates-modal").hasAttribute("data-motion-closing")'),false);
+ await b.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await b.run(`closeModal('key-dates-modal');openKeyDatesModal()`);await b.waitFor('document.querySelector("#key-dates-modal .modal").getAnimations().filter(a=>a.playState==="running").length===0');
+ assert.deepEqual(b.exceptions,[]);
+});

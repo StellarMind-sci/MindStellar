@@ -13,7 +13,7 @@ test('review regressions: disabled edits, legacy associations and direct current
  await b.call('Network.setBlockedURLs',{urls:['https://*']});
  await b.call('Page.navigate',{url:server.entryUrl});
  await b.waitFor('!!window.MindStellarExperience?.skillTree');
- await b.run(`(async()=>{window.host=__mindstellarExperienceApi;if(host.isNative()||window.__mindstellarNativeStorage)throw Error('禁止真实原生存储');window.st=MindStellarExperience.skillTree;await st.ready;window.svc=st.service;await host.commit(d=>{d.settings.plugins['skill-tree']={status:'installed',enabled:true}});await svc.dispatch({type:'node.create',data:{id:'review-a',title:'审查能力',targetMinutes:120}});await st.recordLearning({sourceId:'review-exact',startAt:new Date().toISOString(),totalMinutes:20,allocations:[{nodeId:'review-a',phaseId:st.catalog().find(n=>n.id==='review-a').phaseId,minutes:20}],log:'原日志'});})()`);
+ await b.run(`(async()=>{window.host=__mindstellarExperienceApi;window.fixtureMinutes=seconds=>{const end=Date.now(),start=end-seconds*1000;Object.assign(pomoState,{remaining:pomoState.duration-seconds,elapsedMs:seconds*1000,elapsedSeconds:seconds,intervals:[{start,end}],startedAt:new Date(start).toISOString(),activeSince:null,running:false,status:'paused'});};if(host.isNative()||window.__mindstellarNativeStorage)throw Error('禁止真实原生存储');await MindStellarExperience.plugins.install('skill-tree');await MindStellarExperience.plugins.ensure('skill-tree');window.st=MindStellarExperience.skillTree;await st.ready;window.svc=st.service;await host.commit(d=>{d.settings.plugins['skill-tree']={status:'installed',enabled:true}});await svc.dispatch({type:'node.create',data:{id:'review-a',title:'审查能力',targetMinutes:120}});await st.recordLearning({sourceId:'review-exact',startAt:new Date().toISOString(),totalMinutes:20,allocations:[{nodeId:'review-a',phaseId:st.catalog().find(n=>n.id==='review-a').phaseId,minutes:20}],log:'原日志'});})()`);
  await t.test('disabled allocation removal refuses while unchanged metadata saves',async()=>{
   await b.run(`(async()=>{await host.commit(d=>{d.settings.plugins['skill-tree'].enabled=false});openSessionEditModal('review-exact');document.querySelector('[data-session-node="review-a"]').checked=false;document.querySelector('#edit-session-log').value='未保存清除';await saveEditedSession();})()`);
   assert.deepEqual(await b.run('host.getState().sessions.find(s=>s.id==="review-exact").skillNodes'),['review-a']);
@@ -24,7 +24,7 @@ test('review regressions: disabled edits, legacy associations and direct current
  assert.equal(await b.run('host.getState().skillTree.allocations.find(a=>a.sourceId==="review-exact").minutes'),20);
  });
  await t.test('legacy text-only correction preserves associations and never recounts historical minutes',async()=>{
-  await b.run(`(async()=>{await host.commit(d=>{d.settings.plugins['skill-tree'].enabled=true;d.sessions.push({id:'review-legacy',startAt:new Date().toISOString(),durationSec:3600,mode:'focus60',focus:3,log:'旧日志',skillNodes:['review-a','missing-legacy']})});window.legacySkillBefore=JSON.stringify(host.getState().skillTree);window.legacySpBefore=host.getState().sp;openSessionEditModal('review-legacy');})()`);
+  await b.run(`(async()=>{await host.commit(d=>{d.settings.plugins['skill-tree'].enabled=true;d.sessions.push({id:'review-legacy',startAt:new Date().toISOString(),durationSec:3600,mode:'focus60',focus:3,log:'旧日志',skillNodes:['review-a','missing-legacy']})});await MindStellarExperience.plugins.ensure('skill-tree');window.svc=st.service;window.legacySkillBefore=JSON.stringify(host.getState().skillTree);window.legacySpBefore=host.getState().sp;openSessionEditModal('review-legacy');})()`);
   assert.ok(await b.run('document.querySelector("#session-edit-modal").textContent.includes("审查能力")'));
  assert.equal(await b.run('document.querySelectorAll("#session-edit-modal [data-session-minutes]").length'),0);
   await b.run(`document.querySelector('#edit-session-log').value='旧日志文字更正';saveEditedSession()`);
@@ -34,7 +34,7 @@ test('review regressions: disabled edits, legacy associations and direct current
  assert.equal(await b.run('host.getState().sp'),await b.run('legacySpBefore'));
  });
  await t.test('obsolete pending phase explicitly reassigns same node in one save',async()=>{
-  await b.run(`(async()=>{closeModal('session-edit-modal');await svc.dispatch({type:'node.create',data:{id:'review-stage',title:'换阶段能力',targetMinutes:1}});st.startLearning('review-stage');pausePomo();pomoState.remaining=pomoState.duration-1200;window.pendingSource=pomoState.sourceId;window.oldPhase=pomoState.skillCapture[0].phaseId;await st.recordLearning({sourceId:'review-completion',startAt:new Date().toISOString(),totalMinutes:1,allocations:[{nodeId:'review-stage',phaseId:oldPhase,minutes:1}],log:'先完成'});await svc.dispatch({type:'phase.next',nodeId:'review-stage',targetMinutes:60});window.newPhase=st.catalog().find(n=>n.id==='review-stage').phaseId;openLogModal();await saveLog();window.beforeResolution=structuredClone(host.getState().sessions.find(s=>s.id===pendingSource));window.baseRewardsBefore=host.getState().spHistory.filter(r=>r.sourceId===pendingSource).length;openSessionEditModal(pendingSource);})()`);
+  await b.run(`(async()=>{closeModal('session-edit-modal');await svc.dispatch({type:'node.create',data:{id:'review-stage',title:'换阶段能力',targetMinutes:1}});st.startLearning('review-stage');await startPomo();await pausePomo();fixtureMinutes(1200);window.pendingSource=pomoState.sourceId;window.oldPhase=pomoState.skillCapture[0].phaseId;await st.recordLearning({sourceId:'review-completion',startAt:new Date().toISOString(),totalMinutes:1,allocations:[{nodeId:'review-stage',phaseId:oldPhase,minutes:1}],log:'先完成'});await svc.dispatch({type:'phase.next',nodeId:'review-stage',targetMinutes:60});window.newPhase=st.catalog().find(n=>n.id==='review-stage').phaseId;openLogModal();await saveLog();window.beforeResolution=structuredClone(host.getState().sessions.find(s=>s.id===pendingSource));window.baseRewardsBefore=host.getState().spHistory.filter(r=>r.sourceId===pendingSource).length;openSessionEditModal(pendingSource);})()`);
   assert.ok(await b.run('document.querySelector("#session-edit-modal").textContent.includes("阶段已变化")'));
  await b.click('[data-session-current-phase]');
  assert.equal(await b.run('document.querySelector("[data-session-node=review-stage]").dataset.phase'),await b.run('oldPhase'));
@@ -61,13 +61,13 @@ test('actual host focus saves atomically, retries, reallocates and preserves inv
  await b.call('Page.navigate',{url:server.entryUrl});
  await b.waitFor('!!window.MindStellarExperience');
  assert.equal(await b.run('!!window.MindStellarExperience.skillTree'),true);
- await b.run(`(async()=>{if(__mindstellarExperienceApi.isNative()||window.__mindstellarNativeStorage)throw Error('禁止真实原生存储');await MindStellarExperience.skillTree.ready;
+ await b.run(`(async()=>{if(__mindstellarExperienceApi.isNative()||window.__mindstellarNativeStorage)throw Error('禁止真实原生存储');await MindStellarExperience.plugins.install('skill-tree');await MindStellarExperience.plugins.ensure('skill-tree');await MindStellarExperience.skillTree.ready;
  await __mindstellarExperienceApi.commit(d=>{d.settings.plugins['skill-tree']={status:'installed',enabled:true}});
- window.st=MindStellarExperience.skillTree;window.svc=st.service;window.host=__mindstellarExperienceApi;
+ window.st=MindStellarExperience.skillTree;window.svc=st.service;window.host=__mindstellarExperienceApi;window.fixtureMinutes=seconds=>{const end=Date.now(),start=end-seconds*1000;Object.assign(pomoState,{remaining:pomoState.duration-seconds,elapsedMs:seconds*1000,elapsedSeconds:seconds,intervals:[{start,end}],startedAt:new Date(start).toISOString(),activeSince:null,running:false,status:'paused'});};
  await svc.dispatch({type:'node.create',data:{id:'host-a',title:'宿主能力A',targetMinutes:600}});await svc.dispatch({type:'node.create',data:{id:'host-b',title:'宿主能力B',targetMinutes:600}});
  window.events=[];MindStellarExperience.advisor.notifyEvent=x=>events.push(x);
- setMode('focus60');st.startLearning('host-a');if(!document.querySelector('#pomo-skill-link').textContent.includes('宿主能力A')||pomoState.selectedTaskId!==null)throw Error('无任务能力标签缺失');pausePomo();pomoState.remaining=pomoState.duration-3600;window.firstId=pomoState.sourceId;window.firstStart=pomoState.startedAt;
- st.startLearning('host-b');if(pomoState.sourceId!==firstId||pomoState.selectedSkillNodes[0]!=='host-a')throw Error('覆盖暂停计时');startPomo();pausePomo();if(pomoState.startedAt!==firstStart)throw Error('恢复重置起始时间');
+ await setMode('focus60');st.startLearning('host-a');await startPomo();if(!document.querySelector('#pomo-skill-link').textContent.includes('宿主能力A')||pomoState.selectedTaskId!==null)throw Error('无任务能力标签缺失');await pausePomo();fixtureMinutes(3600);window.firstId=pomoState.sourceId;window.firstStart=pomoState.startedAt;
+ st.startLearning('host-b');if(pomoState.sourceId!==firstId||pomoState.selectedSkillNodes[0]!=='host-a')throw Error('覆盖暂停计时');await startPomo();await pausePomo();if(pomoState.startedAt!==firstStart)throw Error('恢复重置起始时间');
  openLogModal();document.querySelector('#log-textarea').value='真实日志';window.originalSave=__mindstellarPageBridge.save;__mindstellarPageBridge.save=()=>{throw Error('fixture disk full')};await saveLog();})()`);
  assert.equal(await b.run('host.getState().sessions.some(s=>s.id===firstId)'),false);
  assert.equal(await b.run('document.querySelector("#log-textarea").value'),'真实日志');
@@ -88,7 +88,7 @@ test('actual host focus saves atomically, retries, reallocates and preserves inv
  await b.waitFor('host.getState().skillTree.allocations.find(x=>x.sourceId==="manual-multi").minutes===30');
  assert.equal(await b.run('host.getState().sessions.filter(x=>x.id==="manual-multi").length'),1);
  // Existing task associations capture phase at first start, before later stage changes.
- await b.run(`(async()=>{await svc.dispatch({type:'node.create',data:{id:'host-stage',title:'阶段能力',targetMinutes:1}});host.getState().tasks.push({id:'host-task',title:'任务路径',skillNodes:['host-stage']});selectTask('host-task');startPomo();pausePomo();pomoState.remaining=pomoState.duration-1200;window.phaseSource=pomoState.sourceId;window.originalPhase=pomoState.skillCapture[0].phaseId;
+ await b.run(`(async()=>{await svc.dispatch({type:'node.create',data:{id:'host-stage',title:'阶段能力',targetMinutes:1}});host.getState().tasks.push({id:'host-task',title:'任务路径',skillNodes:['host-stage']});selectTask('host-task');startPomo();await pausePomo();fixtureMinutes(1200);window.phaseSource=pomoState.sourceId;window.originalPhase=pomoState.skillCapture[0].phaseId;
  await st.recordLearning({sourceId:'complete-stage',startAt:new Date().toISOString(),totalMinutes:1,allocations:[{nodeId:'host-stage',phaseId:originalPhase,minutes:1}],log:'完成'});await svc.dispatch({type:'phase.next',nodeId:'host-stage',targetMinutes:60});openLogModal();await saveLog();})()`);
  assert.equal(await b.run('host.getState().sessions.find(s=>s.id===phaseSource).pendingSkillAllocation.allocations[0].phaseId'),await b.run('originalPhase'));
  assert.equal(await b.run('events.filter(x=>x.type==="skill.milestone"&&x.phaseId===originalPhase).length'),1);
@@ -96,7 +96,7 @@ test('actual host focus saves atomically, retries, reallocates and preserves inv
  assert.equal(await b.run('events.filter(x=>x.type==="skill.milestone"&&x.phaseId===originalPhase).length'),1);
  // Fake native storage is in-memory only;
  // no actual SQLite is connected.
- await b.run(`st.startLearning('host-b');pausePomo();pomoState.remaining=pomoState.duration-1200;openLogModal();document.querySelector('#log-textarea').value='原生失败待重试';window.nativeSource=pomoState.sourceId;window.oldPrimary=window.__mindstellarPrimaryStorage;window.__mindstellarPrimaryStorage='sqlite';window.nativeWrites=[];window.__mindstellarNativeStorage={saveState:async value=>{nativeWrites.push(structuredClone(value));throw Error('in-memory native rejection')}};saveLog()`);
+ await b.run(`(async()=>{st.startLearning('host-b');startPomo();await pausePomo();fixtureMinutes(1200);openLogModal();document.querySelector('#log-textarea').value='原生失败待重试';window.nativeSource=pomoState.sourceId;window.oldPrimary=window.__mindstellarPrimaryStorage;window.__mindstellarPrimaryStorage='sqlite';window.nativeWrites=[];window.__mindstellarNativeStorage={saveState:async value=>{nativeWrites.push(structuredClone(value));throw Error('in-memory native rejection')}};saveLog()})()`);
  await b.waitFor('document.querySelector("#toast").textContent.includes("保存失败")');
  assert.equal(await b.run('host.getState().sessions.some(s=>s.id===nativeSource)'),false);
  assert.equal(await b.run('document.querySelector("#log-textarea").value'),'原生失败待重试');
@@ -107,7 +107,7 @@ test('actual host focus saves atomically, retries, reallocates and preserves inv
  await b.run(`window.__mindstellarPrimaryStorage=oldPrimary;delete window.__mindstellarNativeStorage;saveLog()`);
  await b.waitFor('host.getState().sessions.some(s=>s.id===nativeSource)');
  assert.equal(await b.run('host.getState().sessions.filter(s=>s.id===nativeSource).length'),1);
- await b.run(`(async()=>{st.startLearning('host-a');pausePomo();pomoState.remaining=pomoState.duration-1200;window.archivedId=pomoState.sourceId;await svc.dispatch({type:'node.archive',id:'host-a'});openLogModal();await saveLog();})()`);
+ await b.run(`(async()=>{st.startLearning('host-a');startPomo();await pausePomo();fixtureMinutes(1200);window.archivedId=pomoState.sourceId;await svc.dispatch({type:'node.archive',id:'host-a'});openLogModal();await saveLog();})()`);
  assert.equal(await b.run('host.getState().sessions.find(x=>x.id===archivedId).pendingSkillAllocation.allocations[0].nodeId'),'host-a');
  assert.equal(await b.run('host.getState().skillTree.allocations.some(x=>x.sourceId===archivedId)'),false);
  mkdirSync(new URL('../test-results/',import.meta.url),{recursive:true});
@@ -120,7 +120,8 @@ test('actual host focus saves atomically, retries, reallocates and preserves inv
  await b.run(`openSessionEditModal(archivedId);addSessionAllocationNode('host-b');document.querySelector('[data-session-node="host-b"]').checked=true;document.querySelector('[data-session-minutes="host-b"]').value=20;document.querySelector('[data-session-node="host-a"]').checked=false;saveEditedSession()`);
  await b.waitFor('!host.getState().sessions.find(x=>x.id===archivedId).pendingSkillAllocation');
  assert.equal(await b.run('host.getState().skillTree.allocations.find(x=>x.sourceId===archivedId).nodeId'),'host-b');
- await b.run(`(async()=>{await host.commit(d=>{d.settings.plugins['skill-tree'].enabled=false});st.render();await host.commit(d=>{d.settings.plugins['skill-tree'].enabled=true});st.render();switchPage('tree');})()`);
+ await b.run(`(async()=>{await host.commit(d=>{d.settings.plugins['skill-tree'].enabled=false});st.render();await host.commit(d=>{d.settings.plugins['skill-tree'].enabled=true});await MindStellarExperience.plugins.ensure('skill-tree');st.render();switchPage('tree');})()`);
+ await b.waitFor('!!document.querySelector("#page-tree [data-skill-node]")');
  assert.ok(await b.run('document.querySelector("#page-tree [data-skill-node]")!==null'));
  await b.run(`(async()=>{window.beforeRestoreMilestones=events.filter(x=>x.type==='skill.milestone').length;const imported=structuredClone(host.getState());imported.skillTree.nodes.find(n=>n.id==='host-b').title='恢复后的能力';await host.replace(imported);})()`);
  await b.waitFor('st.isReady()&&document.querySelector("#page-tree").textContent.includes("恢复后的能力")');

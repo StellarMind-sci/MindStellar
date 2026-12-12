@@ -15,15 +15,15 @@ export const OFFICIAL_PLUGIN_CATALOG=[
     "entry": "entry.js",
     "icon": "sparkles",
     "url": "plugins/ai-advisor.mindplugin",
-    "sha256": "e4e2bef5e6c5d47c0c0229df7913229dd8d59dc6fda80184de853ddc9e3da077",
-    "bytes": 7854711
+    "sha256": "5eef1b64812b78d70dcaf0f8c28daa71095b317802bd6d6078e9591411f62f8f",
+    "bytes": 7856484
   },
   {
     "schemaVersion": 1,
     "apiVersion": 1,
     "id": "knowledge-base",
     "name": "知识库",
-    "version": "1.1.7",
+    "version": "1.1.8",
     "description": "文档阅读、笔记与知识整理",
     "tags": [
       "官方",
@@ -33,8 +33,8 @@ export const OFFICIAL_PLUGIN_CATALOG=[
     "entry": "entry.js",
     "icon": "book",
     "url": "plugins/knowledge-base.mindplugin",
-    "sha256": "d8353e627c8b5e27ce364ee294b732ff222be1edf48d0b3032d654e6321c289b",
-    "bytes": 8477672
+    "sha256": "81343b3ba8efa07bcc18c251a8b82eef25811f3bf5665b5a36a1f1bc184f0874",
+    "bytes": 8478845
   },
   {
     "schemaVersion": 1,

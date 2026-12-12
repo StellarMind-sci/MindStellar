@@ -75,6 +75,8 @@ function pathnameOf(target) {
 }
 function staticType(relative) {
   const segments = relative.split('/'), extension = path.extname(relative).toLowerCase();
+  if (/^plugins\/(ai-advisor|knowledge-base|skill-tree|theme-appearance|flow-focus)\.mindplugin$/.test(relative)) return 'application/json; charset=utf-8';
+  if (['assets/announcements.json','assets/product-services.json'].includes(relative)) return 'application/json; charset=utf-8';
   if (segments.length === 1 && HTML.has(relative)) return MIME['.html'];
   if (segments[0] === 'scripts' && extension === '.js') return MIME[extension];
   if (segments[0] === 'modules' && extension === '.mjs') return MIME[extension];

@@ -9,12 +9,12 @@ test('six import sources fill visible plan, reject stale previews and persist on
  await b.call('Page.addScriptToEvaluateOnNewDocument',{source:'if(!sessionStorage.getItem("seeded")){localStorage.setItem("studyCockpitData_v2",'+JSON.stringify(JSON.stringify(seed))+');sessionStorage.setItem("seeded","1");}'});
  await b.call('Page.navigate',{url});await b.waitFor('!!document.querySelector("[data-v2-action=open-import-menu]")');await b.click('[data-v2-action=open-import-menu]');
  assert.equal(await b.run('document.querySelectorAll("[data-import-source]").length'),6);
- await b.click('[data-import-source=html]');await b.fill('#timetable-html-input',html);await b.run('parseTimetableHtmlInput()');
+ await b.click('[data-import-source=html]');await b.waitFor('!!document.querySelector("#timetable-html-input")');await b.fill('#timetable-html-input',html);await b.run('parseTimetableHtmlInput()');
  assert.ok(await b.run('document.querySelector("#timetable-import-preview").textContent.includes("导入数学")'));
  await b.screenshot(new URL('../../tmp/import-preview-desktop.png',import.meta.url));
  await b.run('confirmTimetableImport("append")');
  assert.equal(await b.run('window.__mindstellarPageBridge.getState().timetable.plans[0].cards[0].title'),'导入数学');
- await b.call('Page.reload');await b.waitFor('!!window.pdfjsLib && document.readyState==="complete"');
+ await b.call('Page.reload');await b.waitFor('!!window.__mindstellarPageBridge && document.readyState==="complete"');
  assert.equal(await b.run('window.__mindstellarPageBridge.getState().timetable.plans[0].cards.length'),1);
  await b.run('openTimetableImportModal()');await b.fill('#timetable-html-input',html);await b.run('parseTimetableHtmlInput()');
  await b.fill('#timetable-html-input','bad');await b.run('parseTimetableHtmlInput()');await b.run('confirmTimetableImport("append")');

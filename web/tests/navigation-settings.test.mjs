@@ -17,7 +17,7 @@ const catalog = [{
 test('normalizeSettings defaults to timetable and the compact baseline tabs', () => {
   const settings = normalizeSettings();
 
-  assert.equal(settings.defaultPage, 'timetable');
+  assert.equal(settings.defaultPage, 'learning-clock');
   assert.deepEqual(settings.visibleTabs, ['timetable', 'learning-clock', 'report', 'settings']);
   assert.deepEqual(getVisibleTabs(settings), settings.visibleTabs);
 });

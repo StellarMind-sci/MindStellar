@@ -1,0 +1,62 @@
+[
+  {
+    "initial": "fresh",
+    "width": 1440,
+    "frames": [
+      [
+        "学习钟",
+        null,
+        false,
+        true
+      ],
+      [
+        null,
+        "page-learning-clock",
+        false,
+        true
+      ]
+    ],
+    "page": "page-learning-clock",
+    "errors": []
+  },
+  {
+    "initial": "timetable",
+    "width": 390,
+    "frames": [
+      [
+        "时间表",
+        null,
+        false,
+        true
+      ],
+      [
+        null,
+        "page-timetable",
+        false,
+        true
+      ]
+    ],
+    "page": "page-timetable",
+    "errors": []
+  },
+  {
+    "initial": "report",
+    "width": 1082,
+    "frames": [
+      [
+        "报告",
+        null,
+        false,
+        true
+      ],
+      [
+        null,
+        "page-report",
+        false,
+        true
+      ]
+    ],
+    "page": "page-report",
+    "errors": []
+  }
+]

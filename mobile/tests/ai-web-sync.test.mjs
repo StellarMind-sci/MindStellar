@@ -115,5 +115,6 @@ test('web sync current knowledge page returns home through its rendered module a
   await b.click('[data-action=home]');await b.waitFor('!!document.querySelector("#mobile-home")');
   assert.equal(await b.run('location.href'),origin+'/');assert.deepEqual(b.exceptions,[]);
   await b.call('Page.navigate',{url:origin+'/embedded-fixture'});await b.waitFor('!!document.querySelector("#kb")?.contentWindow?.knowledgeWorkspace');
-  assert.equal(await b.run('getComputedStyle(document.querySelector("#kb").contentDocument.querySelector("[data-action=home]")).display'), 'none','embedded knowledge has no duplicate home entry');
+  assert.equal(await b.run('document.querySelector("#kb").contentDocument.querySelectorAll("[data-action=home]").length'),1,'embedded knowledge has one return action in its replacement sidebar');
+  assert.notEqual(await b.run('getComputedStyle(document.querySelector("#kb").contentDocument.querySelector("[data-action=home]")).display'),'none','replacement sidebar retains the return action');
 });

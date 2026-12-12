@@ -52,13 +52,14 @@
       PAGE_IDS.filter((id) => !homepageTabs.includes(id) && !requestedHidden.includes(id)),
     );
     const plugins = {};
-    PLUGIN_IDS.forEach((id) => {
+    [...new Set([...PLUGIN_IDS,...Object.keys(source.plugins||{}).filter(id=>/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)&&!['constructor','prototype'].includes(id))])].forEach((id) => {
       plugins[id] = normalizePlugin(source.plugins && source.plugins[id]);
     });
     const defaultPage = homepageTabs.includes(source.defaultPage)
       ? source.defaultPage
       : homepageTabs[0];
     return {
+      ...(source.workspaceNavigation && typeof source.workspaceNavigation === 'object' ? {workspaceNavigation: source.workspaceNavigation} : {}),
       homepageTabs,
       hiddenPageOrder,
       defaultPage,

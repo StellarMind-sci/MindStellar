@@ -1,0 +1,21 @@
+{
+  "project": "mindstellar",
+  "branch": "main",
+  "environment": "production",
+  "previousDeploymentId": "73cf98e5-6bd3-4a0f-8761-9b931e276359",
+  "deploymentId": "9f490f64-2af3-49d8-9a30-d37a58f5d2f0",
+  "createdOn": "2026-11-22T02:30:47.953268Z",
+  "status": "success",
+  "productionUrl": "https://mindstellar.pages.dev/",
+  "versionUrl": "https://9f490f64.mindstellar.pages.dev/",
+  "files": 408,
+  "baselineZipSha256": "59941e9dd6fd74226fc3f6bb8e54a77850cce9453854def86448ae2002e8a5c1",
+  "releaseZipSha256": "81186d2a4db509741316e8f50ef5f0186324ea9d9fe9790288fce3c385a046bc",
+  "releaseZip": "tmp/mindstellar-browser-release-20261122.zip",
+  "manifest": "tmp/browser-release-20261122-manifest.json",
+  "unchanged": 394,
+  "updated": 8,
+  "added": 6,
+  "deleted": 0,
+  "verification": "Cloudflare API project canonical_deployment reread after Dashboard upload and save"
+}

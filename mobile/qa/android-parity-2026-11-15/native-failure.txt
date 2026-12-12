@@ -1,0 +1,3 @@
+Error: Timed out: document.body.classList.contains("mobile-keyboard-open")
+    at Object.wait (file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/scripts/verify-android-app.mjs:30:137)
+    at async file:///E:/Projects/%E7%9F%A5%E6%98%9FMindStellar/mobile/scripts/verify-android-app.mjs:51:29

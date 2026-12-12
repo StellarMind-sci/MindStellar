@@ -78,7 +78,7 @@ test('native import choices manage complete folders, copies, links, moves and re
  assert.deepEqual(await b.run('knowledgeWorkspace.docs.filter(d=>!d.nativeHidden&&!d.welcome).map(d=>d.id).sort()'),before);
  // Inspect the import dialog at desktop and narrow/dark/large-font sizes.
  dirs.push(source);await begin('folder');
- const shots=path.resolve('web/test-results');await mkdir(shots,{recursive:true});
+ const shots=fileURLToPath(new URL('../test-results/',import.meta.url));await mkdir(shots,{recursive:true});
  await b.screenshot(path.join(shots,'knowledge-import-desktop.png'));
  await b.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await b.run('localStorage.setItem("mindstellar.appearance.v1",JSON.stringify({mode:"dark",fontSize:20}));window.dispatchEvent(new StorageEvent("storage",{key:"mindstellar.appearance.v1"}))');

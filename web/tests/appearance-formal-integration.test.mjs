@@ -2,15 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {startWebServer} from '../server/main.mjs';
 import {startChrome} from './helpers/chrome-browser.mjs';
 const output=fileURLToPath(new URL('../../tmp/oct14-qa/',import.meta.url));
-test('formal pages apply light/dark palettes and selected font at 10–30px without phone overflow',{timeout:90000},async()=>{
+test('formal pages apply light/dark palettes and selected font at 10–30px without phone overflow',{timeout:90000},async t=>{
+ const server=await startWebServer({port:0,knowledgeFilesystem:false,localDirectory:false,auth:{status:async()=>({status:'disconnected',accounts:[]}),close:async()=>{}},vault:{load:async()=>null,save:async()=>{}}});t.after(()=>server.close());
  const b=await startChrome();mkdirSync(output,{recursive:true});
  try{
-  await b.call('Page.navigate',{url:new URL('../知星MindStellar-v1.0.html',import.meta.url).href});await b.waitFor('!!window.MindStellarExperience&&!!window.MindStellarAppearance');
-  await b.run(`document.head.insertAdjacentHTML('beforeend','<style>*{transition:none!important;animation:none!important}</style>');window.__mindstellarExperienceApi.commit(s=>{s.settings.enabledModules=[...new Set([...(s.settings.enabledModules||[]),'health','events'])];s.settings.plugins['ai-advisor']={status:'installed',enabled:true,visible:true};}).then(()=>{window.MindStellarExperience.advisor.hydrate();window.__mindstellarExperienceApi.refresh();})`);
-  async function settings(){await b.run('openSettings();selectSettingsSection("other");document.querySelector(".settings-appearance-card details").open=true;scrollTo(0,0)');}
-  await settings();await b.fill('[data-appearance-font]','serif');
+  await b.call('Network.setBlockedURLs',{urls:['https://*']});
+  await b.call('Page.navigate',{url:server.entryUrl});await b.waitFor('!!window.MindStellarExperience&&!!window.MindStellarAppearance');
+  await b.run(`document.head.insertAdjacentHTML('beforeend','<style>*{transition:none!important;animation:none!important}</style>');window.__mindstellarExperienceApi.commit(s=>{s.settings.enabledModules=[...new Set([...(s.settings.enabledModules||[]),'health','events'])];}).then(()=>{window.MindStellarExperience.advisor.hydrate();window.__mindstellarExperienceApi.refresh();})`);
+  await b.run(`MindStellarExperience.plugins.install('ai-advisor')`);
+  async function settings(){await b.run('openSettings();selectSettingsSection("appearance");document.querySelector(".settings-appearance-card details").open=true;scrollTo(0,0)');}
+  await settings();await b.fill('select[data-appearance-font]','serif');assert.equal(await b.run('MindStellarAppearance.get().theme.font.kind'),'serif');
   const cases=[['learning-clock','.card'],['timetable','.tt-planner'],['health','.hx-card'],['report','.rx-panel']];
   for(const mode of ['light','dark']){
    await settings();await b.click('[data-appearance-mode='+mode+']');

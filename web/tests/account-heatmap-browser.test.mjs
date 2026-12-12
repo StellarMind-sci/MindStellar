@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from '../node_modules/esbuild/lib/main.js';
+import {fileURLToPath} from 'node:url';
+import {startChrome} from './helpers/chrome-browser.mjs';
+test('profile and report share live activity, identity actions protect the last login, and narrow layouts remain usable',{timeout:90000},async t=>{
+ const b=await startChrome();t.after(()=>b.close());
+ for(const [module,name]of [['account-view','accountModule'],['report-experience','reportModule']]){const bundle=await build({entryPoints:[fileURLToPath(new URL('../modules/'+module+'.mjs',import.meta.url))],bundle:true,write:false,format:'iife',globalName:name});await b.run(bundle.outputFiles[0].text);}
+ await b.run(`document.body.innerHTML='<main id="host"></main><div id="report-render-area"></div>';document.body.style.cssText='margin:20px;font:14px system-ui;--text:#27332d;--text-muted:#69766b;--border:#dce3da;--bg-card:#fff;--bg-elev:#f2f5ef;--accent:#4f755c';window.learning={sessions:[{mode:'focus25',startAt:'2026-11-22T10:00:00',durationSec:1800}],tasks:[]};window.accountState={status:'signed-in',user:{id:'a-long-uuid-1234567890',email:'a@example.test',emailVerified:true,name:'学习者',identities:[{id:'email-a',provider:'email',email:'a@example.test'},{id:'github-a',provider:'github',email:'developer@example.test'}]},accounts:[],busy:false};window.methods=[];window.manager={getState:()=>accountState,subscribe:fn=>(window.updateAccount=fn,()=>{}),cancelFlow(){},async unlinkIdentity(id){methods.push(id);accountState.user.identities=accountState.user.identities.filter(x=>x.id!==id);updateAccount();return true}};window.view=accountModule.createAccountView({manager,getLearningState:()=>learning,today:()=> '2026-11-23'});view.render(document.querySelector('#host'));window.report=reportModule.initializeReportExperience({getState:()=>learning,today:()=> '2026-11-23'});report.render();`);
+ assert.equal(await b.run('document.querySelectorAll("[data-learning-heatmap]").length'),2);
+ assert.deepEqual(await b.run('[...document.querySelectorAll("[data-date=\\"2026-11-22\\"]")].filter(e=>e.matches("[data-activity-label]")).map(e=>e.dataset.level)'),['2','2']);
+ await b.run(`learning.sessions.push({mode:'free',startAt:'2026-11-22T14:00:00',durationSec:7200});window.dispatchEvent(new CustomEvent('mindstellar-state-changed'));`);
+ assert.deepEqual(await b.run('[...document.querySelectorAll("[data-activity-label][data-date=\\"2026-11-22\\"]")].map(e=>e.dataset.level)'),['4','4']);
+ await b.run('document.querySelector("[data-action=unlink-identity][data-id=github-a]").click()');assert.equal(await b.run('methods.length'),0);await b.run('document.querySelector("dialog [data-action=confirm-identity]").click()');await b.waitFor('methods.length===1 && !document.querySelector("dialog")');
+ assert.equal(await b.run('document.querySelector("[data-action=unlink-identity][data-id=email-a]").disabled'),true);
+ for(const width of [1280,390]){await b.call('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});await b.screenshot(new URL('../../tmp/account-heatmap-'+width+'.png',import.meta.url));assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth'),true);}
+ await b.run(`document.body.style.cssText+=';font-size:20px;background:#18201b;--text:#e5ece6;--text-muted:#b5c4b8;--border:#3e4d42;--bg-card:#222d25;--bg-elev:#2c3a30';`);await b.call('Emulation.setDeviceMetricsOverride',{width:320,height:900,deviceScaleFactor:1,mobile:false});assert.equal(await b.run('document.documentElement.scrollWidth<=innerWidth'),true);await b.screenshot(new URL('../../tmp/account-heatmap-dark-320.png',import.meta.url));assert.deepEqual(b.exceptions,[]);
+});

@@ -8,10 +8,10 @@ import {fileURLToPath} from 'node:url';
 import {connectNativeInspector} from './helpers/native-inspector.mjs';
 
 test('actual Windows window loads isolated native IPC and calls the provider without pairing',{timeout:120000},async t=>{
- const root=fileURLToPath(new URL('../../',import.meta.url)),packaged=process.env.MINDSTELLAR_PACKAGED_QA==='1',bundle=path.join(root,'desktop/dist/personal/MindStellar-win32-x64'),profileRoot=packaged?path.join(bundle,'qa-profiles'):path.join(root,'tmp');await mkdir(profileRoot,{recursive:true});const profile=await mkdtemp(path.join(profileRoot,'desktop-qa-'));
+ const root=fileURLToPath(new URL('../../',import.meta.url)),packaged=process.env.MINDSTELLAR_PACKAGED_QA==='1',bundle=process.env.MINDSTELLAR_PACKAGED_DIR||path.join(root,'desktop/dist/personal/MindStellar-win32-x64'),profileRoot=packaged?path.join(bundle,'qa-profiles'):path.join(root,'tmp');await mkdir(profileRoot,{recursive:true});const profile=await mkdtemp(path.join(profileRoot,'desktop-qa-'));
  const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;
  const portProbe=createServer();await new Promise(resolve=>portProbe.listen(0,'127.0.0.1',resolve));const port=portProbe.address().port;await new Promise(resolve=>portProbe.close(resolve));
- let inspectorPort;if(process.env.MINDSTELLAR_VISUAL_QA==='1'){const probe=createServer();await new Promise(resolve=>probe.listen(0,'127.0.0.1',resolve));inspectorPort=probe.address().port;await new Promise(resolve=>probe.close(resolve));assert.notEqual(inspectorPort,port);}
+ let inspectorPort;if(packaged||process.env.MINDSTELLAR_VISUAL_QA==='1'){const probe=createServer();await new Promise(resolve=>probe.listen(0,'127.0.0.1',resolve));inspectorPort=probe.address().port;await new Promise(resolve=>probe.close(resolve));assert.notEqual(inspectorPort,port);}
  let stderr='',exitCode;const executable=packaged?path.join(bundle,'MindStellar.exe'):path.join(root,'desktop/node_modules/electron/dist/electron.exe');const child=spawn(executable,[...(packaged?[]:[path.join(root,'desktop')]),...(inspectorPort?['--inspect=127.0.0.1:'+inspectorPort]:[]),'--mindstellar-qa-profile='+profile,'--user-data-dir='+profile,'--remote-debugging-port='+port,'--remote-debugging-address=127.0.0.1','--enable-logging=stderr','--disable-gpu','--disable-renderer-backgrounding','--disable-background-timer-throttling','--disable-backgrounding-occluded-windows'],{windowsHide:true,env,stdio:['ignore','pipe','pipe']});
  child.stdout.on('data',chunk=>{stderr+=chunk.toString();});child.stderr.on('data',chunk=>{stderr+=chunk.toString();});child.on('exit',code=>{exitCode=code;});child.on('error',error=>{stderr+=error.message;});t.after(()=>child.kill());
  let tabs;for(let i=0;i<250&&!tabs;i++){try{const candidates=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();if(candidates.some(tab=>tab.type==='page'))tabs=candidates;}catch{}if(!tabs&&exitCode!==undefined)break;if(!tabs)await new Promise(resolve=>setTimeout(resolve,100));}
@@ -25,9 +25,47 @@ test('actual Windows window loads isolated native IPC and calls the provider wit
  const run=async expression=>{const result=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});assert.equal(result.exceptionDetails,undefined,JSON.stringify(result.exceptionDetails));return result.result.value;};
  await call('Runtime.enable');await call('Network.enable');await call('Network.setBlockedURLs',{urls:['https://*','http://*']});
  console.log('native_checkpoint: domains enabled');
- let ready=false;for(let i=0;i<200&&!ready;i++){ready=await run('!!window.MindStellarExperience?.advisor&&!!window.__mindstellarAdvisorNative');if(!ready)await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(ready,JSON.stringify({stderr:stderr.slice(-3500),exceptions,page:await run('({url:location.href,ready:document.readyState,native:!!window.__mindstellarAdvisorNative,experience:!!window.MindStellarExperience,scripts:[...document.scripts].filter(script=>script.src).map(script=>script.src)})')}));
+ let ready=false;for(let i=0;i<200&&!ready;i++){ready=await run('!!window.MindStellarExperience?.plugins&&!!window.__mindstellarDesktopIpc');if(!ready)await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(ready,JSON.stringify({stderr:stderr.slice(-3500),exceptions,page:await run('({url:location.href,ready:document.readyState,native:!!window.__mindstellarAdvisorNative,experience:!!window.MindStellarExperience,scripts:[...document.scripts].filter(script=>script.src).map(script=>script.src)})')}));
+ await run('(async()=>{await MindStellarExperience.ready;await MindStellarExperience.plugins.install("ai-advisor");await MindStellarExperience.plugins.install("knowledge-base");})()');
+ const flowCheck=await run(`(async()=>{
+  const plugins=MindStellarExperience.plugins;
+  await plugins.install('flow-focus');
+  const permission=await __mindstellarFlow.request({action:'permission'});
+  const blocked=await __mindstellarFlow.request({action:'start',payload:{sessionId:'before-consent'}});
+  await plugins.uninstall('flow-focus');
+  return {installedPermission:permission?.data?.enabled,startedWithoutConsent:blocked.ok,removed:!(await plugins.store.get('flow-focus'))};
+ })()`);
+ assert.deepEqual(flowCheck,{installedPermission:false,startedWithoutConsent:false,removed:true});
  assert.deepEqual(await run('({node:typeof require,native:window.__mindstellarAdvisorNative.platform})'),{node:'undefined',native:'windows'});
+ assert.deepEqual(await run('({open:typeof __mindstellarAcademic.open,install:typeof __mindstellarAcademic.install,read:typeof __mindstellarAcademic.read})'),{open:'function',install:'function',read:'function'});
+ await run("switchPage('settings');selectSettingsSection('permissions')");
+ assert.equal(await run("__mindstellarPermissions.platform"),'windows');
+ assert.equal(await run("__mindstellarPermissions.status().then(r=>r.state)"),'managed');
+ assert.equal(await run("!!document.querySelector('[data-permission-center]')"),true);
+ assert.equal((await run('__mindstellarAcademic.open({url:"",browser:"chrome"})')).code,'empty_url');
+ assert.equal((await run('__mindstellarAcademic.open({url:"file:///C:/Windows",browser:"edge"})')).code,'invalid_url');
+ if(packaged){
+  const releaseView=await connectNativeInspector(inspectorPort,child.pid);t.after(()=>releaseView.close());
+  await run('state.tasks.push({id:"desktop-release-persistence",title:"桌面持久化验证",subject:"测试",completed:false,createdAt:new Date().toISOString()});saveData();window.__releaseReload=true');
+  await call('Page.reload');
+  let restored=false;for(let i=0;i<200&&!restored;i++){restored=await run('!window.__releaseReload&&!!window.MindStellarExperience?.plugins');if(!restored)await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(restored);
+  await run('MindStellarExperience.ready');
+  assert.equal(await run('state.tasks.some(task=>task.id==="desktop-release-persistence")'),true);
+  await run('switchPage("learning-clock")');
+  for(const [width,height] of [[1280,800],[620,720]]){
+   await releaseView.resize(width,height);
+   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+   assert.equal(await run('document.documentElement.scrollWidth>innerWidth'),false);
+   await releaseView.capture();await writeFile(path.join(root,'tmp','windows-release-'+width+'.png'),await releaseView.capture());
+  }
+  await call('Emulation.clearDeviceMetricsOverride');
+ }
  console.log('native_checkpoint: bridge ready');
+ await run('__mindstellarExperienceApi.commit(s=>{s.aiAdvisor=MindStellarExperience.advisor.getData();s.aiAdvisor.config.capabilities=["information_read"];s.aiAdvisor.config.permissions.plugins=true;delete s.aiAdvisor.config.libraryPermissionsVersion;})');
+ assert.deepEqual(await run('MindStellarExperience.advisor.getData().config.capabilities'),['information_read']);
+ assert.equal(await run('MindStellarExperience.advisor.listKnowledgeFiles().then(()=>false,()=>true)'),true,'packaged app must deny library access absent an explicit saved grant');
+ console.log('native_checkpoint: saved library denial verified');
+
  const csp=await call('Runtime.evaluate',{expression:'(()=>{try{eval("1");return false;}catch(error){return error.name==="EvalError";}})()',returnByValue:true,allowUnsafeEvalBlockedByCSP:false});
  assert.equal(csp.result.value,true,'native page must block dynamic code evaluation');
  await run('window.MindStellarExperience.advisor.setPluginStatus("ai-advisor","installed")');
@@ -90,10 +128,10 @@ test('actual Windows window loads isolated native IPC and calls the provider wit
  childSocket.onclose=()=>{for(const operation of childPending.values())operation.reject(new Error('child window closed: '+stderr.slice(-3000)));childPending.clear();};
  const childCall=(method,params={})=>new Promise((resolve,reject)=>{const id=++childSequence;childPending.set(id,{resolve,reject});childSocket.send(JSON.stringify({id,method,params}));});
  await childCall('Network.enable');await childCall('Network.setBlockedURLs',{urls:['https://*','http://*']});await childCall('Page.reload');
- let childReady=false;for(let i=0;i<100&&!childReady;i++){childReady=(await childCall('Runtime.evaluate',{expression:'typeof goBackToCockpit==="function"',returnByValue:true})).result.value;if(!childReady)await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(childReady);
+ let childReady=false;for(let i=0;i<100&&!childReady;i++){childReady=(await childCall('Runtime.evaluate',{expression:'!!window.knowledgeWorkspace',returnByValue:true})).result.value;if(!childReady)await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(childReady);
  const childBoundary=await childCall('Runtime.evaluate',{expression:'({node:typeof require,ipc:typeof window.__mindstellarDesktopIpc,opener:window.opener===null})',returnByValue:true});
  assert.deepEqual(childBoundary.result.value,{node:'undefined',ipc:'undefined',opener:true});
- await childCall('Runtime.evaluate',{expression:'setTimeout(()=>goBackToCockpit(),0);true',returnByValue:true}).catch(()=>{});
+ await childCall('Runtime.evaluate',{expression:'setTimeout(()=>document.querySelector("[data-action=home]").click(),0);true',returnByValue:true}).catch(()=>{});
  let returned=false;for(let i=0;i<50&&!returned;i++){returned=!(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).some(tab=>tab.id===knowledge.id);if(!returned)await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(returned,'knowledge-base return must focus the original app instead of navigating to a missing legacy file');
  assert.deepEqual(exceptions,[]);
 });
