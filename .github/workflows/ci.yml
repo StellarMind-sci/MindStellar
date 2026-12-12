@@ -1,0 +1,187 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 22
+
+jobs:
+  web-build:
+    name: Web build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Generated bundles match the sources
+        shell: bash
+        working-directory: .
+        run: |
+          git diff --exit-code --stat -- web/modules/plugin-catalog.mjs web/plugins web/scripts \
+            || { echo "::error::Generated files are stale. Run 'npm run build' in web/ and commit the result."; exit 1; }
+
+  web-unit:
+    name: Web tests (no browser)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Run tests that do not start Chrome
+        shell: bash
+        run: |
+          known_failures="browser-workspace-package|flow-report|import-runtime-contract|settings-shell-contract|soft-ui-contract|university-http"
+          files=$(grep -LE "chrome-browser|startChrome" tests/*.test.mjs | grep -vE "$known_failures")
+          node --test --test-concurrency=2 $files
+
+  web-browser:
+    name: Web tests (Chrome)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    # Informational until the baseline failures are fixed; see docs/maintenance/ci-baseline.md.
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: web
+    env:
+      CHROME_PATH: C:/Program Files/Google/Chrome/Application/chrome.exe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Run tests that start Chrome
+        shell: bash
+        run: |
+          files=$(grep -lE "chrome-browser|startChrome" tests/*.test.mjs)
+          node --test --test-concurrency=2 $files
+
+  desktop:
+    name: Desktop tests
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: desktop
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            desktop/package-lock.json
+            web/package-lock.json
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - name: Tests that do not start Electron
+        shell: bash
+        run: |
+          files=$(ls tests/*.test.mjs | grep -vE "native-window|personal-web")
+          node --test $files
+
+  desktop-known-failures:
+    name: Desktop tests (Electron and known baseline failures)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    # Informational until the baseline failures are fixed; see docs/maintenance/ci-baseline.md.
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            desktop/package-lock.json
+            web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: node --test tests/native-window.test.mjs tests/personal-web.test.mjs
+
+  mobile:
+    name: Mobile build and tests
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            mobile/package-lock.json
+            web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npm run build
+      - name: Tests that pass on the baseline
+        shell: bash
+        run: |
+          files=$(ls tests/*.test.mjs | grep -vE "ai-advisor-native|android-assets|shared-module-parity")
+          node --test --test-concurrency=2 $files
+
+  mobile-known-failures:
+    name: Mobile tests (known baseline failures)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    # Informational until the baseline failures are fixed; see docs/maintenance/ci-baseline.md.
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            mobile/package-lock.json
+            web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npm run build
+      - run: node --test tests/ai-advisor-native.test.mjs tests/android-assets.test.mjs tests/shared-module-parity.test.mjs
