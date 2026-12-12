@@ -10,11 +10,11 @@ const {source,output,nodePaths,plugins,mobile}=buildPaths();
 const {THEME_SCENES}=await import(pathToFileURL(source+'/modules/theme-extension-model.mjs').href);
 const illustrationAssets=mobile?(await import(pathToFileURL(source+'/modules/theme-illustrations.mjs').href)).ILLUSTRATION_ASSETS:[];
 const definitions=[
- ...(mobile?[]:[{id:'flow-focus',name:'心流专注',icon:'clock',tags:['官方','专注'],description:'专注计时、心流名单与 SP 挑战',entry:'plugin-flow-entry.mjs'}]),
  {id:'ai-advisor',name:'AI 顾问',icon:'sparkles',tags:['官方','AI'],description:'对话、学习任务与报告批注',entry:'plugin-ai-entry.mjs'},
  {id:'knowledge-base',name:'知识库',icon:'book',tags:['官方','知识'],description:'文档阅读、笔记与知识整理',entry:'plugin-knowledge-entry.mjs'},
  {id:'skill-tree',name:'技能树',icon:'tree',tags:['官方','学习'],description:'课程结构、能力成长与学习进度',entry:'plugin-skill-entry.mjs'},
  {id:'theme-appearance',name:'主题外观扩展',icon:'palette',tags:['官方','主题外观'],description:'配色、风格、字体与自然背景',entry:'plugin-theme-entry.mjs'},
+ ...(mobile?[]:[{id:'flow-focus',name:'心流专注',icon:'clock',tags:['官方','专注'],description:'专注计时、心流名单与 SP 挑战',entry:'plugin-flow-entry.mjs'}]),
 ];
 const only=process.argv.find(arg=>arg.startsWith('--only='))?.slice(7);
 if(only&&!definitions.some(def=>def.id===only))throw Error('Unknown official plugin: '+only);

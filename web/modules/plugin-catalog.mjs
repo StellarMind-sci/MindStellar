@@ -15,8 +15,8 @@ export const OFFICIAL_PLUGIN_CATALOG=[
     "entry": "entry.js",
     "icon": "sparkles",
     "url": "plugins/ai-advisor.mindplugin",
-    "sha256": "e4e2bef5e6c5d47c0c0229df7913229dd8d59dc6fda80184de853ddc9e3da077",
-    "bytes": 7854711
+    "sha256": "5eef1b64812b78d70dcaf0f8c28daa71095b317802bd6d6078e9591411f62f8f",
+    "bytes": 7856484
   },
   {
     "schemaVersion": 1,
